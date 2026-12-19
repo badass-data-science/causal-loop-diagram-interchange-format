@@ -1,7 +1,7 @@
 # Conformance suite design
 
 Status: adopted 2026-12-19 as D15. Builds on D3, D10, D13, D14,
-D16–D25 and D29–D35 in [design-decisions.md](design-decisions.md).
+D16–D25 and D29–D36 in [design-decisions.md](design-decisions.md).
 The suite and its error codes are unstable until v0.1 is released.
 
 The suite ships with the first draft of the schema, alongside the
@@ -241,7 +241,7 @@ Initial warning codes (reported in `warnings`, never affect validity):
 
 | Code | Stage | Meaning | From |
 |---|---|---|---|
-| `loop.duplicate-cycle` | model | Two named loops describe the same cycle, possibly from different starting links | D16 |
+| `loop.duplicate-cycle` | model | A named loop describes the same cycle as a loop with a smaller ID, possibly from a different starting link | D16, D36 |
 | `loop.polarity-unverifiable` | model | A loop asserts reinforcing or balancing but derives unknown or ambiguous, or asserts ambiguous but derives unknown | D17, D32 |
 | `link.opposing-mechanisms` | model | A link is ambiguous because of opposing mechanisms; consider splitting it into parallel links | D19 |
 | `node.exogenous-has-inputs` | model | A node with role `exogenous` has incoming links | D20 |

@@ -50,3 +50,8 @@ v0.1.
   Sterman (2001), *California Management Review* 43(4), pp. 18–19,
   after checking that source.
 - The hash form's use of RFC 8785 was checked against the RFC (D34).
+- First consistency review of the spec (D36): a default JSON Pointer
+  for model-stage findings; locations for `include.cycle`,
+  `include.hash-mismatch` and `include.version-mismatch`; at most one
+  `loop.duplicate-cycle` warning per loop; a corrected I-JSON number
+  rule; and editorial fixes.

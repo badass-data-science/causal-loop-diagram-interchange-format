@@ -761,6 +761,30 @@ Every normative section of the spec carries a clause name, such as
 lowercase ASCII, never renamed or reused after v0.1, and kept separate
 from error codes. Conformance cases cite them in their `spec` field.
 
+### D36. Fixes from the first consistency review of the spec
+
+Decided 2026-12-19, after reviewing [spec/cldif-0.1.md](spec/cldif-0.1.md)
+for consistency.
+
+1. **Default pointer.** Unless a section says otherwise, a model-stage
+   finding points to the whole element (`/loops/R1`), not a member.
+2. **Include-stage locations.** `include.cycle`: in the cycle's file
+   whose normalized path sorts first, at its include entry that leads to
+   the next file in the cycle. `include.hash-mismatch`: in the including
+   file, at `/includes/i/hash`. `include.version-mismatch`: in the file
+   that disagrees, at `/cldif`.
+3. **One duplicate-cycle warning per loop.** `loop.duplicate-cycle` is
+   reported once for each loop after the first (in ID order) that
+   repeats an earlier loop's cycle, as for `node.duplicate-label`; only
+   loops that passed the closed and elementary checks are compared.
+4. **Numbers.** A number is valid I-JSON when, rounded to the nearest
+   double, it is finite (so `0.1` and `1e-400` are allowed, `1e400`
+   is not).
+
+*Why:* the conformance suite compares code, file and pointer, so every
+finding needs one location; and the earlier wording of the number rule
+rejected ordinary decimals.
+
 ## Proposed (awaiting decision)
 
 None open as of 2026-12-19. Deferred items are listed in
