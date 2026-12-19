@@ -23,8 +23,8 @@ v0.1.
   spec's drafting questions (D32); extension role names (D33); files
   must be I-JSON, and how RFC 8785 applies (D34); clause names (D35).
 - Error codes `version.unsupported`, `json.not-i-json`,
-  `include.document-member-in-fragment` and
-  `link.depends-on-without-interaction`.
+  `include.document-member-in-fragment`,
+  `link.depends-on-without-interaction` and `node.invalid-role`.
 - `AGENTS.md`, with guidance for contributors and coding agents, and
   this changelog.
 - README, CC BY 4.0 license for the specification and documentation,
@@ -55,3 +55,5 @@ v0.1.
   `include.hash-mismatch` and `include.version-mismatch`; at most one
   `loop.duplicate-cycle` warning per loop; a corrected I-JSON number
   rule; and editorial fixes.
+- Invalid role names are now reported as `node.invalid-role` in the
+  model stage, with a pointer, instead of `schema.invalid` (D37).

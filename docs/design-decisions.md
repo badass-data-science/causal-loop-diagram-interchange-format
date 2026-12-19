@@ -725,7 +725,7 @@ An extension role is a namespace (D32.15), a colon, and a name that
 follows the local-ID grammar (D22.1), such as `org.example:symptom`.
 The `cldif` namespaces are reserved for roles as for extensions
 (D18.6); v0.1 defines no such roles. A malformed role is
-`schema.invalid` (D30).
+`schema.invalid` (D30); changed by D37 to `node.invalid-role`.
 
 ### D34. Files are I-JSON; how RFC 8785 applies
 
@@ -784,6 +784,24 @@ for consistency.
 *Why:* the conformance suite compares code, file and pointer, so every
 finding needs one location; and the earlier wording of the number rule
 rejected ordinary decimals.
+
+### D37. Role names are checked by the validator: `node.invalid-role`
+
+Decided 2026-12-19. Refines D33.
+
+The JSON Schema accepts any string as a role. The validator checks, in
+the model stage, that each role is a core role (D20) or a permitted
+extension role (D33), and reports any other value as
+`node.invalid-role`, with a pointer to the array item. A repeated role
+in one array stays a schema failure.
+
+*Why:* under D33 a bad role was `schema.invalid`, while the same
+mistake in an extension key was `extension.invalid-namespace` (D30).
+As a schema failure, a misspelled role stopped validation before any
+model-stage error was reported, gave conformance cases no fixed
+pointer, and was invisible to implementations that skip the schema
+stage, such as an early Lean implementation. D30's reasons apply to
+roles as much as to extension keys.
 
 ## Proposed (awaiting decision)
 

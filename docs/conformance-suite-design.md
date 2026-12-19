@@ -1,7 +1,7 @@
 # Conformance suite design
 
 Status: adopted 2026-12-19 as D15. Builds on D3, D10, D13, D14,
-D16–D25 and D29–D36 in [design-decisions.md](design-decisions.md).
+D16–D25 and D29–D37 in [design-decisions.md](design-decisions.md).
 The suite and its error codes are unstable until v0.1 is released.
 
 The suite ships with the first draft of the schema, alongside the
@@ -223,6 +223,7 @@ Initial codes, from the decisions so far:
 | `include.document-member-in-fragment` | include | A fragment has `uri`, `metadata` or a file-level `extensions` object | D31 |
 | `model.duplicate-id` | model | An ID is defined in more than one place, in any collection | D3, D13, D32 |
 | `model.dangling-reference` | model | A link refers to a node that does not exist | D3 |
+| `node.invalid-role` | model | A role is neither a core role nor a permitted extension role | D20, D33, D37 |
 | `loop.empty` | model | A named loop lists no links | D10 |
 | `loop.unknown-link` | model | A named loop lists a link that does not exist | D10 |
 | `loop.not-closed` | model | A named loop's links do not join end to end into a cycle | D10 |

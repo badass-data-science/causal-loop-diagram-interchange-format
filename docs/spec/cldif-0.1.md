@@ -12,7 +12,7 @@ drafting, and their answers, are listed in
 and conformance suite are licensed under [Apache-2.0](../../LICENSE)
 (D29.1).
 
-**Basis:** decisions D1–D36 in [design-decisions.md](../design-decisions.md).
+**Basis:** decisions D1–D37 in [design-decisions.md](../design-decisions.md).
 [Appendix C](#appendix-c-traceability) maps each section to the
 decisions it comes from.
 
@@ -347,8 +347,8 @@ first (in order of node ID, Section 12.4) that repeats a label. Labels are compa
 
 *Clause:* `node.roles`
 
-`roles` is an array of unique role names. A node MAY have several roles
-(D20). Core roles:
+`roles` is an array of unique strings, each a role name. A node MAY
+have several roles (D20). Core roles:
 
 | Role | Meaning |
 |---|---|
@@ -368,11 +368,20 @@ version defines no such roles (D33). So an extension role matches
 ^[a-z][a-z0-9-]*(\.[a-z][a-z0-9-]*)+:[A-Za-z][A-Za-z0-9._-]{0,127}$
 ```
 
-and does not start with `cldif.`. Any other value, including a core
-role name that is misspelled, is reported as `schema.invalid` (D30).
+and does not start with `cldif.`.
 
-Roles are **descriptive**. They MUST NOT change the polarity of any
-link (Section 7.3) or the validity of the model (D20.4). They may cause
+The JSON Schema accepts any string as a role; the validator checks
+role names in the model stage (D30, D37). A value that is neither a
+core role nor a permitted extension role, including a misspelled core
+role such as `"exogenus"` or a reserved one such as
+`"cldif.fcm:weighted"`, is reported as `node.invalid-role`, with a
+pointer to the array item (for example `/nodes/price/roles/0`). A
+repeated role in one array is a schema failure (`schema.invalid`).
+
+Roles are **descriptive**. A valid role MUST NOT change the polarity
+of any link (Section 7.3), and adding or removing one never makes a
+model valid or invalid (D20.4); only a role name that is not valid is
+an error. They may cause
 warnings:
 
 - `node.exogenous-has-inputs`: a node with the role `exogenous` is the
@@ -1006,7 +1015,7 @@ Every error and warning MUST report:
 Unless the section defining a code says otherwise, the pointer of a
 model-stage finding names the whole element it is about, such as
 `/loops/R1` or `/links/l3`, not a member inside it (D36). Some codes
-in Sections 7.1, 7.5, 8.1 and 10.2 name a member or array item instead
+in Sections 6.3, 7.1, 7.5, 8.1 and 10.2 name a member or array item instead
 where those sections say so, and
 Sections 9.3, 9.4, 9.6 and 9.7 give the locations of include-stage
 findings.
@@ -1042,6 +1051,7 @@ code points of the IDs, which for ASCII IDs is byte order.
 | `include.document-member-in-fragment` | include | A fragment has `uri`, `metadata` or a file-level `extensions` object | 9.7 |
 | `model.duplicate-id` | model | An ID is defined more than once | 4.1, 9.5 |
 | `model.dangling-reference` | model | A link's source or target is not a node | 7.1 |
+| `node.invalid-role` | model | A role is neither a core role nor a permitted extension role | 6.3 |
 | `link.ambiguity-without-ambiguous` | model | `ambiguity` on a link whose polarity is not `"ambiguous"` | 7.5 |
 | `link.depends-on-without-interaction` | model | `dependsOn` on an ambiguity whose reason is not `"interaction"` | 7.5 |
 | `link.depends-on-unknown-node` | model | `dependsOn` names a node that does not exist | 7.5 |
@@ -1053,8 +1063,8 @@ code points of the IDs, which for ASCII IDs is byte order.
 | `loop.polarity-mismatch` | model | An asserted loop polarity contradicts its definite derived polarity | 8.5 |
 | `extension.invalid-namespace` | model | An `extensions` key is not a valid or permitted namespace | 10.2 |
 
-Some model-stage errors, such as `link.delay-detail-without-delay`,
-depend on a single object and could be expressed in JSON Schema. They
+Some model-stage errors, such as `link.delay-detail-without-delay`
+and `node.invalid-role`, depend on a single object and could be expressed in JSON Schema. They
 are model-stage checks anyway, so that every implementation reports the
 same code with a pointer (D30).
 
@@ -1245,7 +1255,7 @@ open.
 | Q22 | 11.2 | Verify RFC 8785 details | Checked; files must be I-JSON (D34) |
 | Q23 | 12.5 | Stage of the single-link consistency errors | Model stage (D30) |
 | Q24 | 13.4 | How conformance cases cite the spec | Clause names, assigned (D32.19, D35) |
-| Q25 | 6.3 | Grammar of extension role names | Section 6.3 (D33) |
+| Q25 | 6.3 | Grammar of extension role names | Section 6.3 (D33); checked as `node.invalid-role` (D37) |
 
 ## Appendix C. Traceability
 
@@ -1262,7 +1272,7 @@ open.
 | 3.6, 3.7 | D23, D24.2, D32.8 |
 | 4 | D13.4, D22, D32.4, D32.5 |
 | 5 | D11, D13.7, D31, D32.6 |
-| 6 | D3, D20, D22.3, D23, D29.7, D32.7, D32.8, D33 |
+| 6 | D3, D20, D22.3, D23, D29.7, D32.7, D32.8, D33, D37 |
 | 7.1, 7.2 | D3, D8, D13.5 |
 | 7.3–7.5 | D1, D7, D19, D29.2, D32.9 |
 | 7.6 | D1, D23, D29.8 |
@@ -1271,7 +1281,7 @@ open.
 | 9 | D2, D13, D24.3, D29.6, D31, D32.13, D32.14, D36 |
 | 10 | D1, D18, D23, D28, D30, D31, D32.15–17 |
 | 11 | D13.8, D24, D32.18, D34 |
-| 12 | D13.9, D14, D15, D17, D26, D30, D31, D32.2, D34, D36 |
+| 12 | D13.9, D14, D15, D17, D26, D30, D31, D32.2, D34, D36, D37 |
 | 13 | D12, D15, D27, D29.4, D32.19 |
 | 14 | D21, D25, D26 |
 
