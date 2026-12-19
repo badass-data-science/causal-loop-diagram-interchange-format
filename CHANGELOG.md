@@ -1,0 +1,79 @@
+# Changelog
+
+Notable changes to CLDIF: the specification, the design documents and,
+later, the schema, reference validator and conformance suite.
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+Specification versions follow the `cldif` version field (`MAJOR.MINOR`);
+before 1.0, a minor version may break compatibility (D29.6).
+
+## [Unreleased]
+
+Nothing has been released yet. Everything below is design work toward
+v0.1.
+
+### Added
+
+- Draft of the normative v0.1 prose specification,
+  `docs/spec/cldif-0.1.md`, covering model documents, includes,
+  extensions, flattening, hashing, validation and conformance.
+- Stable clause names for every normative section of the spec (D35).
+- Decisions D30–D35: specific error codes come only from validator
+  checks (D30); document members are root-only (D31); answers to the
+  spec's drafting questions (D32); extension role names (D33); files
+  must be I-JSON, and how RFC 8785 applies (D34); clause names (D35).
+- Error codes `version.unsupported`, `json.not-i-json`,
+  `include.document-member-in-fragment`,
+  `link.depends-on-without-interaction` and `node.invalid-role`.
+- `AGENTS.md`, with guidance for contributors and coding agents, and
+  this changelog.
+- A provenance table in `AGENTS.md` recording the Claude model and
+  Claude Code version that created each file, and `CLAUDE.md`, which
+  imports `AGENTS.md` for Claude Code.
+- README, CC BY 4.0 license for the specification and documentation,
+  Apache-2.0 license for code, and `.gitignore`.
+- Design documents: prior-art review, decisions D1–D29 with the scope
+  and non-goals, conformance suite design with the error-code registry,
+  risk assessment, and publication venues.
+
+### Changed
+
+- `extension.invalid-namespace` moved from the schema stage to the
+  model stage (D30).
+- `include.version-mismatch` compares major and minor versions while
+  below 1.0 (D29.6).
+- An asserted `"ambiguous"` loop polarity is now checked: an error when
+  the derived polarity is definite, a warning when it is unknown
+  (D32.12).
+- Conformance cases cite spec clause names instead of decision IDs
+  (D35).
+- The extension-schema mapping of D18.5 is deferred beyond v0.1
+  (D32.17).
+- The counterfactual link polarity definition (D19) is now cited to
+  Sterman (2001), *California Management Review* 43(4), pp. 18–19,
+  after checking that source.
+- The hash form's use of RFC 8785 was checked against the RFC (D34).
+- First consistency review of the spec (D36): a default JSON Pointer
+  for model-stage findings; locations for `include.cycle`,
+  `include.hash-mismatch` and `include.version-mismatch`; at most one
+  `loop.duplicate-cycle` warning per loop; a corrected I-JSON number
+  rule; and editorial fixes.
+- Invalid role names are now reported as `node.invalid-role` in the
+  model stage, with a pointer, instead of `schema.invalid` (D37).
+- Second consistency review of the spec (D38): the schema uses
+  patterns, not `format`, for URIs and dates (new Section 3.8);
+  `include.outside-root` is checked before `include.not-found`;
+  findings report normalized file paths; and editorial fixes.
+- Third consistency review of the spec (D39): patterns are ECMA-262
+  and must match the whole value; URI patterns are ASCII-only; include
+  paths get a pattern; a `..` above the root directory, or a symbolic
+  link leading outside it, is `include.outside-root`.
+- Fourth consistency review of the spec (D40): a defined error for a
+  missing or malformed `cldif` field; include paths must match stored
+  names exactly, including case, and have no empty segments; empty
+  optional arrays and objects count as absent everywhere (new Section
+  3.9); patterns for the include hash and spec version; requirement
+  keywords removed from informative sections.
+- Fifth consistency review of the spec (D41): `version.unsupported`
+  points to `/cldif`; version numbers have no leading zeros; a note
+  recommends ASCII file names for shared models.

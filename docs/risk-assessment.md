@@ -205,8 +205,15 @@ P9 and P10 as D22, D23, D24 and D25. P2 (views) became D21.
       in *System Dynamics Review* and Sterman's *Business Dynamics*).
 - [ ] Levins' loop analysis and the fuzzy cognitive map literature:
       sources for the claims about signed graphs and self-loops.
-- [ ] RFC 8785 (JSON Canonicalization Scheme) details.
-- [ ] The counterfactual polarity definition adopted in D19 ("higher
-      than it would otherwise have been"): confirm its wording and
-      source (attributed to Sterman, *Business Dynamics*, 2000) before
-      citing.
+- [x] RFC 8785 (JSON Canonicalization Scheme) details. Checked
+      2026-12-19 against <https://www.rfc-editor.org/rfc/rfc8785>; see
+      D34.
+- [x] The counterfactual polarity definition adopted in D19 ("higher
+      than it would otherwise have been"). Confirmed 2026-12-19 in
+      Sterman (2001), System dynamics modeling: tools for learning in
+      a complex world, *California Management Review* 43(4), 8–25,
+      pp. 18–19; reprint at
+      <https://faculty.sites.iastate.edu/tesfatsi/archive/tesfatsi/SystemDynamics.JohnSterman2001.pdf>.
+- [ ] Sterman, *Business Dynamics* (2000), Chapter 5, Table 5-1: check
+      the definitions of link polarity against the book before citing
+      it (secondary sources only so far).

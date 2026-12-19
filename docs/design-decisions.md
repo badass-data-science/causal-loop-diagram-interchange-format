@@ -179,9 +179,9 @@ Proposed and adopted 2026-12-19 (formerly P1).
    include paths is loaded once (by normalized path). An include cycle
    is an error that reports the cycle.
 7. **Document metadata lives in the root.** Title, version, authors and
-   similar fields come from the root file. Every file declares the spec
-   version, and all files in one model must share the same major
-   version.
+   similar fields come from the root file (refined by D31). Every
+   file declares the spec version, and all files in one model must
+   share the same major version.
 8. **Flattening is a defined operation.** The validator can write the
    resolved model as one canonical file. Its hash identifies a model
    version regardless of how it is split. The flattened form is the
@@ -313,6 +313,7 @@ Decided 2026-12-19 (formerly P4).
    core fields always win.
 5. A document may map a namespace to a local extension schema file
    (local paths only, as in D13); validators may check against it.
+   Deferred beyond v0.1 by D32.
 6. The `cldif.*` namespace is reserved for the standard itself, so
    experimental features can graduate into the core without clashes.
 
@@ -335,8 +336,14 @@ otherwise have been. The "than it would otherwise have been" wording
 covers links into stock-like variables too (an inflow increase raises a
 stock above its counterfactual path even while the stock falls), so one
 definition serves all links, and polarity never depends on node roles
-(D20). This form is commonly attributed to Sterman's *Business
-Dynamics*; the attribution must be verified before citing.
+(D20). The counterfactual reading is confirmed in Sterman (2001),
+pp. 18–19: an increase in the cause makes the effect "rise above the
+number that would have occurred without the increase", and a decrease
+makes it "fall below what it would have been". Citation: Sterman, J. D. (2001). System dynamics modeling: tools for learning in a
+complex world. *California Management Review*, 43(4), 8–25;
+reprint read 2026-12-19 at <https://faculty.sites.iastate.edu/tesfatsi/archive/tesfatsi/SystemDynamics.JohnSterman2001.pdf>.
+Secondary sources place the fuller form in *Business Dynamics* (2000),
+Table 5-1, which has not been checked against the book.
 
 **Values**, one spelling each (authoring tools may accept aliases):
 `"+"`, `"-"`, `"unknown"` (not yet determined), `"ambiguous"` (no single
@@ -472,7 +479,7 @@ implementation simple.
 Decided 2026-12-19 (formerly P9).
 
 1. **Hash form:** the flattened model (D13) serialized with the JSON
-   Canonicalization Scheme (RFC 8785, to verify), then SHA-256. A
+   Canonicalization Scheme (RFC 8785; checked in D34), then SHA-256. A
    model's identity is `sha256:<hex>`. Views and analysis documents are
    hashed separately.
 2. With no non-integer numbers in the core (D23), RFC 8785's hardest
@@ -615,6 +622,271 @@ Decided 2026-12-19.
 12. **First conformance cases:** valid cases (minimal model, self-loop,
     parallel links, includes, diamond includes) and one invalid case
     per v0.1 error code, in the D15 layout.
+
+### D30. Failures found by the JSON Schema are reported only as `schema.invalid`
+
+Decided 2026-12-19, while drafting the v0.1 spec (open questions Q18
+and Q23 of [spec/cldif-0.1.md](spec/cldif-0.1.md)).
+
+Every error code more specific than `schema.invalid` comes from a check
+the validator makes itself, not from applying the JSON Schema. So
+`extension.invalid-namespace`, `link.ambiguity-without-ambiguous` and
+`link.delay-detail-without-delay` are model-stage checks, and their
+findings always carry a JSON Pointer. A check made before the schema is
+applied (such as `version.unsupported`, D32) may still belong to the
+schema stage.
+
+*Why:* off-the-shelf JSON Schema validators locate failures differently
+and cannot emit custom codes reliably, so a specific code tied to a
+schema failure would differ between implementations.
+
+### D31. Fragments contain only content; document members are root-only
+
+Decided 2026-12-19 (spec questions Q5 and Q16). Refines D13.7.
+
+`uri`, `metadata` and the file-level `extensions` object may appear
+only in the root file. In a fragment they are an error,
+`include.document-member-in-fragment` (unless empty; D40). Element-level extensions are
+allowed in every file.
+
+*Why:* no merge rules are needed for document members, and nothing is
+silently ignored.
+
+### D32. Answers to the v0.1 spec's other open questions
+
+Decided 2026-12-19. Each item names its question in
+[spec/cldif-0.1.md](spec/cldif-0.1.md).
+
+1. **Q1, prose and schema:** if the prose and the JSON Schema disagree,
+   the prose wins. The disagreement is a schema defect, and the
+   conformance suite settles behavior until it is fixed (as in D27).
+2. **Q2, unsupported versions:** a file whose `cldif` value names a
+   version the validator doesn't support is reported as
+   `version.unsupported` (schema stage) and not checked further.
+3. **Q3, empty models:** a model with no elements is valid; the minimal
+   model is `{"cldif": "0.1"}`.
+4. **Q4, one ID space:** nodes, links and loops share one ID space. A
+   node and a link with the same ID is `model.duplicate-id`. Needed for
+   `model-uri#local-id` (D22.2) and view `ids` selectors (D21).
+5. **Q5, model URI:** `uri` is an absolute URI with no fragment
+   (RFC 3986 `absolute-URI`).
+6. **Q6, metadata fields:** `title`, `description`, `version` (the
+   model's own version), `authors` (array of strings), `created` and
+   `modified` (RFC 3339 dates), and `license` (an SPDX expression). All
+   optional. More can be added in minor versions.
+7. **Q7, exogenous self-loops:** a self-loop counts as an incoming link
+   for `node.exogenous-has-inputs`.
+8. **Q8, strings:** labels are non-empty. Tags follow the grammar of
+   local IDs (D22.1). Free text has no maximum length.
+9. **Q10, ambiguity:** `reason` is required in an `ambiguity` object.
+   `dependsOn` is allowed only when `reason` is `interaction`;
+   otherwise it is the error `link.depends-on-without-interaction`.
+10. **Q11, provenance:** `addedOn` is an RFC 3339 `full-date`; `addedBy`
+    and `reviewedBy` are single strings.
+11. **Q12, loop text:** loops may carry optional `label` and
+    `description` fields.
+12. **Q13, asserted `"ambiguous"`:** checked as in D17. If the derived
+    polarity is reinforcing or balancing, it is `loop.polarity-mismatch`.
+    If it is unknown, it is `loop.polarity-unverifiable`. If it is
+    ambiguous, there is no finding. A loop's links fully determine its
+    derived polarity, so "ambiguous" against a definite result is a
+    contradiction inside the model.
+13. **Q14, include entries:** `{"path": ..., "hash": ...}`, with `hash`
+    optional and written `sha256:` plus 64 lowercase hex digits, the
+    same format as model identity (D24).
+14. **Q15, duplicate-ID location:** `model.duplicate-id` is located at
+    the definition that sorts later by file (normalized path) and then
+    by collection name, comparing code points; the message names both
+    files.
+15. **Q18, namespace grammar:** two or more dot-separated segments, each
+    matching `[a-z][a-z0-9-]*`.
+16. **Q19, `cldif.fcm`:** no `cldif.*` namespace, including `cldif.fcm`,
+    may be used in v0.1.
+17. **Q20, extension schemas:** the namespace-to-schema mapping of D18.5
+    is deferred beyond v0.1. A later minor version can add it without
+    breaking documents.
+18. **Q21, flattening normalizes:** the flattened model omits every
+    optional core member whose value is its default (`delay: false`),
+    an empty object or an empty array, so models that mean the same
+    thing hash the same.
+19. **Q24, clause names:** spec clauses get stable names (such as
+    `loop.closed`), which conformance cases cite instead of section
+    numbers.
+
+Q9 and Q22 were verification tasks; their results are in D19 and D34.
+Q17 (the registry's wording for `include.version-mismatch`) is fixed
+in [conformance-suite-design.md](conformance-suite-design.md).
+
+### D33. Extension role names
+
+Decided 2026-12-19 (spec question Q25). Refines D20.3.
+
+An extension role is a namespace (D32.15), a colon, and a name that
+follows the local-ID grammar (D22.1), such as `org.example:symptom`.
+The `cldif` namespaces are reserved for roles as for extensions
+(D18.6); v0.1 defines no such roles. A malformed role is
+`schema.invalid` (D30); changed by D37 to `node.invalid-role`.
+
+### D34. Files are I-JSON; how RFC 8785 applies
+
+Decided 2026-12-19, after checking RFC 8785 (spec question Q22).
+
+RFC 8785 (Rundgren, Jordan and Erdtman, June 2020; Informational)
+sorts object members recursively by the UTF-16 code units of their
+names, keeps array order, writes no whitespace, applies no Unicode
+normalization, serializes numbers with the ECMAScript algorithm
+(integers exact only up to 2^53 − 1), and outputs UTF-8. It requires
+I-JSON input (RFC 7493) and rejects unpaired surrogates and values
+that are not finite doubles.
+
+1. **Every file must be I-JSON.** An unpaired surrogate escape or a
+   number outside the double range is the parse-stage error
+   `json.not-i-json`. Otherwise some valid models could not be hashed.
+2. Integers in extension data should stay within ±(2^53 − 1); values
+   needing more precision should be strings.
+3. Core member names and IDs are ASCII, so UTF-16 order equals byte
+   order for them; only names inside extension values can sort
+   differently.
+4. The storage form (D24.4) writes strings and numbers as RFC 8785
+   does, so it differs from the hash form only in whitespace.
+5. The hash covers the exact UTF-8 bytes RFC 8785 produces, with no
+   byte-order mark and no trailing newline.
+
+### D35. Clause names are assigned in the spec
+
+Decided 2026-12-19 (spec question Q24; implements D32.19).
+
+Every normative section of the spec carries a clause name, such as
+`loop.closed`, shown under its heading. Clause names are dotted
+lowercase ASCII, never renamed or reused after v0.1, and kept separate
+from error codes. Conformance cases cite them in their `spec` field.
+
+### D36. Fixes from the first consistency review of the spec
+
+Decided 2026-12-19, after reviewing [spec/cldif-0.1.md](spec/cldif-0.1.md)
+for consistency.
+
+1. **Default pointer.** Unless a section says otherwise, a model-stage
+   finding points to the whole element (`/loops/R1`), not a member.
+2. **Include-stage locations.** `include.cycle`: in the cycle's file
+   whose normalized path sorts first, at its include entry that leads to
+   the next file in the cycle. `include.hash-mismatch`: in the including
+   file, at `/includes/i/hash`. `include.version-mismatch`: in the file
+   that disagrees, at `/cldif`.
+3. **One duplicate-cycle warning per loop.** `loop.duplicate-cycle` is
+   reported once for each loop after the first (in ID order) that
+   repeats an earlier loop's cycle, as for `node.duplicate-label`; only
+   loops that passed the closed and elementary checks are compared.
+4. **Numbers.** A number is valid I-JSON when, rounded to the nearest
+   double, it is finite (so `0.1` and `1e-400` are allowed, `1e400`
+   is not).
+
+*Why:* the conformance suite compares code, file and pointer, so every
+finding needs one location; and the earlier wording of the number rule
+rejected ordinary decimals.
+
+### D37. Role names are checked by the validator: `node.invalid-role`
+
+Decided 2026-12-19. Refines D33.
+
+The JSON Schema accepts any string as a role. The validator checks, in
+the model stage, that each role is a core role (D20) or a permitted
+extension role (D33), and reports any other value as
+`node.invalid-role`, with a pointer to the array item. A repeated role
+in one array stays a schema failure.
+
+*Why:* under D33 a bad role was `schema.invalid`, while the same
+mistake in an extension key was `extension.invalid-namespace` (D30).
+As a schema failure, a misspelled role stopped validation before any
+model-stage error was reported, gave conformance cases no fixed
+pointer, and was invisible to implementations that skip the schema
+stage, such as an early Lean implementation. D30's reasons apply to
+roles as much as to extension keys.
+
+### D38. Patterns instead of `format`; include check order; reported paths
+
+Decided 2026-12-19, after the second consistency review of
+[spec/cldif-0.1.md](spec/cldif-0.1.md).
+
+1. **No `format` in the schema.** In JSON Schema 2020-12, `format` is
+   an annotation by default, and Python's `jsonschema` checks `uri`
+   only with an extra package, which D29.11 rules out. The schema
+   writes URI and date rules as patterns (spec Section 3.8; see D39). Patterns
+   check shape only: a value such as `2026-02-30` passes and need not
+   be detected in v0.1.
+2. **Outside-root before not-found.** A validator checks whether an
+   include path leaves the root directory before looking for the
+   file, and never looks outside it.
+3. **Reported paths are normalized.** Findings name their file by its
+   normalized path relative to the root directory, so conformance
+   results compare exactly.
+
+*Why:* each closes a way for two correct implementations to report
+different results for the same input.
+
+### D39. Portable patterns, and include paths that leave the root
+
+Decided 2026-12-19, after the third consistency review of
+[spec/cldif-0.1.md](spec/cldif-0.1.md).
+
+1. **Patterns are ECMA-262 and match the whole value.** Python's `$`
+   also matches before a final newline, and its `\s` covers different
+   characters from ECMA-262's, so the same pattern could accept a value
+   in one validator and reject it in another. Implementations must give
+   ECMA-262 whole-string results (in Python, `re.fullmatch`), and the
+   spec's patterns use only explicit character ranges.
+2. **URI patterns are printable ASCII**, as RFC 3986 URIs are.
+3. **Include paths have a pattern** (spec Section 3.8): not empty, no
+   leading `/`, no leading scheme or drive letter, no `\`, no control
+   characters.
+4. **Leaving the root is decided from the path text.** A `..` that
+   would climb above the root directory makes the path
+   `include.outside-root`, even if it comes back. Validators must not
+   follow symbolic links that lead outside the root directory.
+
+*Why:* D38 moved syntax rules to patterns so that every validator
+would agree; that only holds if the patterns mean the same thing in
+every engine. Item 4 keeps the promise of spec Section 13.2 that a
+validator never looks outside the root directory.
+
+### D40. Version bootstrap, exact-case paths, and empty means absent
+
+Decided 2026-12-19, after the fourth consistency review of
+[spec/cldif-0.1.md](spec/cldif-0.1.md). Item 4 relaxes D31 slightly.
+
+1. **Version bootstrap.** Before choosing a schema, a validator checks
+   that the file is an object and that `cldif` is a string matching
+   `^[0-9]+\.[0-9]+$`. If not, it reports `schema.invalid` at `/cldif`
+   (or `""` for a non-object). `version.unsupported` is only for a
+   well-formed version the validator doesn't support.
+2. **Exact-case paths.** Every segment of an include path must match
+   the stored name exactly, including case; validators on file systems
+   that ignore case must check the actual names and report
+   `include.not-found` otherwise.
+3. **No empty path segments.** The include-path pattern forbids `//`
+   and a leading or trailing `/`, so one file has one normalized path.
+4. **Empty means absent.** An optional core member whose value is an
+   empty array or object is treated as absent by validation as well as
+   flattening (D32.18). So `"metadata": {}` in a fragment is no longer
+   an error (relaxing D31), and `"dependsOn": []` is allowed with any
+   reason.
+
+*Why:* items 1–3 close ways for validators, or the same validator on
+different machines, to disagree; item 4 makes validation and hashing
+agree on which documents mean the same thing.
+
+### D41. Fixed pointer for `version.unsupported`; one spelling per version
+
+Decided 2026-12-19, after the fifth consistency review of
+[spec/cldif-0.1.md](spec/cldif-0.1.md).
+
+1. `version.unsupported` is reported with the pointer `/cldif`, like
+   the other version check (D40).
+2. Version numbers have no leading zeros: the `cldif` pattern is
+   `^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$`. So `"0.01"` is malformed, and
+   comparing versions as text or as numbers gives the same result.
+
+*Why:* both close a way for validators to disagree on the same input.
 
 ## Proposed (awaiting decision)
 

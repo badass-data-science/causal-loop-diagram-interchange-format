@@ -1,7 +1,8 @@
 # Conformance suite design
 
-Status: proposed 2026-12-19. Builds on D3, D10, D13, D14 and D16–D25 in
-[design-decisions.md](design-decisions.md).
+Status: adopted 2026-12-19 as D15. Builds on D3, D10, D13, D14,
+D16–D25 and D29–D41 in [design-decisions.md](design-decisions.md).
+The suite and its error codes are unstable until v0.1 is released.
 
 The suite ships with the first draft of the schema, alongside the
 Python reference validator (D14). It is designed so that a later Lean
@@ -37,7 +38,12 @@ what clause X says".
    lets include resolution be a **pure function** from a map of paths
    to file contents, which is what a Lean implementation (and a Lean
    proof) wants. The Python validator works the same way in its test
-   runner.
+   runner. Two consequences: paths in a case are compared exactly,
+   including case, so the exact-case rule (D40) is testable; but a case
+   cannot contain symbolic links, so the rule that validators must not
+   follow links leading outside the root directory (D39) is not covered
+   by the suite and has to be tested separately by each
+   implementation.
 7. **Compare JSON values, not bytes, by default.** Expected outputs
    (such as a flattened model) are compared as parsed JSON values, with
    object key order ignored. Byte-exact canonical output is tested only
@@ -47,8 +53,8 @@ what clause X says".
 8. **Deterministic.** No timestamps, randomness, network access or
    environment variables. Generated cases (for scale) are committed as
    files, with their generator and seed kept for reproducibility.
-9. **Traceable.** Every case lists the spec clauses (for now, decision
-   IDs such as `D10`) it tests.
+9. **Traceable.** Every case lists the spec clauses it tests, by their
+   clause names (such as `loop.closed`; spec Section 2.5, D35).
 10. **Stable.** Case IDs and error codes are never reused or renamed.
     Cases that stop applying are marked deprecated, not deleted.
 
@@ -102,7 +108,7 @@ A valid case:
 {
   "id": "valid/includes-diamond",
   "description": "A file included by two other files is loaded once.",
-  "spec": ["D13"],
+  "spec": ["include.loading"],
   "stage": "model",
   "features": ["includes"],
   "root": "model.json",
@@ -119,7 +125,7 @@ An invalid case:
 {
   "id": "invalid/loop-not-closed",
   "description": "A named loop whose last link does not end where its first link starts.",
-  "spec": ["D10"],
+  "spec": ["loop.closed"],
   "stage": "model",
   "features": ["named-loops"],
   "root": "model.json",
@@ -139,13 +145,18 @@ An invalid case:
 Fields:
 
 - `id`: equal to the case's path under `cases/`. Never reused.
-- `spec`: the clauses the case tests.
+- `spec`: the clause names of the spec clauses the case tests.
 - `stage`: one of
-  - `parse`: the file is not well-formed JSON, or has duplicate keys;
-  - `schema`: well-formed JSON that fails the JSON Schema;
+  - `parse`: the file is not well-formed JSON, has duplicate keys, or
+    is not I-JSON (D3, D34);
+  - `schema`: the file is not an object with a well-formed `cldif`
+    member, declares an unsupported version, or fails the JSON Schema
+    (spec Section 3.3; D30, D40, D41);
   - `include`: include resolution fails;
   - `model`: every file passes the schema and includes resolve, but the
-    merged model breaks a rule (D3, D10, D13).
+    merged model breaks a rule checked outside the schema, including
+    single-object checks such as `node.invalid-role` (D3, D10, D13, D30,
+    D37).
 - `features`: what the case needs, so partial implementations can skip
   what they don't support. Initial list: `includes`, `named-loops`,
   `self-loops`, `parallel-links`, `unknown-polarity`,
@@ -154,7 +165,11 @@ Fields:
 - `expect.errors`: for invalid cases, exactly one entry unless the case
   is tagged `multi-fault`. `pointer` is required for `include` and
   `model` errors and optional for `schema` errors, because different
-  JSON Schema validators locate the same failure differently.
+  JSON Schema validators locate the same failure differently. The
+  exception is the two version checks made before any schema is
+  applied, whose pointers the spec fixes (`/cldif`, or `""` for a file
+  that is not an object): cases for them give the pointer, and it is
+  compared.
 - `expect.warnings`: optional, same shape as errors. Compared separately,
   so that a case can expect a warning on an otherwise valid model.
 - `deprecated`: optional; the spec version from which the case no longer
@@ -211,22 +226,27 @@ Initial codes, from the decisions so far:
 |---|---|---|---|
 | `json.parse-error` | parse | A file is not well-formed JSON | — |
 | `json.duplicate-key` | parse | An object repeats a key | D3 |
-| `schema.invalid` | schema | A file fails the JSON Schema | — |
+| `json.not-i-json` | parse | A file has an unpaired surrogate or a number outside the double range | D34 |
+| `version.unsupported` | schema | A file declares a spec version the validator does not support | D32 |
+| `schema.invalid` | schema | A file fails the JSON Schema | D30 |
 | `include.not-found` | include | An included path does not exist in the case | D13 |
 | `include.outside-root` | include | An include path escapes the model's root directory | D13 |
 | `include.cycle` | include | Includes form a cycle | D13 |
 | `include.hash-mismatch` | include | A pinned SHA-256 does not match | D13 |
-| `include.version-mismatch` | include | Files declare different major spec versions | D13 |
-| `model.duplicate-id` | model | An ID is defined in more than one place | D3, D13 |
+| `include.version-mismatch` | include | A file's spec version does not agree with the root (major and minor below 1.0, major from 1.0) | D13, D29 |
+| `include.document-member-in-fragment` | include | A fragment has `uri`, `metadata` or a file-level `extensions` object | D31 |
+| `model.duplicate-id` | model | An ID is defined in more than one place, in any collection | D3, D13, D32 |
 | `model.dangling-reference` | model | A link refers to a node that does not exist | D3 |
+| `node.invalid-role` | model | A role is neither a core role nor a permitted extension role | D20, D33, D37 |
 | `loop.empty` | model | A named loop lists no links | D10 |
 | `loop.unknown-link` | model | A named loop lists a link that does not exist | D10 |
 | `loop.not-closed` | model | A named loop's links do not join end to end into a cycle | D10 |
 | `loop.not-elementary` | model | A named loop visits a node (or link) more than once | D16 |
-| `loop.polarity-mismatch` | model | An asserted loop polarity contradicts the definite derived polarity | D17 |
+| `loop.polarity-mismatch` | model | An asserted loop polarity (reinforcing, balancing or ambiguous) contradicts the definite derived polarity | D17, D32 |
 | `link.ambiguity-without-ambiguous` | model | A link has an `ambiguity` object but its polarity isn't `"ambiguous"` | D19 |
+| `link.depends-on-without-interaction` | model | An ambiguity has `dependsOn` but its reason isn't `interaction` | D32 |
 | `link.depends-on-unknown-node` | model | An ambiguity's `dependsOn` names a node that doesn't exist | D19 |
-| `extension.invalid-namespace` | schema | An `extensions` key isn't a valid namespace | D18 |
+| `extension.invalid-namespace` | model | An `extensions` key isn't a valid or permitted namespace | D18, D30, D32 |
 | `link.delay-detail-without-delay` | model | A link has `delayDetail` but `delay` isn't true | D23 |
 | `view.unknown-reference` | model | A view names an ID that doesn't exist in its model | D21 |
 | `analysis.unknown-reference` | model | An analysis document names an ID that doesn't exist in its model | D25 |
@@ -236,8 +256,8 @@ Initial warning codes (reported in `warnings`, never affect validity):
 
 | Code | Stage | Meaning | From |
 |---|---|---|---|
-| `loop.duplicate-cycle` | model | Two named loops describe the same cycle, possibly from different starting links | D16 |
-| `loop.polarity-unverifiable` | model | A loop asserts reinforcing or balancing, but its derived polarity is unknown or ambiguous | D17 |
+| `loop.duplicate-cycle` | model | A named loop describes the same cycle as a loop with a smaller ID, possibly from a different starting link | D16, D36 |
+| `loop.polarity-unverifiable` | model | A loop asserts reinforcing or balancing but derives unknown or ambiguous, or asserts ambiguous but derives unknown | D17, D32 |
 | `link.opposing-mechanisms` | model | A link is ambiguous because of opposing mechanisms; consider splitting it into parallel links | D19 |
 | `node.exogenous-has-inputs` | model | A node with role `exogenous` has incoming links | D20 |
 | `node.duplicate-label` | model | Two nodes share the same label | D29 |
@@ -249,7 +269,8 @@ whether a polarity mismatch is an error) are settled by D16 and D17.
 
 ## Things that need care in a Lean implementation
 
-These are known now, so the suite isolates them behind feature tags:
+These are known now. Where possible the suite isolates them behind
+feature tags:
 
 - **Duplicate keys.** Whether `Lean.Json`'s parser rejects or silently
   merges duplicate keys is unverified. If it merges them, the Lean
@@ -268,6 +289,12 @@ These are known now, so the suite isolates them behind feature tags:
   cases.
 - **Scale.** Generated cases with thousands of nodes are tagged `scale`,
   so a slow early implementation can skip them.
+- **Patterns in the model stage.** Lean has no regular-expression
+  library. Skipping the schema stage avoids most patterns, but two
+  model-stage checks use them: extension namespaces (spec Section 10.2)
+  and extension role names (spec Section 6.3). Both patterns are simple
+  enough to write as small hand-coded matchers; they must give the
+  same whole-string results as the ECMA-262 patterns (D39).
 
 ## Beyond validation: analysis expectations (later)
 
