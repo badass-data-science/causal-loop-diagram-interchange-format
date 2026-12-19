@@ -1,0 +1,14 @@
+{
+  "description": "Arrays and objects nested exactly 64 levels deep, in extension data. Brackets inside strings do not count.",
+  "expect": {
+    "hash": "sha256:d3a1e43f8bc9921786a20ed565ab80c1b9a188ef4455d0e60dedaaf0a819c6eb",
+    "valid": true
+  },
+  "features": [],
+  "id": "valid/json-depth-limit",
+  "root": "model.cldif.json",
+  "spec": [
+    "file.encoding"
+  ],
+  "stage": "parse"
+}

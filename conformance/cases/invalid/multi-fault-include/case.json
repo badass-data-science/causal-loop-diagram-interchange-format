@@ -1,0 +1,40 @@
+{
+  "description": "One include cycle, a missing file, a root-only member in a fragment and a wrong pin on a good file; a validator that reports every error reports exactly these.",
+  "expect": {
+    "errors": [
+      {
+        "code": "include.cycle",
+        "file": "a.cldif.json",
+        "pointer": "/includes/0"
+      },
+      {
+        "code": "include.not-found",
+        "file": "model.cldif.json",
+        "pointer": "/includes/1"
+      },
+      {
+        "code": "include.document-member-in-fragment",
+        "file": "c.cldif.json",
+        "pointer": "/metadata"
+      },
+      {
+        "code": "include.hash-mismatch",
+        "file": "model.cldif.json",
+        "pointer": "/includes/2/hash"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "includes",
+    "multi-fault"
+  ],
+  "id": "invalid/multi-fault-include",
+  "root": "model.cldif.json",
+  "spec": [
+    "include.loading",
+    "include.paths",
+    "include.root-members"
+  ],
+  "stage": "include"
+}

@@ -1,6 +1,7 @@
 {
   "description": "Unknown takes precedence over ambiguous: a loop asserting ambiguous over an unknown and an ambiguous link derives unknown, so its assertion cannot be verified.",
   "expect": {
+    "hash": "sha256:500d725497f9158c365ed13c8e0883ddc1ef3fa80478f54e23b029f1d9914ca2",
     "valid": true,
     "warnings": [
       {

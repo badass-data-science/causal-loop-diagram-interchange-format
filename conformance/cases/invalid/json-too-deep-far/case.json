@@ -1,0 +1,19 @@
+{
+  "description": "Arrays nested 5000 levels deep. Some parsers stop or run out of stack well before this; the result must still be json.too-deep.",
+  "expect": {
+    "errors": [
+      {
+        "code": "json.too-deep",
+        "file": "model.cldif.json"
+      }
+    ],
+    "valid": false
+  },
+  "features": [],
+  "id": "invalid/json-too-deep-far",
+  "root": "model.cldif.json",
+  "spec": [
+    "file.encoding"
+  ],
+  "stage": "parse"
+}

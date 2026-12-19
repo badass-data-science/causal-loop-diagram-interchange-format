@@ -32,6 +32,16 @@
     },
     {
       "clauses": [
+        "file.encoding"
+      ],
+      "code": "json.too-deep",
+      "kind": "error",
+      "meaning": "A file nests arrays and objects more than 64 levels deep",
+      "since": "0.1",
+      "stage": "parse"
+    },
+    {
+      "clauses": [
         "file.version"
       ],
       "code": "version.unsupported",

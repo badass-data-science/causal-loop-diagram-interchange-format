@@ -2,6 +2,7 @@
   "description": "Include paths resolve against the including file's directory, through several levels; a file listed twice is loaded once.",
   "expect": {
     "flattened": "expected/flattened.json",
+    "hash": "sha256:999dac262b07d3fd72b07bb9c0d873c9e3d100c5f28cf478b6d45a2dbc5dd5f5",
     "valid": true
   },
   "features": [

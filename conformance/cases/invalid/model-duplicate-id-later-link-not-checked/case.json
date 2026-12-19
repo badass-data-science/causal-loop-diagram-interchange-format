@@ -1,0 +1,23 @@
+{
+  "description": "Link l is defined twice. The later definition names a missing node and has delayDetail without delay, but it gets only model.duplicate-id.",
+  "expect": {
+    "errors": [
+      {
+        "code": "model.duplicate-id",
+        "file": "part.cldif.json",
+        "pointer": "/links/l"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "includes"
+  ],
+  "id": "invalid/model-duplicate-id-later-link-not-checked",
+  "root": "model.cldif.json",
+  "spec": [
+    "id.local",
+    "include.merge"
+  ],
+  "stage": "model"
+}

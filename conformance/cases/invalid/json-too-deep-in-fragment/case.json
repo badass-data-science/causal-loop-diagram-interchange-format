@@ -1,0 +1,22 @@
+{
+  "description": "An included file nests 65 levels deep; the error is in that file.",
+  "expect": {
+    "errors": [
+      {
+        "code": "json.too-deep",
+        "file": "part.cldif.json"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "includes"
+  ],
+  "id": "invalid/json-too-deep-in-fragment",
+  "root": "model.cldif.json",
+  "spec": [
+    "file.encoding",
+    "include.loading"
+  ],
+  "stage": "parse"
+}

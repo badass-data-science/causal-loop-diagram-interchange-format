@@ -79,14 +79,26 @@ def test_conformance_command(capsys):
     assert "cases passed" in capsys.readouterr().out
 
 
-def test_deeply_nested_extension_data(model, capsys):
-    # Python 3.11's json parser stops near 1000 levels (3.12 goes much
-    # deeper), so stay below that; test_jcs covers deeper serialization.
-    depth = 800
-    deep = "[" * depth + "]" * depth
-    text = '{"cldif": "0.1", "extensions": {"org.example.a": {"x": ' + deep + "}}}"
-    root = model({M: text})
-    assert main(["hash", str(root)]) == 0
+def test_nesting_depth_limit(model, capsys):
+    # file (1) > extensions (2) > org.example.a (3) > x (4) > arrays
+    def text(depth):
+        arrays = depth - 3
+        deep = "[" * arrays + "]" * arrays
+        return '{"cldif": "0.1", "extensions": {"org.example.a": {"x": ' + deep + "}}}"
+
+    assert main(["hash", str(model({M: text(64)}))]) == 0
     assert capsys.readouterr().out.startswith("sha256:")
+    # Far deeper than Python 3.11's parser can go: the depth check runs first.
+    for depth in (65, 100_000):
+        assert main(["validate", "--json", str(model({M: text(depth)}))]) == 1
+        out = json.loads(capsys.readouterr().out)
+        assert [e["code"] for e in out["errors"]] == ["json.too-deep"]
+        assert out["hash"] is None
+
+
+def test_validate_json_gives_the_hash(model, capsys):
+    root = model({M: '{"cldif": "0.1"}'})
     assert main(["validate", "--json", str(root)]) == 0
-    assert json.loads(capsys.readouterr().out)["valid"] is True
+    out = json.loads(capsys.readouterr().out)
+    assert main(["hash", str(root)]) == 0
+    assert out["hash"] == capsys.readouterr().out.strip()

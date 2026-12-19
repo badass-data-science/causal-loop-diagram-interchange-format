@@ -2,6 +2,7 @@
   "description": "Keys and values written with escapes mean the same as the characters they encode.",
   "expect": {
     "flattened": "expected/flattened.json",
+    "hash": "sha256:5d62523b74c9edce64745ba94ccb875c6b3b398b86e2b00be4a8fbc099b406ec",
     "valid": true
   },
   "features": [

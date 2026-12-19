@@ -2,7 +2,7 @@
 
 import pytest
 
-from cldif.jsonload import LoadError, loads
+from cldif.jsonload import MAX_DEPTH, LoadError, depth, loads
 
 
 def code_of(data: bytes) -> str:
@@ -76,3 +76,30 @@ def test_numbers_at_the_edge_of_the_double_range():
 
 def test_paired_surrogates_are_fine():
     assert loads(b'{"s": "\\ud83d\\ude00"}') == {"s": "\U0001f600"}
+
+
+def nested(levels: int) -> bytes:
+    return ("[" * levels + "]" * levels).encode()
+
+
+def test_depth_is_counted_from_the_top_level_value():
+    assert depth("{}") == 1
+    assert depth('{"a": [{}]}') == 3
+    assert depth('"[[[{{{"') == 0
+    assert depth('{"a": "\\"[[", "b": "\\\\"}') == 1
+
+
+def test_nesting_up_to_the_limit_is_allowed():
+    assert MAX_DEPTH == 64
+    loads(nested(64))
+    loads(b'["[[[[' + b"[" * 100 + b'", ' + nested(63) + b"]")
+
+
+@pytest.mark.parametrize("levels", [65, 1000, 100_000])
+def test_deeper_nesting_is_too_deep(levels):
+    assert code_of(nested(levels)) == "json.too-deep"
+
+
+def test_too_deep_is_found_even_in_malformed_text():
+    # Either code is allowed for a file with both faults (spec 3.1 item 5).
+    assert code_of(b"[" * 65) == "json.too-deep"

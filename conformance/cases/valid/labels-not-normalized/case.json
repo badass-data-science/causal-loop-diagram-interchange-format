@@ -2,6 +2,7 @@
   "description": "Labels are compared as exact code points: a composed and a decomposed é are different labels, so there is no warning.",
   "expect": {
     "flattened": "expected/flattened.json",
+    "hash": "sha256:b4f0c3caa4c300df4b4cf066b72ae7e5c476b634099fb4854bcc74047313aaa8",
     "valid": true
   },
   "features": [],

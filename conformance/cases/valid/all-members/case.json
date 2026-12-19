@@ -2,6 +2,7 @@
   "description": "Every optional member of the file, metadata, nodes, links and loops.",
   "expect": {
     "flattened": "expected/flattened.json",
+    "hash": "sha256:b7da90dd82629814cfbf251a476037f167c71858fddc7e9b23311abacb96401c",
     "valid": true
   },
   "features": [

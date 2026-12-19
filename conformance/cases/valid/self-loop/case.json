@@ -2,6 +2,7 @@
   "description": "A self-loop is a closed, elementary one-link loop.",
   "expect": {
     "flattened": "expected/flattened.json",
+    "hash": "sha256:3c4bca9bb095ef0bd264691664271d9b0b759880beec8cb2bdda458ec2b9b1e1",
     "valid": true
   },
   "features": [

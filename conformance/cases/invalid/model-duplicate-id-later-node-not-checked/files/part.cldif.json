@@ -1,0 +1,12 @@
+{
+  "cldif": "0.1",
+  "nodes": {
+    "b": {
+      "label": "A",
+      "roles": [
+        "Not A Role",
+        "exogenous"
+      ]
+    }
+  }
+}

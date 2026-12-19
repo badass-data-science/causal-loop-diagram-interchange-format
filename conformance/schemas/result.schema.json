@@ -8,7 +8,12 @@
     "valid": { "type": "boolean" },
     "errors": { "type": "array", "items": { "$ref": "#/$defs/finding" } },
     "warnings": { "type": "array", "items": { "$ref": "#/$defs/finding" } },
-    "flattened": { "type": ["object", "null"] }
+    "flattened": { "type": ["object", "null"] },
+    "hash": {
+      "description": "Optional: the identity of a valid model (spec 11.2), or null (D47).",
+      "type": ["string", "null"],
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    }
   },
   "$defs": {
     "finding": {

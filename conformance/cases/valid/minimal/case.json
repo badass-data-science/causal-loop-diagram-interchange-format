@@ -2,6 +2,7 @@
   "description": "The smallest valid model.",
   "expect": {
     "flattened": "expected/flattened.json",
+    "hash": "sha256:66a76dcb14b60c53702fe7ff74b55901f5ba148cdbded2e77f2a3f36b659c14f",
     "valid": true
   },
   "features": [],

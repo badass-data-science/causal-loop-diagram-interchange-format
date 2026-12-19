@@ -2,6 +2,7 @@
   "description": "A path with . and .. segments that stays inside the root directory.",
   "expect": {
     "flattened": "expected/flattened.json",
+    "hash": "sha256:8b67d365e05dffa39bbb211dffca846392eda59d1d5b485bc969ca356bc7adb1",
     "valid": true
   },
   "features": [

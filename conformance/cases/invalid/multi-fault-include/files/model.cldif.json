@@ -1,0 +1,15 @@
+{
+  "cldif": "0.1",
+  "includes": [
+    {
+      "path": "a.cldif.json"
+    },
+    {
+      "path": "missing.cldif.json"
+    },
+    {
+      "hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "path": "c.cldif.json"
+    }
+  ]
+}

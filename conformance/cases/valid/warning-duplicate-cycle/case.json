@@ -1,6 +1,7 @@
 {
   "description": "Two named loops list the same cycle from different starting links.",
   "expect": {
+    "hash": "sha256:610e6cc0d4d6460114387550f85f4db4157db74395b125655f6b1bede52cb686",
     "valid": true,
     "warnings": [
       {

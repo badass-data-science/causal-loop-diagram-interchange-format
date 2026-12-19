@@ -2,6 +2,7 @@
   "description": "Empty optional arrays and objects count as absent, in validation and flattening.",
   "expect": {
     "flattened": "expected/flattened.json",
+    "hash": "sha256:7bc0ef40440057de1113732253ebac8206c7e61564254094d78adf31b61ef2c7",
     "valid": true
   },
   "features": [

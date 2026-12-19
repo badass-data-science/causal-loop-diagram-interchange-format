@@ -2,6 +2,7 @@
   "description": "Numbers that round to finite doubles: just below the overflow midpoint, an underflow to zero, minus zero, and a 309-digit integer.",
   "expect": {
     "flattened": "expected/flattened.json",
+    "hash": "sha256:1d914f267d3be81ad4a9e78786b870e1f1277ffea596e450fda20acc03ec4544",
     "valid": true
   },
   "features": [],

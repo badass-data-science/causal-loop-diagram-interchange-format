@@ -1,0 +1,14 @@
+{
+  "cldif": "0.1",
+  "metadata": {
+    "title": "Not here"
+  },
+  "nodes": {
+    "a": {
+      "label": "A"
+    },
+    "b": {
+      "label": "B"
+    }
+  }
+}

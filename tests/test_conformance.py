@@ -162,3 +162,29 @@ def test_scale_case_matches_its_generator():
     # A plain bool, so that a mismatch does not make pytest diff 350 KB.
     same = generated == committed.read_bytes()
     assert same, "the scale case differs from its generator's output"
+
+
+def test_every_valid_case_gives_its_hash():
+    """D47: valid cases give expect.hash; the case schema forbids it on invalid ones."""
+    for case_dir in CASES:
+        case = load_case(case_dir)
+        assert ("hash" in case["expect"]) == case["expect"]["valid"], case["id"]
+
+
+def test_runner_compares_the_hash_only_when_both_give_it():
+    good = "sha256:" + "0" * 64
+    case = {"expect": {"valid": True, "hash": good}}
+    assert compare(case, SUITE, Result(flattened={"cldif": "0.1"}))
+    # An implementation that gives no hash is not compared.
+    assert compare(case, SUITE, Result()) == []
+    right = {"expect": {"valid": True, "hash": Result(flattened={"cldif": "0.1"}).hash}}
+    assert compare(right, SUITE, Result(flattened={"cldif": "0.1"})) == []
+    without = {"expect": {"valid": True}}
+    assert compare(without, SUITE, Result(flattened={"cldif": "0.1"})) == []
+
+
+def test_case_schema_rejects_a_hash_on_an_invalid_case():
+    schema = json.loads((SUITE / "schemas" / "case.schema.json").read_text("utf-8"))
+    case = load_case(SUITE / "cases" / "invalid" / "json-too-deep")
+    case["expect"]["hash"] = "sha256:" + "0" * 64
+    assert not Draft202012Validator(schema).is_valid(case)

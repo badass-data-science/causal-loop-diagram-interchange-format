@@ -1,6 +1,7 @@
 {
   "description": "Three loops list the same cycle; each loop after the first in code point order of IDs (R1, R10, R2) is warned about once.",
   "expect": {
+    "hash": "sha256:a1a5c825d0fd1b3cfeb62faa0e05b67d6a7b7f38df3b0531d99f83374dc7dc9a",
     "valid": true,
     "warnings": [
       {

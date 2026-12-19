@@ -1,6 +1,7 @@
 {
   "description": "A link is ambiguous because of opposing mechanisms.",
   "expect": {
+    "hash": "sha256:e0f2f14cd6018e8d0dc592b848a0273bd3c19ecc9e1586ebc9613f567fc67dda",
     "valid": true,
     "warnings": [
       {
