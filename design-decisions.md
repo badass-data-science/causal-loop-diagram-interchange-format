@@ -272,3 +272,75 @@ decided by errors; warnings never affect it.
 Open. By explicit ID lists, by rules (tags, prefixes, selectors), or
 both? What happens to links with only one end in the subset?
 
+
+The following proposals come from
+[risk-assessment.md](risk-assessment.md) (2026-12-19). Each is cheap to
+add now and expensive to add after adoption.
+
+### P4. A namespaced extension mechanism
+
+Every element (and the document) may carry extension fields under a
+namespace, for example `"extensions": { "org.example": { ... } }`.
+Tools must preserve extensions they don't understand, and must not let
+extensions change the meaning of standard fields. Extensions may never
+carry polarity or delay (D1).
+
+*Why:* without a sanctioned place for extra data, communities stuff it
+into labels or fork the format. XMILE's vendor namespaces are the
+precedent.
+
+### P5. ID rules that allow URIs
+
+The ID grammar admits URIs as well as short local IDs, so a model can
+later refer to a variable defined elsewhere ("the same variable as in
+that published model"). How variables are aligned across models is
+deferred.
+
+### P6. A written definition of link polarity
+
+The spec defines what `+` and `-` mean, including the case of links
+into stock-like variables, where the SD literature uses a different
+definition ("adds to" rather than "moves in the same direction").
+Ambiguous polarity may carry an optional reason: the sign depends on
+the operating point; several mechanisms oppose each other; or the
+effect depends on another variable.
+
+*Why:* without a definition, two organizations can encode the same
+belief differently. Richardson's critiques of CLD polarity exist
+because the two definitions differ.
+
+### P7. Optional link attributes
+
+Optional fields on a link: confidence that the link exists, evidence
+or sources, strength or weight, and delay detail (for example a rough
+length or order) beyond the yes/no delay of D1. All stay model data
+(D1).
+
+*Why:* practitioners record these (SD-JSON's `reasoning`, LOOPY and
+Kumu strength), and weights open the format to fuzzy cognitive maps.
+
+### P8. Optional node roles
+
+An optional role on a node from a small vocabulary, for example
+stock-like, exogenous or boundary, policy lever, goal. Extensions (P4)
+can add more.
+
+*Why:* archetypes depend on roles; structure alone can only nominate
+archetype candidates (CaLMo; earlier analysis).
+
+### P9. Separate canonical forms for hashing and storage
+
+A compact canonical form (for example RFC 8785) defines a model's hash.
+A pretty-printed storage form (sorted keys, one element per line,
+fixed indentation) is what goes into git. The flattened model of D13
+uses the hash form for identity.
+
+*Why:* one form can't serve both. The hash form puts everything on one
+line, which defeats git diffs.
+
+### P10. Restore an analysis layer for interpretations
+
+A place for claims about the model that aren't structure, such as
+archetype labels and other interpretations, referencing model IDs.
+Whether named loops (D5, D16, D17) stay in the model or move there is
+part of this decision.
