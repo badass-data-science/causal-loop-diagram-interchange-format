@@ -1,0 +1,267 @@
+# Conformance suite design
+
+Status: proposed 2026-12-19. Builds on D3, D10, D13 and D14 in
+[design-decisions.md](design-decisions.md).
+
+The suite ships with the first draft of the schema, alongside the
+Python reference validator (D14). It is designed so that a later Lean
+implementation can run the **same** cases unchanged, and so that each
+case can be traced to the clause of the spec it tests. That
+traceability is what later lets a Lean theorem say "this check means
+what clause X says".
+
+## Design principles
+
+1. **Data, not code.** Every case is JSON files and nothing else. No
+   test logic is written in Python. Any language that can read JSON and
+   files can run the suite. Lean 4 has a JSON parser (`Lean.Json`) and
+   file IO, which is enough.
+2. **JSON only, no YAML or other formats.** Lean has no mature YAML
+   parser, and one data format keeps runners trivial.
+3. **One fault per invalid case.** Each invalid case contains exactly
+   one error. Implementations may then stop at the first error (simpler,
+   and natural for a Lean function returning `Except`) or report all
+   errors; both pass. A small, separately tagged group of multi-fault
+   cases tests implementations that report every error.
+4. **Compare codes and locations, never messages.** Wording differs
+   between implementations and languages. Results are compared by error
+   code, file and JSON Pointer.
+5. **Stages are tagged, so implementations can be partial.** Lean has no
+   JSON Schema validator, and the Lean work cares about model
+   semantics, not syntax. Every case says which stage it tests, so a Lean
+   implementation can start with model-stage cases only, and claim
+   conformance for the stages it implements.
+6. **Each case is a closed set of files.** A case's files form a
+   self-contained virtual file system: includes resolve only within the
+   case, never against the real disk, network or environment. This
+   lets include resolution be a **pure function** from a map of paths
+   to file contents, which is what a Lean implementation (and a Lean
+   proof) wants. The Python validator works the same way in its test
+   runner.
+7. **Compare JSON values, not bytes, by default.** Expected outputs
+   (such as a flattened model) are compared as parsed JSON values, with
+   object key order ignored. Byte-exact canonical output is tested only
+   in cases tagged `canonical-bytes`, because canonical number
+   formatting is hard to reimplement and most implementations won't
+   need it.
+8. **Deterministic.** No timestamps, randomness, network access or
+   environment variables. Generated cases (for scale) are committed as
+   files, with their generator and seed kept for reproducibility.
+9. **Traceable.** Every case lists the spec clauses (for now, decision
+   IDs such as `D10`) it tests.
+10. **Stable.** Case IDs and error codes are never reused or renamed.
+    Cases that stop applying are marked deprecated, not deleted.
+
+## Layout
+
+```
+conformance/
+  README.md                 how to run the suite; result protocol
+  index.json                list of all case directories (generated, checked in CI)
+  error-codes.json          registry of error and warning codes
+  schemas/
+    case.schema.json        schema for case.json
+    result.schema.json      schema for an implementation's output
+  cases/
+    valid/
+      minimal/
+        case.json
+        files/
+          model.json
+        expected/
+          flattened.json
+      includes-diamond/
+        case.json
+        files/
+          model.json
+          shared/nodes.json
+          a.json
+          b.json
+        expected/
+          flattened.json
+    invalid/
+      loop-not-closed/
+        case.json
+        files/
+          model.json
+```
+
+- **One `case.json` per case**, not one large manifest, so that adding a
+  case never conflicts with another change. `index.json` lists every
+  case directory for runners that don't want to walk directories; CI
+  checks it is up to date.
+- **`files/` is the case's virtual file system.** Paths inside it use
+  `/`, are case-sensitive, and are UTF-8 without a byte-order mark.
+- **`expected/` holds expected outputs** for valid cases.
+
+## `case.json`
+
+A valid case:
+
+```json
+{
+  "id": "valid/includes-diamond",
+  "description": "A file included by two other files is loaded once.",
+  "spec": ["D13"],
+  "stage": "model",
+  "features": ["includes"],
+  "root": "model.json",
+  "expect": {
+    "valid": true,
+    "flattened": "expected/flattened.json"
+  }
+}
+```
+
+An invalid case:
+
+```json
+{
+  "id": "invalid/loop-not-closed",
+  "description": "A named loop whose last link does not end where its first link starts.",
+  "spec": ["D10"],
+  "stage": "model",
+  "features": ["named-loops"],
+  "root": "model.json",
+  "expect": {
+    "valid": false,
+    "errors": [
+      {
+        "code": "loop.not-closed",
+        "file": "model.json",
+        "pointer": "/loops/growth"
+      }
+    ]
+  }
+}
+```
+
+Fields:
+
+- `id`: equal to the case's path under `cases/`. Never reused.
+- `spec`: the clauses the case tests.
+- `stage`: one of
+  - `parse`: the file is not well-formed JSON, or has duplicate keys;
+  - `schema`: well-formed JSON that fails the JSON Schema;
+  - `include`: include resolution fails;
+  - `model`: every file passes the schema and includes resolve, but the
+    merged model breaks a rule (D3, D10, D13).
+- `features`: what the case needs, so partial implementations can skip
+  what they don't support. Initial list: `includes`, `named-loops`,
+  `self-loops`, `parallel-links`, `unknown-polarity`,
+  `ambiguous-polarity`, `duplicate-keys`, `canonical-bytes`, `scale`,
+  `multi-fault`.
+- `expect.errors`: for invalid cases, exactly one entry unless the case
+  is tagged `multi-fault`. `pointer` is required for `include` and
+  `model` errors and optional for `schema` errors, because different
+  JSON Schema validators locate the same failure differently.
+- `expect.warnings`: optional, same shape as errors. Compared separately,
+  so that a case can expect a warning on an otherwise valid model.
+- `deprecated`: optional; the spec version from which the case no longer
+  applies.
+
+## Implementation output (the result protocol)
+
+Every implementation, whatever its language, provides a command that
+takes a case's `files/` directory and root path, and prints one JSON
+object:
+
+```json
+{
+  "valid": false,
+  "errors": [
+    { "code": "loop.not-closed", "file": "model.json", "pointer": "/loops/growth", "message": "..." }
+  ],
+  "warnings": [],
+  "flattened": null
+}
+```
+
+A runner, written once in any language, compares this against
+`case.json`:
+
+- `valid` must match.
+- For single-fault cases: the implementation must report at least one
+  error, and every reported error must match the expected one (code and
+  file, plus pointer where expected). An implementation that stops at
+  the first error passes.
+- For `multi-fault` cases: the set of reported errors must equal the
+  expected set, ignoring order.
+- `message` is ignored.
+- For valid cases with an expected `flattened` file: the output must
+  equal it as a JSON value.
+
+A Lean implementation only has to produce this JSON from a small
+executable; the runner does the rest.
+
+## Error code registry (`error-codes.json`)
+
+Each entry has a code, its stage, a one-line description, and the spec
+clauses it comes from. Codes are dotted lowercase segments with
+hyphens, such as `loop.not-closed`.
+
+**Mapping rule to Lean:** a code maps mechanically to a constructor
+name by camel-casing its segments (`loop.not-closed` → `loopNotClosed`),
+so a Lean `inductive ErrorCode` can be generated from the registry and
+can never drift from it.
+
+Initial codes, from the decisions so far:
+
+| Code | Stage | Meaning | From |
+|---|---|---|---|
+| `json.parse-error` | parse | A file is not well-formed JSON | — |
+| `json.duplicate-key` | parse | An object repeats a key | D3 |
+| `schema.invalid` | schema | A file fails the JSON Schema | — |
+| `include.not-found` | include | An included path does not exist in the case | D13 |
+| `include.outside-root` | include | An include path escapes the model's root directory | D13 |
+| `include.cycle` | include | Includes form a cycle | D13 |
+| `include.hash-mismatch` | include | A pinned SHA-256 does not match | D13 |
+| `include.version-mismatch` | include | Files declare different major spec versions | D13 |
+| `model.duplicate-id` | model | An ID is defined in more than one place | D3, D13 |
+| `model.dangling-reference` | model | A link refers to a node that does not exist | D3 |
+| `loop.empty` | model | A named loop lists no links | D10 |
+| `loop.unknown-link` | model | A named loop lists a link that does not exist | D10 |
+| `loop.not-closed` | model | A named loop's links do not join end to end into a cycle | D10 |
+| `loop.polarity-mismatch` | model | An asserted loop polarity disagrees with the derived one (error or warning: depends on P3) | P3 |
+
+Open questions that will add or change codes:
+
+- Must a named loop be **elementary** (no node visited twice)? If so,
+  add `loop.not-elementary`.
+- May the same link appear twice in one named loop? Probably not; it
+  would fail the elementary rule.
+- Is `loop.polarity-mismatch` an error or a warning (P3)?
+
+## Things that need care in a Lean implementation
+
+These are known now, so the suite isolates them behind feature tags:
+
+- **Duplicate keys.** Whether `Lean.Json`'s parser rejects or silently
+  merges duplicate keys is unverified. If it merges them, the Lean
+  implementation needs its own duplicate check during parsing. Cases
+  testing this are tagged `duplicate-keys`.
+- **JSON Schema validation.** Not available in Lean. Lean
+  implementations can skip `schema`-stage cases at first, or check the
+  subset of the schema the model semantics depend on.
+- **Canonical bytes.** Byte-exact canonical JSON, including number
+  formatting, is isolated under `canonical-bytes`. (Models should need
+  few or no non-integer numbers anyway, which keeps this rare.)
+- **Unicode in IDs.** IDs compare by exact code points with no
+  normalization, unlike XMILE's names. The suite will include IDs that
+  look identical but differ in normalization, to pin this down. This
+  depends on the ID rules chosen in the schema draft.
+- **Scale.** Generated cases with thousands of nodes are tagged `scale`,
+  so a slow early implementation can skip them.
+
+## Beyond validation: analysis expectations (later)
+
+Valid cases may later carry optional `analysis` expectations, kept
+separate from validator conformance:
+
+- the derived polarity of each named loop (once P3 is decided);
+- for small models, the complete set of elementary cycles, each written
+  as a list of link IDs rotated to start at its smallest ID, so that
+  sets can be compared exactly.
+
+These are the ground truth for the future verified loop enumeration in
+Lean: a Lean enumerator proven complete must reproduce them.

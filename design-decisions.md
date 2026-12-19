@@ -197,6 +197,20 @@ run against the same conformance suite to show it agrees with the
 Python validator, and the Lean definitions can then become the
 normative semantics, with the suite settling disagreements.
 
+### D15. The conformance suite is designed for later use by a Lean implementation
+
+Decided 2026-12-19. Full design in
+[conformance-suite-design.md](conformance-suite-design.md).
+
+Key points: cases are JSON data only; one fault per invalid case, so an
+implementation that stops at the first error passes; results compared
+by error code, file and JSON Pointer, never by message; every case is
+tagged by stage (`parse`, `schema`, `include`, `model`) and features,
+so a Lean implementation can start with model semantics only; each
+case is a closed set of files, so include resolution is a pure
+function; error codes map mechanically to Lean constructor names; every
+case lists the spec clauses it tests.
+
 ## Proposed (awaiting decision)
 
 ### P2. How a view selects its subset
