@@ -803,6 +803,27 @@ pointer, and was invisible to implementations that skip the schema
 stage, such as an early Lean implementation. D30's reasons apply to
 roles as much as to extension keys.
 
+### D38. Patterns instead of `format`; include check order; reported paths
+
+Decided 2026-12-19, after the second consistency review of
+[spec/cldif-0.1.md](spec/cldif-0.1.md).
+
+1. **No `format` in the schema.** In JSON Schema 2020-12, `format` is
+   an annotation by default, and Python's `jsonschema` checks `uri`
+   only with an extra package, which D29.11 rules out. The schema
+   writes URI and date rules as patterns (spec Section 3.8). Patterns
+   check shape only: a value such as `2026-02-30` passes and need not
+   be detected in v0.1.
+2. **Outside-root before not-found.** A validator checks whether an
+   include path leaves the root directory before looking for the
+   file, and never looks outside it.
+3. **Reported paths are normalized.** Findings name their file by its
+   normalized path relative to the root directory, so conformance
+   results compare exactly.
+
+*Why:* each closes a way for two correct implementations to report
+different results for the same input.
+
 ## Proposed (awaiting decision)
 
 None open as of 2026-12-19. Deferred items are listed in

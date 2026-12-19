@@ -80,7 +80,7 @@ a later formalization in Lean, can run the same cases.
 | Document | Contents |
 |---|---|
 | [spec/cldif-0.1.md](docs/spec/cldif-0.1.md) | Draft of the normative v0.1 prose specification, with open questions |
-| [design-decisions.md](docs/design-decisions.md) | Scope and every design decision (D1–D37), with reasoning |
+| [design-decisions.md](docs/design-decisions.md) | Scope and every design decision (D1–D38), with reasoning |
 | [prior-art-review.md](docs/prior-art-review.md) | Review of existing formats and research, with sources and verification status |
 | [conformance-suite-design.md](docs/conformance-suite-design.md) | How the conformance suite is structured, and the error-code registry |
 | [risk-assessment.md](docs/risk-assessment.md) | Short-term and adoption risks, and known limitations |

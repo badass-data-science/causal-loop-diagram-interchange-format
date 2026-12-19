@@ -12,7 +12,7 @@ drafting, and their answers, are listed in
 and conformance suite are licensed under [Apache-2.0](../../LICENSE)
 (D29.1).
 
-**Basis:** decisions D1–D37 in [design-decisions.md](../design-decisions.md).
+**Basis:** decisions D1–D38 in [design-decisions.md](../design-decisions.md).
 [Appendix C](#appendix-c-traceability) maps each section to the
 decisions it comes from.
 
@@ -32,8 +32,9 @@ which a validator checks against the links.
 
 Version 0.1 defines **model documents** only, including models split
 across several files with includes (D26). View documents (v0.2) and
-analysis documents (v0.3) are outlined in [Section 14](#14-later-releases-informative)
-but are not part of this release.
+analysis documents (v0.3) are outlined in
+[Section 14](#14-later-releases-informative) but are not part of this
+release.
 
 The following are out of scope for CLDIF as a whole, not only for 0.1:
 
@@ -118,17 +119,16 @@ with no normalization or case folding, unless stated otherwise.
 ### 2.5 Clause names
 
 Each section from Section 3 on that states requirements carries a
-**clause name**,
-shown under its heading as *Clause:* followed by the name, such as
-`loop.closed`. Conformance cases and other documents cite clauses by
-these names, not by section numbers, which may change (D35).
+**clause name**, shown under its heading as *Clause:* followed by the
+name, such as `loop.closed`. Conformance cases and other documents cite
+clauses by these names, not by section numbers, which may change (D35).
 
-A clause name is one or more lowercase ASCII segments separated by
-dots, each using letters, digits and `-`. Once v0.1 is released a clause name is never
-renamed or reused for a different rule; a clause that is removed keeps
-its name retired. Clause names are a separate list from error codes,
-even where they look alike (`loop.closed` is the rule; `loop.not-closed`
-is the error for breaking it).
+A clause name is one or more lowercase ASCII segments separated by dots,
+each using letters, digits and `-`. Once v0.1 is released a clause name
+is never renamed or reused for a different rule; a clause that is
+removed keeps its name retired. Clause names are a separate list from
+error codes, even where they look alike (`loop.closed` is the rule;
+`loop.not-closed` is the error for breaking it).
 
 ## 3. Files
 
@@ -233,6 +233,29 @@ appear only inside `extensions` (D23, D24.2).
 Free-text fields (`description`, `mechanism`, `note`, `timeScale` and
 similar) have no maximum length (D32.8).
 
+### 3.8 URIs and dates
+
+*Clause:* `file.uris-and-dates`
+
+In JSON Schema draft 2020-12 the `format` keyword is only an annotation
+by default, so validators differ in whether they enforce it. The CLDIF
+JSON Schema therefore MUST NOT rely on `format` for any rule. It writes
+the rules for URIs and dates as patterns, which every validator
+enforces (D38):
+
+| Value | Used by | Pattern |
+|---|---|---|
+| Absolute URI without fragment | `uri` (4.2) | `^[A-Za-z][A-Za-z0-9+.-]*:[^\s#]*$` |
+| Absolute URI | `sameAs` (4.3) | `^[A-Za-z][A-Za-z0-9+.-]*:\S*$` |
+| Date | `created`, `modified` (5); `addedOn` (7.9) | `^[0-9]{4}-(0[1-9]\|1[0-2])-(0[1-9]\|[12][0-9]\|3[01])$` |
+
+A value that does not match is reported as `schema.invalid`.
+
+These patterns check the shape of a value, not every rule of RFC 3986
+or RFC 3339. A value that matches but breaks those rules, such as the
+date `2026-02-30`, is still not conforming, but a validator is not
+required to detect it in this version.
+
 ## 4. Identity
 
 ### 4.1 Local IDs
@@ -268,7 +291,8 @@ collection of one file is a repeated JSON key, reported earlier as
 
 The root file MAY declare a `uri` naming the model. Its value MUST be
 an absolute URI with no fragment, matching the `absolute-URI`
-production of RFC 3986 (D32.5). When the model declares one, the global
+production of RFC 3986 (D32.5); the schema checks its shape as in
+Section 3.8. When the model declares one, the global
 identity of an element is the model URI, then `#`, then the element's
 local ID (D22.2). A fragment MUST NOT declare a `uri` (Section 9.7).
 
@@ -278,8 +302,9 @@ local ID (D22.2). A fragment MUST NOT declare a `uri` (Section 9.7).
 
 A node MAY carry `sameAs`, an array of unique absolute URIs that name
 the same variable elsewhere, such as in another model or a knowledge
-base (D22.3). Validators MUST NOT fetch these URIs. This specification
-gives `sameAs` no further meaning in this version.
+base (D22.3); the schema checks their shape as in Section 3.8.
+Validators MUST NOT fetch these URIs. This specification gives `sameAs`
+no further meaning in this version.
 
 ### 4.4 ID prefixes (informative)
 
@@ -307,8 +332,9 @@ members are optional:
 | `modified` | date, as an RFC 3339 `full-date` |
 | `license` | string: an SPDX license expression |
 
-Validators are not required to check that `license` is a valid SPDX
-expression. Later minor versions may add members.
+Dates are checked as in Section 3.8. Validators are not required to
+check that `license` is a valid SPDX expression. Later minor versions
+may add members.
 
 ## 6. Nodes
 
@@ -335,7 +361,8 @@ Every node MUST have a `label` (D29.7), which MUST be a non-empty
 string (D32.8). Labels may contain any Unicode text. Labels are not
 identifiers: two nodes MAY have the same label, but a validator MUST
 then report the warning `node.duplicate-label` for each node after the
-first (in order of node ID, Section 12.4) that repeats a label. Labels are compared exactly (Section 2.4).
+first (in order of node ID, Section 12.4) that repeats a label.
+Labels are compared exactly (Section 2.4).
 
 ### 6.2 Description
 
@@ -381,8 +408,7 @@ repeated role in one array is a schema failure (`schema.invalid`).
 Roles are **descriptive**. A valid role MUST NOT change the polarity
 of any link (Section 7.3), and adding or removing one never makes a
 model valid or invalid (D20.4); only a role name that is not valid is
-an error. They may cause
-warnings:
+an error. Roles may cause warnings:
 
 - `node.exogenous-has-inputs`: a node with the role `exogenous` is the
   target of at least one link, including a self-loop (D32.7). Declaring
@@ -590,7 +616,7 @@ pseudonym rather than a name. Tools that publish models SHOULD offer to
 remove provenance before sharing (D23).
 
 A date without a time is used deliberately, since it records less
-personal data (D32.10).
+personal data (D32.10). Dates are checked as in Section 3.8.
 
 ## 8. Named loops
 
@@ -756,6 +782,11 @@ others.
 5. An include path that names no file is reported as
    `include.not-found`.
 
+A validator checks item 3 before item 5 and never looks for a file
+outside the root directory, so a path that leaves the root directory
+is always `include.outside-root`, whether or not a file exists there
+(D38; Section 13.2).
+
 Errors in this section are reported in the including file, with a
 pointer to the include entry (for example `/includes/0`).
 
@@ -828,7 +859,8 @@ to the member. Element-level `extensions` are allowed in every file.
 
 *Clause:* `include.check-scope`
 
-A fragment only has to pass the JSON Schema on its own. Every rule in
+On its own, a fragment only has to pass the `parse` and `schema`
+stages (Section 12.1). Every rule in
 Sections 4.1 (uniqueness), 6, 7 and 8 that relates elements to each
 other runs on the resolved model, never on a single fragment (D13.5).
 
@@ -1006,8 +1038,9 @@ Warnings never affect validity (D17).
 Every error and warning MUST report:
 
 - an error code from Section 12.5 or 12.6;
-- the file it was found in, as a path relative to the root directory,
-  using `/`;
+- the file it was found in, as its normalized path (Section 9.3):
+  relative to the root directory, using `/`, with no `.` or `..`
+  segments (D38). The root file is reported by its file name;
 - for `include` and `model` findings, a JSON Pointer within that file
   (D13.9). For `schema` findings a pointer SHOULD be given but may
   differ between validators.
@@ -1015,10 +1048,9 @@ Every error and warning MUST report:
 Unless the section defining a code says otherwise, the pointer of a
 model-stage finding names the whole element it is about, such as
 `/loops/R1` or `/links/l3`, not a member inside it (D36). Some codes
-in Sections 6.3, 7.1, 7.5, 8.1 and 10.2 name a member or array item instead
-where those sections say so, and
-Sections 9.3, 9.4, 9.6 and 9.7 give the locations of include-stage
-findings.
+in Sections 6.3, 7.1, 7.5, 8.1 and 10.2 name a member or array item
+instead, where those sections say so. Sections 9.3, 9.4, 9.6 and 9.7
+give the locations of include-stage findings.
 
 A model-stage finding about an element is located in the file that
 defines the element. Messages are for people; conformance never depends
@@ -1064,9 +1096,9 @@ code points of the IDs, which for ASCII IDs is byte order.
 | `extension.invalid-namespace` | model | An `extensions` key is not a valid or permitted namespace | 10.2 |
 
 Some model-stage errors, such as `link.delay-detail-without-delay`
-and `node.invalid-role`, depend on a single object and could be expressed in JSON Schema. They
-are model-stage checks anyway, so that every implementation reports the
-same code with a pointer (D30).
+and `node.invalid-role`, depend on a single object and could be
+expressed in JSON Schema. They are model-stage checks anyway, so that
+every implementation reports the same code with a pointer (D30).
 
 ### 12.6 Warning codes in 0.1
 
@@ -1077,7 +1109,7 @@ same code with a pointer (D30).
 | `node.duplicate-label` | Two nodes share a label | 6.1 |
 | `node.exogenous-has-inputs` | A node with role `exogenous` is the target of a link | 6.3 |
 | `link.opposing-mechanisms` | A link is ambiguous because of opposing mechanisms; consider splitting it | 7.5 |
-| `loop.duplicate-cycle` | Two named loops describe the same cycle | 8.4 |
+| `loop.duplicate-cycle` | A named loop describes the same cycle as a loop with a smaller ID | 8.4 |
 | `loop.polarity-unverifiable` | A loop asserts reinforcing or balancing but derives unknown or ambiguous, or asserts ambiguous but derives unknown | 8.5 |
 
 All warnings are in the `model` stage.
@@ -1143,8 +1175,9 @@ specification does not define.
 The conformance suite, designed in
 [conformance-suite-design.md](../conformance-suite-design.md), consists
 of language-neutral JSON test cases. Each case names the clauses of
-this specification it tests (Section 2.5). Where this text is unclear, the suite
-settles what implementations must do until the text is fixed (D27).
+this specification it tests (Section 2.5). Where this text is unclear,
+the suite settles what implementations must do until the text is fixed
+(D27).
 The suite uses synthetic models only (D29.4).
 
 ## 14. Later releases (informative)
@@ -1270,6 +1303,7 @@ open.
 | 3.4 | D29.10, D31, D32.3 |
 | 3.5 | D18.2 |
 | 3.6, 3.7 | D23, D24.2, D32.8 |
+| 3.8 | D29.5, D29.11, D32.5, D32.6, D32.10, D38 |
 | 4 | D13.4, D22, D32.4, D32.5 |
 | 5 | D11, D13.7, D31, D32.6 |
 | 6 | D3, D20, D22.3, D23, D29.7, D32.7, D32.8, D33, D37 |
@@ -1278,17 +1312,17 @@ open.
 | 7.6 | D1, D23, D29.8 |
 | 7.7–7.9 | D23, D32.10 |
 | 8 | D5, D9, D10, D16, D17, D29.9, D32.11, D32.12, D36 |
-| 9 | D2, D13, D24.3, D29.6, D31, D32.13, D32.14, D36 |
+| 9 | D2, D13, D24.3, D29.6, D31, D32.13, D32.14, D36, D38 |
 | 10 | D1, D18, D23, D28, D30, D31, D32.15–17 |
 | 11 | D13.8, D24, D32.18, D34 |
-| 12 | D13.9, D14, D15, D17, D26, D30, D31, D32.2, D34, D36, D37 |
+| 12 | D13.9, D14, D15, D17, D26, D30, D31, D32.2, D34, D36, D37, D38 |
 | 13 | D12, D15, D27, D29.4, D32.19 |
 | 14 | D21, D25, D26 |
 
 ## References
 
 - BCP 14: RFC 2119 and RFC 8174, requirement keywords.
-- RFC 3339, date and time on the Internet.
+- RFC 3339, date and time on the Internet (`full-date`).
 - RFC 3986, Uniform Resource Identifier (URI): generic syntax.
 - RFC 6901, JSON Pointer.
 - RFC 7493, the I-JSON message format.

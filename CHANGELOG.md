@@ -57,3 +57,7 @@ v0.1.
   rule; and editorial fixes.
 - Invalid role names are now reported as `node.invalid-role` in the
   model stage, with a pointer, instead of `schema.invalid` (D37).
+- Second consistency review of the spec (D38): the schema uses
+  patterns, not `format`, for URIs and dates (new Section 3.8);
+  `include.outside-root` is checked before `include.not-found`;
+  findings report normalized file paths; and editorial fixes.
