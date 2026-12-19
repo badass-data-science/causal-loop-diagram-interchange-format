@@ -199,11 +199,11 @@ reports `schema.invalid`, with the pointer `/cldif`, or with the empty
 pointer `""` (the whole file) if the file is not an object, and does
 not check that file further.
 
-If a file's `cldif` value names a version the validator does not
-support (for example `"0.2"` read by a validator that supports only
-0.1), the validator MUST report `version.unsupported`, with the
-pointer `/cldif`, and MUST NOT check that file further (D32.2, D41). This check is made before any schema is
-applied.
+If a file's `cldif` value names a version the validator does not support
+(for example `"0.2"` read by a validator that supports only 0.1), the
+validator MUST report `version.unsupported`, with the pointer `/cldif`,
+and MUST NOT check that file further (D32.2, D41). This check is made
+before any schema is applied.
 
 ### 3.4 Top-level members
 
