@@ -153,12 +153,12 @@ def test_spec_example_case_matches_appendix_a():
     )
 
 
-def test_scale_case_matches_its_generator(tmp_path):
+def test_scale_case_matches_its_generator():
     import runpy
 
-    out = tmp_path / "model.cldif.json"
-    generator = SUITE / "generators" / "scale_ring.py"
-    namespace = runpy.run_path(str(generator))
-    out.write_text(storage_form(namespace["model"]()), encoding="utf-8")
+    namespace = runpy.run_path(str(SUITE / "generators" / "scale_ring.py"))
+    generated = storage_form(namespace["model"]()).encode("utf-8")
     committed = SUITE / "cases" / "valid" / "scale-ring" / "files" / "model.cldif.json"
-    assert out.read_bytes() == committed.read_bytes()
+    # A plain bool, so that a mismatch does not make pytest diff 350 KB.
+    same = generated == committed.read_bytes()
+    assert same, "the scale case differs from its generator's output"

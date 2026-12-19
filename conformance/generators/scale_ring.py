@@ -42,7 +42,8 @@ def model() -> dict[str, object]:
 
 def main() -> None:
     out = Path(sys.argv[1]) if len(sys.argv) > 1 else CASE / "files" / "model.cldif.json"
-    out.write_text(storage_form(model()), encoding="utf-8")
+    # Bytes, not text, so that Windows does not write CRLF line endings.
+    out.write_bytes(storage_form(model()).encode("utf-8"))
 
 
 if __name__ == "__main__":
