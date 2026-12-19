@@ -126,3 +126,39 @@ def test_runner_multi_fault_needs_the_exact_set():
         )
         == []
     )
+
+
+def test_include_and_model_errors_give_a_pointer():
+    """conformance-suite-design.md: pointers are required except for schema errors."""
+    for case_dir in CASES:
+        case = load_case(case_dir)
+        if case["stage"] in ("include", "model"):
+            for finding in case["expect"].get("errors", []) + case["expect"].get("warnings", []):
+                assert "pointer" in finding, (case["id"], finding)
+
+
+def test_invalid_cases_have_one_fault_unless_tagged():
+    for case_dir in CASES:
+        case = load_case(case_dir)
+        if not case["expect"]["valid"] and "multi-fault" not in case["features"]:
+            assert len(case["expect"]["errors"]) == 1, case["id"]
+
+
+def test_spec_example_case_matches_appendix_a():
+    blocks = re.findall(r"```json\n(.*?)```", SPEC.read_text("utf-8"), re.S)
+    files = SUITE / "cases" / "valid" / "spec-example" / "files"
+    assert loads(blocks[0].encode()) == loads((files / "model.cldif.json").read_bytes())
+    assert loads(blocks[1].encode()) == loads(
+        (files / "shared" / "population.cldif.json").read_bytes()
+    )
+
+
+def test_scale_case_matches_its_generator():
+    import runpy
+
+    namespace = runpy.run_path(str(SUITE / "generators" / "scale_ring.py"))
+    generated = storage_form(namespace["model"]()).encode("utf-8")
+    committed = SUITE / "cases" / "valid" / "scale-ring" / "files" / "model.cldif.json"
+    # A plain bool, so that a mismatch does not make pytest diff 350 KB.
+    same = generated == committed.read_bytes()
+    assert same, "the scale case differs from its generator's output"

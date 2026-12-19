@@ -1,0 +1,17 @@
+{
+  "description": "Keys and values written with escapes mean the same as the characters they encode.",
+  "expect": {
+    "flattened": "expected/flattened.json",
+    "valid": true
+  },
+  "features": [
+    "self-loops"
+  ],
+  "id": "valid/json-escapes",
+  "root": "model.cldif.json",
+  "spec": [
+    "file.encoding",
+    "id.local"
+  ],
+  "stage": "model"
+}

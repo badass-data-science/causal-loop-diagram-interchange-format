@@ -14,6 +14,24 @@ v0.1.
 
 ### Added
 
+- A second implementation, `implementations/java/Cldif.java`: a
+  complete validator in one dependency-free Java file (Java 21 or
+  later), written from the prose specification. It passes all 126
+  conformance cases. `implementations/differential_fuzz.py` compares it
+  with the reference validator on random models; 18,000 models showed
+  no disagreement. CI runs the Java suite on Linux, macOS and Windows,
+  and 2000 fuzzed models.
+- 90 more conformance cases, for 126 in all: edge cases in every
+  stage (byte-order marks, escaped duplicate keys, the edges of the
+  double range, trailing newlines against patterns, exact-case and
+  trailing-dot include paths, cycle and duplicate-ID locations, JSON
+  Pointer escaping, every row of the loop polarity table), RFC 8785
+  through include hash pins (`canonical-bytes`), the spec's Appendix A
+  example, one `multi-fault` case, and a generated 2000-node `scale`
+  case with its generator, `conformance/generators/scale_ring.py`.
+  Tests check that include and model errors in cases give a pointer,
+  that single-fault cases expect one error, and that the example case
+  matches the spec.
 - Decisions D42 (error codes that a single-version validator cannot
   reach, starting with `include.version-mismatch`) and D43 (how the
   conformance runner compares warnings).
@@ -59,6 +77,14 @@ v0.1.
 
 ### Changed
 
+- Sixth consistency review, of the spec, schema and reference validator
+  against each other. Four questions it raised are proposals P11–P14 in
+  the decisions log, awaiting decision, and open questions Q26–Q29 in
+  the spec's Appendix B: segments before a `..` in include paths, a
+  nesting-depth limit, what a validator that reports every error
+  reports, and model hashes in the conformance suite. Editorial fixes:
+  the spec's basis is D1–D43, Appendix C cites D42 and D43, and D40
+  points to D41.
 - Renamed the GitHub repository to `badass-data-science/cldif`, to
   match the package and command names (D28). The README badge and the
   project URLs in `pyproject.toml` use the new name. GitHub redirects
@@ -102,3 +128,13 @@ v0.1.
 - Fifth consistency review of the spec (D41): `version.unsupported`
   points to `/cldif`; version numbers have no leading zeros; a note
   recommends ASCII file names for shared models.
+
+### Fixed
+
+- The reference validator reported an integer with more than 4300
+  digits as `json.parse-error`, because of Python's limit on digits in
+  `int()`. It is now `json.not-i-json`, like any other integer too
+  large for a double (spec 3.1).
+- `cldif hash`, `cldif flatten`, `cldif fmt`, `cldif validate --json`
+  and include hash pins crashed on deeply nested extension data
+  (Python's recursion limit). The serializer is now iterative.

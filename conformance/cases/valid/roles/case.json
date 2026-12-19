@@ -1,0 +1,14 @@
+{
+  "description": "All four core roles, and extension roles, including one whose namespace starts with cldifx (not reserved).",
+  "expect": {
+    "flattened": "expected/flattened.json",
+    "valid": true
+  },
+  "features": [],
+  "id": "valid/roles",
+  "root": "model.cldif.json",
+  "spec": [
+    "node.roles"
+  ],
+  "stage": "model"
+}

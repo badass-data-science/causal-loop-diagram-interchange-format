@@ -1,0 +1,9 @@
+{
+  "cldif": "0.1",
+  "nodes": {
+    "a": {
+      "label": "A"
+    }
+  },
+  "uri": "urn:example:part"
+}

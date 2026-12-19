@@ -1,0 +1,19 @@
+{
+  "description": "A node ID of 129 characters.",
+  "expect": {
+    "errors": [
+      {
+        "code": "schema.invalid",
+        "file": "model.cldif.json"
+      }
+    ],
+    "valid": false
+  },
+  "features": [],
+  "id": "invalid/schema-id-too-long",
+  "root": "model.cldif.json",
+  "spec": [
+    "id.local"
+  ],
+  "stage": "schema"
+}

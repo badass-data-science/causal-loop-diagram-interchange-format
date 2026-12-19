@@ -1,0 +1,19 @@
+{
+  "cldif": "0.1",
+  "includes": [
+    {
+      "path": "b.cldif.json"
+    },
+    {
+      "path": "../shared/c.cldif.json"
+    },
+    {
+      "path": "./b.cldif.json"
+    }
+  ],
+  "nodes": {
+    "a": {
+      "label": "A"
+    }
+  }
+}

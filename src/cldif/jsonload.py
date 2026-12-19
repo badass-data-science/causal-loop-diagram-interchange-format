@@ -56,6 +56,12 @@ def _parse_float(text: str) -> float:
 
 
 def _parse_int(text: str) -> int:
+    # The largest double is below 10**309, so an integer with more digits
+    # cannot round to a finite double. Checking the length first also
+    # avoids int()'s limit on digits (4300 by default), which would
+    # otherwise turn a long integer into json.parse-error.
+    if len(text.lstrip("-")) > 309:
+        raise _NotIJson(f"integer with {len(text)} characters is outside the range of a double")
     value = int(text)
     try:
         float(value)

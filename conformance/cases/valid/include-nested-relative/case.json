@@ -1,0 +1,20 @@
+{
+  "description": "Include paths resolve against the including file's directory, through several levels; a file listed twice is loaded once.",
+  "expect": {
+    "flattened": "expected/flattened.json",
+    "valid": true
+  },
+  "features": [
+    "includes",
+    "named-loops"
+  ],
+  "id": "valid/include-nested-relative",
+  "root": "model.cldif.json",
+  "spec": [
+    "include.paths",
+    "include.loading",
+    "include.merge",
+    "flatten"
+  ],
+  "stage": "model"
+}

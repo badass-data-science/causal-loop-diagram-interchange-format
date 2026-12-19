@@ -1,0 +1,21 @@
+{
+  "description": "The example of spec Appendix A, unchanged.",
+  "expect": {
+    "flattened": "expected/flattened.json",
+    "valid": true
+  },
+  "features": [
+    "includes",
+    "named-loops",
+    "parallel-links",
+    "ambiguous-polarity"
+  ],
+  "id": "valid/spec-example",
+  "root": "model.cldif.json",
+  "spec": [
+    "include.check-scope",
+    "link.self-and-parallel",
+    "loop.polarity"
+  ],
+  "stage": "model"
+}

@@ -1,0 +1,28 @@
+{
+  "description": "Three loops list the same cycle; each loop after the first in code point order of IDs (R1, R10, R2) is warned about once.",
+  "expect": {
+    "valid": true,
+    "warnings": [
+      {
+        "code": "loop.duplicate-cycle",
+        "file": "model.cldif.json",
+        "pointer": "/loops/R10"
+      },
+      {
+        "code": "loop.duplicate-cycle",
+        "file": "model.cldif.json",
+        "pointer": "/loops/R2"
+      }
+    ]
+  },
+  "features": [
+    "named-loops"
+  ],
+  "id": "valid/warning-duplicate-cycle-three",
+  "root": "model.cldif.json",
+  "spec": [
+    "loop.duplicates",
+    "validation.order"
+  ],
+  "stage": "model"
+}

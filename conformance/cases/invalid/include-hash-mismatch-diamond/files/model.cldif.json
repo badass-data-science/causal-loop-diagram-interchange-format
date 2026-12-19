@@ -1,0 +1,11 @@
+{
+  "cldif": "0.1",
+  "includes": [
+    {
+      "path": "a.cldif.json"
+    },
+    {
+      "path": "b.cldif.json"
+    }
+  ]
+}

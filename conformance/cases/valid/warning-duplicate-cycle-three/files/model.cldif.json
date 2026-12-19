@@ -1,0 +1,54 @@
+{
+  "cldif": "0.1",
+  "links": {
+    "ab": {
+      "polarity": "+",
+      "source": "a",
+      "target": "b"
+    },
+    "bc": {
+      "polarity": "+",
+      "source": "b",
+      "target": "c"
+    },
+    "ca": {
+      "polarity": "+",
+      "source": "c",
+      "target": "a"
+    }
+  },
+  "loops": {
+    "R1": {
+      "links": [
+        "ab",
+        "bc",
+        "ca"
+      ]
+    },
+    "R10": {
+      "links": [
+        "bc",
+        "ca",
+        "ab"
+      ]
+    },
+    "R2": {
+      "links": [
+        "ca",
+        "ab",
+        "bc"
+      ]
+    }
+  },
+  "nodes": {
+    "a": {
+      "label": "A"
+    },
+    "b": {
+      "label": "B"
+    },
+    "c": {
+      "label": "C"
+    }
+  }
+}

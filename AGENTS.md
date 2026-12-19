@@ -8,7 +8,8 @@ CLDIF, the Causal Loop Diagram Interchange Format: a proposed open
 standard for causal loop diagrams in JSON. It is in the design phase.
 The repository holds design documents, the draft v0.1 prose
 specification, and first drafts of the v0.1 JSON Schema, the Python
-reference validator and the conformance suite.
+reference validator, the conformance suite and a second implementation
+in Java.
 
 ## Layout
 
@@ -25,8 +26,9 @@ reference validator and the conformance suite.
 | `src/cldif/schemas/cldif-0.1.schema.json` | JSON Schema for v0.1 |
 | `conformance/` | Language-neutral conformance suite and the code registry (`error-codes.json`) |
 | `tests/` | pytest suite for the validator, schema and conformance suite |
+| `implementations/` | Second implementation (`java/Cldif.java`, written from the spec) and `differential_fuzz.py`, which compares it with the reference validator |
 | `pyproject.toml` | Package metadata for pip and PyPI; ruff and mypy settings |
-| `.github/workflows/ci.yml` | CI: lint, type check, tests, conformance suite, package build |
+| `.github/workflows/ci.yml` | CI: lint, type check, tests, conformance suite (Python and Java), differential fuzzing, package build |
 | `CHANGELOG.md` | Notable changes, newest first |
 | `CLAUDE.md` | Imports this file for Claude Code |
 
@@ -96,9 +98,12 @@ When you change one of these, update every place it appears:
 - Set up with `uv venv .venv && uv pip install -e '.[test,lint]'`.
   Before committing, run `ruff check .`, `ruff format --check .`,
   `mypy` (strict, on `src/`), `python -m pytest` and
-  `cldif conformance`, all from `.venv/bin/`. CI
-  (`.github/workflows/ci.yml`) runs the same checks, and the tests on
-  Python 3.11–3.14, macOS and Windows.
+  `cldif conformance`, all from `.venv/bin/`. If you change the Java
+  implementation or the suite, also run
+  `java implementations/java/Cldif.java conformance conformance` and
+  `.venv/bin/python implementations/differential_fuzz.py` (Java 21 or
+  later). CI (`.github/workflows/ci.yml`) runs all of these, and the
+  tests on Python 3.11–3.14, macOS and Windows.
 - Don't publish to PyPI without the maintainer's go-ahead.
 
 ## Git
@@ -140,6 +145,7 @@ commit's `Co-Authored-By` trailer, not here.
 | `conformance/` (all files, including every case) | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
 | `.github/workflows/ci.yml` | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
 | `.gitattributes` | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
+| `implementations/` (all files) | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
 
 For files created in earlier sessions, the model comes from their
 commits' `Co-Authored-By` trailers; the Claude Code version used for

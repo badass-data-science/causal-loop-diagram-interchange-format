@@ -13,7 +13,6 @@ storage form or a conformance case fails, 2 on a usage or I/O error.
 from __future__ import annotations
 
 import argparse
-import json
 import sys
 from pathlib import Path
 
@@ -33,7 +32,7 @@ def _print_findings(result: Result) -> None:
 def _cmd_validate(args: argparse.Namespace) -> int:
     result = validate(args.model)
     if args.json:
-        print(json.dumps(result.to_json(), ensure_ascii=False, indent=2))
+        print(jcs.serialize(result.to_json(), "  ", sort_keys=False))
     else:
         _print_findings(result)
         print("valid" if result.valid else "invalid")

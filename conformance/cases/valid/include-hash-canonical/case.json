@@ -1,0 +1,18 @@
+{
+  "description": "A pinned file written with whitespace, unsorted keys, escapes and non-canonical numbers. The pin is over the RFC 8785 form: UTF-16 key order, ECMAScript numbers, minimal escapes.",
+  "expect": {
+    "flattened": "expected/flattened.json",
+    "valid": true
+  },
+  "features": [
+    "includes",
+    "canonical-bytes"
+  ],
+  "id": "valid/include-hash-canonical",
+  "root": "model.cldif.json",
+  "spec": [
+    "include.loading",
+    "hash"
+  ],
+  "stage": "model"
+}

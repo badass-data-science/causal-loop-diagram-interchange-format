@@ -1,0 +1,20 @@
+{
+  "description": "A namespace needs at least two segments.",
+  "expect": {
+    "errors": [
+      {
+        "code": "extension.invalid-namespace",
+        "file": "model.cldif.json",
+        "pointer": "/extensions/example"
+      }
+    ],
+    "valid": false
+  },
+  "features": [],
+  "id": "invalid/extension-invalid-namespace-one-segment",
+  "root": "model.cldif.json",
+  "spec": [
+    "extension.namespaces"
+  ],
+  "stage": "model"
+}

@@ -1,0 +1,22 @@
+{
+  "description": "Include hashes use lowercase hexadecimal digits.",
+  "expect": {
+    "errors": [
+      {
+        "code": "schema.invalid",
+        "file": "model.cldif.json"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "includes"
+  ],
+  "id": "invalid/schema-include-hash-uppercase",
+  "root": "model.cldif.json",
+  "spec": [
+    "include.entries",
+    "file.string-patterns"
+  ],
+  "stage": "schema"
+}

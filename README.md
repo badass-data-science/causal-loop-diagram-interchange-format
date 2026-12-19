@@ -104,7 +104,10 @@ The full scope and non-goals are in
 
 The reference validator is written in Python. The conformance suite is
 language-neutral JSON, designed so that other implementations, including
-a later formalization in Lean, can run the same cases.
+a later formalization in Lean, can run the same cases. A second
+implementation in Java, written from the specification, passes the
+same suite and is compared with the reference validator by
+differential fuzzing (see [implementations/](implementations/README.md)).
 
 ## Documents
 
@@ -112,6 +115,7 @@ a later formalization in Lean, can run the same cases.
 |---|---|
 | [spec/cldif-0.1.md](docs/spec/cldif-0.1.md) | Draft of the normative v0.1 prose specification |
 | [conformance/](conformance/README.md) | The conformance suite and the registry of error codes |
+| [implementations/](implementations/README.md) | A second implementation in Java, and a differential fuzzer |
 | [design-decisions.md](docs/design-decisions.md) | Scope and every design decision (D1–D43), with reasoning |
 | [prior-art-review.md](docs/prior-art-review.md) | Review of existing formats and research, with sources and verification status |
 | [conformance-suite-design.md](docs/conformance-suite-design.md) | How the conformance suite is structured, and the error-code registry |

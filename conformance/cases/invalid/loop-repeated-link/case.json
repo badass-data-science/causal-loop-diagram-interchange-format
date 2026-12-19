@@ -1,0 +1,23 @@
+{
+  "description": "A self-loop listed twice is closed but not elementary.",
+  "expect": {
+    "errors": [
+      {
+        "code": "loop.not-elementary",
+        "file": "model.cldif.json",
+        "pointer": "/loops/R"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "named-loops",
+    "self-loops"
+  ],
+  "id": "invalid/loop-repeated-link",
+  "root": "model.cldif.json",
+  "spec": [
+    "loop.elementary"
+  ],
+  "stage": "model"
+}

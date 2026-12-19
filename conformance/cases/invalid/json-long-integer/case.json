@@ -1,0 +1,19 @@
+{
+  "description": "An integer of 5000 digits cannot round to a finite double.",
+  "expect": {
+    "errors": [
+      {
+        "code": "json.not-i-json",
+        "file": "model.cldif.json"
+      }
+    ],
+    "valid": false
+  },
+  "features": [],
+  "id": "invalid/json-long-integer",
+  "root": "model.cldif.json",
+  "spec": [
+    "file.encoding"
+  ],
+  "stage": "parse"
+}

@@ -1,0 +1,22 @@
+{
+  "description": "A file that includes itself.",
+  "expect": {
+    "errors": [
+      {
+        "code": "include.cycle",
+        "file": "model.cldif.json",
+        "pointer": "/includes/0"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "includes"
+  ],
+  "id": "invalid/include-self",
+  "root": "model.cldif.json",
+  "spec": [
+    "include.loading"
+  ],
+  "stage": "include"
+}

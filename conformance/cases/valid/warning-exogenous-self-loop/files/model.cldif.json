@@ -1,0 +1,18 @@
+{
+  "cldif": "0.1",
+  "links": {
+    "aa": {
+      "polarity": "-",
+      "source": "a",
+      "target": "a"
+    }
+  },
+  "nodes": {
+    "a": {
+      "label": "A",
+      "roles": [
+        "exogenous"
+      ]
+    }
+  }
+}

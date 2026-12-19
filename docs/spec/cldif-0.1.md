@@ -12,7 +12,7 @@ drafting, and their answers, are listed in
 and conformance suite are licensed under [Apache-2.0](../../LICENSE)
 (D29.1).
 
-**Basis:** decisions D1–D41 in [design-decisions.md](../design-decisions.md).
+**Basis:** decisions D1–D43 in [design-decisions.md](../design-decisions.md).
 [Appendix C](#appendix-c-traceability) maps each section to the
 decisions it comes from.
 
@@ -1366,8 +1366,8 @@ ambiguous and cause the warning `loop.polarity-unverifiable`.
 
 ## Appendix B. Open questions
 
-Questions raised while drafting, and how they were settled. None is
-open.
+Questions raised while drafting, and how they were settled. Q26–Q29
+are open; each has a proposal in the decisions log.
 
 | ID | Section | Question | Status |
 |---|---|---|---|
@@ -1396,6 +1396,10 @@ open.
 | Q23 | 12.5 | Stage of the single-link consistency errors | Model stage (D30) |
 | Q24 | 13.4 | How conformance cases cite the spec | Clause names, assigned (D32.19, D35) |
 | Q25 | 6.3 | Grammar of extension role names | Section 6.3 (D33); checked as `node.invalid-role` (D37) |
+| Q26 | 9.3 | Whether segments before a `..` must exist on disk | Open: proposal P11 |
+| Q27 | 3.1 | Whether nesting depth is limited | Open: proposal P12 |
+| Q28 | 9.4, 9.5, 12.1 | What a validator that reports every error reports after the first | Open: proposal P13 |
+| Q29 | 11.2, 13.4 | Whether the conformance suite states model hashes | Open: proposal P14 |
 
 ## Appendix C. Traceability
 
@@ -1421,11 +1425,11 @@ open.
 | 7.6 | D1, D23, D29.8 |
 | 7.7–7.9 | D23, D32.10 |
 | 8 | D5, D9, D10, D16, D17, D29.9, D32.11, D32.12, D36 |
-| 9 | D2, D13, D24.3, D29.6, D31, D32.13, D32.14, D36, D38, D39, D40 |
+| 9 | D2, D13, D24.3, D29.6, D31, D32.13, D32.14, D36, D38, D39, D40, D42 |
 | 10 | D1, D18, D23, D28, D30, D31, D32.15–17 |
 | 11 | D13.8, D24, D32.18, D34 |
 | 12 | D13.9, D14, D15, D17, D26, D30, D31, D32.2, D34, D36, D37, D38, D40 |
-| 13 | D12, D15, D27, D29.4, D32.19, D40 |
+| 13 | D12, D15, D27, D29.4, D32.19, D40, D42, D43 |
 | 14 | D21, D25, D26 |
 
 ## References

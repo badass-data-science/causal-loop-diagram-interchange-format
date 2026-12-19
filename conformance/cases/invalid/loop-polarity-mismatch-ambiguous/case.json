@@ -1,0 +1,22 @@
+{
+  "description": "A loop asserts ambiguous, but its links all have definite signs.",
+  "expect": {
+    "errors": [
+      {
+        "code": "loop.polarity-mismatch",
+        "file": "model.cldif.json",
+        "pointer": "/loops/B"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "named-loops"
+  ],
+  "id": "invalid/loop-polarity-mismatch-ambiguous",
+  "root": "model.cldif.json",
+  "spec": [
+    "loop.polarity"
+  ],
+  "stage": "model"
+}

@@ -1,0 +1,144 @@
+{
+  "cldif": "0.1",
+  "extensions": {
+    "org.example.meta": {
+      "k": "v"
+    }
+  },
+  "links": {
+    "l1": {
+      "confidence": "high",
+      "delay": true,
+      "delayDetail": {
+        "magnitude": "long",
+        "timeScale": "2–5 years"
+      },
+      "evidence": [
+        {
+          "note": "synthetic",
+          "ref": "Example 2020",
+          "type": "citation"
+        },
+        {
+          "type": "expert"
+        }
+      ],
+      "extensions": {
+        "org.example.risk": {}
+      },
+      "mechanism": "Higher prices make building profitable.",
+      "polarity": "+",
+      "provenance": {
+        "status": "draft"
+      },
+      "source": "prices",
+      "strength": "strong",
+      "tags": [
+        "market"
+      ],
+      "target": "building"
+    },
+    "l2": {
+      "confidence": "medium",
+      "polarity": "-",
+      "source": "building",
+      "strength": "moderate",
+      "target": "prices"
+    },
+    "l3": {
+      "ambiguity": {
+        "dependsOn": [
+          "building"
+        ],
+        "note": "depends on supply",
+        "reason": "interaction"
+      },
+      "confidence": "low",
+      "evidence": [
+        {
+          "type": "data"
+        },
+        {
+          "type": "interview"
+        },
+        {
+          "type": "other"
+        }
+      ],
+      "polarity": "ambiguous",
+      "source": "rates",
+      "strength": "weak",
+      "target": "prices"
+    }
+  },
+  "loops": {
+    "B1": {
+      "description": "Building brings prices down.",
+      "extensions": {
+        "org.example.layout": {
+          "icon": "B"
+        }
+      },
+      "label": "Supply",
+      "links": [
+        "l1",
+        "l2"
+      ],
+      "polarity": "balancing"
+    }
+  },
+  "metadata": {
+    "authors": [
+      "Modeler A",
+      "team: planning"
+    ],
+    "created": "2026-01-31",
+    "description": "A synthetic example.",
+    "license": "CC-BY-4.0",
+    "modified": "2026-12-19",
+    "title": "Housing",
+    "version": "3"
+  },
+  "nodes": {
+    "building": {
+      "label": "Building",
+      "tags": [
+        "market"
+      ]
+    },
+    "prices": {
+      "description": "Average price.",
+      "extensions": {
+        "org.example.layout": {
+          "x": 1
+        }
+      },
+      "label": "House prices",
+      "provenance": {
+        "addedBy": "role: analyst",
+        "addedOn": "2026-02-01",
+        "reviewedBy": "Reviewer B",
+        "status": "reviewed"
+      },
+      "roles": [
+        "stock"
+      ],
+      "sameAs": [
+        "https://example.org/vocab/price",
+        "urn:example:price"
+      ],
+      "tags": [
+        "market",
+        "core"
+      ]
+    },
+    "rates": {
+      "label": "Interest rates",
+      "roles": [
+        "exogenous",
+        "policy"
+      ]
+    }
+  },
+  "uri": "https://example.org/models/housing"
+}

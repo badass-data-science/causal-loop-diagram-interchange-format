@@ -1,0 +1,32 @@
+{
+  "cldif": "0.1",
+  "links": {
+    "ab": {
+      "polarity": "unknown",
+      "source": "a",
+      "target": "b"
+    },
+    "ba": {
+      "polarity": "ambiguous",
+      "source": "b",
+      "target": "a"
+    }
+  },
+  "loops": {
+    "R": {
+      "links": [
+        "ab",
+        "ba"
+      ],
+      "polarity": "ambiguous"
+    }
+  },
+  "nodes": {
+    "a": {
+      "label": "A"
+    },
+    "b": {
+      "label": "B"
+    }
+  }
+}

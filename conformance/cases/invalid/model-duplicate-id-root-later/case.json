@@ -1,0 +1,23 @@
+{
+  "description": "The root file's path sorts after the fragment's, so the duplicate is reported in the root.",
+  "expect": {
+    "errors": [
+      {
+        "code": "model.duplicate-id",
+        "file": "model.cldif.json",
+        "pointer": "/nodes/price"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "includes"
+  ],
+  "id": "invalid/model-duplicate-id-root-later",
+  "root": "model.cldif.json",
+  "spec": [
+    "include.merge",
+    "id.local"
+  ],
+  "stage": "model"
+}

@@ -1,0 +1,19 @@
+{
+  "description": "A link member the spec does not define (the core is closed).",
+  "expect": {
+    "errors": [
+      {
+        "code": "schema.invalid",
+        "file": "model.cldif.json"
+      }
+    ],
+    "valid": false
+  },
+  "features": [],
+  "id": "invalid/schema-unknown-member",
+  "root": "model.cldif.json",
+  "spec": [
+    "file.closed-core"
+  ],
+  "stage": "schema"
+}

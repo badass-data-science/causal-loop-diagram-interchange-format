@@ -1,0 +1,11 @@
+{ "nodes" : {
+   "z" : { "label" : "Z\u00e9\/", "extensions": { "org.example.n": {
+      "num": [1.50, 1E3, -0, 0.000001, 1e-7, 1e21, 100, 2.5e-5, 123456789012345680000],
+      "keys": {"\ufb33": 1, "\ud83d\ude00": 2, "\u20ac": 3, "\r": 4, "1": 5, "\u0080": 6},
+      "text": "tab\there \u001f \u007f \u2028"
+   } } },
+   "a" : { "label" : "A", "tags" : [ ] }
+ },
+  "cldif" : "0.1",
+  "links": {"l": {"target": "a", "source": "z", "polarity": "+", "delay": false}}
+}

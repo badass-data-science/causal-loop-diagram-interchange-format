@@ -1,0 +1,24 @@
+{
+  "description": "Unknown takes precedence over ambiguous: a loop asserting ambiguous over an unknown and an ambiguous link derives unknown, so its assertion cannot be verified.",
+  "expect": {
+    "valid": true,
+    "warnings": [
+      {
+        "code": "loop.polarity-unverifiable",
+        "file": "model.cldif.json",
+        "pointer": "/loops/R"
+      }
+    ]
+  },
+  "features": [
+    "named-loops",
+    "unknown-polarity",
+    "ambiguous-polarity"
+  ],
+  "id": "valid/loop-polarity-precedence",
+  "root": "model.cldif.json",
+  "spec": [
+    "loop.polarity"
+  ],
+  "stage": "model"
+}

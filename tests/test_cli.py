@@ -77,3 +77,16 @@ def test_fmt_reports_unparseable_files(tmp_path):
 def test_conformance_command(capsys):
     assert main(["conformance", str(SUITE)]) == 0
     assert "cases passed" in capsys.readouterr().out
+
+
+def test_deeply_nested_extension_data(model, capsys):
+    # Python 3.11's json parser stops near 1000 levels (3.12 goes much
+    # deeper), so stay below that; test_jcs covers deeper serialization.
+    depth = 800
+    deep = "[" * depth + "]" * depth
+    text = '{"cldif": "0.1", "extensions": {"org.example.a": {"x": ' + deep + "}}}"
+    root = model({M: text})
+    assert main(["hash", str(root)]) == 0
+    assert capsys.readouterr().out.startswith("sha256:")
+    assert main(["validate", "--json", str(root)]) == 0
+    assert json.loads(capsys.readouterr().out)["valid"] is True

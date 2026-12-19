@@ -1,0 +1,25 @@
+{
+  "description": "A pin covers the file's parsed value as written; empty arrays and default values are not removed first.",
+  "expect": {
+    "errors": [
+      {
+        "code": "include.hash-mismatch",
+        "file": "model.cldif.json",
+        "pointer": "/includes/0/hash"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "includes",
+    "canonical-bytes"
+  ],
+  "id": "invalid/include-hash-of-pruned-form",
+  "root": "model.cldif.json",
+  "spec": [
+    "include.loading",
+    "hash",
+    "file.empty-values"
+  ],
+  "stage": "include"
+}

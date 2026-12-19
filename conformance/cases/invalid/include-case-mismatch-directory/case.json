@@ -1,0 +1,22 @@
+{
+  "description": "A directory name in an include path differs in case.",
+  "expect": {
+    "errors": [
+      {
+        "code": "include.not-found",
+        "file": "model.cldif.json",
+        "pointer": "/includes/0"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "includes"
+  ],
+  "id": "invalid/include-case-mismatch-directory",
+  "root": "model.cldif.json",
+  "spec": [
+    "include.paths"
+  ],
+  "stage": "include"
+}

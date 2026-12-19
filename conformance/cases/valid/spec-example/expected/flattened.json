@@ -1,0 +1,74 @@
+{
+  "cldif": "0.1",
+  "links": {
+    "l1": {
+      "polarity": "+",
+      "source": "population",
+      "target": "births"
+    },
+    "l2": {
+      "delay": true,
+      "delayDetail": {
+        "magnitude": "long",
+        "timeScale": "about 20 years"
+      },
+      "polarity": "+",
+      "source": "births",
+      "target": "population"
+    },
+    "l3": {
+      "polarity": "+",
+      "source": "population",
+      "target": "deaths"
+    },
+    "l4": {
+      "polarity": "-",
+      "source": "deaths",
+      "target": "population"
+    },
+    "l5": {
+      "ambiguity": {
+        "note": "crowding at high density",
+        "reason": "regime-dependent"
+      },
+      "polarity": "ambiguous",
+      "source": "population",
+      "target": "births"
+    }
+  },
+  "loops": {
+    "B1": {
+      "label": "Mortality",
+      "links": [
+        "l3",
+        "l4"
+      ],
+      "polarity": "balancing"
+    },
+    "R1": {
+      "label": "Growth",
+      "links": [
+        "l1",
+        "l2"
+      ],
+      "polarity": "reinforcing"
+    }
+  },
+  "metadata": {
+    "title": "Population growth"
+  },
+  "nodes": {
+    "births": {
+      "label": "Births"
+    },
+    "deaths": {
+      "label": "Deaths"
+    },
+    "population": {
+      "label": "Population",
+      "roles": [
+        "stock"
+      ]
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "description": "A fragment declares a model URI.",
+  "expect": {
+    "errors": [
+      {
+        "code": "include.document-member-in-fragment",
+        "file": "part.cldif.json",
+        "pointer": "/uri"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "includes"
+  ],
+  "id": "invalid/include-document-member-uri",
+  "root": "model.cldif.json",
+  "spec": [
+    "include.root-members",
+    "id.model-uri"
+  ],
+  "stage": "include"
+}

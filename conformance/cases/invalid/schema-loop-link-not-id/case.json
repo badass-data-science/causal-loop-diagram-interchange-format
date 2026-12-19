@@ -1,0 +1,21 @@
+{
+  "description": "A loop's links are IDs; a number is a schema failure.",
+  "expect": {
+    "errors": [
+      {
+        "code": "schema.invalid",
+        "file": "model.cldif.json"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "named-loops"
+  ],
+  "id": "invalid/schema-loop-link-not-id",
+  "root": "model.cldif.json",
+  "spec": [
+    "loop.links"
+  ],
+  "stage": "schema"
+}

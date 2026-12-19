@@ -1,0 +1,23 @@
+{
+  "description": "A warning about an element is located in the file that defines it.",
+  "expect": {
+    "valid": true,
+    "warnings": [
+      {
+        "code": "node.duplicate-label",
+        "file": "more.cldif.json",
+        "pointer": "/nodes/b"
+      }
+    ]
+  },
+  "features": [
+    "includes"
+  ],
+  "id": "valid/warning-in-fragment",
+  "root": "model.cldif.json",
+  "spec": [
+    "node.label",
+    "validation.locations"
+  ],
+  "stage": "model"
+}

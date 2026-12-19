@@ -855,6 +855,7 @@ validator never looks outside the root directory.
 
 Decided 2026-12-19, after the fourth consistency review of
 [spec/cldif-0.1.md](spec/cldif-0.1.md). Item 4 relaxes D31 slightly.
+Item 1's version pattern is refined by D41.
 
 1. **Version bootstrap.** Before choosing a schema, a validator checks
    that the file is an object and that `cldif` is a string matching
@@ -936,5 +937,100 @@ is separate from `valid`.
 
 ## Proposed (awaiting decision)
 
-None open as of 2026-12-19. Deferred items are listed in
-[risk-assessment.md](risk-assessment.md).
+Raised 2026-12-19 by the sixth consistency review, which checked the
+spec, the JSON Schema and the reference validator against each other
+and wrote a second implementation from the prose
+(`implementations/java/`). None of these is decided. Deferred items
+are listed in [risk-assessment.md](risk-assessment.md).
+
+### P11. Segments before a `..` in an include path
+
+Spec 9.3 item 4 says every segment other than `.` and `..` must match
+a stored name. Read literally, `missing/../nodes.cldif.json` and
+`nodes.cldif.json/../nodes.cldif.json` are `include.not-found`, as they
+would be for a POSIX `open()`. But item 3 decides from the text alone
+whether a path leaves the root, a file is identified by its normalized
+path (9.4), and the conformance suite treats a case as a map from paths
+to file contents (design principle 6), where an empty directory cannot
+even be expressed. The reference validator normalizes first and looks
+up only the normalized path, so it accepts both. The Java
+implementation, written from the prose without reading the Python,
+made the same choice.
+
+*Proposal:* normalize first. Only the segments of the normalized path
+must match stored names. Reword 9.3 item 4 to "every segment of the
+normalized path", and say that a validator normalizes a path before
+it touches the file system.
+
+*Why:* keeps include resolution a function of the path text and the
+stored files, as D39 does for leaving the root, and matches the
+reference validator. Without a rule, an implementation that hands the
+raw path to the operating system disagrees with one that normalizes.
+
+### P12. A limit on nesting depth
+
+Nothing limits how deeply arrays and objects nest. RFC 8259 Section 9
+lets a parser "set limits on the maximum depth of nesting", and
+parsers differ: some stop at a few hundred levels, recursive ones run
+out of stack. Before this review the reference validator's `hash`
+crashed at about 1000 levels. Now the reference validator's answer
+depends on the Python version: Python 3.11's parser reports
+`json.parse-error` at 1000 levels, Python 3.12's accepts several
+thousand but not 20,000, and the Java implementation accepts 20,000
+and hashes the file. So a deeply nested extension value can be valid
+in one validator, or one installation, and invalid in another.
+
+*Proposal:* a file MUST NOT nest arrays and objects more than 64
+levels deep, counting the file's top-level object as level 1. Every
+validator MUST accept files up to that depth and MUST report deeper
+files with a new parse-stage code, `json.too-deep`. The core needs at
+most 5 levels (file, `links`, link, `ambiguity`, `dependsOn`), so 64
+leaves room for extension data.
+
+*Why:* turns a limit that each implementation chooses into one rule
+with one result. I-JSON (RFC 7493) sets no depth limit, so D34 does
+not settle it.
+
+### P13. What a validator that reports every error reports
+
+A validator may stop at the first error or report all of them (12.1).
+Single-fault cases avoid the question, but in three places the full
+list of errors is not determined, so no multi-fault case can cover
+them:
+
+1. **Several include cycles.** "Report the cycle" does not say which
+   cycles, when cycles share files. A depth-first search finds a
+   different subset depending on the order of includes.
+2. **Hash pins on broken files.** Whether a pin is checked when the
+   included file failed the schema stage (it can still be hashed).
+3. **The losing definition of a duplicated ID.** Whether model-stage
+   checks other than `model.duplicate-id` (roles, labels,
+   `node.exogenous-has-inputs`) also run on the later definitions.
+
+*Proposal:* (1) a model whose includes contain a cycle is invalid; a
+validator reports `include.cycle` at least once, at the location 9.4
+gives for one of the cycles, and multi-fault cases contain at most one
+cycle. (2) A pin is checked only when the included file passed the
+`parse` and `schema` stages. (3) Within each collection, model-stage
+checks use only the first definition in the order of 9.5; later
+definitions get only `model.duplicate-id`. The reference validator does
+(2) and (3) already.
+
+*Why:* without these, two correct validators that report every error
+can give different lists for the same model.
+
+### P14. Model hashes in the conformance suite
+
+Spec 11.2 defines a model's identity, but a conforming validator need
+not compute it (13.2), and the suite has no way to state an expected
+hash. Canonicalization is tested only indirectly, through include hash
+pins (cases tagged `canonical-bytes`).
+
+*Proposal:* add an optional `expect.hash` to `case.json` and an
+optional `hash` member to the result protocol. A runner compares it
+only when both are present, so implementations that do not hash are
+unaffected.
+
+*Why:* the hash is how two tools agree that they hold the same model
+version (D24). It deserves direct tests, and the pin cases show that a
+second implementation can reproduce it.

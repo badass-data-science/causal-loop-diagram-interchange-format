@@ -1,0 +1,11 @@
+{
+  "cldif": "0.1",
+  "includes": [
+    {
+      "path": "leaf.cldif.json"
+    },
+    {
+      "path": "c.cldif.json"
+    }
+  ]
+}

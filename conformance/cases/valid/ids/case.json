@@ -1,0 +1,14 @@
+{
+  "description": "IDs of 1 and 128 characters, with upper case, digits, dots, underscores and hyphens.",
+  "expect": {
+    "flattened": "expected/flattened.json",
+    "valid": true
+  },
+  "features": [],
+  "id": "valid/ids",
+  "root": "model.cldif.json",
+  "spec": [
+    "id.local"
+  ],
+  "stage": "model"
+}

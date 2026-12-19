@@ -1,0 +1,19 @@
+{
+  "description": "Colons are not allowed in IDs.",
+  "expect": {
+    "errors": [
+      {
+        "code": "schema.invalid",
+        "file": "model.cldif.json"
+      }
+    ],
+    "valid": false
+  },
+  "features": [],
+  "id": "invalid/schema-id-colon",
+  "root": "model.cldif.json",
+  "spec": [
+    "id.local"
+  ],
+  "stage": "schema"
+}

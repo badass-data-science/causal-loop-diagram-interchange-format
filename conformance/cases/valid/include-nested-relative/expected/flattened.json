@@ -1,0 +1,41 @@
+{
+  "cldif": "0.1",
+  "links": {
+    "l1": {
+      "polarity": "+",
+      "source": "a",
+      "target": "b"
+    },
+    "l2": {
+      "polarity": "-",
+      "source": "b",
+      "target": "c"
+    },
+    "l3": {
+      "polarity": "+",
+      "source": "c",
+      "target": "a"
+    }
+  },
+  "loops": {
+    "B1": {
+      "links": [
+        "l1",
+        "l2",
+        "l3"
+      ],
+      "polarity": "balancing"
+    }
+  },
+  "nodes": {
+    "a": {
+      "label": "A"
+    },
+    "b": {
+      "label": "B"
+    },
+    "c": {
+      "label": "C"
+    }
+  }
+}

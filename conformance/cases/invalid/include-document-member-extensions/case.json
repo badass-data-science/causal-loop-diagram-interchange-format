@@ -1,0 +1,23 @@
+{
+  "description": "A fragment has a file-level extensions object.",
+  "expect": {
+    "errors": [
+      {
+        "code": "include.document-member-in-fragment",
+        "file": "part.cldif.json",
+        "pointer": "/extensions"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "includes"
+  ],
+  "id": "invalid/include-document-member-extensions",
+  "root": "model.cldif.json",
+  "spec": [
+    "include.root-members",
+    "extension.object"
+  ],
+  "stage": "include"
+}

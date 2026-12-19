@@ -1,0 +1,21 @@
+{
+  "description": "Two keys that are equal once their escapes are decoded.",
+  "expect": {
+    "errors": [
+      {
+        "code": "json.duplicate-key",
+        "file": "model.cldif.json"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "duplicate-keys"
+  ],
+  "id": "invalid/json-duplicate-key-escaped",
+  "root": "model.cldif.json",
+  "spec": [
+    "file.encoding"
+  ],
+  "stage": "parse"
+}

@@ -1,0 +1,25 @@
+{
+  "cldif": "0.1",
+  "links": {
+    "l": {
+      "polarity": "+",
+      "source": "a",
+      "target": "a"
+    }
+  },
+  "loops": {
+    "R": {
+      "extensions": {
+        "Org.Example": {}
+      },
+      "links": [
+        "l"
+      ]
+    }
+  },
+  "nodes": {
+    "a": {
+      "label": "A"
+    }
+  }
+}

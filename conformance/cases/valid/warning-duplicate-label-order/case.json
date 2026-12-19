@@ -1,0 +1,21 @@
+{
+  "description": "Duplicate labels are reported after the first in code point order of IDs: B sorts before a.",
+  "expect": {
+    "valid": true,
+    "warnings": [
+      {
+        "code": "node.duplicate-label",
+        "file": "model.cldif.json",
+        "pointer": "/nodes/a"
+      }
+    ]
+  },
+  "features": [],
+  "id": "valid/warning-duplicate-label-order",
+  "root": "model.cldif.json",
+  "spec": [
+    "node.label",
+    "validation.order"
+  ],
+  "stage": "model"
+}

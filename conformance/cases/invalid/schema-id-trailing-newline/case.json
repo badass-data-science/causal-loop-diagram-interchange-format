@@ -1,0 +1,20 @@
+{
+  "description": "A node ID followed by a newline.",
+  "expect": {
+    "errors": [
+      {
+        "code": "schema.invalid",
+        "file": "model.cldif.json"
+      }
+    ],
+    "valid": false
+  },
+  "features": [],
+  "id": "invalid/schema-id-trailing-newline",
+  "root": "model.cldif.json",
+  "spec": [
+    "id.local",
+    "file.string-patterns"
+  ],
+  "stage": "schema"
+}

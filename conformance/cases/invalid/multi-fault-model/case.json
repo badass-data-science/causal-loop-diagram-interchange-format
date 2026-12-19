@@ -1,0 +1,35 @@
+{
+  "description": "Three independent model-stage faults; a validator that reports every error reports exactly these.",
+  "expect": {
+    "errors": [
+      {
+        "code": "node.invalid-role",
+        "file": "model.cldif.json",
+        "pointer": "/nodes/a/roles/0"
+      },
+      {
+        "code": "model.dangling-reference",
+        "file": "model.cldif.json",
+        "pointer": "/links/l/target"
+      },
+      {
+        "code": "loop.empty",
+        "file": "model.cldif.json",
+        "pointer": "/loops/E"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "multi-fault",
+    "named-loops"
+  ],
+  "id": "invalid/multi-fault-model",
+  "root": "model.cldif.json",
+  "spec": [
+    "loop.links",
+    "link.endpoints",
+    "node.roles"
+  ],
+  "stage": "model"
+}

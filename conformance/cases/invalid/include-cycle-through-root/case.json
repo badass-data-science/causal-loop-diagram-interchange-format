@@ -1,0 +1,22 @@
+{
+  "description": "A fragment includes the root file again.",
+  "expect": {
+    "errors": [
+      {
+        "code": "include.cycle",
+        "file": "model.cldif.json",
+        "pointer": "/includes/0"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "includes"
+  ],
+  "id": "invalid/include-cycle-through-root",
+  "root": "model.cldif.json",
+  "spec": [
+    "include.loading"
+  ],
+  "stage": "include"
+}

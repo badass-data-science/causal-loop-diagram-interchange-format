@@ -1,0 +1,11 @@
+{
+  "cldif": "0.1",
+  "extensions": {},
+  "includes": [],
+  "metadata": {},
+  "nodes": {
+    "a": {
+      "label": "A"
+    }
+  }
+}

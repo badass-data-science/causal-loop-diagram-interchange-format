@@ -1,0 +1,16 @@
+{
+  "description": "A path with . and .. segments that stays inside the root directory.",
+  "expect": {
+    "flattened": "expected/flattened.json",
+    "valid": true
+  },
+  "features": [
+    "includes"
+  ],
+  "id": "valid/include-dot-segments",
+  "root": "model.cldif.json",
+  "spec": [
+    "include.paths"
+  ],
+  "stage": "model"
+}

@@ -1,0 +1,12 @@
+{
+  "cldif": "0.1",
+  "nodes": {
+    "a": {
+      "label": "A",
+      "roles": [
+        "stock",
+        "stock"
+      ]
+    }
+  }
+}

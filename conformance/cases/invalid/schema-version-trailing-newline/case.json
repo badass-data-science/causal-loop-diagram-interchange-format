@@ -1,0 +1,21 @@
+{
+  "description": "A version followed by a newline does not match the version pattern as a whole (ECMA-262 $).",
+  "expect": {
+    "errors": [
+      {
+        "code": "schema.invalid",
+        "file": "model.cldif.json",
+        "pointer": "/cldif"
+      }
+    ],
+    "valid": false
+  },
+  "features": [],
+  "id": "invalid/schema-version-trailing-newline",
+  "root": "model.cldif.json",
+  "spec": [
+    "file.version",
+    "file.string-patterns"
+  ],
+  "stage": "schema"
+}
