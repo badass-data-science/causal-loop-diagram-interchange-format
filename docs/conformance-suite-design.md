@@ -1,8 +1,8 @@
 # Conformance suite design
 
-Status: proposed 2026-12-19. Builds on D3, D10, D13, D14, D16–D25 and
-D29–D35 in
-[design-decisions.md](design-decisions.md).
+Status: adopted 2026-12-19 as D15. Builds on D3, D10, D13, D14,
+D16–D25 and D29–D35 in [design-decisions.md](design-decisions.md).
+The suite and its error codes are unstable until v0.1 is released.
 
 The suite ships with the first draft of the schema, alongside the
 Python reference validator (D14). It is designed so that a later Lean
