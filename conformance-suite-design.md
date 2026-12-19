@@ -1,6 +1,6 @@
 # Conformance suite design
 
-Status: proposed 2026-12-19. Builds on D3, D10, D13 and D14 in
+Status: proposed 2026-12-19. Builds on D3, D10, D13, D14, D16 and D17 in
 [design-decisions.md](design-decisions.md).
 
 The suite ships with the first draft of the schema, alongside the
@@ -222,15 +222,18 @@ Initial codes, from the decisions so far:
 | `loop.empty` | model | A named loop lists no links | D10 |
 | `loop.unknown-link` | model | A named loop lists a link that does not exist | D10 |
 | `loop.not-closed` | model | A named loop's links do not join end to end into a cycle | D10 |
-| `loop.polarity-mismatch` | model | An asserted loop polarity disagrees with the derived one (error or warning: depends on P3) | P3 |
+| `loop.not-elementary` | model | A named loop visits a node (or link) more than once | D16 |
+| `loop.polarity-mismatch` | model | An asserted loop polarity contradicts the definite derived polarity | D17 |
 
-Open questions that will add or change codes:
+Initial warning codes (reported in `warnings`, never affect validity):
 
-- Must a named loop be **elementary** (no node visited twice)? If so,
-  add `loop.not-elementary`.
-- May the same link appear twice in one named loop? Probably not; it
-  would fail the elementary rule.
-- Is `loop.polarity-mismatch` an error or a warning (P3)?
+| Code | Stage | Meaning | From |
+|---|---|---|---|
+| `loop.duplicate-cycle` | model | Two named loops describe the same cycle, possibly from different starting links | D16 |
+| `loop.polarity-unverifiable` | model | A loop asserts reinforcing or balancing, but its derived polarity is unknown or ambiguous | D17 |
+
+The earlier open questions (elementary loops, repeated links, and
+whether a polarity mismatch is an error) are settled by D16 and D17.
 
 ## Things that need care in a Lean implementation
 
@@ -258,7 +261,7 @@ These are known now, so the suite isolates them behind feature tags:
 Valid cases may later carry optional `analysis` expectations, kept
 separate from validator conformance:
 
-- the derived polarity of each named loop (once P3 is decided);
+- the derived polarity of each named loop (D17);
 - for small models, the complete set of elementary cycles, each written
   as a list of link IDs rotated to start at its smallest ID, so that
   sets can be compared exactly.

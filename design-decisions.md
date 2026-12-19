@@ -191,7 +191,7 @@ who will read and run a reference implementation, and it matches
 the language of an earlier private prototype renderer.
 
 *Where Lean comes in:* later, for the formal semantics: verified loop
-enumeration, loop polarity rules (P3), the balance theorem and
+enumeration, loop polarity rules (D17), the balance theorem and
 archetype definitions. A Lean implementation of the model checks can
 run against the same conformance suite to show it agrees with the
 Python validator, and the Lean definitions can then become the
@@ -211,6 +211,60 @@ case is a closed set of files, so include resolution is a pure
 function; error codes map mechanically to Lean constructor names; every
 case lists the spec clauses it tests.
 
+### D16. Named loops must be elementary; duplicate named cycles are warned about
+
+Decided 2026-12-19.
+
+A named loop must be an elementary cycle: no node is visited twice,
+except that the loop ends where it starts, so no link appears twice
+either. A self-loop is a valid one-link elementary cycle. Loops that
+pass through the same nodes over different parallel links are
+different loops, because a loop is a list of link IDs (D10). A
+non-elementary named loop is an error (`loop.not-elementary`).
+
+Two named loops describing the same cycle (the same links, possibly
+listed from a different starting link) produce a **warning**
+(`loop.duplicate-cycle`), not an error. Each loop's link order is kept
+as written, since the starting point can matter for how a loop is
+explained; loops are compared regardless of starting point.
+
+*Why:* an elementary cycle is what "a loop" means in CLD practice. A
+closed walk through a node twice is two loops joined together, and its
+combined polarity hides whether each part reinforces or balances. With
+this rule every named loop is one of the loops an enumeration algorithm
+finds, which keeps named and derived loops the same kind of object for
+the later Lean work. A duplicate name is almost always a mistake but
+doesn't make the model inconsistent, so it warns rather than fails.
+
+### D17. Loop polarity is derived; asserted polarities are checked
+
+Decided 2026-12-19 (formerly P3).
+
+A loop's polarity is derived from its links:
+
+1. if any link is unknown, the loop is unknown;
+2. otherwise, if any link is ambiguous, the loop is ambiguous;
+3. otherwise, the product of the link signs (positive = reinforcing,
+   negative = balancing).
+
+Unknown takes precedence because an unknown link might turn out to be
++, − or ambiguous.
+
+A named loop may optionally assert a polarity. The validator compares:
+
+| Asserted | Derived | Result |
+|---|---|---|
+| reinforcing or balancing | the opposite, definite | **error** `loop.polarity-mismatch` |
+| reinforcing or balancing | unknown or ambiguous | **warning** `loop.polarity-unverifiable` |
+| unknown, or none asserted | anything | no check |
+
+*Why:* a definite contradiction is a factual inconsistency inside the
+model, which is exactly what the validator exists to catch, and it
+should fail a CI check before the change merges. An unverifiable claim
+may reflect knowledge the links don't yet record, so it flags the link
+for attention without blocking. Validity stays a plain yes or no
+decided by errors; warnings never affect it.
+
 ## Proposed (awaiting decision)
 
 ### P2. How a view selects its subset
@@ -218,10 +272,3 @@ case lists the spec clauses it tests.
 Open. By explicit ID lists, by rules (tags, prefixes, selectors), or
 both? What happens to links with only one end in the subset?
 
-### P3. How a named loop with an unknown or ambiguous link reports its polarity
-
-Open. Loop polarity is derived (the product of link signs) when every
-link is `+` or `-`. Proposed: if any link is unknown, the loop is
-unknown; otherwise, if any link is ambiguous, the loop is ambiguous. An
-optional asserted polarity may be stored, and the validator reports a
-mismatch.
