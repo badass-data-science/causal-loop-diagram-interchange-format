@@ -7,7 +7,8 @@ adopts the standard, and ways of thinking about CLDs the design misses.
 
 Items are sorted by how much they matter, not by category. Mitigations
 that are cheap now and expensive later are proposed as P4–P10 in
-design-decisions.md.
+design-decisions.md. P4, P6 and P8 were decided on 2026-12-19 as D18
+(extensions), D19 (polarity) and D20 (node roles).
 
 ## 1. Short-term risks
 
@@ -203,3 +204,7 @@ design-decisions.md.
 - [ ] Levins' loop analysis and the fuzzy cognitive map literature:
       sources for the claims about signed graphs and self-loops.
 - [ ] RFC 8785 (JSON Canonicalization Scheme) details.
+- [ ] The counterfactual polarity definition adopted in D19 ("higher
+      than it would otherwise have been"): confirm its wording and
+      source (attributed to Sterman, *Business Dynamics*, 2000) before
+      citing.

@@ -1,6 +1,6 @@
 # Conformance suite design
 
-Status: proposed 2026-12-19. Builds on D3, D10, D13, D14, D16 and D17 in
+Status: proposed 2026-12-19. Builds on D3, D10, D13, D14 and D16–D20 in
 [design-decisions.md](design-decisions.md).
 
 The suite ships with the first draft of the schema, alongside the
@@ -224,6 +224,9 @@ Initial codes, from the decisions so far:
 | `loop.not-closed` | model | A named loop's links do not join end to end into a cycle | D10 |
 | `loop.not-elementary` | model | A named loop visits a node (or link) more than once | D16 |
 | `loop.polarity-mismatch` | model | An asserted loop polarity contradicts the definite derived polarity | D17 |
+| `link.ambiguity-without-ambiguous` | model | A link has an `ambiguity` object but its polarity isn't `"ambiguous"` | D19 |
+| `link.depends-on-unknown-node` | model | An ambiguity's `dependsOn` names a node that doesn't exist | D19 |
+| `extension.invalid-namespace` | schema | An `extensions` key isn't a valid namespace | D18 |
 
 Initial warning codes (reported in `warnings`, never affect validity):
 
@@ -231,6 +234,8 @@ Initial warning codes (reported in `warnings`, never affect validity):
 |---|---|---|---|
 | `loop.duplicate-cycle` | model | Two named loops describe the same cycle, possibly from different starting links | D16 |
 | `loop.polarity-unverifiable` | model | A loop asserts reinforcing or balancing, but its derived polarity is unknown or ambiguous | D17 |
+| `link.opposing-mechanisms` | model | A link is ambiguous because of opposing mechanisms; consider splitting it into parallel links | D19 |
+| `node.exogenous-has-inputs` | model | A node with role `exogenous` has incoming links | D20 |
 
 The earlier open questions (elementary loops, repeated links, and
 whether a polarity mismatch is an error) are settled by D16 and D17.

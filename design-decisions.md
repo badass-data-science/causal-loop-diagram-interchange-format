@@ -265,6 +265,101 @@ may reflect knowledge the links don't yet record, so it flags the link
 for attention without blocking. Validity stays a plain yes or no
 decided by errors; warnings never affect it.
 
+### D18. Extensions: one namespaced `extensions` object, strict core
+
+Decided 2026-12-19 (formerly P4).
+
+1. The document, nodes, links and named loops (and view elements,
+   later) may carry an `extensions` object. Its keys are namespaces in
+   reverse-domain form (for example `org.example.risk`); each value is
+   any JSON object.
+2. The core is closed: core objects reject unknown fields, so extra data
+   can only go in `extensions`. The schema a validator applies is chosen
+   by the document's declared spec version, so fields added in later
+   minor versions don't break older documents.
+3. Tools must preserve extensions they don't understand, on read and on
+   write.
+4. Extensions must not change the meaning of core fields, and must never
+   carry connectivity, polarity or delay (D1). This is a normative rule;
+   core fields always win.
+5. A document may map a namespace to a local extension schema file
+   (local paths only, as in D13); validators may check against it.
+6. The `cld.*` namespace is reserved for the standard itself, so
+   experimental features can graduate into the core without clashes.
+
+Error code: `extension.invalid-namespace`.
+
+*Rejected:* JGF-style free-form `metadata` (no namespacing, so tools
+collide); loose core objects (typos pass silently, forward compatibility
+becomes guesswork); a "must understand" flag (unnecessary, since rule 4
+forbids extensions that change meaning).
+
+### D19. Polarity: one counterfactual definition, four values, typed ambiguity
+
+Decided 2026-12-19 (formerly P6).
+
+**Definition (normative prose; Lean formalization later).** A link
+X → Y is *positive* if, all else equal, an increase in X causes Y to be
+higher than it would otherwise have been (and a decrease, lower). It is
+*negative* if an increase in X causes Y to be lower than it would
+otherwise have been. The "than it would otherwise have been" wording
+covers links into stock-like variables too (an inflow increase raises a
+stock above its counterfactual path even while the stock falls), so one
+definition serves all links, and polarity never depends on node roles
+(D20). This form is commonly attributed to Sterman's *Business
+Dynamics*; the attribution must be verified before citing.
+
+**Values**, one spelling each (authoring tools may accept aliases):
+`"+"`, `"-"`, `"unknown"` (not yet determined), `"ambiguous"` (no single
+sign applies).
+
+**Typed ambiguity.** An optional `ambiguity` object, allowed only when
+polarity is `"ambiguous"`, with:
+
+- `reason`: `regime-dependent` (the sign depends on the operating
+  point), `opposing-mechanisms` (several mechanisms push in opposite
+  directions) or `interaction` (the effect depends on another
+  variable);
+- `dependsOn`: optional node IDs, for `interaction`;
+- `note`: optional free text.
+
+**Best practice in the spec:** `opposing-mechanisms` usually means the
+link hasn't been broken apart yet. Since parallel links are allowed
+(D8), the spec recommends splitting it into one link per mechanism,
+each with a definite sign.
+
+Codes: errors `link.ambiguity-without-ambiguous` (an `ambiguity` object
+on a link whose polarity isn't `"ambiguous"`) and
+`link.depends-on-unknown-node`; warning `link.opposing-mechanisms`
+(suggests splitting the link).
+
+### D20. Optional node roles: small, descriptive, never change validity
+
+Decided 2026-12-19 (formerly P8).
+
+1. `roles` is an optional array of unique values; a node may have more
+   than one role.
+2. Core vocabulary: `stock` (accumulates; maps to an XMILE stock when a
+   CLD graduates to a simulation model), `exogenous` (deliberately
+   outside the model's boundary), `goal` (a desired state that drives
+   corrective action), `policy` (a decision variable or lever someone
+   controls).
+3. More roles through extension namespaces (D18), for example
+   `org.example:symptom`.
+4. Roles are descriptive: they never change a link's polarity (D19) or
+   the model's validity. They may trigger warnings, such as
+   `node.exogenous-has-inputs`.
+5. Archetype-specific roles ("symptomatic fix", "fundamental solution")
+   don't go on nodes: they are roles within a particular archetype
+   instance, and the same node can play different roles in different
+   archetypes. They belong with archetype labels in the analysis layer
+   (P10).
+
+*Why declare `exogenous` when it can be inferred from "no incoming
+links":* the declaration records a boundary decision ("we chose not to
+model this variable's causes"), which the structure alone can't
+distinguish from an unfinished model.
+
 ## Proposed (awaiting decision)
 
 ### P2. How a view selects its subset
@@ -275,19 +370,8 @@ both? What happens to links with only one end in the subset?
 
 The following proposals come from
 [risk-assessment.md](risk-assessment.md) (2026-12-19). Each is cheap to
-add now and expensive to add after adoption.
-
-### P4. A namespaced extension mechanism
-
-Every element (and the document) may carry extension fields under a
-namespace, for example `"extensions": { "org.example": { ... } }`.
-Tools must preserve extensions they don't understand, and must not let
-extensions change the meaning of standard fields. Extensions may never
-carry polarity or delay (D1).
-
-*Why:* without a sanctioned place for extra data, communities stuff it
-into labels or fork the format. XMILE's vendor namespaces are the
-precedent.
+add now and expensive to add after adoption. (P4, P6 and P8 from that
+list were decided as D18, D19 and D20.)
 
 ### P5. ID rules that allow URIs
 
@@ -295,19 +379,6 @@ The ID grammar admits URIs as well as short local IDs, so a model can
 later refer to a variable defined elsewhere ("the same variable as in
 that published model"). How variables are aligned across models is
 deferred.
-
-### P6. A written definition of link polarity
-
-The spec defines what `+` and `-` mean, including the case of links
-into stock-like variables, where the SD literature uses a different
-definition ("adds to" rather than "moves in the same direction").
-Ambiguous polarity may carry an optional reason: the sign depends on
-the operating point; several mechanisms oppose each other; or the
-effect depends on another variable.
-
-*Why:* without a definition, two organizations can encode the same
-belief differently. Richardson's critiques of CLD polarity exist
-because the two definitions differ.
 
 ### P7. Optional link attributes
 
@@ -318,15 +389,6 @@ length or order) beyond the yes/no delay of D1. All stay model data
 
 *Why:* practitioners record these (SD-JSON's `reasoning`, LOOPY and
 Kumu strength), and weights open the format to fuzzy cognitive maps.
-
-### P8. Optional node roles
-
-An optional role on a node from a small vocabulary, for example
-stock-like, exogenous or boundary, policy lever, goal. Extensions (P4)
-can add more.
-
-*Why:* archetypes depend on roles; structure alone can only nominate
-archetype candidates (CaLMo; earlier analysis).
 
 ### P9. Separate canonical forms for hashing and storage
 
