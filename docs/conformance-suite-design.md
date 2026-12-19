@@ -1,7 +1,7 @@
 # Conformance suite design
 
 Status: adopted 2026-12-19 as D15. Builds on D3, D10, D13, D14,
-D16–D25 and D29–D41 in [design-decisions.md](design-decisions.md).
+D16–D25, D29–D43 in [design-decisions.md](design-decisions.md).
 The suite and its error codes are unstable until v0.1 is released.
 
 The suite ships with the first draft of the schema, alongside the
@@ -171,7 +171,9 @@ Fields:
   that is not an object): cases for them give the pointer, and it is
   compared.
 - `expect.warnings`: optional, same shape as errors. Compared separately,
-  so that a case can expect a warning on an otherwise valid model.
+  so that a case can expect a warning on an otherwise valid model. For
+  a case expected to be valid, a missing list means no warnings; for an
+  invalid case, warnings are compared only when listed (D43).
 - `deprecated`: optional; the spec version from which the case no longer
   applies.
 
@@ -202,6 +204,9 @@ A runner, written once in any language, compares this against
   the first error passes.
 - For `multi-fault` cases: the set of reported errors must equal the
   expected set, ignoring order.
+- Warnings, for valid cases: the reported warnings must equal
+  `expect.warnings` (none if it is missing), ignoring order. For
+  invalid cases, only when the case lists them (D43).
 - `message` is ignored.
 - For valid cases with an expected `flattened` file: the output must
   equal it as a JSON value.

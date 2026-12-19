@@ -1,0 +1,3 @@
+# Keep LF line endings everywhere, including Windows checkouts: the
+# conformance suite and the storage-form checks compare exact bytes.
+* text=auto eol=lf

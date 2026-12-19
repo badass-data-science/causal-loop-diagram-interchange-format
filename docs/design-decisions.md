@@ -238,7 +238,8 @@ tagged by stage (`parse`, `schema`, `include`, `model`) and features,
 so a Lean implementation can start with model semantics only; each
 case is a closed set of files, so include resolution is a pure
 function; error codes map mechanically to Lean constructor names; every
-case lists the spec clauses it tests.
+case lists the spec clauses it tests. How warnings are compared is
+refined by D43.
 
 ### D16. Named loops must be elementary; duplicate named cycles are warned about
 
@@ -621,7 +622,8 @@ Decided 2026-12-19.
     dependency.
 12. **First conformance cases:** valid cases (minimal model, self-loop,
     parallel links, includes, diamond includes) and one invalid case
-    per v0.1 error code, in the D15 layout.
+    per v0.1 error code, in the D15 layout. Refined by D42, for codes a
+    single-version validator cannot reach.
 
 ### D30. Failures found by the JSON Schema are reported only as `schema.invalid`
 
@@ -887,6 +889,50 @@ Decided 2026-12-19, after the fifth consistency review of
    comparing versions as text or as numbers gives the same result.
 
 *Why:* both close a way for validators to disagree on the same input.
+
+### D42. Error codes a single-version validator cannot reach
+
+Decided 2026-12-19, while writing the first conformance cases.
+Refines D29.12.
+
+1. D29.12 asks for one invalid case per v0.1 error code. The exception
+   is `include.version-mismatch`. A validator that supports only 0.1
+   checks every file's version first (spec 3.3), so a fragment with any
+   other version gets `version.unsupported`. No v0.1 case can reach
+   the include check.
+2. The case is added in the first release whose validators must
+   support two versions that disagree under spec 9.6. Until then, each
+   implementation tests the check itself. The reference validator
+   takes the supported versions as a parameter for this.
+3. `error-codes.json` gives such a code a `note` saying why no case
+   tests it. The suite's README lists it under "Not covered".
+
+*Why:* a case that no conforming validator can pass would make every
+validator fail the suite. Recording the gap keeps the claim "one case
+per error code" honest. A test that applies the rule to 0.1 files
+alone would need the spec changed, and the rule is right as written.
+
+### D43. How the conformance runner compares warnings
+
+Decided 2026-12-19, while writing the conformance runner. Refines
+D15 and the "expect.warnings" entry in
+[conformance-suite-design.md](conformance-suite-design.md).
+
+1. For a case expected to be valid, the reported warnings must equal
+   `expect.warnings`, compared by code, file and pointer, ignoring
+   order and messages. A missing `warnings` list means no warnings.
+2. For a case expected to be invalid, warnings are compared only when
+   the case lists them. Otherwise they are ignored, because a
+   validator that stops at the first error may never reach the
+   warning checks.
+3. A warning case is valid apart from its warning, and expects
+   exactly that one warning, as an invalid case expects one fault.
+
+*Why:* without item 1, a valid case would pass a validator that
+reports spurious warnings, and warnings could never be tested for
+their absence. Item 2 keeps D15's allowance for validators that stop
+early. Warnings never affect validity (spec 12.2), so the comparison
+is separate from `valid`.
 
 ## Proposed (awaiting decision)
 

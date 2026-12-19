@@ -65,4 +65,4 @@ def test_numbers_that_round_to_a_double_are_allowed():
 
 
 def test_paired_surrogates_are_fine():
-    assert loads(b'{"s": "\\ud83d\\ude00"}') == {"s": "\U0001F600"}
+    assert loads(b'{"s": "\\ud83d\\ude00"}') == {"s": "\U0001f600"}

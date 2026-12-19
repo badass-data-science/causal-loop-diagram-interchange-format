@@ -1,5 +1,11 @@
 # CLDIF: Causal Loop Diagram Interchange Format
 
+[![CI](https://github.com/badass-data-science/causal-loop-diagram-interchange-format/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/badass-data-science/causal-loop-diagram-interchange-format/actions/workflows/ci.yml)
+[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
+[![Checked with mypy](https://www.mypy-lang.org/static/mypy_badge.svg)](https://mypy-lang.org/)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)](pyproject.toml)
+[![License: Apache-2.0 and CC BY 4.0](https://img.shields.io/badge/license-Apache--2.0%20%2F%20CC%20BY%204.0-blue)](#license)
+
 CLDIF is a proposed open standard for describing **causal loop diagrams
 (CLDs)** in JSON, so they can be formalized, versioned, reviewed and
 computed on, and exchanged between tools.
@@ -71,7 +77,11 @@ format. `cldif flatten` and `cldif hash` print a valid model's
 flattened form and its `sha256:` identity, `cldif fmt` rewrites files
 in the canonical storage form, and `cldif conformance` runs the
 [conformance suite](conformance/). Run the tests with
-`pip install -e '.[test]'` and `pytest`.
+`pip install -e '.[test]'` and `pytest`. CI also runs
+[ruff](https://github.com/astral-sh/ruff) and
+[mypy](https://mypy-lang.org/) in strict mode
+(`pip install -e '.[lint]'`, then `ruff check .`, `ruff format --check .`
+and `mypy`).
 
 A valid model is internally consistent. Validation doesn't show that
 its links exist or that their polarities are right.
@@ -102,7 +112,7 @@ a later formalization in Lean, can run the same cases.
 |---|---|
 | [spec/cldif-0.1.md](docs/spec/cldif-0.1.md) | Draft of the normative v0.1 prose specification |
 | [conformance/](conformance/README.md) | The conformance suite and the registry of error codes |
-| [design-decisions.md](docs/design-decisions.md) | Scope and every design decision (D1–D41), with reasoning |
+| [design-decisions.md](docs/design-decisions.md) | Scope and every design decision (D1–D43), with reasoning |
 | [prior-art-review.md](docs/prior-art-review.md) | Review of existing formats and research, with sources and verification status |
 | [conformance-suite-design.md](docs/conformance-suite-design.md) | How the conformance suite is structured, and the error-code registry |
 | [risk-assessment.md](docs/risk-assessment.md) | Short-term and adoption risks, and known limitations |

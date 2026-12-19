@@ -11,32 +11,41 @@ from __future__ import annotations
 
 import json
 import re
-from functools import lru_cache
+from collections.abc import Iterator
+from functools import cache
 from importlib import resources
+from typing import Any, cast
 
 from jsonschema import Draft202012Validator, ValidationError, validators
+from jsonschema.protocols import Validator
+
+from .findings import JSONObject
 
 SUPPORTED_VERSIONS = ("0.1",)
 
 
-def _pattern(validator, patrn, instance, schema):
+def _pattern(
+    validator: Validator, patrn: str, instance: Any, schema: JSONObject
+) -> Iterator[ValidationError]:
     if validator.is_type(instance, "string") and re.fullmatch(patrn, instance) is None:
         yield ValidationError(f"{instance!r} does not match {patrn!r}")
 
 
-CldifValidator = validators.extend(Draft202012Validator, {"pattern": _pattern})
+CldifValidator = validators.extend(  # type: ignore[no-untyped-call]
+    Draft202012Validator, {"pattern": _pattern}
+)
 
 
-@lru_cache(maxsize=None)
-def load_schema(version: str) -> dict:
+@cache
+def load_schema(version: str) -> JSONObject:
     """The JSON Schema for a spec version, as bundled with the package."""
     name = f"cldif-{version}.schema.json"
     text = resources.files("cldif.schemas").joinpath(name).read_text("utf-8")
-    return json.loads(text)
+    return cast(JSONObject, json.loads(text))
 
 
-@lru_cache(maxsize=None)
-def validator_for(version: str) -> CldifValidator:
+@cache
+def validator_for(version: str) -> Validator:
     schema = load_schema(version)
     Draft202012Validator.check_schema(schema)
-    return CldifValidator(schema)
+    return cast(Validator, CldifValidator(schema))

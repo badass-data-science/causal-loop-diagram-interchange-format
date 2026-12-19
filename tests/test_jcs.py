@@ -31,9 +31,19 @@ def test_rfc8785_number_examples(ieee, expected):
 
 @pytest.mark.parametrize(
     "value, expected",
-    [(1e30, "1e+30"), (4.50, "4.5"), (2e-3, "0.002"), (1e-7, "1e-7"), (100, "100"),
-     (100.0, "100"), (-1.5, "-1.5"), (123.456, "123.456"), (1e21 - 65536 * 2, "999999999999999900000"),
-     (0.1, "0.1"), (2**53 + 1, "9007199254740992")],
+    [
+        (1e30, "1e+30"),
+        (4.50, "4.5"),
+        (2e-3, "0.002"),
+        (1e-7, "1e-7"),
+        (100, "100"),
+        (100.0, "100"),
+        (-1.5, "-1.5"),
+        (123.456, "123.456"),
+        (1e21 - 65536 * 2, "999999999999999900000"),
+        (0.1, "0.1"),
+        (2**53 + 1, "9007199254740992"),
+    ],
 )
 def test_ecmascript_number_format(value, expected):
     assert format_number(value) == expected
@@ -48,9 +58,9 @@ def test_nan_and_infinity_are_rejected():
 def test_keys_sorted_by_utf16_code_units():
     # RFC 8785 Section 3.2.3: U+1F600 (surrogates D83D DE00) sorts
     # before U+FB33, unlike in code point order.
-    value = {"\u20ac": 1, "\r": 2, "\ufb33": 3, "1": 4, "\U0001F600": 5, "\u0080": 6, "\u00f6": 7}
+    value = {"\u20ac": 1, "\r": 2, "\ufb33": 3, "1": 4, "\U0001f600": 5, "\u0080": 6, "\u00f6": 7}
     keys = list(json.loads(canonicalize(value)))
-    assert keys == ["\r", "1", "\u0080", "\u00f6", "\u20ac", "\U0001F600", "\ufb33"]
+    assert keys == ["\r", "1", "\u0080", "\u00f6", "\u20ac", "\U0001f600", "\ufb33"]
 
 
 def test_nested_objects_are_sorted_and_arrays_kept():
@@ -60,7 +70,7 @@ def test_nested_objects_are_sorted_and_arrays_kept():
 
 
 def test_string_escapes():
-    value = "a\"b\\c/d\n\u000f\u007f\u00e9"
+    value = 'a"b\\c/d\n\u000f\u007f\u00e9'
     assert canonicalize(value) == '"a\\"b\\\\c/d\\n\\u000f\u007f\u00e9"'.encode("utf-8")
 
 

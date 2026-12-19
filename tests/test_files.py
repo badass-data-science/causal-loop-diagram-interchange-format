@@ -22,10 +22,12 @@ def test_normalize(including, raw, expected):
 
 @pytest.mark.parametrize(
     "including, raw",
-    [("model.cldif.json", "../a.json"),
-     # climbs above the root and comes back: still outside (D39)
-     ("model.cldif.json", "../root/a.json"),
-     ("sub/x.json", "../../a.json")],
+    [
+        ("model.cldif.json", "../a.json"),
+        # climbs above the root and comes back: still outside (D39)
+        ("model.cldif.json", "../root/a.json"),
+        ("sub/x.json", "../../a.json"),
+    ],
 )
 def test_normalize_outside_root(including, raw):
     with pytest.raises(OutsideRoot):

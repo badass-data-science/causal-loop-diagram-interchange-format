@@ -33,7 +33,8 @@ and comparing it with `case.json`:
   pointer where the case gives one). Stopping at the first error passes.
 - `multi-fault` cases: the reported errors must equal the expected set.
 - Warnings, for cases expected to be valid: the reported warnings must
-  equal `expect.warnings`. A missing `warnings` list means none.
+  equal `expect.warnings`. A missing `warnings` list means none. For
+  invalid cases, warnings are compared only when listed (D43).
 - `expect.flattened`: the output must equal that file as a JSON value.
 - Messages are never compared.
 
@@ -48,6 +49,7 @@ Not covered:
 
 - `include.version-mismatch`: a validator that supports only one spec
   version reports `version.unsupported` first (spec 3.3), so no v0.1
-  case can trigger it. The reference validator's own tests cover it.
+  case can trigger it. The reference validator's own tests cover it
+  (D42).
 - Symbolic links leading outside the root directory: a case is a closed
   set of plain files, so each implementation tests this itself (D39).
