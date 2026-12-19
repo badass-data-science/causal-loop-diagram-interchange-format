@@ -953,7 +953,9 @@ whether a path leaves the root, a file is identified by its normalized
 path (9.4), and the conformance suite treats a case as a map from paths
 to file contents (design principle 6), where an empty directory cannot
 even be expressed. The reference validator normalizes first and looks
-up only the normalized path, so it accepts both.
+up only the normalized path, so it accepts both. The Java
+implementation, written from the prose without reading the Python,
+made the same choice.
 
 *Proposal:* normalize first. Only the segments of the normalized path
 must match stored names. Reword 9.3 item 4 to "every segment of the
@@ -971,9 +973,11 @@ Nothing limits how deeply arrays and objects nest. RFC 8259 Section 9
 lets a parser "set limits on the maximum depth of nesting", and
 parsers differ: some stop at a few hundred levels, recursive ones run
 out of stack. Before this review the reference validator's `hash`
-crashed at about 1000 levels. So a deeply nested extension value can be
-valid in one validator, a parse error in another and a crash in a
-third.
+crashed at about 1000 levels. Now, at 20,000 levels, the reference
+validator reports `json.parse-error` (Python's parser gives up), while
+the Java implementation accepts the file and hashes it. So a deeply
+nested extension value can be valid in one validator and invalid in
+another.
 
 *Proposal:* a file MUST NOT nest arrays and objects more than 64
 levels deep, counting the file's top-level object as level 1. Every

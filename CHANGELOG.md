@@ -14,6 +14,13 @@ v0.1.
 
 ### Added
 
+- A second implementation, `implementations/java/Cldif.java`: a
+  complete validator in one dependency-free Java file (Java 21 or
+  later), written from the prose specification. It passes all 126
+  conformance cases. `implementations/differential_fuzz.py` compares it
+  with the reference validator on random models; 18,000 models showed
+  no disagreement. CI runs the Java suite on Linux, macOS and Windows,
+  and 2000 fuzzed models.
 - 90 more conformance cases, for 126 in all: edge cases in every
   stage (byte-order marks, escaped duplicate keys, the edges of the
   double range, trailing newlines against patterns, exact-case and
