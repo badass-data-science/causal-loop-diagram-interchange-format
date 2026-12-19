@@ -162,6 +162,41 @@ Proposed and adopted 2026-12-19 (formerly P1).
 10. **Views are separate documents** that reference a model root. Their
     include rules are decided with view design (P2).
 
+### D14. Python for the initial reference validator and conformance suite
+
+Decided 2026-12-19.
+
+The reference validator that ships with the first draft is written in
+Python. The conformance suite is language-neutral data (valid models,
+invalid models, and a manifest giving each invalid case a stable error
+code), so any implementation can run it.
+
+The validator works in two stages: each file is checked against the
+JSON Schema; then includes are resolved (D13) and the merged model is
+checked for unique IDs, references that resolve, and named loops that
+form closed cycles (D10). It can write the flattened canonical model,
+and every error reports a file and a JSON Pointer.
+
+Implementation note: Python's standard `json` module silently keeps the
+last of two duplicate keys. Files must be loaded with a hook that
+rejects duplicates, or a duplicate ID (D3) would be lost without an
+error.
+
+*Why Python:* the validator's work is mostly engineering (JSON Schema
+validation, file and path handling for includes, error reporting), and
+Python has mature libraries for all of it; Lean has no JSON Schema
+validator. The model checks are simple and linear, so proofs add
+little at this stage. Python is also far more accessible to the people
+who will read and run a reference implementation, and it matches
+the language of an earlier private prototype renderer.
+
+*Where Lean comes in:* later, for the formal semantics: verified loop
+enumeration, loop polarity rules (P3), the balance theorem and
+archetype definitions. A Lean implementation of the model checks can
+run against the same conformance suite to show it agrees with the
+Python validator, and the Lean definitions can then become the
+normative semantics, with the suite settling disagreements.
+
 ## Proposed (awaiting decision)
 
 ### P2. How a view selects its subset
