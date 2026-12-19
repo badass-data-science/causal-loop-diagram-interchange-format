@@ -59,6 +59,14 @@ v0.1.
 
 ### Changed
 
+- Sixth consistency review, of the spec, schema and reference validator
+  against each other. Four questions it raised are proposals P11–P14 in
+  the decisions log, awaiting decision, and open questions Q26–Q29 in
+  the spec's Appendix B: segments before a `..` in include paths, a
+  nesting-depth limit, what a validator that reports every error
+  reports, and model hashes in the conformance suite. Editorial fixes:
+  the spec's basis is D1–D43, Appendix C cites D42 and D43, and D40
+  points to D41.
 - Renamed the GitHub repository to `badass-data-science/cldif`, to
   match the package and command names (D28). The README badge and the
   project URLs in `pyproject.toml` use the new name. GitHub redirects
