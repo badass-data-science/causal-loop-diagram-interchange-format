@@ -27,6 +27,9 @@ v0.1.
   `link.depends-on-without-interaction` and `node.invalid-role`.
 - `AGENTS.md`, with guidance for contributors and coding agents, and
   this changelog.
+- A provenance table in `AGENTS.md` recording the Claude model and
+  Claude Code version that created each file, and `CLAUDE.md`, which
+  imports `AGENTS.md` for Claude Code.
 - README, CC BY 4.0 license for the specification and documentation,
   Apache-2.0 license for code, and `.gitignore`.
 - Design documents: prior-art review, decisions D1–D29 with the scope
