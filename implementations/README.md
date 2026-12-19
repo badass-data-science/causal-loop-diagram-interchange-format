@@ -50,7 +50,8 @@ runner, which follows the comparison rules in `conformance/README.md`.
   question is open as proposal P11.
 - Nothing limits nesting depth. At 20,000 levels, the reference
   validator reports `json.parse-error` and this implementation accepts
-  the file. That is proposal P12. It also led to fixing a crash in the
+  the file; with Python 3.11 the reference validator already gives up
+  at 1000. That is proposal P12. It also led to fixing a crash in the
   reference validator's `hash` at about 1000 levels.
 
 ### Limits

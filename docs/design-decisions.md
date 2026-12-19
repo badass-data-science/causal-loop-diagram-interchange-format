@@ -973,11 +973,12 @@ Nothing limits how deeply arrays and objects nest. RFC 8259 Section 9
 lets a parser "set limits on the maximum depth of nesting", and
 parsers differ: some stop at a few hundred levels, recursive ones run
 out of stack. Before this review the reference validator's `hash`
-crashed at about 1000 levels. Now, at 20,000 levels, the reference
-validator reports `json.parse-error` (Python's parser gives up), while
-the Java implementation accepts the file and hashes it. So a deeply
-nested extension value can be valid in one validator and invalid in
-another.
+crashed at about 1000 levels. Now the reference validator's answer
+depends on the Python version: Python 3.11's parser reports
+`json.parse-error` at 1000 levels, Python 3.12's accepts several
+thousand but not 20,000, and the Java implementation accepts 20,000
+and hashes the file. So a deeply nested extension value can be valid
+in one validator, or one installation, and invalid in another.
 
 *Proposal:* a file MUST NOT nest arrays and objects more than 64
 levels deep, counting the file's top-level object as level 1. Every

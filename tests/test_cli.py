@@ -80,7 +80,9 @@ def test_conformance_command(capsys):
 
 
 def test_deeply_nested_extension_data(model, capsys):
-    depth = 3000
+    # Python 3.11's json parser stops near 1000 levels (3.12 goes much
+    # deeper), so stay below that; test_jcs covers deeper serialization.
+    depth = 800
     deep = "[" * depth + "]" * depth
     text = '{"cldif": "0.1", "extensions": {"org.example.a": {"x": ' + deep + "}}}"
     root = model({M: text})
