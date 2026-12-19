@@ -59,6 +59,10 @@ v0.1.
 
 ### Changed
 
+- Renamed the GitHub repository to `badass-data-science/cldif`, to
+  match the package and command names (D28). The README badge and the
+  project URLs in `pyproject.toml` use the new name. GitHub redirects
+  the old URLs.
 - `extension.invalid-namespace` moved from the schema stage to the
   model stage (D30).
 - `include.version-mismatch` compares major and minor versions while

@@ -38,11 +38,11 @@ lint = ["ruff>=0.15", "mypy>=1.15", "types-jsonschema"]
 cldif = "cldif.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/badass-data-science/causal-loop-diagram-interchange-format"
-Repository = "https://github.com/badass-data-science/causal-loop-diagram-interchange-format"
-Issues = "https://github.com/badass-data-science/causal-loop-diagram-interchange-format/issues"
-Specification = "https://github.com/badass-data-science/causal-loop-diagram-interchange-format/blob/main/docs/spec/cldif-0.1.md"
-Changelog = "https://github.com/badass-data-science/causal-loop-diagram-interchange-format/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/badass-data-science/cldif"
+Repository = "https://github.com/badass-data-science/cldif"
+Issues = "https://github.com/badass-data-science/cldif/issues"
+Specification = "https://github.com/badass-data-science/cldif/blob/main/docs/spec/cldif-0.1.md"
+Changelog = "https://github.com/badass-data-science/cldif/blob/main/CHANGELOG.md"
 
 [tool.hatch.version]
 path = "src/cldif/__init__.py"
