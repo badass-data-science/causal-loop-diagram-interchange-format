@@ -1,0 +1,340 @@
+{
+  "codes": [
+    {
+      "clauses": [
+        "file.encoding"
+      ],
+      "code": "json.parse-error",
+      "kind": "error",
+      "meaning": "A file is not well-formed JSON",
+      "since": "0.1",
+      "stage": "parse"
+    },
+    {
+      "clauses": [
+        "file.encoding"
+      ],
+      "code": "json.duplicate-key",
+      "kind": "error",
+      "meaning": "An object repeats a key",
+      "since": "0.1",
+      "stage": "parse"
+    },
+    {
+      "clauses": [
+        "file.encoding"
+      ],
+      "code": "json.not-i-json",
+      "kind": "error",
+      "meaning": "A file has an unpaired surrogate or a number outside the double range",
+      "since": "0.1",
+      "stage": "parse"
+    },
+    {
+      "clauses": [
+        "file.version"
+      ],
+      "code": "version.unsupported",
+      "kind": "error",
+      "meaning": "A file declares a spec version the validator does not support",
+      "since": "0.1",
+      "stage": "schema"
+    },
+    {
+      "clauses": [
+        "file.version",
+        "file.members",
+        "file.closed-core",
+        "file.string-patterns"
+      ],
+      "code": "schema.invalid",
+      "kind": "error",
+      "meaning": "A file fails the JSON Schema (including invalid IDs, unknown members, invalid values and invalid paths)",
+      "since": "0.1",
+      "stage": "schema"
+    },
+    {
+      "clauses": [
+        "include.paths"
+      ],
+      "code": "include.not-found",
+      "kind": "error",
+      "meaning": "An include path names no file",
+      "since": "0.1",
+      "stage": "include"
+    },
+    {
+      "clauses": [
+        "include.paths"
+      ],
+      "code": "include.outside-root",
+      "kind": "error",
+      "meaning": "An include path resolves outside the root directory",
+      "since": "0.1",
+      "stage": "include"
+    },
+    {
+      "clauses": [
+        "include.loading"
+      ],
+      "code": "include.cycle",
+      "kind": "error",
+      "meaning": "Includes form a cycle",
+      "since": "0.1",
+      "stage": "include"
+    },
+    {
+      "clauses": [
+        "include.loading"
+      ],
+      "code": "include.hash-mismatch",
+      "kind": "error",
+      "meaning": "A pinned hash does not match the included file",
+      "since": "0.1",
+      "stage": "include"
+    },
+    {
+      "clauses": [
+        "include.versions"
+      ],
+      "code": "include.version-mismatch",
+      "kind": "error",
+      "meaning": "A file's spec version does not agree with the root",
+      "note": "Cannot be triggered by a validator that supports only one spec version (spec 3.3 reports version.unsupported first), so v0.1 has no case for it.",
+      "since": "0.1",
+      "stage": "include"
+    },
+    {
+      "clauses": [
+        "include.root-members"
+      ],
+      "code": "include.document-member-in-fragment",
+      "kind": "error",
+      "meaning": "A fragment has uri, metadata or a file-level extensions object",
+      "since": "0.1",
+      "stage": "include"
+    },
+    {
+      "clauses": [
+        "id.local",
+        "include.merge"
+      ],
+      "code": "model.duplicate-id",
+      "kind": "error",
+      "meaning": "An ID is defined more than once",
+      "since": "0.1",
+      "stage": "model"
+    },
+    {
+      "clauses": [
+        "link.endpoints"
+      ],
+      "code": "model.dangling-reference",
+      "kind": "error",
+      "meaning": "A link's source or target is not a node",
+      "since": "0.1",
+      "stage": "model"
+    },
+    {
+      "clauses": [
+        "node.roles"
+      ],
+      "code": "node.invalid-role",
+      "kind": "error",
+      "meaning": "A role is neither a core role nor a permitted extension role",
+      "since": "0.1",
+      "stage": "model"
+    },
+    {
+      "clauses": [
+        "link.ambiguity"
+      ],
+      "code": "link.ambiguity-without-ambiguous",
+      "kind": "error",
+      "meaning": "ambiguity on a link whose polarity is not \"ambiguous\"",
+      "since": "0.1",
+      "stage": "model"
+    },
+    {
+      "clauses": [
+        "link.ambiguity"
+      ],
+      "code": "link.depends-on-without-interaction",
+      "kind": "error",
+      "meaning": "dependsOn on an ambiguity whose reason is not \"interaction\"",
+      "since": "0.1",
+      "stage": "model"
+    },
+    {
+      "clauses": [
+        "link.ambiguity"
+      ],
+      "code": "link.depends-on-unknown-node",
+      "kind": "error",
+      "meaning": "dependsOn names a node that does not exist",
+      "since": "0.1",
+      "stage": "model"
+    },
+    {
+      "clauses": [
+        "link.delay"
+      ],
+      "code": "link.delay-detail-without-delay",
+      "kind": "error",
+      "meaning": "delayDetail on a link whose delay is not true",
+      "since": "0.1",
+      "stage": "model"
+    },
+    {
+      "clauses": [
+        "loop.links"
+      ],
+      "code": "loop.empty",
+      "kind": "error",
+      "meaning": "A named loop lists no links",
+      "since": "0.1",
+      "stage": "model"
+    },
+    {
+      "clauses": [
+        "loop.links"
+      ],
+      "code": "loop.unknown-link",
+      "kind": "error",
+      "meaning": "A named loop lists a link that does not exist",
+      "since": "0.1",
+      "stage": "model"
+    },
+    {
+      "clauses": [
+        "loop.closed"
+      ],
+      "code": "loop.not-closed",
+      "kind": "error",
+      "meaning": "A named loop's links do not join into a closed cycle",
+      "since": "0.1",
+      "stage": "model"
+    },
+    {
+      "clauses": [
+        "loop.elementary"
+      ],
+      "code": "loop.not-elementary",
+      "kind": "error",
+      "meaning": "A named loop visits a node more than once",
+      "since": "0.1",
+      "stage": "model"
+    },
+    {
+      "clauses": [
+        "loop.polarity"
+      ],
+      "code": "loop.polarity-mismatch",
+      "kind": "error",
+      "meaning": "An asserted loop polarity contradicts its definite derived polarity",
+      "since": "0.1",
+      "stage": "model"
+    },
+    {
+      "clauses": [
+        "extension.namespaces"
+      ],
+      "code": "extension.invalid-namespace",
+      "kind": "error",
+      "meaning": "An extensions key is not a valid or permitted namespace",
+      "since": "0.1",
+      "stage": "model"
+    },
+    {
+      "clauses": [
+        "node.label"
+      ],
+      "code": "node.duplicate-label",
+      "kind": "warning",
+      "meaning": "Two nodes share a label",
+      "since": "0.1",
+      "stage": "model"
+    },
+    {
+      "clauses": [
+        "node.roles"
+      ],
+      "code": "node.exogenous-has-inputs",
+      "kind": "warning",
+      "meaning": "A node with role exogenous is the target of a link",
+      "since": "0.1",
+      "stage": "model"
+    },
+    {
+      "clauses": [
+        "link.ambiguity"
+      ],
+      "code": "link.opposing-mechanisms",
+      "kind": "warning",
+      "meaning": "A link is ambiguous because of opposing mechanisms; consider splitting it",
+      "since": "0.1",
+      "stage": "model"
+    },
+    {
+      "clauses": [
+        "loop.duplicates"
+      ],
+      "code": "loop.duplicate-cycle",
+      "kind": "warning",
+      "meaning": "A named loop describes the same cycle as a loop with a smaller ID",
+      "since": "0.1",
+      "stage": "model"
+    },
+    {
+      "clauses": [
+        "loop.polarity"
+      ],
+      "code": "loop.polarity-unverifiable",
+      "kind": "warning",
+      "meaning": "A loop asserts reinforcing or balancing but derives unknown or ambiguous, or asserts ambiguous but derives unknown",
+      "since": "0.1",
+      "stage": "model"
+    },
+    {
+      "clauses": [],
+      "code": "view.unknown-reference",
+      "kind": "error",
+      "meaning": "A view names an ID that doesn't exist in its model",
+      "since": "0.2",
+      "stage": "model"
+    },
+    {
+      "clauses": [],
+      "code": "view.unused-position",
+      "kind": "warning",
+      "meaning": "A view gives a position for a node it doesn't select",
+      "since": "0.2",
+      "stage": "model"
+    },
+    {
+      "clauses": [],
+      "code": "view.partial-loop",
+      "kind": "warning",
+      "meaning": "A named loop is only partly in a view, so its icon is omitted",
+      "since": "0.2",
+      "stage": "model"
+    },
+    {
+      "clauses": [],
+      "code": "analysis.unknown-reference",
+      "kind": "error",
+      "meaning": "An analysis document names an ID that doesn't exist in its model",
+      "since": "0.3",
+      "stage": "model"
+    },
+    {
+      "clauses": [],
+      "code": "analysis.unknown-archetype-role",
+      "kind": "error",
+      "meaning": "An archetype binding uses a role the archetype doesn't have",
+      "since": "0.3",
+      "stage": "model"
+    }
+  ],
+  "description": "Registry of CLDIF error and warning codes. Generated from spec Sections 12.5-12.7; tests/test_registry.py keeps them in step."
+}

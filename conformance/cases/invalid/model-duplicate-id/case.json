@@ -1,0 +1,23 @@
+{
+  "description": "An ID is defined in two files; the error is located in the later path.",
+  "expect": {
+    "errors": [
+      {
+        "code": "model.duplicate-id",
+        "file": "nodes.cldif.json",
+        "pointer": "/nodes/price"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "includes"
+  ],
+  "id": "invalid/model-duplicate-id",
+  "root": "model.cldif.json",
+  "spec": [
+    "id.local",
+    "include.merge"
+  ],
+  "stage": "model"
+}

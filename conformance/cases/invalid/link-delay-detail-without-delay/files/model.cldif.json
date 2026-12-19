@@ -1,0 +1,21 @@
+{
+  "cldif": "0.1",
+  "links": {
+    "l1": {
+      "delayDetail": {
+        "magnitude": "long"
+      },
+      "polarity": "+",
+      "source": "a",
+      "target": "b"
+    }
+  },
+  "nodes": {
+    "a": {
+      "label": "A"
+    },
+    "b": {
+      "label": "B"
+    }
+  }
+}

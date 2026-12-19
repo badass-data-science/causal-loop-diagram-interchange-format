@@ -1,0 +1,21 @@
+{
+  "description": "A self-loop is a closed, elementary one-link loop.",
+  "expect": {
+    "flattened": "expected/flattened.json",
+    "valid": true
+  },
+  "features": [
+    "self-loops",
+    "named-loops"
+  ],
+  "id": "valid/self-loop",
+  "root": "model.cldif.json",
+  "spec": [
+    "link.self-and-parallel",
+    "loop.closed",
+    "loop.elementary",
+    "loop.polarity",
+    "flatten"
+  ],
+  "stage": "model"
+}

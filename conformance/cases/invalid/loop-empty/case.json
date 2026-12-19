@@ -1,0 +1,22 @@
+{
+  "description": "A named loop lists no links.",
+  "expect": {
+    "errors": [
+      {
+        "code": "loop.empty",
+        "file": "model.cldif.json",
+        "pointer": "/loops/R1"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "named-loops"
+  ],
+  "id": "invalid/loop-empty",
+  "root": "model.cldif.json",
+  "spec": [
+    "loop.links"
+  ],
+  "stage": "model"
+}

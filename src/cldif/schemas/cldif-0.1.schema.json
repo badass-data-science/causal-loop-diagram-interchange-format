@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:cldif:schema:0.1",
+  "title": "CLDIF 0.1 file",
+  "description": "Syntax of one CLDIF 0.1 file (spec docs/spec/cldif-0.1.md). Rules with their own error codes are checked by the validator, not here (D30). Patterns are ECMA-262 and must match the whole value (spec 2.4). An empty optional array or object counts as absent (spec 3.9), so optional objects with required members also accept {}.",
+  "type": "object",
+  "required": ["cldif"],
+  "additionalProperties": false,
+  "properties": {
+    "cldif": { "$ref": "#/$defs/version" },
+    "uri": { "$ref": "#/$defs/uriNoFragment" },
+    "metadata": { "$ref": "#/$defs/metadata" },
+    "includes": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/include" }
+    },
+    "nodes": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/localId" },
+      "additionalProperties": { "$ref": "#/$defs/node" }
+    },
+    "links": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/localId" },
+      "additionalProperties": { "$ref": "#/$defs/link" }
+    },
+    "loops": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/localId" },
+      "additionalProperties": { "$ref": "#/$defs/loop" }
+    },
+    "extensions": { "$ref": "#/$defs/extensions" }
+  },
+  "$defs": {
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "localId": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"
+    },
+    "tag": { "$ref": "#/$defs/localId" },
+    "uriNoFragment": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[!-\"$-~]*$"
+    },
+    "uri": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[!-~]*$"
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+    },
+    "nonEmptyString": { "type": "string", "minLength": 1 },
+    "emptyObject": { "type": "object", "maxProperties": 0 },
+    "extensions": {
+      "description": "Keys are checked as namespaces by the validator (extension.invalid-namespace, D30); values must be objects.",
+      "type": "object",
+      "additionalProperties": { "type": "object" }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": { "$ref": "#/$defs/nonEmptyString" },
+        "description": { "type": "string" },
+        "version": { "type": "string" },
+        "authors": { "type": "array", "items": { "type": "string" } },
+        "created": { "$ref": "#/$defs/date" },
+        "modified": { "$ref": "#/$defs/date" },
+        "license": { "type": "string" }
+      }
+    },
+    "include": {
+      "type": "object",
+      "required": ["path"],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^(?![A-Za-z][A-Za-z0-9+.-]*:)[^\\u0000-\\u001F\\\\/]+(/[^\\u0000-\\u001F\\\\/]+)*$"
+        },
+        "hash": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "addedBy": { "type": "string" },
+        "addedOn": { "$ref": "#/$defs/date" },
+        "reviewedBy": { "type": "string" },
+        "status": { "enum": ["draft", "reviewed", "disputed"] }
+      }
+    },
+    "tags": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/tag" }
+    },
+    "node": {
+      "type": "object",
+      "required": ["label"],
+      "additionalProperties": false,
+      "properties": {
+        "label": { "$ref": "#/$defs/nonEmptyString" },
+        "description": { "type": "string" },
+        "roles": {
+          "description": "Role names are checked by the validator (node.invalid-role, D37).",
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string" }
+        },
+        "tags": { "$ref": "#/$defs/tags" },
+        "sameAs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/uri" }
+        },
+        "provenance": { "$ref": "#/$defs/provenance" },
+        "extensions": { "$ref": "#/$defs/extensions" }
+      }
+    },
+    "ambiguity": {
+      "anyOf": [
+        { "$ref": "#/$defs/emptyObject" },
+        {
+          "type": "object",
+          "required": ["reason"],
+          "additionalProperties": false,
+          "properties": {
+            "reason": { "enum": ["regime-dependent", "opposing-mechanisms", "interaction"] },
+            "dependsOn": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": { "$ref": "#/$defs/localId" }
+            },
+            "note": { "type": "string" }
+          }
+        }
+      ]
+    },
+    "delayDetail": {
+      "anyOf": [
+        { "$ref": "#/$defs/emptyObject" },
+        {
+          "type": "object",
+          "required": ["magnitude"],
+          "additionalProperties": false,
+          "properties": {
+            "magnitude": { "enum": ["short", "medium", "long"] },
+            "timeScale": { "type": "string" }
+          }
+        }
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "enum": ["citation", "data", "expert", "interview", "other"] },
+        "ref": { "type": "string" },
+        "note": { "type": "string" }
+      }
+    },
+    "link": {
+      "type": "object",
+      "required": ["source", "target", "polarity"],
+      "additionalProperties": false,
+      "properties": {
+        "source": { "$ref": "#/$defs/localId" },
+        "target": { "$ref": "#/$defs/localId" },
+        "polarity": { "enum": ["+", "-", "unknown", "ambiguous"] },
+        "ambiguity": { "$ref": "#/$defs/ambiguity" },
+        "delay": { "type": "boolean" },
+        "delayDetail": { "$ref": "#/$defs/delayDetail" },
+        "mechanism": { "type": "string" },
+        "confidence": { "enum": ["low", "medium", "high"] },
+        "strength": { "enum": ["weak", "moderate", "strong"] },
+        "evidence": { "type": "array", "items": { "$ref": "#/$defs/evidence" } },
+        "provenance": { "$ref": "#/$defs/provenance" },
+        "tags": { "$ref": "#/$defs/tags" },
+        "extensions": { "$ref": "#/$defs/extensions" }
+      }
+    },
+    "loop": {
+      "type": "object",
+      "required": ["links"],
+      "additionalProperties": false,
+      "properties": {
+        "links": {
+          "description": "An empty list is loop.empty, checked by the validator (spec 8.1).",
+          "type": "array",
+          "items": { "$ref": "#/$defs/localId" }
+        },
+        "label": { "$ref": "#/$defs/nonEmptyString" },
+        "description": { "type": "string" },
+        "polarity": { "enum": ["reinforcing", "balancing", "unknown", "ambiguous"] },
+        "extensions": { "$ref": "#/$defs/extensions" }
+      }
+    }
+  }
+}

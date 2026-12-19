@@ -1,0 +1,22 @@
+{
+  "description": "Two named loops list the same cycle from different starting links.",
+  "expect": {
+    "valid": true,
+    "warnings": [
+      {
+        "code": "loop.duplicate-cycle",
+        "file": "model.cldif.json",
+        "pointer": "/loops/R2"
+      }
+    ]
+  },
+  "features": [
+    "named-loops"
+  ],
+  "id": "valid/warning-duplicate-cycle",
+  "root": "model.cldif.json",
+  "spec": [
+    "loop.duplicates"
+  ],
+  "stage": "model"
+}

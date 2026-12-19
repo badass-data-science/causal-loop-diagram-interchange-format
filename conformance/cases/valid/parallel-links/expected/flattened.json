@@ -1,0 +1,46 @@
+{
+  "cldif": "0.1",
+  "links": {
+    "l1": {
+      "mechanism": "first mechanism",
+      "polarity": "+",
+      "source": "a",
+      "target": "b"
+    },
+    "l2": {
+      "mechanism": "second mechanism",
+      "polarity": "-",
+      "source": "a",
+      "target": "b"
+    },
+    "l3": {
+      "polarity": "+",
+      "source": "b",
+      "target": "a"
+    }
+  },
+  "loops": {
+    "B1": {
+      "links": [
+        "l3",
+        "l2"
+      ],
+      "polarity": "balancing"
+    },
+    "R1": {
+      "links": [
+        "l1",
+        "l3"
+      ],
+      "polarity": "reinforcing"
+    }
+  },
+  "nodes": {
+    "a": {
+      "label": "A"
+    },
+    "b": {
+      "label": "B"
+    }
+  }
+}

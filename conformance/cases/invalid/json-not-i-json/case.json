@@ -1,0 +1,19 @@
+{
+  "description": "A number rounds to infinity as a double.",
+  "expect": {
+    "errors": [
+      {
+        "code": "json.not-i-json",
+        "file": "model.cldif.json"
+      }
+    ],
+    "valid": false
+  },
+  "features": [],
+  "id": "invalid/json-not-i-json",
+  "root": "model.cldif.json",
+  "spec": [
+    "file.encoding"
+  ],
+  "stage": "parse"
+}

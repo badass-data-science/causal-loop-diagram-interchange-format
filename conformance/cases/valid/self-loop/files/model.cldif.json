@@ -1,0 +1,28 @@
+{
+  "cldif": "0.1",
+  "links": {
+    "l1": {
+      "delay": false,
+      "polarity": "-",
+      "source": "stock",
+      "target": "stock"
+    }
+  },
+  "loops": {
+    "B1": {
+      "label": "Depletion",
+      "links": [
+        "l1"
+      ],
+      "polarity": "balancing"
+    }
+  },
+  "nodes": {
+    "stock": {
+      "label": "Stock",
+      "roles": [
+        "stock"
+      ]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "description": "A closed walk that visits a node twice.",
+  "expect": {
+    "errors": [
+      {
+        "code": "loop.not-elementary",
+        "file": "model.cldif.json",
+        "pointer": "/loops/R1"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "named-loops"
+  ],
+  "id": "invalid/loop-not-elementary",
+  "root": "model.cldif.json",
+  "spec": [
+    "loop.elementary"
+  ],
+  "stage": "model"
+}

@@ -1,0 +1,21 @@
+{
+  "description": "Empty optional arrays and objects count as absent, in validation and flattening.",
+  "expect": {
+    "flattened": "expected/flattened.json",
+    "valid": true
+  },
+  "features": [
+    "includes",
+    "ambiguous-polarity"
+  ],
+  "id": "valid/empty-values",
+  "root": "model.cldif.json",
+  "spec": [
+    "file.empty-values",
+    "include.root-members",
+    "link.ambiguity",
+    "link.delay",
+    "flatten"
+  ],
+  "stage": "model"
+}

@@ -1,0 +1,20 @@
+{
+  "description": "delayDetail on a link without a delay.",
+  "expect": {
+    "errors": [
+      {
+        "code": "link.delay-detail-without-delay",
+        "file": "model.cldif.json",
+        "pointer": "/links/l1"
+      }
+    ],
+    "valid": false
+  },
+  "features": [],
+  "id": "invalid/link-delay-detail-without-delay",
+  "root": "model.cldif.json",
+  "spec": [
+    "link.delay"
+  ],
+  "stage": "model"
+}

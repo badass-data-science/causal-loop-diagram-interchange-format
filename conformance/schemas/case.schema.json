@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:cldif:conformance:case",
+  "title": "CLDIF conformance case (case.json)",
+  "type": "object",
+  "required": ["id", "description", "spec", "stage", "features", "root", "expect"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^(valid|invalid)/[a-z0-9-]+$" },
+    "description": { "type": "string", "minLength": 1 },
+    "spec": {
+      "description": "Clause names from the spec (Section 2.5).",
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "pattern": "^[a-z0-9-]+(\\.[a-z0-9-]+)*$" }
+    },
+    "stage": { "enum": ["parse", "schema", "include", "model"] },
+    "features": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "includes", "named-loops", "self-loops", "parallel-links",
+          "unknown-polarity", "ambiguous-polarity", "duplicate-keys",
+          "canonical-bytes", "scale", "multi-fault"
+        ]
+      }
+    },
+    "root": { "type": "string", "minLength": 1 },
+    "deprecated": { "type": "string" },
+    "expect": {
+      "type": "object",
+      "required": ["valid"],
+      "additionalProperties": false,
+      "properties": {
+        "valid": { "type": "boolean" },
+        "errors": { "type": "array", "items": { "$ref": "#/$defs/finding" } },
+        "warnings": { "type": "array", "items": { "$ref": "#/$defs/finding" } },
+        "flattened": { "type": "string" }
+      }
+    }
+  },
+  "$defs": {
+    "finding": {
+      "type": "object",
+      "required": ["code", "file"],
+      "additionalProperties": false,
+      "properties": {
+        "code": { "type": "string", "pattern": "^[a-z]+(\\.[a-z0-9-]+)+$" },
+        "file": { "type": "string" },
+        "pointer": { "type": "string" }
+      }
+    }
+  }
+}

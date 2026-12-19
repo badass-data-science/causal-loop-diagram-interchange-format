@@ -1,0 +1,22 @@
+{
+  "description": "A root includes a fragment of nodes, pinned by hash; links cross files.",
+  "expect": {
+    "flattened": "expected/flattened.json",
+    "valid": true
+  },
+  "features": [
+    "includes",
+    "named-loops"
+  ],
+  "id": "valid/includes",
+  "root": "model.cldif.json",
+  "spec": [
+    "include.entries",
+    "include.paths",
+    "include.loading",
+    "include.merge",
+    "include.check-scope",
+    "flatten"
+  ],
+  "stage": "model"
+}

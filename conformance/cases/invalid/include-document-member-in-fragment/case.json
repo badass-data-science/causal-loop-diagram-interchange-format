@@ -1,0 +1,22 @@
+{
+  "description": "A fragment has its own metadata.",
+  "expect": {
+    "errors": [
+      {
+        "code": "include.document-member-in-fragment",
+        "file": "nodes.cldif.json",
+        "pointer": "/metadata"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "includes"
+  ],
+  "id": "invalid/include-document-member-in-fragment",
+  "root": "model.cldif.json",
+  "spec": [
+    "include.root-members"
+  ],
+  "stage": "include"
+}

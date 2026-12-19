@@ -1,0 +1,19 @@
+{
+  "description": "Every link must state its polarity.",
+  "expect": {
+    "errors": [
+      {
+        "code": "schema.invalid",
+        "file": "model.cldif.json"
+      }
+    ],
+    "valid": false
+  },
+  "features": [],
+  "id": "invalid/schema-missing-polarity",
+  "root": "model.cldif.json",
+  "spec": [
+    "link.polarity-values"
+  ],
+  "stage": "schema"
+}

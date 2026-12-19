@@ -1,0 +1,35 @@
+{
+  "cldif": "0.1",
+  "includes": [
+    {
+      "hash": "sha256:43176a1c230d082edddbd4daee8936f2f91bbbab19847a5ea7393c7bad2b1683",
+      "path": "shared/nodes.cldif.json"
+    }
+  ],
+  "links": {
+    "l1": {
+      "polarity": "-",
+      "source": "price",
+      "target": "demand"
+    },
+    "l2": {
+      "delay": true,
+      "polarity": "+",
+      "source": "demand",
+      "target": "price"
+    }
+  },
+  "loops": {
+    "B1": {
+      "links": [
+        "l1",
+        "l2"
+      ],
+      "polarity": "balancing"
+    }
+  },
+  "metadata": {
+    "created": "2026-12-19",
+    "title": "Price and demand"
+  }
+}

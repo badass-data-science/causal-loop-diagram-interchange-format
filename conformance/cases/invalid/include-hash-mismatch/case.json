@@ -1,0 +1,22 @@
+{
+  "description": "A pinned hash does not match the included file.",
+  "expect": {
+    "errors": [
+      {
+        "code": "include.hash-mismatch",
+        "file": "model.cldif.json",
+        "pointer": "/includes/0/hash"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "includes"
+  ],
+  "id": "invalid/include-hash-mismatch",
+  "root": "model.cldif.json",
+  "spec": [
+    "include.loading"
+  ],
+  "stage": "include"
+}

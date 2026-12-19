@@ -1,0 +1,22 @@
+{
+  "description": "A link is ambiguous because of opposing mechanisms.",
+  "expect": {
+    "valid": true,
+    "warnings": [
+      {
+        "code": "link.opposing-mechanisms",
+        "file": "model.cldif.json",
+        "pointer": "/links/l1"
+      }
+    ]
+  },
+  "features": [
+    "ambiguous-polarity"
+  ],
+  "id": "valid/warning-opposing-mechanisms",
+  "root": "model.cldif.json",
+  "spec": [
+    "link.ambiguity"
+  ],
+  "stage": "model"
+}

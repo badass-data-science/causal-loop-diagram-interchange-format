@@ -1,0 +1,21 @@
+{
+  "cldif": "0.1",
+  "links": {
+    "l1": {
+      "ambiguity": {
+        "reason": "opposing-mechanisms"
+      },
+      "polarity": "ambiguous",
+      "source": "a",
+      "target": "b"
+    }
+  },
+  "nodes": {
+    "a": {
+      "label": "A"
+    },
+    "b": {
+      "label": "B"
+    }
+  }
+}

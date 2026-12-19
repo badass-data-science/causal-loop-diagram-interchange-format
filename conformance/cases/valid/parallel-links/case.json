@@ -1,0 +1,21 @@
+{
+  "description": "Parallel links each have their own polarity; loops over them are different loops.",
+  "expect": {
+    "flattened": "expected/flattened.json",
+    "valid": true
+  },
+  "features": [
+    "parallel-links",
+    "named-loops"
+  ],
+  "id": "valid/parallel-links",
+  "root": "model.cldif.json",
+  "spec": [
+    "link.self-and-parallel",
+    "loop.elementary",
+    "loop.duplicates",
+    "loop.polarity",
+    "flatten"
+  ],
+  "stage": "model"
+}
