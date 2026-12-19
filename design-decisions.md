@@ -24,7 +24,7 @@ multi-file structure, views and analysis documents decided below.
   XMILE (D6). The `stock` role (D20) is a descriptive marker only.
 - Time-series data, including the data behind reference modes.
 - Fuzzy cognitive map semantics (numeric weights, activation dynamics).
-  The `cld.fcm` namespace is reserved, and nothing is promised there.
+  The `cldif.fcm` namespace is reserved, and nothing is promised there.
 - Aligning variables across models beyond the `uri` and `sameAs` fields
   of D22.
 - Checking that an archetype's structure actually matches (left to the
@@ -33,7 +33,7 @@ multi-file structure, views and analysis documents decided below.
   fixed set of style properties.
 
 **Near the edge, to be watched:** the `hypotheses` slot in analysis
-documents (D25), the reserved `cld.fcm` namespace (D23), and the scope
+documents (D25), the reserved `cldif.fcm` namespace (D23), and the scope
 of the evidence and provenance vocabularies (D23).
 
 ## Decided
@@ -313,7 +313,7 @@ Decided 2026-12-19 (formerly P4).
    core fields always win.
 5. A document may map a namespace to a local extension schema file
    (local paths only, as in D13); validators may check against it.
-6. The `cld.*` namespace is reserved for the standard itself, so
+6. The `cldif.*` namespace is reserved for the standard itself, so
    experimental features can graduate into the core without clashes.
 
 Error code: `extension.invalid-namespace`.
@@ -457,7 +457,7 @@ Decided 2026-12-19 (formerly P7).
 
 `addedBy` may be a role or pseudonym, and the reference tool can strip
 provenance before sharing. Numeric weights for fuzzy cognitive maps go
-in a reserved `cld.fcm` extension (D18). The namespace is only reserved:
+in a reserved `cldif.fcm` extension (D18). The namespace is only reserved:
 nothing is promised there, and fuzzy cognitive map semantics are a
 non-goal (see Scope).
 
@@ -557,6 +557,64 @@ normative semantics.
 people could read the authoritative definition, and control of the
 standard would concentrate in a small group (risk assessment, community
 risk 4).
+
+### D28. The standard is named CLDIF
+
+Decided 2026-12-19.
+
+**CLDIF, the Causal Loop Diagram Interchange Format.** The name mirrors
+XMILE ("XML Interchange Language") and says what the format is.
+
+| Item | Value |
+|---|---|
+| Document version field | `"cldif": "0.1"` |
+| File extension | `.cldif.json` |
+| Media type (to register later) | `application/vnd.cldif+json` |
+| Reserved extension namespace | `cldif.*` (D18), including `cldif.fcm` (D23) |
+| Python package and command | `cldif` (for example `cldif validate model.cldif.json`) |
+
+*Name checks (2026-12-19):* no search results, PyPI package or GitHub
+repository named CLDIF. Ruled out: OpenCLD (an existing PyPI system
+dynamics library), CLDX (a dormant GitHub CLD project, `fabid/cldx`),
+"CLD JSON" (an informal format from dmccreary's systems-thinking
+materials), CLEF (an evaluation conference) and CLIF (ISO/IEC 24707).
+Near-misses to keep distinct by using the full name: CLDF
+(Cross-Linguistic Data Formats), LDIF and CDIF. Plain `.cld` is avoided
+because IANA has registered `model/vnd.cld` with that extension for an
+unrelated format, and because the older `.cld` DSL used it.
+
+*Not done yet:* trademark clearance, and reserving the name on PyPI and
+GitHub.
+
+### D29. Choices for drafting v0.1
+
+Decided 2026-12-19.
+
+1. **Licenses:** CC BY 4.0 for the specification text; Apache-2.0 for
+   the validator and conformance suite (Apache-2.0 includes a patent
+   grant, which matters for a standard others implement).
+2. **Polarity is required on every link.** Unknown polarity is written
+   explicitly as `"unknown"`, so it is always a deliberate statement.
+3. **No converter from the old `.cld` DSL in v0.1.** The authoring gap
+   is addressed later.
+4. **No real organizational models** are used for testing; the
+   conformance suite uses synthetic models only.
+5. **JSON Schema version 2020-12.**
+6. **Version rule while below 1.0:** all files in one model must match
+   on major and minor version (for example `0.1`), since minor releases
+   may break compatibility before 1.0. This refines D13 item 7.
+7. **Node labels are required but not unique.** Two nodes with the same
+   label produce the warning `node.duplicate-label`.
+8. **`delay` is optional and defaults to `false`.**
+9. **Named loops** may assert a polarity of `"reinforcing"`,
+   `"balancing"`, `"unknown"` or `"ambiguous"` (D17).
+10. **Top-level shape:** the version field, optional `uri` and
+    `metadata`, `includes`, `nodes`, `links`, `loops` and `extensions`.
+11. **Python 3.11 or later**, with `jsonschema` as the only runtime
+    dependency.
+12. **First conformance cases:** valid cases (minimal model, self-loop,
+    parallel links, includes, diamond includes) and one invalid case
+    per v0.1 error code, in the D15 layout.
 
 ## Proposed (awaiting decision)
 

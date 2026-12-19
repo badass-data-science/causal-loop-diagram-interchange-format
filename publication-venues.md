@@ -14,7 +14,8 @@ relying on it or citing it in the paper.
    - The schema listed on SchemaStore.org, so editors such as VS Code
      validate files automatically.
 2. **A media type registered with IANA**, such as
-   `application/vnd.<name>+json`. Registrations in IANA's vendor
+   `application/vnd.<name>+json` (for this standard,
+   `application/vnd.cldif+json`; D28). Registrations in IANA's vendor
    ("vnd.") tree go through a simple form, with no standards body
    involved.
 3. **Papers alongside the spec**

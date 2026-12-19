@@ -240,6 +240,7 @@ Initial warning codes (reported in `warnings`, never affect validity):
 | `loop.polarity-unverifiable` | model | A loop asserts reinforcing or balancing, but its derived polarity is unknown or ambiguous | D17 |
 | `link.opposing-mechanisms` | model | A link is ambiguous because of opposing mechanisms; consider splitting it into parallel links | D19 |
 | `node.exogenous-has-inputs` | model | A node with role `exogenous` has incoming links | D20 |
+| `node.duplicate-label` | model | Two nodes share the same label | D29 |
 | `view.unused-position` | model | A view gives a position for a node it doesn't select | D21 |
 | `view.partial-loop` | model | A named loop is only partly in a view, so its icon is omitted | D21 |
 

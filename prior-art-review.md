@@ -479,6 +479,12 @@ internally only, the format solves the versioning and tracking problem.
       signed category, double-categorical structure) before the Lean
       work; check whether Catlab offers a JSON serialization of
       attributed C-sets.
+- [ ] dmccreary's "CLD JSON" format (found 2026-12-19 while checking
+      names): a JSON format with metadata, nodes, edges and loops, and a
+      schema reference, from a systems-thinking learning site
+      (https://dmccreary.github.io/learning-sciences/sims/cld-viewer/,
+      https://dmccreary.github.io/systems-thinking/prompts/cld). Review
+      it as prior art: polarity, delay, loops and identity.
 - [ ] Wider search still not done: CoModel, Vensim's XMILE export,
       PySD, Powersim, and diagramming tools with CLD templates.
 
