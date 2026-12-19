@@ -68,3 +68,9 @@ v0.1.
   and must match the whole value; URI patterns are ASCII-only; include
   paths get a pattern; a `..` above the root directory, or a symbolic
   link leading outside it, is `include.outside-root`.
+- Fourth consistency review of the spec (D40): a defined error for a
+  missing or malformed `cldif` field; include paths must match stored
+  names exactly, including case, and have no empty segments; empty
+  optional arrays and objects count as absent everywhere (new Section
+  3.9); patterns for the include hash and spec version; requirement
+  keywords removed from informative sections.

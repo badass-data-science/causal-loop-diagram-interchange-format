@@ -646,7 +646,7 @@ Decided 2026-12-19 (spec questions Q5 and Q16). Refines D13.7.
 
 `uri`, `metadata` and the file-level `extensions` object may appear
 only in the root file. In a fragment they are an error,
-`include.document-member-in-fragment`. Element-level extensions are
+`include.document-member-in-fragment` (unless empty; D40). Element-level extensions are
 allowed in every file.
 
 *Why:* no merge rules are needed for document members, and nothing is
@@ -848,6 +848,32 @@ Decided 2026-12-19, after the third consistency review of
 would agree; that only holds if the patterns mean the same thing in
 every engine. Item 4 keeps the promise of spec Section 13.2 that a
 validator never looks outside the root directory.
+
+### D40. Version bootstrap, exact-case paths, and empty means absent
+
+Decided 2026-12-19, after the fourth consistency review of
+[spec/cldif-0.1.md](spec/cldif-0.1.md). Item 4 relaxes D31 slightly.
+
+1. **Version bootstrap.** Before choosing a schema, a validator checks
+   that the file is an object and that `cldif` is a string matching
+   `^[0-9]+\.[0-9]+$`. If not, it reports `schema.invalid` at `/cldif`
+   (or `""` for a non-object). `version.unsupported` is only for a
+   well-formed version the validator doesn't support.
+2. **Exact-case paths.** Every segment of an include path must match
+   the stored name exactly, including case; validators on file systems
+   that ignore case must check the actual names and report
+   `include.not-found` otherwise.
+3. **No empty path segments.** The include-path pattern forbids `//`
+   and a leading or trailing `/`, so one file has one normalized path.
+4. **Empty means absent.** An optional core member whose value is an
+   empty array or object is treated as absent by validation as well as
+   flattening (D32.18). So `"metadata": {}` in a fragment is no longer
+   an error (relaxing D31), and `"dependsOn": []` is allowed with any
+   reason.
+
+*Why:* items 1–3 close ways for validators, or the same validator on
+different machines, to disagree; item 4 makes validation and hashing
+agree on which documents mean the same thing.
 
 ## Proposed (awaiting decision)
 

@@ -12,7 +12,7 @@ drafting, and their answers, are listed in
 and conformance suite are licensed under [Apache-2.0](../../LICENSE)
 (D29.1).
 
-**Basis:** decisions D1–D39 in [design-decisions.md](../design-decisions.md).
+**Basis:** decisions D1–D40 in [design-decisions.md](../design-decisions.md).
 [Appendix C](#appendix-c-traceability) maps each section to the
 decisions it comes from.
 
@@ -55,8 +55,8 @@ links.
 
 Validation says **nothing** about whether a link exists in the real
 system, whether its polarity is correct, or whether the model is a good
-explanation of anything. Tools that report validation results SHOULD
-say so where users will see it.
+explanation of anything. Tools that report validation results are
+asked to say so where users will see it (Section 13.3).
 
 ## 2. Conventions and normative status
 
@@ -192,6 +192,13 @@ A validator chooses the JSON Schema to apply from this field, so that
 fields added in later minor versions do not make older documents
 invalid (D18.2).
 
+Before choosing a schema, a validator checks that the file is a JSON
+object and that its `cldif` member is present and is a string matching
+the version pattern of Section 3.8, such as `"0.1"` (D40). If not, it
+reports `schema.invalid`, with the pointer `/cldif`, or with the empty
+pointer `""` (the whole file) if the file is not an object, and does
+not check that file further.
+
 If a file's `cldif` value names a version the validator does not
 support (for example `"0.2"` read by a validator that supports only
 0.1), the validator MUST report `version.unsupported` and MUST NOT check
@@ -273,13 +280,29 @@ only, no `#`.
 ^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$
 ```
 
-**Include path**, for the `path` of an include entry (9.2): not empty;
-not starting with `/`; not starting with a URI scheme or drive letter
-followed by `:` (such as `https:` or `C:`); and containing no `\` and
-no control characters, so the separator is always `/`.
+**Include path**, for the `path` of an include entry (9.2): one or more
+non-empty segments separated by single `/` characters, so no leading
+or trailing `/` and no `//`; not starting with a URI scheme or drive
+letter followed by `:` (such as `https:` or `C:`); and containing no
+`\` and no control characters, so the separator is always `/` (D39,
+D40).
 
 ```
-^(?![A-Za-z][A-Za-z0-9+.-]*:)[^\u0000-\u001F\\/][^\u0000-\u001F\\]*$
+^(?![A-Za-z][A-Za-z0-9+.-]*:)[^\u0000-\u001F\\/]+(/[^\u0000-\u001F\\/]+)*$
+```
+
+**Include hash**, for the `hash` of an include entry (9.2):
+
+```
+^sha256:[0-9a-f]{64}$
+```
+
+**Spec version**, for `cldif` (3.3): `MAJOR.MINOR`, each a decimal
+number. Whether a validator supports the version is a separate check
+(Section 3.3).
+
+```
+^[0-9]+\.[0-9]+$
 ```
 
 The include-path rule also rejects a relative path whose first segment
@@ -293,6 +316,22 @@ The URI and date patterns check the shape of a value, not every rule
 of RFC 3986 or RFC 3339. A value that matches but breaks those rules,
 such as the date `2026-02-30`, is still not conforming, but a validator
 is not required to detect it in this version.
+
+### 3.9 Empty values
+
+*Clause:* `file.empty-values`
+
+An optional core member whose value is an empty array or an empty
+object is treated exactly as if it were absent, by validation and by
+flattening alike (D40). For example, `"dependsOn": []` is allowed
+whatever the ambiguity's reason, `"metadata": {}` in a fragment is not
+an error, and `"delayDetail": {}` on a link without a delay is not an
+error. The JSON Schema MUST accept an empty array or object for every
+optional member, even where a non-empty value has required members.
+
+The rule does not apply to required members (a loop's empty `links`
+is still `loop.empty`, Section 8.1), to empty strings, or to anything
+inside the value under an extension namespace.
 
 ## 4. Identity
 
@@ -347,7 +386,7 @@ no further meaning in this version.
 ### 4.4 ID prefixes (informative)
 
 Because IDs share one space across all files of a model, teams editing
-different files are RECOMMENDED to prefix their IDs with a short module
+different files are encouraged to prefix their IDs with a short module
 name and a dot, such as `market.price` (D13.4). A later version may add
 real module namespaces in a way that stays compatible with this
 convention.
@@ -820,7 +859,12 @@ others.
    - reaching the file on disk would pass through a symbolic link (or a
      similar redirection) to a location outside the root directory. A
      validator MUST NOT follow such a link (D39).
-4. Paths are case-sensitive. A path is **normalized** by resolving it
+4. Paths are case-sensitive: every segment MUST match the name of the
+   stored directory or file exactly, including case. A validator on a
+   file system that ignores case MUST compare the path with the actual
+   names and report `include.not-found` when the case differs, so that
+   a model is valid or invalid regardless of the machine it is checked
+   on (D40). A path is **normalized** by resolving it
    against the including file's directory, removing `.` segments and
    resolving each `..` segment against the segment before it, giving a
    path relative to the root directory.
@@ -973,8 +1017,9 @@ model:
 - has no `includes` member;
 - has `nodes`, `links` and `loops` that are the union from Section 9.5;
 - omits every optional core member whose value is its default
-  (`"delay": false`), an empty object or an empty array (D32.18). An
-  `extensions` object that is empty is therefore omitted;
+  (`"delay": false`), an empty object or an empty array (D32.18;
+  Section 3.9). An `extensions` object that is empty is therefore
+  omitted;
 - otherwise keeps every element's `extensions` object, with the value
   under each namespace unchanged.
 
@@ -1061,8 +1106,10 @@ exactly one stage (D14, D15):
 Failures found by applying the JSON Schema are reported only as
 `schema.invalid`. Every more specific code comes from a check the
 validator makes itself, outside the JSON Schema (D30). The one such
-check in the schema stage, `version.unsupported` (Section 3.3), is made
-before the schema is chosen.
+checks in the schema stage are made before the schema is chosen
+(Section 3.3): the check that a file is an object with a well-formed
+`cldif` member, which reports `schema.invalid`, and
+`version.unsupported`.
 
 Each file reached by includes is parsed and checked against the schema
 before its own includes are followed. Model-stage checks run only if
@@ -1088,7 +1135,8 @@ Every error and warning MUST report:
   segments (D38). The root file is reported by its file name;
 - for `include` and `model` findings, a JSON Pointer within that file
   (D13.9). For `schema` findings a pointer SHOULD be given but may
-  differ between validators.
+  differ between validators, except for the checks of Section 3.3,
+  whose pointers are fixed there.
 
 Unless the section defining a code says otherwise, the pointer of a
 model-stage finding names the whole element it is about, such as
@@ -1212,6 +1260,11 @@ A tool that reads and writes CLDIF documents MUST preserve unknown
 extensions (Section 10.3), MUST write polarity values with the
 spellings of Section 7.4, and MUST NOT write core members this
 specification does not define.
+
+A tool that reports validation results SHOULD say, where its users
+will see it, that a valid model is internally consistent and nothing
+more: validation does not show that links exist or that their
+polarities are right (Section 1.3).
 
 ### 13.4 The conformance suite
 
@@ -1345,11 +1398,12 @@ open.
 | 2.4 | D39 |
 | 2.5 | D32.19, D35 |
 | 3.1 | D3, D14, D34 |
-| 3.2, 3.3 | D28, D18.2, D32.2 |
+| 3.2, 3.3 | D28, D18.2, D32.2, D40 |
 | 3.4 | D29.10, D31, D32.3 |
 | 3.5 | D18.2 |
 | 3.6, 3.7 | D23, D24.2, D32.8 |
-| 3.8 | D29.5, D29.11, D32.5, D32.6, D32.10, D38, D39 |
+| 3.8 | D29.5, D29.11, D32.5, D32.6, D32.10, D38, D39, D40 |
+| 3.9 | D32.18, D40 |
 | 4 | D13.4, D22, D32.4, D32.5 |
 | 5 | D11, D13.7, D31, D32.6 |
 | 6 | D3, D20, D22.3, D23, D29.7, D32.7, D32.8, D33, D37 |
@@ -1358,11 +1412,11 @@ open.
 | 7.6 | D1, D23, D29.8 |
 | 7.7–7.9 | D23, D32.10 |
 | 8 | D5, D9, D10, D16, D17, D29.9, D32.11, D32.12, D36 |
-| 9 | D2, D13, D24.3, D29.6, D31, D32.13, D32.14, D36, D38, D39 |
+| 9 | D2, D13, D24.3, D29.6, D31, D32.13, D32.14, D36, D38, D39, D40 |
 | 10 | D1, D18, D23, D28, D30, D31, D32.15–17 |
 | 11 | D13.8, D24, D32.18, D34 |
-| 12 | D13.9, D14, D15, D17, D26, D30, D31, D32.2, D34, D36, D37, D38 |
-| 13 | D12, D15, D27, D29.4, D32.19 |
+| 12 | D13.9, D14, D15, D17, D26, D30, D31, D32.2, D34, D36, D37, D38, D40 |
+| 13 | D12, D15, D27, D29.4, D32.19, D40 |
 | 14 | D21, D25, D26 |
 
 ## References
