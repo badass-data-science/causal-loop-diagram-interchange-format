@@ -811,7 +811,7 @@ Decided 2026-12-19, after the second consistency review of
 1. **No `format` in the schema.** In JSON Schema 2020-12, `format` is
    an annotation by default, and Python's `jsonschema` checks `uri`
    only with an extra package, which D29.11 rules out. The schema
-   writes URI and date rules as patterns (spec Section 3.8). Patterns
+   writes URI and date rules as patterns (spec Section 3.8; see D39). Patterns
    check shape only: a value such as `2026-02-30` passes and need not
    be detected in v0.1.
 2. **Outside-root before not-found.** A validator checks whether an
@@ -823,6 +823,31 @@ Decided 2026-12-19, after the second consistency review of
 
 *Why:* each closes a way for two correct implementations to report
 different results for the same input.
+
+### D39. Portable patterns, and include paths that leave the root
+
+Decided 2026-12-19, after the third consistency review of
+[spec/cldif-0.1.md](spec/cldif-0.1.md).
+
+1. **Patterns are ECMA-262 and match the whole value.** Python's `$`
+   also matches before a final newline, and its `\s` covers different
+   characters from ECMA-262's, so the same pattern could accept a value
+   in one validator and reject it in another. Implementations must give
+   ECMA-262 whole-string results (in Python, `re.fullmatch`), and the
+   spec's patterns use only explicit character ranges.
+2. **URI patterns are printable ASCII**, as RFC 3986 URIs are.
+3. **Include paths have a pattern** (spec Section 3.8): not empty, no
+   leading `/`, no leading scheme or drive letter, no `\`, no control
+   characters.
+4. **Leaving the root is decided from the path text.** A `..` that
+   would climb above the root directory makes the path
+   `include.outside-root`, even if it comes back. Validators must not
+   follow symbolic links that lead outside the root directory.
+
+*Why:* D38 moved syntax rules to patterns so that every validator
+would agree; that only holds if the patterns mean the same thing in
+every engine. Item 4 keeps the promise of spec Section 13.2 that a
+validator never looks outside the root directory.
 
 ## Proposed (awaiting decision)
 

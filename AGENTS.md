@@ -31,7 +31,7 @@ and the conformance suite do not exist yet.
   (D27, D32.1). A Lean formalization is planned but not normative.
 - **Decisions live in `docs/design-decisions.md`.** Don't change
   behavior in the spec without a decision that says so. A new decision
-  gets the next free number (`D39`, …), a "Decided YYYY-MM-DD" line, and
+  gets the next free number (`D40`, …), a "Decided YYYY-MM-DD" line, and
   a *Why:* paragraph. Decisions are never renumbered; a later decision
   that changes an earlier one says "Refines Dn" or "Supersedes Dn", and
   the earlier one gets a short pointer to it.
@@ -53,7 +53,7 @@ When you change one of these, update every place it appears:
   heading): stable identifiers that conformance cases cite. Never
   rename or reuse one after v0.1 is released; renumbering sections is
   fine (D35).
-- **Decision ranges** quoted in `README.md` ("D1–D38") and at the top of
+- **Decision ranges** quoted in `README.md` ("D1–D39") and at the top of
   `docs/conformance-suite-design.md`.
 - **Traceability:** spec Appendix C maps sections to decisions; spec
   Appendix B records the questions raised while drafting.
@@ -77,6 +77,10 @@ When you change one of these, update every place it appears:
   dependency (D29.11). JSON Schema draft 2020-12 (D29.5).
 - Load JSON with a hook that rejects duplicate keys; Python's `json`
   module silently keeps the last one (D14).
+- Patterns must match the whole value, as in ECMA-262 (D39).
+  `jsonschema` checks `pattern` with `re.search`, and Python's `$` also
+  matches before a final newline, so `"abc\n"` would pass `^[a-z]+$`.
+  Make sure every pattern check is a whole-string match.
 - The conformance suite is JSON data only, one fault per invalid case,
   compared by error code, file and JSON Pointer, never by message
   (D15).

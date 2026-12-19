@@ -64,3 +64,7 @@ v0.1.
   patterns, not `format`, for URIs and dates (new Section 3.8);
   `include.outside-root` is checked before `include.not-found`;
   findings report normalized file paths; and editorial fixes.
+- Third consistency review of the spec (D39): patterns are ECMA-262
+  and must match the whole value; URI patterns are ASCII-only; include
+  paths get a pattern; a `..` above the root directory, or a symbolic
+  link leading outside it, is `include.outside-root`.

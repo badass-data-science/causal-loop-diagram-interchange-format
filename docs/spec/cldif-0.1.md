@@ -12,7 +12,7 @@ drafting, and their answers, are listed in
 and conformance suite are licensed under [Apache-2.0](../../LICENSE)
 (D29.1).
 
-**Basis:** decisions D1–D38 in [design-decisions.md](../design-decisions.md).
+**Basis:** decisions D1–D39 in [design-decisions.md](../design-decisions.md).
 [Appendix C](#appendix-c-traceability) maps each section to the
 decisions it comes from.
 
@@ -115,6 +115,17 @@ JSON is as defined in RFC 8259. JSON Pointers are as defined in
 RFC 6901. "Code point" means a Unicode scalar value. String comparisons
 in this specification are exact comparisons of code point sequences,
 with no normalization or case folding, unless stated otherwise.
+
+**Patterns.** Every regular expression in this specification and in
+the CLDIF JSON Schema is an ECMA-262 regular expression, as JSON Schema
+2020-12 specifies, and a value conforms only if the pattern matches the
+**whole** value: `$` matches only at the very end (D39). Implementations
+whose regular-expression engine differs MUST give the same results. In
+particular, Python's `$` also matches just before a final newline, so
+`"abc\n"` would wrongly pass `^[a-z]+$` under `re.search`; a Python
+implementation should test with `re.fullmatch` or an equivalent. The
+patterns use only explicit character ranges, never `\d`, `\s` or `\w`,
+whose meaning differs between engines.
 
 ### 2.5 Clause names
 
@@ -233,28 +244,55 @@ appear only inside `extensions` (D23, D24.2).
 Free-text fields (`description`, `mechanism`, `note`, `timeScale` and
 similar) have no maximum length (D32.8).
 
-### 3.8 URIs and dates
+### 3.8 Patterns for URIs, dates and include paths
 
-*Clause:* `file.uris-and-dates`
+*Clause:* `file.string-patterns`
 
 In JSON Schema draft 2020-12 the `format` keyword is only an annotation
 by default, so validators differ in whether they enforce it. The CLDIF
 JSON Schema therefore MUST NOT rely on `format` for any rule. It writes
-the rules for URIs and dates as patterns, which every validator
-enforces (D38):
+these rules as patterns (Section 2.4), which every validator enforces
+(D38, D39).
 
-| Value | Used by | Pattern |
-|---|---|---|
-| Absolute URI without fragment | `uri` (4.2) | `^[A-Za-z][A-Za-z0-9+.-]*:[^\s#]*$` |
-| Absolute URI | `sameAs` (4.3) | `^[A-Za-z][A-Za-z0-9+.-]*:\S*$` |
-| Date | `created`, `modified` (5); `addedOn` (7.9) | `^[0-9]{4}-(0[1-9]\|1[0-2])-(0[1-9]\|[12][0-9]\|3[01])$` |
+**Absolute URI without fragment**, for `uri` (4.2): printable ASCII
+only, no `#`.
 
-A value that does not match is reported as `schema.invalid`.
+```
+^[A-Za-z][A-Za-z0-9+.-]*:[!-"$-~]*$
+```
 
-These patterns check the shape of a value, not every rule of RFC 3986
-or RFC 3339. A value that matches but breaks those rules, such as the
-date `2026-02-30`, is still not conforming, but a validator is not
-required to detect it in this version.
+**Absolute URI**, for `sameAs` (4.3): printable ASCII only.
+
+```
+^[A-Za-z][A-Za-z0-9+.-]*:[!-~]*$
+```
+
+**Date**, for `created` and `modified` (5) and `addedOn` (7.9):
+
+```
+^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$
+```
+
+**Include path**, for the `path` of an include entry (9.2): not empty;
+not starting with `/`; not starting with a URI scheme or drive letter
+followed by `:` (such as `https:` or `C:`); and containing no `\` and
+no control characters, so the separator is always `/`.
+
+```
+^(?![A-Za-z][A-Za-z0-9+.-]*:)[^\u0000-\u001F\\/][^\u0000-\u001F\\]*$
+```
+
+The include-path rule also rejects a relative path whose first segment
+looks like a scheme, such as `notes:v2.cldif.json`; such file names
+cannot be included.
+
+A value that does not match its pattern is reported as
+`schema.invalid`.
+
+The URI and date patterns check the shape of a value, not every rule
+of RFC 3986 or RFC 3339. A value that matches but breaks those rules,
+such as the date `2026-02-30`, is still not conforming, but a validator
+is not required to detect it in this version.
 
 ## 4. Identity
 
@@ -289,12 +327,12 @@ collection of one file is a repeated JSON key, reported earlier as
 
 *Clause:* `id.model-uri`
 
-The root file MAY declare a `uri` naming the model. Its value MUST be
-an absolute URI with no fragment, matching the `absolute-URI`
-production of RFC 3986 (D32.5); the schema checks its shape as in
-Section 3.8. When the model declares one, the global
-identity of an element is the model URI, then `#`, then the element's
-local ID (D22.2). A fragment MUST NOT declare a `uri` (Section 9.7).
+The root file MAY declare a `uri` naming the model. Its value MUST be an
+absolute URI with no fragment, matching the `absolute-URI` production of
+RFC 3986 (D32.5); the schema checks its shape as in Section 3.8. When
+the model declares one, the global identity of an element is the model
+URI, then `#`, then the element's local ID (D22.2). A fragment MUST NOT
+declare a `uri` (Section 9.7).
 
 ### 4.3 `sameAs`
 
@@ -771,10 +809,17 @@ others.
 1. An include path is a relative path, with segments separated by `/`.
    It is resolved against the directory of the file that contains it.
 2. Absolute paths and URLs are not allowed (D13.2). The JSON Schema
-   rejects them, and they are reported as `schema.invalid`.
+   rejects them with the include-path pattern of Section 3.8, and they
+   are reported as `schema.invalid`.
 3. The **root directory** is the directory that contains the root
-   file. An include path that, once resolved, names a file outside the
-   root directory is reported as `include.outside-root`.
+   file. A path leaves the root directory, and is reported as
+   `include.outside-root`, if either:
+   - while it is normalized (item 4), a `..` segment would go above the
+     root directory, even if later segments come back into it. This is
+     decided from the text of the path alone (D39); or
+   - reaching the file on disk would pass through a symbolic link (or a
+     similar redirection) to a location outside the root directory. A
+     validator MUST NOT follow such a link (D39).
 4. Paths are case-sensitive. A path is **normalized** by resolving it
    against the including file's directory, removing `.` segments and
    resolving each `..` segment against the segment before it, giving a
@@ -859,10 +904,10 @@ to the member. Element-level `extensions` are allowed in every file.
 
 *Clause:* `include.check-scope`
 
-On its own, a fragment only has to pass the `parse` and `schema`
-stages (Section 12.1). Every rule in
-Sections 4.1 (uniqueness), 6, 7 and 8 that relates elements to each
-other runs on the resolved model, never on a single fragment (D13.5).
+On its own, a fragment only has to pass the `parse` and `schema` stages
+(Section 12.1). Every rule in Sections 4.1 (uniqueness), 6, 7 and 8 that
+relates elements to each other runs on the resolved model, never on a
+single fragment (D13.5).
 
 ## 10. Extensions
 
@@ -1297,13 +1342,14 @@ open.
 | 1.2 | Scope and non-goals, D6, D26 |
 | 1.3 | Risk assessment, community risk 1 |
 | 2.1 | D27, D29.5, D32.1 |
+| 2.4 | D39 |
 | 2.5 | D32.19, D35 |
 | 3.1 | D3, D14, D34 |
 | 3.2, 3.3 | D28, D18.2, D32.2 |
 | 3.4 | D29.10, D31, D32.3 |
 | 3.5 | D18.2 |
 | 3.6, 3.7 | D23, D24.2, D32.8 |
-| 3.8 | D29.5, D29.11, D32.5, D32.6, D32.10, D38 |
+| 3.8 | D29.5, D29.11, D32.5, D32.6, D32.10, D38, D39 |
 | 4 | D13.4, D22, D32.4, D32.5 |
 | 5 | D11, D13.7, D31, D32.6 |
 | 6 | D3, D20, D22.3, D23, D29.7, D32.7, D32.8, D33, D37 |
@@ -1312,7 +1358,7 @@ open.
 | 7.6 | D1, D23, D29.8 |
 | 7.7–7.9 | D23, D32.10 |
 | 8 | D5, D9, D10, D16, D17, D29.9, D32.11, D32.12, D36 |
-| 9 | D2, D13, D24.3, D29.6, D31, D32.13, D32.14, D36, D38 |
+| 9 | D2, D13, D24.3, D29.6, D31, D32.13, D32.14, D36, D38, D39 |
 | 10 | D1, D18, D23, D28, D30, D31, D32.15–17 |
 | 11 | D13.8, D24, D32.18, D34 |
 | 12 | D13.9, D14, D15, D17, D26, D30, D31, D32.2, D34, D36, D37, D38 |
@@ -1329,6 +1375,8 @@ open.
 - RFC 8259, the JSON data interchange format.
 - RFC 8785, JSON Canonicalization Scheme (JCS). Rundgren, Jordan and
   Erdtman, June 2020. Informational.
+- ECMA-262, the ECMAScript language specification (regular
+  expressions, as used by JSON Schema).
 - JSON Schema, draft 2020-12.
 - OASIS XMILE 1.0.
 - SPDX license expressions (SPDX specification, Annex D).
