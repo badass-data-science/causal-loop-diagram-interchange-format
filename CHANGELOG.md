@@ -1,0 +1,52 @@
+# Changelog
+
+Notable changes to CLDIF: the specification, the design documents and,
+later, the schema, reference validator and conformance suite.
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+Specification versions follow the `cldif` version field (`MAJOR.MINOR`);
+before 1.0, a minor version may break compatibility (D29.6).
+
+## [Unreleased]
+
+Nothing has been released yet. Everything below is design work toward
+v0.1.
+
+### Added
+
+- Draft of the normative v0.1 prose specification,
+  `docs/spec/cldif-0.1.md`, covering model documents, includes,
+  extensions, flattening, hashing, validation and conformance.
+- Stable clause names for every normative section of the spec (D35).
+- Decisions D30–D35: specific error codes come only from validator
+  checks (D30); document members are root-only (D31); answers to the
+  spec's drafting questions (D32); extension role names (D33); files
+  must be I-JSON, and how RFC 8785 applies (D34); clause names (D35).
+- Error codes `version.unsupported`, `json.not-i-json`,
+  `include.document-member-in-fragment` and
+  `link.depends-on-without-interaction`.
+- `AGENTS.md`, with guidance for contributors and coding agents, and
+  this changelog.
+- README, CC BY 4.0 license for the specification and documentation,
+  Apache-2.0 license for code, and `.gitignore`.
+- Design documents: prior-art review, decisions D1–D29 with the scope
+  and non-goals, conformance suite design with the error-code registry,
+  risk assessment, and publication venues.
+
+### Changed
+
+- `extension.invalid-namespace` moved from the schema stage to the
+  model stage (D30).
+- `include.version-mismatch` compares major and minor versions while
+  below 1.0 (D29.6).
+- An asserted `"ambiguous"` loop polarity is now checked: an error when
+  the derived polarity is definite, a warning when it is unknown
+  (D32.12).
+- Conformance cases cite spec clause names instead of decision IDs
+  (D35).
+- The extension-schema mapping of D18.5 is deferred beyond v0.1
+  (D32.17).
+- The counterfactual link polarity definition (D19) is now cited to
+  Sterman (2001), *California Management Review* 43(4), pp. 18–19,
+  after checking that source.
+- The hash form's use of RFC 8785 was checked against the RFC (D34).
