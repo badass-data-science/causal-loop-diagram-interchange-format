@@ -93,6 +93,10 @@ like "this ID exists", are beyond JSON Schema and are a good fit for
 Lean. A clean way to split the spec: **JSON Schema is the normative
 syntax, and a Lean file is the normative semantics.**
 
+> **Superseded (2026-12-19):** the prose specification is the normative
+> semantics, and Lean is a verified formalization of it. See D27 in
+> [design-decisions.md](design-decisions.md).
+
 ### Loop polarity: yes, and it makes a nice first theorem
 
 Signs form the group {+1, −1}. Loop polarity is the product of a loop's

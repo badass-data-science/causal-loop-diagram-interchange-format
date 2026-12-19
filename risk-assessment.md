@@ -97,7 +97,8 @@ P9 and P10 as D22, D23, D24 and D25. P2 (views) became D21.
    small group.
    *Mitigation:* keep the prose spec normative and treat Lean as a
    verified formalization of it, with the conformance suite settling
-   disagreements. Mass adoption also needs a governance body,
+   disagreements. (Decided as D27 on 2026-12-19.) Mass adoption also
+   needs a governance body,
    versioning rules and a deprecation policy, none of which exist yet.
 
 5. **Lock-in to one way of thinking.** Once tools converge on the

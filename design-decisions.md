@@ -4,8 +4,10 @@ Decisions for the CLD JSON standard, with the date taken and the
 reasoning. The evidence behind them is in
 [prior-art-review.md](prior-art-review.md).
 
-The JSON Schema is the normative **syntax**. Lean as the normative
-**semantics** comes after the first draft of the schema.
+The JSON Schema is the normative **syntax**, and the prose
+specification is the normative **semantics**. Lean is a verified
+formalization of the prose, developed after the first draft of the
+schema (D27).
 
 ## Scope and non-goals
 
@@ -221,8 +223,8 @@ the language of an earlier private prototype renderer.
 enumeration, loop polarity rules (D17), the balance theorem and
 archetype definitions. A Lean implementation of the model checks can
 run against the same conformance suite to show it agrees with the
-Python validator, and the Lean definitions can then become the
-normative semantics, with the suite settling disagreements.
+Python validator. The Lean definitions formalize the prose
+specification; they do not replace it as the normative text (D27).
 
 ### D15. The conformance suite is designed for later use by a Lean implementation
 
@@ -530,6 +532,31 @@ tested from the release that introduces them.
 *Why:* the design grew to three document types, a styling vocabulary
 and cross-model identity. Shipping it all at once would delay feedback
 on the core and invite scope creep at the edges.
+
+### D27. The prose specification is normative; Lean is a formalization
+
+Decided 2026-12-19. Supersedes the earlier plan, in
+[cld-schema-and-lean.md](cld-schema-and-lean.md), for Lean to be the
+normative semantics.
+
+1. **Normative texts:** the JSON Schema defines the syntax; the prose
+   specification defines the meaning.
+2. **Lean's role:** a verified formalization of the prose. It makes the
+   prose precise, proves properties of it (for example loop polarity
+   rules, loop enumeration, the balance theorem), and checks that
+   implementations mean what the prose says.
+3. **Disagreements:** if the Lean formalization and the prose disagree,
+   that is a defect to resolve. The conformance suite settles what
+   implementations must do in the meantime, and the fix may change the
+   prose, the Lean, or both.
+4. **Feedback into the prose:** ambiguities that the formalization
+   exposes are fixed in the prose, so the normative text gains the
+   precision Lean finds.
+
+*Why:* very few practitioners read Lean. If it were normative, few
+people could read the authoritative definition, and control of the
+standard would concentrate in a small group (risk assessment, community
+risk 4).
 
 ## Proposed (awaiting decision)
 
