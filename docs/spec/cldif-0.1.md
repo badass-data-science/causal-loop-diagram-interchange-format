@@ -2,8 +2,8 @@
 
 **Status:** working draft, 2026-12-19. Not stable. Every part of this
 document may change before v0.1 is released. Questions raised while
-drafting are listed in [Appendix B](#appendix-b-open-questions); those
-still open are marked **TODO Qn** in the text.
+drafting, and their answers, are listed in
+[Appendix B](#appendix-b-open-questions).
 
 **Version field:** `"cldif": "0.1"`
 
@@ -12,7 +12,7 @@ still open are marked **TODO Qn** in the text.
 and conformance suite are licensed under [Apache-2.0](../../LICENSE)
 (D29.1).
 
-**Basis:** decisions D1–D32 in [design-decisions.md](../design-decisions.md).
+**Basis:** decisions D1–D35 in [design-decisions.md](../design-decisions.md).
 [Appendix C](#appendix-c-traceability) maps each section to the
 decisions it comes from.
 
@@ -112,9 +112,25 @@ RFC 6901. "Code point" means a Unicode scalar value. String comparisons
 in this specification are exact comparisons of code point sequences,
 with no normalization or case folding, unless stated otherwise.
 
+### 2.5 Clause names
+
+Each normative section from Section 3 on carries a **clause name**,
+shown under its heading as *Clause:* followed by the name, such as
+`loop.closed`. Conformance cases and other documents cite clauses by
+these names, not by section numbers, which may change (D35).
+
+Clause names are lowercase ASCII segments separated by dots, using
+letters, digits and `-`. Once v0.1 is released a clause name is never
+renamed or reused for a different rule; a clause that is removed keeps
+its name retired. Clause names are a separate list from error codes,
+even where they look alike (`loop.closed` is the rule; `loop.not-closed`
+is the error for breaking it).
+
 ## 3. Files
 
 ### 3.1 Encoding and parsing
+
+*Clause:* `file.encoding`
 
 1. A file MUST be UTF-8 encoded, without a byte-order mark, and MUST be
    well-formed JSON. Otherwise a validator MUST report
@@ -123,14 +139,33 @@ with no normalization or case folding, unless stated otherwise.
    MUST detect duplicate keys while parsing, and report
    `json.duplicate-key`, even where the JSON parser it uses would
    otherwise keep one of the values silently (D3, D14).
+3. A file MUST be I-JSON (RFC 7493), so that every model can be
+   canonicalized and hashed with RFC 8785 (Section 11.2), which requires
+   it (D34). In particular:
+   - no string may contain an unpaired surrogate, written as an escape
+     such as `"\ud800"`;
+   - every number MUST be representable as a finite IEEE 754
+     double-precision value. A number too large for that, such as
+     `1e400`, is an error.
+
+   A file that is well-formed JSON but breaks either rule is reported
+   as `json.not-i-json`.
+4. Integers in extension data SHOULD lie between −(2⁵³ − 1) and
+   2⁵³ − 1. Larger integers are rounded to the nearest double when a
+   model is hashed, so two different values can hash the same. Values
+   that need more precision SHOULD be written as strings.
 
 ### 3.2 Names and media type
+
+*Clause:* `file.naming`
 
 - Files SHOULD use the extension `.cldif.json`.
 - The intended media type is `application/vnd.cldif+json`. It is not
   yet registered (D28).
 
 ### 3.3 Version field
+
+*Clause:* `file.version`
 
 Every file, root or fragment, MUST have a top-level `cldif` member
 whose value is the specification version as a string of the form
@@ -147,6 +182,8 @@ that file further (D32.2). This check is made before any schema is
 applied.
 
 ### 3.4 Top-level members
+
+*Clause:* `file.members`
 
 A file is a JSON object. Its members are (D29.10):
 
@@ -168,6 +205,8 @@ A model with no elements is valid. The smallest valid model is
 
 ### 3.5 The core is closed
 
+*Clause:* `file.closed-core`
+
 Every object defined by this specification (the file itself, nodes,
 links, loops and every nested object) MUST NOT contain members other
 than those this specification defines for it. Data that has no core
@@ -176,12 +215,16 @@ reported as `schema.invalid` (D18.2).
 
 ### 3.6 Numbers
 
+*Clause:* `file.numbers`
+
 No core field in this version holds a number. Non-integer numbers can
 appear only inside `extensions` (D23, D24.2).
 
 ## 4. Identity
 
 ### 4.1 Local IDs
+
+*Clause:* `id.local`
 
 The keys of `nodes`, `links` and `loops` are **local IDs**. A local ID
 (D22.1):
@@ -205,6 +248,8 @@ another collection, is reported as `model.duplicate-id`.
 
 ### 4.2 Model URI
 
+*Clause:* `id.model-uri`
+
 The root file MAY declare a `uri` naming the model. Its value MUST be
 an absolute URI with no fragment, matching the `absolute-URI`
 production of RFC 3986 (D32.5). When the model declares one, the global
@@ -212,6 +257,8 @@ identity of an element is the model URI, then `#`, then the element's
 local ID (D22.2). A fragment MUST NOT declare a `uri` (Section 9.7).
 
 ### 4.3 `sameAs`
+
+*Clause:* `id.same-as`
 
 A node MAY carry `sameAs`, an array of unique absolute URIs that name
 the same variable elsewhere, such as in another model or a knowledge
@@ -227,6 +274,8 @@ real module namespaces in a way that stays compatible with this
 convention.
 
 ## 5. Metadata
+
+*Clause:* `metadata`
 
 The root file's `metadata` object describes the model as a whole
 (D13.7, D11, D32.6). A fragment MUST NOT have one (Section 9.7). All
@@ -247,6 +296,8 @@ expression. Later minor versions may add members.
 
 ## 6. Nodes
 
+*Clause:* `node`
+
 `nodes` is an object whose keys are node IDs and whose values are node
 objects (D3). A node object has these members:
 
@@ -262,6 +313,8 @@ objects (D3). A node object has these members:
 
 ### 6.1 Label
 
+*Clause:* `node.label`
+
 Every node MUST have a `label` (D29.7), which MUST be a non-empty
 string (D32.8). Labels may contain any Unicode text. Labels are not identifiers: two nodes MAY have the same label,
 but a validator MUST then report the warning `node.duplicate-label` for
@@ -270,9 +323,13 @@ repeats a label. Labels are compared exactly (Section 2.4).
 
 ### 6.2 Description
 
+*Clause:* `node.description`
+
 `description` is free text describing the variable (D23).
 
 ### 6.3 Roles
+
+*Clause:* `node.roles`
 
 `roles` is an array of unique role names. A node MAY have several roles
 (D20). Core roles:
@@ -286,8 +343,17 @@ repeats a label. Labels are compared exactly (Section 2.4).
 
 Further roles come from extension namespaces and are written as a
 namespace (Section 10.2), a colon, and a name, such as
-`org.example:symptom` (D20.3). Any other value is reported as
-`schema.invalid`.
+`org.example:symptom` (D20.3). The name follows the grammar of local
+IDs (Section 4.1). The namespace MUST NOT be `cldif` or start with
+`cldif.`, which are reserved here as for extensions (Section 10.2); this
+version defines no such roles (D33). So an extension role matches
+
+```
+^[a-z][a-z0-9-]*(\.[a-z][a-z0-9-]*)+:[A-Za-z][A-Za-z0-9._-]{0,127}$
+```
+
+and does not start with `cldif.`. Any other value, including a core
+role name that is misspelled, is reported as `schema.invalid` (D30).
 
 Roles are **descriptive**. They MUST NOT change the polarity of any
 link (Section 7.3) or the validity of the model (D20.4). They may cause
@@ -304,6 +370,8 @@ documents (D20.5, D25).
 
 ### 6.4 Tags
 
+*Clause:* `node.tags`
+
 `tags` is an array of unique tags, used by views to select elements
 (D21, D23). Each tag follows the grammar of local IDs (Section 4.1).
 Tags have no meaning in the model, and tags are not IDs: a tag may
@@ -313,6 +381,8 @@ Free-text fields (`description`, `mechanism`, `note` and similar) have
 no maximum length.
 
 ## 7. Links
+
+*Clause:* `link`
 
 `links` is an object whose keys are link IDs and whose values are link
 objects (D3). A link object has these members:
@@ -335,6 +405,8 @@ objects (D3). A link object has these members:
 
 ### 7.1 Source and target
 
+*Clause:* `link.endpoints`
+
 A link is a direct causal influence of its `source` node on its
 `target` node. Both MUST be IDs of nodes in the resolved model, which
 may be defined in a different file from the link (D13.5). A reference
@@ -343,12 +415,16 @@ pointer to the `source` or `target` member.
 
 ### 7.2 Self-loops and parallel links
 
+*Clause:* `link.self-and-parallel`
+
 A link MAY have the same source and target (a self-loop). Two or more
 links MAY join the same source to the same target, for example to
 record different mechanisms; each is a separate link with its own ID
 and its own polarity (D8).
 
 ### 7.3 Meaning of polarity
+
+*Clause:* `link.polarity-meaning`
 
 Polarity is part of the model, not of any drawing of it. A view may
 choose how to show polarity, but never whether a link has it (D1).
@@ -366,11 +442,18 @@ accumulating variables: an increase in an inflow raises a stock above
 the path it would otherwise have followed, even while the stock is
 falling. Polarity therefore never depends on node roles (D19).
 
-> **TODO Q9.** Verify the source and exact wording of this
-> counterfactual definition (attributed to Sterman, *Business
-> Dynamics*, 2000) before citing it here.
+*Source (informative):* this definition is written for CLDIF; it is not
+a quotation. Its counterfactual reading follows Sterman (2001,
+pp. 18–19), who explains a positive link as one where an increase in
+the cause makes the effect "rise above the number that would have
+occurred without the increase", and a decrease makes it "fall below
+what it would have been". Secondary sources report a fuller treatment,
+including links into stocks, in Table 5-1 of Sterman's *Business
+Dynamics* (2000); that table has not been checked against the book.
 
 ### 7.4 Polarity values
+
+*Clause:* `link.polarity-values`
 
 Every link MUST state its polarity (D29.2). The four values, each with
 exactly one spelling in documents (D7, D19), are:
@@ -387,6 +470,8 @@ Unknown polarity is a deliberate statement and MUST be written as
 spellings from users (such as `"−"` or `"?"`) but MUST write these four.
 
 ### 7.5 Typed ambiguity
+
+*Clause:* `link.ambiguity`
 
 A link whose polarity is `"ambiguous"` MAY carry an `ambiguity` object
 with these members (D19):
@@ -420,6 +505,8 @@ Rules:
 
 ### 7.6 Delay
 
+*Clause:* `link.delay`
+
 `delay` states whether the causal effect takes significant time
 compared with the other links in the model. It is optional and
 defaults to `false` (D29.8). Like polarity, delay is part of the model
@@ -438,6 +525,8 @@ A link that has `delayDetail` but whose `delay` is not `true`
 
 ### 7.7 Mechanism, confidence and strength
 
+*Clause:* `link.annotations`
+
 - `mechanism`: free text explaining why the source affects the target.
 - `confidence`: how confident the authors are that the link exists at
   all.
@@ -448,6 +537,8 @@ These fields use ordinal scales, not numbers (D23). They never affect
 validity or loop polarity.
 
 ### 7.8 Evidence
+
+*Clause:* `link.evidence`
 
 `evidence` is an array of objects with:
 
@@ -460,6 +551,8 @@ validity or loop polarity.
 Validators and tools MUST NOT fetch evidence references (D23).
 
 ### 7.9 Provenance
+
+*Clause:* `element.provenance`
 
 Nodes and links MAY carry `provenance`, an object with:
 
@@ -478,6 +571,8 @@ A date without a time is used deliberately, since it records less
 personal data (D32.10).
 
 ## 8. Named loops
+
+*Clause:* `loop`
 
 Only **named** loops are stored in a model. All other loops are derived
 from the links when needed, because the number of loops can grow
@@ -503,6 +598,8 @@ loop may use links defined in several files (D13.5).
 
 ### 8.1 A loop lists links
 
+*Clause:* `loop.links`
+
 `links` lists the loop's links in order (D10). Let the list be
 l₁, l₂, …, lₙ.
 
@@ -516,6 +613,8 @@ reorder it (D16).
 
 ### 8.2 A loop is closed
 
+*Clause:* `loop.closed`
+
 The links MUST join end to end into a closed cycle: for each i from 1
 to n − 1, the target of lᵢ is the source of lᵢ₊₁, and the target of lₙ
 is the source of l₁. Otherwise report `loop.not-closed`.
@@ -523,6 +622,8 @@ is the source of l₁. Otherwise report `loop.not-closed`.
 A single self-loop link is a closed loop with n = 1.
 
 ### 8.3 A loop is elementary
+
+*Clause:* `loop.elementary`
 
 A named loop MUST be an elementary cycle: it visits no node twice,
 except that it ends where it starts (D16). Given that the loop is
@@ -536,6 +637,8 @@ nodes.
 
 ### 8.4 Duplicate named cycles
 
+*Clause:* `loop.duplicates`
+
 Two named loops describe the same cycle when they list the same set of
 links. For elementary loops this is the same as one list being a
 rotation of the other. Each such pair causes the warning
@@ -543,6 +646,8 @@ rotation of the other. Each such pair causes the warning
 (Section 12.4). It is not an error (D16).
 
 ### 8.5 Loop polarity
+
+*Clause:* `loop.polarity`
 
 The **derived polarity** of a named loop that passed Sections 8.1–8.3
 is computed from the polarity of its links, in this order (D17):
@@ -585,11 +690,15 @@ how the files combine (D13).
 
 ### 9.1 The resolved model
 
+*Clause:* `include.model`
+
 A model is a root file together with every file it includes,
 transitively. Every file uses the same JSON Schema. A validator is run
 on a root file.
 
 ### 9.2 Include entries
+
+*Clause:* `include.entries`
 
 `includes` is an array of include entries. Each entry is an object
 with these members (D32.13):
@@ -606,6 +715,8 @@ with the algorithm named in the value so that later versions can add
 others.
 
 ### 9.3 Paths
+
+*Clause:* `include.paths`
 
 1. An include path is a relative path, with segments separated by `/`.
    It is resolved against the directory of the file that contains it.
@@ -626,6 +737,8 @@ pointer to the include entry (for example `/includes/0`).
 
 ### 9.4 Loading, diamonds and cycles
 
+*Clause:* `include.loading`
+
 1. A file reached by more than one include path (a "diamond") is
    loaded once, identified by its normalized path (D13.6).
 2. If following includes from a file leads back to that file, the
@@ -639,6 +752,8 @@ pointer to the include entry (for example `/includes/0`).
    includes. A mismatch is reported as `include.hash-mismatch`.
 
 ### 9.5 Merging
+
+*Clause:* `include.merge`
 
 The resolved model's `nodes`, `links` and `loops` are the **union** of
 those members across all its files (D13.3).
@@ -655,6 +770,8 @@ those members across all its files (D13.3).
 
 ### 9.6 Version agreement
 
+*Clause:* `include.versions`
+
 Every file declares its spec version (Section 3.3). While the version
 is below 1.0, all files of one model MUST declare the same major **and
 minor** version, because minor versions may break compatibility before
@@ -664,6 +781,8 @@ major version. A file that does not agree with the root is reported as
 
 ### 9.7 Document members
 
+*Clause:* `include.root-members`
+
 Document-level members (`uri`, `metadata` and the file-level
 `extensions` object) are taken from the root file and MUST NOT appear
 in a fragment (D13.7, D31). Each one found in a fragment is reported as
@@ -671,6 +790,8 @@ in a fragment (D13.7, D31). Each one found in a fragment is reported as
 to the member. Element-level `extensions` are allowed in every file.
 
 ### 9.8 Where checks run
+
+*Clause:* `include.check-scope`
 
 A fragment only has to pass the JSON Schema on its own. Every rule in
 Sections 4.1 (uniqueness), 6, 7 and 8 that relates elements to each
@@ -680,6 +801,8 @@ other runs on the resolved model, never on a single fragment (D13.5).
 
 ### 10.1 The `extensions` object
 
+*Clause:* `extension.object`
+
 The root file, every node, every link and every named loop MAY carry
 an `extensions` object (D18.1). Fragments MUST NOT have a file-level
 `extensions` object (Section 9.7). Its keys are namespaces (Section 10.2);
@@ -687,6 +810,8 @@ each value MUST be a JSON object, whose contents this specification
 does not constrain.
 
 ### 10.2 Namespaces
+
+*Clause:* `extension.namespaces`
 
 A namespace is written in reverse-domain form, such as
 `org.example.risk`: two or more segments separated by `.`, each
@@ -710,6 +835,8 @@ fuzzy cognitive maps in a later version; nothing is promised there
 
 ### 10.3 Rules for extensions
 
+*Clause:* `extension.rules`
+
 1. Extensions MUST NOT change the meaning of any core field, and MUST
    NOT carry connectivity, polarity or delay. Core fields always take
    precedence over anything in an extension (D18.4, D1).
@@ -723,6 +850,8 @@ without making existing documents invalid.
 ## 11. Flattening and canonical forms
 
 ### 11.1 Flattened model
+
+*Clause:* `flatten`
 
 Flattening writes a resolved model as one file (D13.8). The flattened
 model:
@@ -747,6 +876,8 @@ depend on how the model was split into files.
 
 ### 11.2 Hash form and model identity
 
+*Clause:* `hash`
+
 The identity of a model version is computed from its flattened model
 (D24.1):
 
@@ -759,18 +890,39 @@ Two models with the same flattened content have the same identity,
 however they are split into files. Views and analysis documents are
 hashed separately.
 
-Because core fields hold no numbers (Section 3.6), RFC 8785's number
-formatting rules apply only to numbers inside `extensions` (D24.2).
+RFC 8785 serializes with no whitespace, sorts the members of every
+object (recursively) by the UTF-16 code units of their names, keeps
+the order of array items, writes strings as they are apart from the
+escapes it requires, applies no Unicode normalization, and encodes
+the result as UTF-8. Notes on how this applies to CLDIF (D34):
 
-> **TODO Q22.** Verify RFC 8785's details (in particular property
-> sorting by UTF-16 code units, and number serialization) against this
-> use before the hash form is fixed.
+1. Every member name defined by this specification, and every ID, is
+   ASCII, so for the core, UTF-16 order is the same as byte order and
+   code point order. Member names inside extension values may be
+   non-ASCII; for them, RFC 8785's UTF-16 order applies, which differs
+   from code point order for some characters.
+2. Numbers are serialized by the ECMAScript number-to-string algorithm
+   that RFC 8785 cites: `1.50` becomes `1.5`, `1E3` becomes `1000`,
+   `-0` becomes `0`, and integers are exact only up to 2⁵³ − 1
+   (Section 3.1). Because core fields hold no numbers (Section 3.6),
+   this affects only numbers inside `extensions` (D24.2).
+3. RFC 8785 requires I-JSON input, which Section 3.1 already requires
+   of every file.
+4. The hash is computed over the exact UTF-8 bytes RFC 8785 produces,
+   with no byte-order mark and no trailing newline.
+
+RFC 8785 is an Informational RFC, not a Standards Track one. CLDIF
+cites it as a fixed, published algorithm.
 
 ### 11.3 Storage form (lint, not validity)
 
+*Clause:* `storage-form`
+
 Files kept in version control SHOULD use the storage form (D24.4):
 UTF-8; LF line endings; 2-space indentation; object keys sorted as in
-RFC 8785; a trailing newline; no trailing whitespace. Whether a file is
+RFC 8785; strings and numbers written as RFC 8785 writes them, so
+that the storage form and the hash form differ only in whitespace
+(D34); a trailing newline; no trailing whitespace. Whether a file is
 in storage form never affects its validity (D24.5). The reference tool
 provides `cldif fmt` and `cldif fmt --check`; continuous integration
 MAY enforce the format.
@@ -778,6 +930,8 @@ MAY enforce the format.
 ## 12. Validation
 
 ### 12.1 Stages
+
+*Clause:* `validation.stages`
 
 Validation proceeds in four stages. Every error and warning belongs to
 exactly one stage (D14, D15):
@@ -802,10 +956,14 @@ error, or MAY report every error it finds; both are conforming.
 
 ### 12.2 Validity
 
+*Clause:* `validation.validity`
+
 A model is **valid** if and only if validation reports no errors.
 Warnings never affect validity (D17).
 
 ### 12.3 Locations
+
+*Clause:* `validation.locations`
 
 Every error and warning MUST report:
 
@@ -822,16 +980,21 @@ on their wording.
 
 ### 12.4 Deterministic reports
 
+*Clause:* `validation.order`
+
 Where this specification says a finding is reported on one of several
 elements (Sections 6.1 and 8.4), "order of ID" means ordering by the
 code points of the IDs, which for ASCII IDs is byte order.
 
 ### 12.5 Error codes in 0.1
 
+*Clause:* `validation.errors`
+
 | Code | Stage | Meaning | Section |
 |---|---|---|---|
 | `json.parse-error` | parse | A file is not well-formed JSON | 3.1 |
 | `json.duplicate-key` | parse | An object repeats a key | 3.1 |
+| `json.not-i-json` | parse | A file has an unpaired surrogate or a number outside the double range | 3.1 |
 | `version.unsupported` | schema | A file declares a spec version the validator does not support | 3.3 |
 | `schema.invalid` | schema | A file fails the JSON Schema (including invalid IDs, unknown members and invalid paths) | 3, 4.1, 6.3, 9.3 |
 | `include.not-found` | include | An include path names no file | 9.3 |
@@ -860,6 +1023,8 @@ same code with a pointer (D30).
 
 ### 12.6 Warning codes in 0.1
 
+*Clause:* `validation.warnings`
+
 | Code | Meaning | Section |
 |---|---|---|
 | `node.duplicate-label` | Two nodes share a label | 6.1 |
@@ -872,6 +1037,8 @@ All warnings are in the `model` stage.
 
 ### 12.7 Codes reserved for later releases
 
+*Clause:* `validation.reserved-codes`
+
 These codes are registered now and are not reported by 0.1 validators.
 They are tested from the release that introduces their document type
 (D26): `view.unknown-reference`, `view.unused-position`,
@@ -879,6 +1046,8 @@ They are tested from the release that introduces their document type
 `analysis.unknown-archetype-role` (v0.3).
 
 ### 12.8 Stability of codes
+
+*Clause:* `validation.code-stability`
 
 Error and warning codes are lowercase, dot-separated segments with
 hyphens. Once released, a code is never renamed or reused for a
@@ -888,11 +1057,15 @@ different meaning. Before v0.1 is released the registry is unstable.
 
 ### 13.1 Conforming documents
 
+*Clause:* `conformance.documents`
+
 A **conforming file** passes the `parse` and `schema` stages. A
 **conforming model** is a root file whose resolved model is valid
 (Section 12.2).
 
 ### 13.2 Conforming validators
+
+*Clause:* `conformance.validators`
 
 A conforming validator:
 
@@ -909,6 +1082,8 @@ MUST name the stages it covers.
 
 ### 13.3 Conforming tools
 
+*Clause:* `conformance.tools`
+
 A tool that reads and writes CLDIF documents MUST preserve unknown
 extensions (Section 10.3), MUST write polarity values with the
 spellings of Section 7.4, and MUST NOT write core members this
@@ -916,19 +1091,14 @@ specification does not define.
 
 ### 13.4 The conformance suite
 
+*Clause:* `conformance.suite`
+
 The conformance suite, designed in
 [conformance-suite-design.md](../conformance-suite-design.md), consists
-of language-neutral JSON test cases. Each case names the sections of
-this specification it tests. Where this text is unclear, the suite
+of language-neutral JSON test cases. Each case names the clauses of
+this specification it tests (Section 2.5). Where this text is unclear, the suite
 settles what implementations must do until the text is fixed (D27).
 The suite uses synthetic models only (D29.4).
-
-Each clause of this specification will get a stable name, such as
-`loop.closed`, which conformance cases cite in their `spec` field
-instead of section numbers or decision IDs (D32.19).
-
-> **TODO Q24.** Assign the clause names in this document, and switch
-> the conformance cases from decision IDs to them.
 
 ## 14. Later releases (informative)
 
@@ -1009,7 +1179,8 @@ ambiguous and cause the warning `loop.polarity-unverifiable`.
 
 ## Appendix B. Open questions
 
-Questions raised while drafting, and how they were settled.
+Questions raised while drafting, and how they were settled. None is
+open.
 
 | ID | Section | Question | Status |
 |---|---|---|---|
@@ -1021,7 +1192,7 @@ Questions raised while drafting, and how they were settled.
 | Q6 | 5 | The fields of `metadata` | Listed in Section 5 (D32.6) |
 | Q7 | 6.3 | Whether a self-loop counts for `node.exogenous-has-inputs` | It counts (D32.7) |
 | Q8 | 6.4 | String constraints | Section 6.4 (D32.8) |
-| Q9 | 7.3 | Source and wording of the counterfactual polarity definition | **Open: to verify** |
+| Q9 | 7.3 | Source and wording of the counterfactual polarity definition | Sterman (2001) confirmed; *Business Dynamics* Table 5-1 not checked |
 | Q10 | 7.5 | `dependsOn` and `reason` in `ambiguity` | Section 7.5 (D32.9) |
 | Q11 | 7.9 | Provenance formats | Section 7.9 (D32.10) |
 | Q12 | 8 | Whether loops have a `label` or `description` | Both, optional (D32.11) |
@@ -1034,9 +1205,10 @@ Questions raised while drafting, and how they were settled.
 | Q19 | 10.2 | Whether `cldif.fcm` may be used in 0.1 | No (D32.16) |
 | Q20 | 10.3 | Where the namespace-to-schema mapping lives | Deferred (D32.17) |
 | Q21 | 11.1 | What flattening omits | Defaults and empty values (D32.18) |
-| Q22 | 11.2 | Verify RFC 8785 details | **Open: to verify** |
+| Q22 | 11.2 | Verify RFC 8785 details | Checked; files must be I-JSON (D34) |
 | Q23 | 12.5 | Stage of the single-link consistency errors | Model stage (D30) |
-| Q24 | 13.4 | How conformance cases cite the spec | Clause names (D32.19); **open: assign them** |
+| Q24 | 13.4 | How conformance cases cite the spec | Clause names, assigned (D32.19, D35) |
+| Q25 | 6.3 | Grammar of extension role names | Section 6.3 (D33) |
 
 ## Appendix C. Traceability
 
@@ -1045,14 +1217,15 @@ Questions raised while drafting, and how they were settled.
 | 1.2 | Scope and non-goals, D6, D26 |
 | 1.3 | Risk assessment, community risk 1 |
 | 2.1 | D27, D29.5, D32.1 |
-| 3.1 | D3, D14 |
+| 2.5 | D32.19, D35 |
+| 3.1 | D3, D14, D34 |
 | 3.2, 3.3 | D28, D18.2, D32.2 |
 | 3.4 | D29.10, D31, D32.3 |
 | 3.5 | D18.2 |
 | 3.6 | D23, D24.2 |
 | 4 | D13.4, D22, D32.4, D32.5 |
 | 5 | D11, D13.7, D31, D32.6 |
-| 6 | D3, D20, D22.3, D23, D29.7, D32.7, D32.8 |
+| 6 | D3, D20, D22.3, D23, D29.7, D32.7, D32.8, D33 |
 | 7.1, 7.2 | D3, D8, D13.5 |
 | 7.3–7.5 | D1, D7, D19, D29.2, D32.9 |
 | 7.6 | D1, D23, D29.8 |
@@ -1060,7 +1233,7 @@ Questions raised while drafting, and how they were settled.
 | 8 | D5, D9, D10, D16, D17, D29.9, D32.11, D32.12 |
 | 9 | D2, D13, D24.3, D29.6, D31, D32.13, D32.14 |
 | 10 | D1, D18, D23, D28, D30, D31, D32.15–17 |
-| 11 | D13.8, D24, D32.18 |
+| 11 | D13.8, D24, D32.18, D34 |
 | 12 | D13.9, D14, D15, D17, D26, D30 |
 | 13 | D12, D15, D27, D29.4, D32.19 |
 | 14 | D21, D25, D26 |
@@ -1072,9 +1245,17 @@ Questions raised while drafting, and how they were settled.
 - RFC 3986, Uniform Resource Identifier (URI): generic syntax.
 - RFC 6901, JSON Pointer.
 - RFC 8259, the JSON data interchange format.
-- RFC 8785, JSON Canonicalization Scheme (to verify; TODO Q22).
+- RFC 7493, the I-JSON message format.
+- RFC 8785, JSON Canonicalization Scheme (JCS). Rundgren, Jordan and
+  Erdtman, June 2020. Informational.
 - JSON Schema, draft 2020-12.
 - OASIS XMILE 1.0.
 - SPDX license expressions (SPDX specification, Annex D).
-- Sterman, J. D. (2000). *Business Dynamics*. (Attribution to verify;
-  TODO Q9.)
+- Sterman, J. D. (2000). *Business Dynamics: Systems Thinking and
+  Modeling for a Complex World*. Irwin/McGraw-Hill. (Chapter 5,
+  Table 5-1, cited from secondary sources; not checked.)
+- Sterman, J. D. (2001). System dynamics modeling: tools for learning in
+  a complex world. *California Management Review*, 43(4), 8–25.
+  Reprint read 2026-12-19:
+  <https://faculty.sites.iastate.edu/tesfatsi/archive/tesfatsi/SystemDynamics.JohnSterman2001.pdf>
+  (the definition is on pp. 18–19).

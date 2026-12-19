@@ -336,8 +336,14 @@ otherwise have been. The "than it would otherwise have been" wording
 covers links into stock-like variables too (an inflow increase raises a
 stock above its counterfactual path even while the stock falls), so one
 definition serves all links, and polarity never depends on node roles
-(D20). This form is commonly attributed to Sterman's *Business
-Dynamics*; the attribution must be verified before citing.
+(D20). The counterfactual reading is confirmed in Sterman (2001),
+pp. 18–19: an increase in the cause makes the effect "rise above the
+number that would have occurred without the increase", and a decrease
+makes it "fall below what it would have been". Citation: Sterman, J. D. (2001). System dynamics modeling: tools for learning in a
+complex world. *California Management Review*, 43(4), 8–25;
+reprint read 2026-12-19 at <https://faculty.sites.iastate.edu/tesfatsi/archive/tesfatsi/SystemDynamics.JohnSterman2001.pdf>.
+Secondary sources place the fuller form in *Business Dynamics* (2000),
+Table 5-1, which has not been checked against the book.
 
 **Values**, one spelling each (authoring tools may accept aliases):
 `"+"`, `"-"`, `"unknown"` (not yet determined), `"ambiguous"` (no single
@@ -473,7 +479,7 @@ implementation simple.
 Decided 2026-12-19 (formerly P9).
 
 1. **Hash form:** the flattened model (D13) serialized with the JSON
-   Canonicalization Scheme (RFC 8785, to verify), then SHA-256. A
+   Canonicalization Scheme (RFC 8785; checked in D34), then SHA-256. A
    model's identity is `sha256:<hex>`. Views and analysis documents are
    hashed separately.
 2. With no non-integer numbers in the core (D23), RFC 8785's hardest
@@ -707,9 +713,53 @@ Decided 2026-12-19. Each item names its question in
     `loop.closed`), which conformance cases cite instead of section
     numbers.
 
-Q9 and Q22 are verification tasks, not decisions, and remain open.
+Q9 and Q22 were verification tasks; their results are in D19 and D34.
 Q17 (the registry's wording for `include.version-mismatch`) is fixed
 in [conformance-suite-design.md](conformance-suite-design.md).
+
+### D33. Extension role names
+
+Decided 2026-12-19 (spec question Q25). Refines D20.3.
+
+An extension role is a namespace (D32.15), a colon, and a name that
+follows the local-ID grammar (D22.1), such as `org.example:symptom`.
+The `cldif` namespaces are reserved for roles as for extensions
+(D18.6); v0.1 defines no such roles. A malformed role is
+`schema.invalid` (D30).
+
+### D34. Files are I-JSON; how RFC 8785 applies
+
+Decided 2026-12-19, after checking RFC 8785 (spec question Q22).
+
+RFC 8785 (Rundgren, Jordan and Erdtman, June 2020; Informational)
+sorts object members recursively by the UTF-16 code units of their
+names, keeps array order, writes no whitespace, applies no Unicode
+normalization, serializes numbers with the ECMAScript algorithm
+(integers exact only up to 2^53 − 1), and outputs UTF-8. It requires
+I-JSON input (RFC 7493) and rejects unpaired surrogates and values
+that are not finite doubles.
+
+1. **Every file must be I-JSON.** An unpaired surrogate escape or a
+   number outside the double range is the parse-stage error
+   `json.not-i-json`. Otherwise some valid models could not be hashed.
+2. Integers in extension data should stay within ±(2^53 − 1); values
+   needing more precision should be strings.
+3. Core member names and IDs are ASCII, so UTF-16 order equals byte
+   order for them; only names inside extension values can sort
+   differently.
+4. The storage form (D24.4) writes strings and numbers as RFC 8785
+   does, so it differs from the hash form only in whitespace.
+5. The hash covers the exact UTF-8 bytes RFC 8785 produces, with no
+   byte-order mark and no trailing newline.
+
+### D35. Clause names are assigned in the spec
+
+Decided 2026-12-19 (spec question Q24; implements D32.19).
+
+Every normative section of the spec carries a clause name, such as
+`loop.closed`, shown under its heading. Clause names are dotted
+lowercase ASCII, never renamed or reused after v0.1, and kept separate
+from error codes. Conformance cases cite them in their `spec` field.
 
 ## Proposed (awaiting decision)
 

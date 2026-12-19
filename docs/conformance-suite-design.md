@@ -1,7 +1,7 @@
 # Conformance suite design
 
 Status: proposed 2026-12-19. Builds on D3, D10, D13, D14, D16–D25 and
-D29–D32 in
+D29–D35 in
 [design-decisions.md](design-decisions.md).
 
 The suite ships with the first draft of the schema, alongside the
@@ -48,8 +48,8 @@ what clause X says".
 8. **Deterministic.** No timestamps, randomness, network access or
    environment variables. Generated cases (for scale) are committed as
    files, with their generator and seed kept for reproducibility.
-9. **Traceable.** Every case lists the spec clauses (for now, decision
-   IDs such as `D10`) it tests.
+9. **Traceable.** Every case lists the spec clauses it tests, by their
+   clause names (such as `loop.closed`; spec Section 2.5, D35).
 10. **Stable.** Case IDs and error codes are never reused or renamed.
     Cases that stop applying are marked deprecated, not deleted.
 
@@ -103,7 +103,7 @@ A valid case:
 {
   "id": "valid/includes-diamond",
   "description": "A file included by two other files is loaded once.",
-  "spec": ["D13"],
+  "spec": ["include.loading"],
   "stage": "model",
   "features": ["includes"],
   "root": "model.json",
@@ -120,7 +120,7 @@ An invalid case:
 {
   "id": "invalid/loop-not-closed",
   "description": "A named loop whose last link does not end where its first link starts.",
-  "spec": ["D10"],
+  "spec": ["loop.closed"],
   "stage": "model",
   "features": ["named-loops"],
   "root": "model.json",
@@ -140,7 +140,7 @@ An invalid case:
 Fields:
 
 - `id`: equal to the case's path under `cases/`. Never reused.
-- `spec`: the clauses the case tests.
+- `spec`: the clause names of the spec clauses the case tests.
 - `stage`: one of
   - `parse`: the file is not well-formed JSON, or has duplicate keys;
   - `schema`: well-formed JSON that fails the JSON Schema;
@@ -212,6 +212,7 @@ Initial codes, from the decisions so far:
 |---|---|---|---|
 | `json.parse-error` | parse | A file is not well-formed JSON | — |
 | `json.duplicate-key` | parse | An object repeats a key | D3 |
+| `json.not-i-json` | parse | A file has an unpaired surrogate or a number outside the double range | D34 |
 | `version.unsupported` | schema | A file declares a spec version the validator does not support | D32 |
 | `schema.invalid` | schema | A file fails the JSON Schema | D30 |
 | `include.not-found` | include | An included path does not exist in the case | D13 |
