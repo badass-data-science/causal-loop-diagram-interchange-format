@@ -1,0 +1,22 @@
+{
+  "description": "An included file declares a version the validator does not support; it is not checked further.",
+  "expect": {
+    "errors": [
+      {
+        "code": "version.unsupported",
+        "file": "nodes.cldif.json",
+        "pointer": "/cldif"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "includes"
+  ],
+  "id": "invalid/version-unsupported-in-fragment",
+  "root": "model.cldif.json",
+  "spec": [
+    "file.version"
+  ],
+  "stage": "schema"
+}

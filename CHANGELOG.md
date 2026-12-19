@@ -14,6 +14,17 @@ v0.1.
 
 ### Added
 
+- 90 more conformance cases, for 126 in all: edge cases in every
+  stage (byte-order marks, escaped duplicate keys, the edges of the
+  double range, trailing newlines against patterns, exact-case and
+  trailing-dot include paths, cycle and duplicate-ID locations, JSON
+  Pointer escaping, every row of the loop polarity table), RFC 8785
+  through include hash pins (`canonical-bytes`), the spec's Appendix A
+  example, one `multi-fault` case, and a generated 2000-node `scale`
+  case with its generator, `conformance/generators/scale_ring.py`.
+  Tests check that include and model errors in cases give a pointer,
+  that single-fault cases expect one error, and that the example case
+  matches the spec.
 - Decisions D42 (error codes that a single-version validator cannot
   reach, starting with `include.version-mismatch`) and D43 (how the
   conformance runner compares warnings).

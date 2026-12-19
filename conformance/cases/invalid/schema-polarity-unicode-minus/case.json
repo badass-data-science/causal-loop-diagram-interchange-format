@@ -1,0 +1,19 @@
+{
+  "description": "Polarity has one spelling: the ASCII hyphen-minus, not U+2212.",
+  "expect": {
+    "errors": [
+      {
+        "code": "schema.invalid",
+        "file": "model.cldif.json"
+      }
+    ],
+    "valid": false
+  },
+  "features": [],
+  "id": "invalid/schema-polarity-unicode-minus",
+  "root": "model.cldif.json",
+  "spec": [
+    "link.polarity-values"
+  ],
+  "stage": "schema"
+}

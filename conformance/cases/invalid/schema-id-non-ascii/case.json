@@ -1,0 +1,19 @@
+{
+  "description": "IDs are ASCII only; labels carry other scripts.",
+  "expect": {
+    "errors": [
+      {
+        "code": "schema.invalid",
+        "file": "model.cldif.json"
+      }
+    ],
+    "valid": false
+  },
+  "features": [],
+  "id": "invalid/schema-id-non-ascii",
+  "root": "model.cldif.json",
+  "spec": [
+    "id.local"
+  ],
+  "stage": "schema"
+}

@@ -1,0 +1,23 @@
+{
+  "description": "A repeated key in an included file.",
+  "expect": {
+    "errors": [
+      {
+        "code": "json.duplicate-key",
+        "file": "nodes.cldif.json"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "includes",
+    "duplicate-keys"
+  ],
+  "id": "invalid/json-duplicate-key-in-fragment",
+  "root": "model.cldif.json",
+  "spec": [
+    "file.encoding",
+    "include.check-scope"
+  ],
+  "stage": "parse"
+}

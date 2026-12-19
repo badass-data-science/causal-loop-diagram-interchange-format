@@ -1,0 +1,21 @@
+{
+  "description": "A repeated key deep inside extension data, which the spec does not otherwise constrain.",
+  "expect": {
+    "errors": [
+      {
+        "code": "json.duplicate-key",
+        "file": "model.cldif.json"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "duplicate-keys"
+  ],
+  "id": "invalid/json-duplicate-key-in-extension",
+  "root": "model.cldif.json",
+  "spec": [
+    "file.encoding"
+  ],
+  "stage": "parse"
+}

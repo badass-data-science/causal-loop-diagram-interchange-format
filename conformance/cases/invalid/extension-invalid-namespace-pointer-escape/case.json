@@ -1,0 +1,21 @@
+{
+  "description": "A key containing / and ~ is escaped in the JSON Pointer as ~1 and ~0 (RFC 6901).",
+  "expect": {
+    "errors": [
+      {
+        "code": "extension.invalid-namespace",
+        "file": "model.cldif.json",
+        "pointer": "/extensions/org.example~1v~01"
+      }
+    ],
+    "valid": false
+  },
+  "features": [],
+  "id": "invalid/extension-invalid-namespace-pointer-escape",
+  "root": "model.cldif.json",
+  "spec": [
+    "extension.namespaces",
+    "validation.locations"
+  ],
+  "stage": "model"
+}

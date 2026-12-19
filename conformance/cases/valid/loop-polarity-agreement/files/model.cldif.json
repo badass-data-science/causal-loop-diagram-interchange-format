@@ -1,0 +1,89 @@
+{
+  "cldif": "0.1",
+  "links": {
+    "aa": {
+      "polarity": "-",
+      "source": "a",
+      "target": "a"
+    },
+    "ab": {
+      "polarity": "-",
+      "source": "a",
+      "target": "b"
+    },
+    "ba": {
+      "ambiguity": {
+        "reason": "regime-dependent"
+      },
+      "polarity": "ambiguous",
+      "source": "b",
+      "target": "a"
+    },
+    "bb": {
+      "polarity": "unknown",
+      "source": "b",
+      "target": "b"
+    },
+    "bc": {
+      "polarity": "-",
+      "source": "b",
+      "target": "c"
+    },
+    "ca": {
+      "polarity": "-",
+      "source": "c",
+      "target": "a"
+    },
+    "cb": {
+      "polarity": "+",
+      "source": "c",
+      "target": "b"
+    }
+  },
+  "loops": {
+    "A1": {
+      "links": [
+        "ab",
+        "ba"
+      ],
+      "polarity": "ambiguous"
+    },
+    "B1": {
+      "links": [
+        "bc",
+        "ca",
+        "ab"
+      ],
+      "polarity": "balancing"
+    },
+    "B2": {
+      "links": [
+        "aa"
+      ],
+      "polarity": "balancing"
+    },
+    "U1": {
+      "links": [
+        "bc",
+        "cb"
+      ],
+      "polarity": "unknown"
+    },
+    "U2": {
+      "links": [
+        "bb"
+      ]
+    }
+  },
+  "nodes": {
+    "a": {
+      "label": "A"
+    },
+    "b": {
+      "label": "B"
+    },
+    "c": {
+      "label": "C"
+    }
+  }
+}

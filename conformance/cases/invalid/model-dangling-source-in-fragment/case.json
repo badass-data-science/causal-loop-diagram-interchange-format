@@ -1,0 +1,24 @@
+{
+  "description": "A link in a fragment names a source that no file defines; the error is in the fragment.",
+  "expect": {
+    "errors": [
+      {
+        "code": "model.dangling-reference",
+        "file": "links.cldif.json",
+        "pointer": "/links/l/source"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "includes"
+  ],
+  "id": "invalid/model-dangling-source-in-fragment",
+  "root": "model.cldif.json",
+  "spec": [
+    "link.endpoints",
+    "include.check-scope",
+    "validation.locations"
+  ],
+  "stage": "model"
+}

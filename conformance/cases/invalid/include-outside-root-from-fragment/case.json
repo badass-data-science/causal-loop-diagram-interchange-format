@@ -1,0 +1,22 @@
+{
+  "description": "A fragment in a subdirectory climbs two levels: one level would still be inside the root directory.",
+  "expect": {
+    "errors": [
+      {
+        "code": "include.outside-root",
+        "file": "parts/a.cldif.json",
+        "pointer": "/includes/0"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "includes"
+  ],
+  "id": "invalid/include-outside-root-from-fragment",
+  "root": "model.cldif.json",
+  "spec": [
+    "include.paths"
+  ],
+  "stage": "include"
+}

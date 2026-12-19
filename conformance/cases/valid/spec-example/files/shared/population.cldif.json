@@ -1,0 +1,8 @@
+{
+  "cldif": "0.1",
+  "nodes": {
+    "population": { "label": "Population", "roles": ["stock"] },
+    "births": { "label": "Births" },
+    "deaths": { "label": "Deaths" }
+  }
+}

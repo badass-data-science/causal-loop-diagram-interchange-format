@@ -1,0 +1,22 @@
+{
+  "description": "A path that climbs above the root directory and comes back into it still leaves it (decided from the text).",
+  "expect": {
+    "errors": [
+      {
+        "code": "include.outside-root",
+        "file": "model.cldif.json",
+        "pointer": "/includes/0"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "includes"
+  ],
+  "id": "invalid/include-outside-root-comes-back",
+  "root": "model/model.cldif.json",
+  "spec": [
+    "include.paths"
+  ],
+  "stage": "include"
+}

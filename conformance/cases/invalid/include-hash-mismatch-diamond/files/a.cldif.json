@@ -1,0 +1,9 @@
+{
+  "cldif": "0.1",
+  "includes": [
+    {
+      "hash": "sha256:8b67d365e05dffa39bbb211dffca846392eda59d1d5b485bc969ca356bc7adb1",
+      "path": "nodes.cldif.json"
+    }
+  ]
+}

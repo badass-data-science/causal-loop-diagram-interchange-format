@@ -1,0 +1,9 @@
+{
+  "cldif": "0.2",
+  "nodes": {
+    "a": {
+      "colour": "red",
+      "label": "A"
+    }
+  }
+}

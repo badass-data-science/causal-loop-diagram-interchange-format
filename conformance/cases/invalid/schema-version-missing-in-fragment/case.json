@@ -1,0 +1,23 @@
+{
+  "description": "An included file with no cldif member.",
+  "expect": {
+    "errors": [
+      {
+        "code": "schema.invalid",
+        "file": "nodes.cldif.json",
+        "pointer": "/cldif"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "includes"
+  ],
+  "id": "invalid/schema-version-missing-in-fragment",
+  "root": "model.cldif.json",
+  "spec": [
+    "file.version",
+    "include.check-scope"
+  ],
+  "stage": "schema"
+}

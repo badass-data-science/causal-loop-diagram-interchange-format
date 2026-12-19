@@ -1,0 +1,15 @@
+{
+  "description": "Numbers that round to finite doubles: just below the overflow midpoint, an underflow to zero, minus zero, and a 309-digit integer.",
+  "expect": {
+    "flattened": "expected/flattened.json",
+    "valid": true
+  },
+  "features": [],
+  "id": "valid/json-number-edges",
+  "root": "model.cldif.json",
+  "spec": [
+    "file.encoding",
+    "file.numbers"
+  ],
+  "stage": "model"
+}

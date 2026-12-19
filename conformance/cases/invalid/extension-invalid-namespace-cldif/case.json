@@ -1,0 +1,20 @@
+{
+  "description": "The namespace cldif itself is reserved.",
+  "expect": {
+    "errors": [
+      {
+        "code": "extension.invalid-namespace",
+        "file": "model.cldif.json",
+        "pointer": "/nodes/a/extensions/cldif"
+      }
+    ],
+    "valid": false
+  },
+  "features": [],
+  "id": "invalid/extension-invalid-namespace-cldif",
+  "root": "model.cldif.json",
+  "spec": [
+    "extension.namespaces"
+  ],
+  "stage": "model"
+}

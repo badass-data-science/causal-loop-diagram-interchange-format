@@ -1,0 +1,19 @@
+{
+  "description": "A file that starts with a UTF-8 byte-order mark.",
+  "expect": {
+    "errors": [
+      {
+        "code": "json.parse-error",
+        "file": "model.cldif.json"
+      }
+    ],
+    "valid": false
+  },
+  "features": [],
+  "id": "invalid/json-byte-order-mark",
+  "root": "model.cldif.json",
+  "spec": [
+    "file.encoding"
+  ],
+  "stage": "parse"
+}

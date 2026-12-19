@@ -1,0 +1,23 @@
+{
+  "description": "Namespaces are lowercase, here on a named loop.",
+  "expect": {
+    "errors": [
+      {
+        "code": "extension.invalid-namespace",
+        "file": "model.cldif.json",
+        "pointer": "/loops/R/extensions/Org.Example"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "named-loops",
+    "self-loops"
+  ],
+  "id": "invalid/extension-invalid-namespace-on-loop",
+  "root": "model.cldif.json",
+  "spec": [
+    "extension.namespaces"
+  ],
+  "stage": "model"
+}

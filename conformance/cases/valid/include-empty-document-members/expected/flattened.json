@@ -1,0 +1,11 @@
+{
+  "cldif": "0.1",
+  "metadata": {
+    "title": "Root"
+  },
+  "nodes": {
+    "a": {
+      "label": "A"
+    }
+  }
+}

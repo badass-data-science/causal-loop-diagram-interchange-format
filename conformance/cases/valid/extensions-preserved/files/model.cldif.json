@@ -1,0 +1,42 @@
+{
+  "cldif": "0.1",
+  "extensions": {
+    "cldifx.tools": {},
+    "org.example.layout": {
+      "empty": {},
+      "list": [],
+      "nested": {
+        "a": [
+          {}
+        ]
+      }
+    }
+  },
+  "links": {
+    "l": {
+      "extensions": {
+        "org.example.risk": {
+          "note": null
+        }
+      },
+      "polarity": "+",
+      "source": "a",
+      "target": "b"
+    }
+  },
+  "nodes": {
+    "a": {
+      "extensions": {},
+      "label": "A"
+    },
+    "b": {
+      "extensions": {
+        "org.example.layout": {
+          "x": 10,
+          "y": -2.5
+        }
+      },
+      "label": "B"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "description": "An ambiguity object on a link whose polarity is unknown.",
+  "expect": {
+    "errors": [
+      {
+        "code": "link.ambiguity-without-ambiguous",
+        "file": "model.cldif.json",
+        "pointer": "/links/l"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "unknown-polarity"
+  ],
+  "id": "invalid/link-ambiguity-on-unknown",
+  "root": "model.cldif.json",
+  "spec": [
+    "link.ambiguity"
+  ],
+  "stage": "model"
+}

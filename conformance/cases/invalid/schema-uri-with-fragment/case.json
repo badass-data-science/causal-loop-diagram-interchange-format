@@ -1,0 +1,20 @@
+{
+  "description": "A model URI must not have a fragment.",
+  "expect": {
+    "errors": [
+      {
+        "code": "schema.invalid",
+        "file": "model.cldif.json"
+      }
+    ],
+    "valid": false
+  },
+  "features": [],
+  "id": "invalid/schema-uri-with-fragment",
+  "root": "model.cldif.json",
+  "spec": [
+    "id.model-uri",
+    "file.string-patterns"
+  ],
+  "stage": "schema"
+}

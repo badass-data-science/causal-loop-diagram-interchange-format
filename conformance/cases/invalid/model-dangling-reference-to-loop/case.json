@@ -1,0 +1,22 @@
+{
+  "description": "A link's target is the ID of a loop, not a node.",
+  "expect": {
+    "errors": [
+      {
+        "code": "model.dangling-reference",
+        "file": "model.cldif.json",
+        "pointer": "/links/m/target"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "named-loops"
+  ],
+  "id": "invalid/model-dangling-reference-to-loop",
+  "root": "model.cldif.json",
+  "spec": [
+    "link.endpoints"
+  ],
+  "stage": "model"
+}

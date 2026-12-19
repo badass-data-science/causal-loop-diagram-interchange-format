@@ -1,0 +1,22 @@
+{
+  "description": "A self-loop on an exogenous node counts as an input.",
+  "expect": {
+    "valid": true,
+    "warnings": [
+      {
+        "code": "node.exogenous-has-inputs",
+        "file": "model.cldif.json",
+        "pointer": "/nodes/a"
+      }
+    ]
+  },
+  "features": [
+    "self-loops"
+  ],
+  "id": "valid/warning-exogenous-self-loop",
+  "root": "model.cldif.json",
+  "spec": [
+    "node.roles"
+  ],
+  "stage": "model"
+}

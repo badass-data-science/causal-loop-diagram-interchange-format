@@ -1,0 +1,22 @@
+{
+  "description": "Include paths separate segments with / only.",
+  "expect": {
+    "errors": [
+      {
+        "code": "schema.invalid",
+        "file": "model.cldif.json"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "includes"
+  ],
+  "id": "invalid/schema-include-path-backslash",
+  "root": "model.cldif.json",
+  "spec": [
+    "include.paths",
+    "file.string-patterns"
+  ],
+  "stage": "schema"
+}

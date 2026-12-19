@@ -1,0 +1,20 @@
+{
+  "description": "Loop polarity assertions that hold, or are not checked: ambiguous over ambiguous, three negatives balancing, a negative self-loop, unknown asserted, and no assertion over an unknown link.",
+  "expect": {
+    "flattened": "expected/flattened.json",
+    "valid": true
+  },
+  "features": [
+    "named-loops",
+    "self-loops",
+    "unknown-polarity",
+    "ambiguous-polarity"
+  ],
+  "id": "valid/loop-polarity-agreement",
+  "root": "model.cldif.json",
+  "spec": [
+    "loop.polarity",
+    "loop.closed"
+  ],
+  "stage": "model"
+}

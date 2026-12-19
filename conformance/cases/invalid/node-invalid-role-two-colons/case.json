@@ -1,0 +1,20 @@
+{
+  "description": "An extension role has one colon; the pointer names the bad array item.",
+  "expect": {
+    "errors": [
+      {
+        "code": "node.invalid-role",
+        "file": "model.cldif.json",
+        "pointer": "/nodes/a/roles/1"
+      }
+    ],
+    "valid": false
+  },
+  "features": [],
+  "id": "invalid/node-invalid-role-two-colons",
+  "root": "model.cldif.json",
+  "spec": [
+    "node.roles"
+  ],
+  "stage": "model"
+}

@@ -1,0 +1,19 @@
+{
+  "description": "A role repeated in one array is a schema failure.",
+  "expect": {
+    "errors": [
+      {
+        "code": "schema.invalid",
+        "file": "model.cldif.json"
+      }
+    ],
+    "valid": false
+  },
+  "features": [],
+  "id": "invalid/schema-repeated-role",
+  "root": "model.cldif.json",
+  "spec": [
+    "node.roles"
+  ],
+  "stage": "schema"
+}

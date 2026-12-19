@@ -1,0 +1,24 @@
+{
+  "description": "Nodes, links and loops share one ID space; in one file the later collection by name (nodes, after loops) gets the error.",
+  "expect": {
+    "errors": [
+      {
+        "code": "model.duplicate-id",
+        "file": "model.cldif.json",
+        "pointer": "/nodes/x"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "named-loops",
+    "self-loops"
+  ],
+  "id": "invalid/model-duplicate-id-across-collections",
+  "root": "model.cldif.json",
+  "spec": [
+    "id.local",
+    "include.merge"
+  ],
+  "stage": "model"
+}

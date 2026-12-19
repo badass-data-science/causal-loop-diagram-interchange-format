@@ -1,0 +1,25 @@
+{
+  "cldif": "0.1",
+  "links": {
+    "l": {
+      "ambiguity": {
+        "dependsOn": [
+          "a",
+          "l"
+        ],
+        "reason": "interaction"
+      },
+      "polarity": "ambiguous",
+      "source": "a",
+      "target": "b"
+    }
+  },
+  "nodes": {
+    "a": {
+      "label": "A"
+    },
+    "b": {
+      "label": "B"
+    }
+  }
+}

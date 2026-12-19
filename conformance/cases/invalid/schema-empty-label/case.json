@@ -1,0 +1,19 @@
+{
+  "description": "A label must not be empty.",
+  "expect": {
+    "errors": [
+      {
+        "code": "schema.invalid",
+        "file": "model.cldif.json"
+      }
+    ],
+    "valid": false
+  },
+  "features": [],
+  "id": "invalid/schema-empty-label",
+  "root": "model.cldif.json",
+  "spec": [
+    "node.label"
+  ],
+  "stage": "schema"
+}

@@ -1,0 +1,24 @@
+{
+  "description": "The pin is the SHA-256 of the file's raw bytes, not of its canonical form.",
+  "expect": {
+    "errors": [
+      {
+        "code": "include.hash-mismatch",
+        "file": "model.cldif.json",
+        "pointer": "/includes/0/hash"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "includes",
+    "canonical-bytes"
+  ],
+  "id": "invalid/include-hash-of-raw-bytes",
+  "root": "model.cldif.json",
+  "spec": [
+    "include.loading",
+    "hash"
+  ],
+  "stage": "include"
+}

@@ -1,0 +1,12 @@
+{
+  "cldif": "0.1",
+  "extensions": {
+    "org.example.a": {
+      "big": 1.7976931348623157e+308,
+      "long": 1.7976931348623157e+308,
+      "negzero": 0,
+      "plain": 0.1,
+      "tiny": 0
+    }
+  }
+}

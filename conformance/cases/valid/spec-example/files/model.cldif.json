@@ -1,0 +1,29 @@
+{
+  "cldif": "0.1",
+  "metadata": { "title": "Population growth" },
+  "includes": [
+    { "path": "shared/population.cldif.json" }
+  ],
+  "links": {
+    "l1": { "source": "population", "target": "births", "polarity": "+" },
+    "l2": {
+      "source": "births",
+      "target": "population",
+      "polarity": "+",
+      "delay": true,
+      "delayDetail": { "magnitude": "long", "timeScale": "about 20 years" }
+    },
+    "l3": { "source": "population", "target": "deaths", "polarity": "+" },
+    "l4": { "source": "deaths", "target": "population", "polarity": "-" },
+    "l5": {
+      "source": "population",
+      "target": "births",
+      "polarity": "ambiguous",
+      "ambiguity": { "reason": "regime-dependent", "note": "crowding at high density" }
+    }
+  },
+  "loops": {
+    "R1": { "links": ["l1", "l2"], "label": "Growth", "polarity": "reinforcing" },
+    "B1": { "links": ["l3", "l4"], "label": "Mortality", "polarity": "balancing" }
+  }
+}

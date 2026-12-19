@@ -1,0 +1,28 @@
+{
+  "cldif": "0.1",
+  "links": {
+    "l": {
+      "polarity": "+",
+      "source": "b",
+      "target": "a"
+    }
+  },
+  "nodes": {
+    "a": {
+      "label": "A",
+      "roles": [
+        "stock",
+        "goal",
+        "policy"
+      ]
+    },
+    "b": {
+      "label": "B",
+      "roles": [
+        "exogenous",
+        "org.example:Symptom_1",
+        "cldifx.tools:flag"
+      ]
+    }
+  }
+}

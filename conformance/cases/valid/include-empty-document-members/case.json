@@ -1,0 +1,17 @@
+{
+  "description": "Empty metadata, extensions and includes in a fragment count as absent, so they are not errors.",
+  "expect": {
+    "flattened": "expected/flattened.json",
+    "valid": true
+  },
+  "features": [
+    "includes"
+  ],
+  "id": "valid/include-empty-document-members",
+  "root": "model.cldif.json",
+  "spec": [
+    "include.root-members",
+    "file.empty-values"
+  ],
+  "stage": "model"
+}

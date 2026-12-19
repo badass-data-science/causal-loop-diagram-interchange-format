@@ -1,0 +1,16 @@
+{
+  "description": "Extension values are kept unchanged, including empty objects and arrays inside them; an empty extensions object is dropped.",
+  "expect": {
+    "flattened": "expected/flattened.json",
+    "valid": true
+  },
+  "features": [],
+  "id": "valid/extensions-preserved",
+  "root": "model.cldif.json",
+  "spec": [
+    "extension.object",
+    "extension.rules",
+    "flatten"
+  ],
+  "stage": "model"
+}

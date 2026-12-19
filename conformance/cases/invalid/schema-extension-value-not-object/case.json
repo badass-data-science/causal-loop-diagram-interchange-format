@@ -1,0 +1,19 @@
+{
+  "description": "The value under a namespace must be an object.",
+  "expect": {
+    "errors": [
+      {
+        "code": "schema.invalid",
+        "file": "model.cldif.json"
+      }
+    ],
+    "valid": false
+  },
+  "features": [],
+  "id": "invalid/schema-extension-value-not-object",
+  "root": "model.cldif.json",
+  "spec": [
+    "extension.object"
+  ],
+  "stage": "schema"
+}

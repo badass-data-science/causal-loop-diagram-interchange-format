@@ -1,0 +1,22 @@
+{
+  "description": "A cycle of three fragments is reported in the one whose path sorts first, at the entry that leads to the next file in the cycle.",
+  "expect": {
+    "errors": [
+      {
+        "code": "include.cycle",
+        "file": "a.cldif.json",
+        "pointer": "/includes/1"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "includes"
+  ],
+  "id": "invalid/include-cycle-location",
+  "root": "model.cldif.json",
+  "spec": [
+    "include.loading"
+  ],
+  "stage": "include"
+}

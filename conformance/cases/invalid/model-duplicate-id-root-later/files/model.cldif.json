@@ -1,0 +1,13 @@
+{
+  "cldif": "0.1",
+  "includes": [
+    {
+      "path": "a.cldif.json"
+    }
+  ],
+  "nodes": {
+    "price": {
+      "label": "PRICE"
+    }
+  }
+}

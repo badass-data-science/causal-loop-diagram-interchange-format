@@ -1,0 +1,28 @@
+{
+  "description": "Every optional member of the file, metadata, nodes, links and loops.",
+  "expect": {
+    "flattened": "expected/flattened.json",
+    "valid": true
+  },
+  "features": [
+    "named-loops",
+    "ambiguous-polarity"
+  ],
+  "id": "valid/all-members",
+  "root": "model.cldif.json",
+  "spec": [
+    "file.members",
+    "metadata",
+    "node",
+    "link",
+    "link.annotations",
+    "link.evidence",
+    "element.provenance",
+    "id.model-uri",
+    "id.same-as",
+    "node.tags",
+    "loop",
+    "flatten"
+  ],
+  "stage": "model"
+}

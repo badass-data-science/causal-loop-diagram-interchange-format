@@ -1,0 +1,20 @@
+{
+  "description": "A file with no cldif member.",
+  "expect": {
+    "errors": [
+      {
+        "code": "schema.invalid",
+        "file": "model.cldif.json",
+        "pointer": "/cldif"
+      }
+    ],
+    "valid": false
+  },
+  "features": [],
+  "id": "invalid/schema-version-missing",
+  "root": "model.cldif.json",
+  "spec": [
+    "file.version"
+  ],
+  "stage": "schema"
+}

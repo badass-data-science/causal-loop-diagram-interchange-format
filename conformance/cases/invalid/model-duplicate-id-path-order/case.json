@@ -1,0 +1,24 @@
+{
+  "description": "The later definition is decided by comparing whole paths by code point: a-b.cldif.json sorts before a/b.cldif.json, since - is below /.",
+  "expect": {
+    "errors": [
+      {
+        "code": "model.duplicate-id",
+        "file": "a/b.cldif.json",
+        "pointer": "/nodes/x"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "includes"
+  ],
+  "id": "invalid/model-duplicate-id-path-order",
+  "root": "model.cldif.json",
+  "spec": [
+    "include.merge",
+    "id.local",
+    "validation.locations"
+  ],
+  "stage": "model"
+}
