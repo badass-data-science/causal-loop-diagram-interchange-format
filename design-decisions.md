@@ -7,6 +7,33 @@ reasoning. The evidence behind them is in
 The JSON Schema is the normative **syntax**. Lean as the normative
 **semantics** comes after the first draft of the schema.
 
+## Scope and non-goals
+
+Adopted 2026-12-19. Every future proposal is judged against this
+section; a proposal that needs to change it must say so explicitly.
+
+**In scope:** describing causal loop diagrams as signed directed graphs
+(nodes, links, polarity, delay, named loops), with the annotations,
+multi-file structure, views and analysis documents decided below.
+
+**Non-goals:**
+
+- Stock-and-flow structure, equations and simulation. These belong to
+  XMILE (D6). The `stock` role (D20) is a descriptive marker only.
+- Time-series data, including the data behind reference modes.
+- Fuzzy cognitive map semantics (numeric weights, activation dynamics).
+  The `cld.fcm` namespace is reserved, and nothing is promised there.
+- Aligning variables across models beyond the `uri` and `sameAs` fields
+  of D22.
+- Checking that an archetype's structure actually matches (left to the
+  later Lean work; D25 checks names and IDs only).
+- A general-purpose styling language. Views (D21) start with a small,
+  fixed set of style properties.
+
+**Near the edge, to be watched:** the `hypotheses` slot in analysis
+documents (D25), the reserved `cld.fcm` namespace (D23), and the scope
+of the evidence and provenance vocabularies (D23).
+
 ## Decided
 
 ### D1. Polarity and delay are model components, not view components
@@ -380,7 +407,9 @@ may pin the model's hash.
 4. **Styling is rule-based** (a rule matches elements and sets their
    style, as in Kumu and Cytoscape stylesheets), with a few per-element
    overrides. Positions are optional; nodes without one are laid out
-   automatically.
+   automatically. The first release with views (D26) defines only a
+   small, fixed set of style properties; it is not a general styling
+   language (see Scope).
 5. A view never changes what the model means (D1).
 6. Codes: error `view.unknown-reference`; warnings
    `view.unused-position` (a position for a node the view doesn't
@@ -426,7 +455,9 @@ Decided 2026-12-19 (formerly P7).
 
 `addedBy` may be a role or pseudonym, and the reference tool can strip
 provenance before sharing. Numeric weights for fuzzy cognitive maps go
-in a reserved `cld.fcm` extension (D18), to be standardized when needed.
+in a reserved `cld.fcm` extension (D18). The namespace is only reserved:
+nothing is promised there, and fuzzy cognitive map semantics are a
+non-goal (see Scope).
 
 Code: error `link.delay-detail-without-delay`.
 
@@ -471,13 +502,34 @@ IDs (including loop IDs):
    plus more through extension namespaces. In v1 the validator checks
    role names and IDs only, not whether the structure matches; that is
    the later Lean work.
-3. **`hypotheses`:** a slot for reference modes and dynamic hypotheses
-   attached to model elements; contents to be designed.
+3. **`hypotheses`:** reserved for reference modes and dynamic hypotheses
+   attached to model elements, but left undesigned in v1 (D26).
+   Reference modes involve time-series data, which is a non-goal (see
+   Scope), so designing this slot needs care.
 4. A model may have several analysis documents (different analysts or
    stakeholders).
 5. Analysis never changes the model (as D1 for views).
 6. Codes: errors `analysis.unknown-reference` and
    `analysis.unknown-archetype-role`.
+
+### D26. Release in stages
+
+Decided 2026-12-19.
+
+| Release | Contents |
+|---|---|
+| v0.1 | Model documents with includes; the reference validator and conformance suite for them |
+| v0.2 | View documents, with a small, fixed set of style properties |
+| v0.3 | Analysis documents with archetype instances only; `hypotheses` still reserved |
+
+The design stays whole, but each release stays small, and early users
+test the core before the edges are built. The suite's error codes for
+later document types (view and analysis) are registered now but only
+tested from the release that introduces them.
+
+*Why:* the design grew to three document types, a styling vocabulary
+and cross-model identity. Shipping it all at once would delay feedback
+on the core and invite scope creep at the edges.
 
 ## Proposed (awaiting decision)
 
