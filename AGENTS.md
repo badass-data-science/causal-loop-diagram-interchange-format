@@ -93,26 +93,28 @@ When you change one of these, update every place it appears:
 
 Record which Claude model and which version of Claude Code created
 each file. **When you add a new file, add a row to this table in the
-same commit.** Get the Claude Code version from `claude --version` and
-the model from your own model ID; don't guess either. If something is
+same commit.** Record only the date, since a commit can't contain its
+own hash; `git log --diff-filter=A -- <file>` gives the creating
+commit. Get the Claude Code version from `claude --version` and the
+model from your own model ID; don't guess either. If something is
 not known, write "not recorded". Later edits are recorded in each
 commit's `Co-Authored-By` trailer, not here.
 
 | File | Created | Model | Claude Code |
 |---|---|---|---|
-| `docs/cld-schema-and-lean.md` | 2026-12-19 (`b8f47bb`) | Claude Opus 5.5 (`claude-opus-5-5`) | not recorded |
-| `docs/design-decisions.md` | 2026-12-19 (`b8f47bb`) | Claude Opus 5.5 (`claude-opus-5-5`) | not recorded |
-| `docs/prior-art-review.md` | 2026-12-19 (`b8f47bb`) | Claude Opus 5.5 (`claude-opus-5-5`) | not recorded |
-| `docs/publication-venues.md` | 2026-12-19 (`b8f47bb`) | Claude Opus 5.5 (`claude-opus-5-5`) | not recorded |
-| `docs/conformance-suite-design.md` | 2026-12-19 (`6d513e6`) | Claude Opus 5.5 (`claude-opus-5-5`) | not recorded |
-| `docs/risk-assessment.md` | 2026-12-19 (`cb530a0`) | Claude Opus 5.5 (`claude-opus-5-5`) | not recorded |
-| `README.md` | 2026-12-19 (`15bd27d`) | Claude Opus 5.5 (`claude-opus-5-5`) | not recorded |
-| `.gitignore` | 2026-12-19 (`15bd27d`) | Claude Opus 5.5 (`claude-opus-5-5`) | not recorded |
-| `LICENSE`, `LICENSE-docs` | 2026-12-19 (`15bd27d`) | Standard license texts (Apache-2.0, CC BY 4.0), added with Claude Opus 5.5 | not recorded |
-| `docs/spec/cldif-0.1.md` | 2026-12-19 (`61beb96`) | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
-| `AGENTS.md` | 2026-12-19 (`58c6fcf`) | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
-| `CHANGELOG.md` | 2026-12-19 (`58c6fcf`) | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
-| `CLAUDE.md` | 2026-12-19 (`fdf836d`) | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
+| `docs/cld-schema-and-lean.md` | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | not recorded |
+| `docs/design-decisions.md` | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | not recorded |
+| `docs/prior-art-review.md` | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | not recorded |
+| `docs/publication-venues.md` | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | not recorded |
+| `docs/conformance-suite-design.md` | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | not recorded |
+| `docs/risk-assessment.md` | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | not recorded |
+| `README.md` | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | not recorded |
+| `.gitignore` | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | not recorded |
+| `LICENSE`, `LICENSE-docs` | 2026-12-19 | Standard license texts (Apache-2.0, CC BY 4.0), added with Claude Opus 5.5 | not recorded |
+| `docs/spec/cldif-0.1.md` | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
+| `AGENTS.md` | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
+| `CHANGELOG.md` | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
+| `CLAUDE.md` | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
 
 For files created in earlier sessions, the model comes from their
 commits' `Co-Authored-By` trailers; the Claude Code version used for
