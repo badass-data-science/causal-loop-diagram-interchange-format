@@ -45,6 +45,9 @@ def test_duplicate_key_nested():
         b'{"w": 1e400}',
         b'{"w": -1e400}',
         b'{"w": 1' + b"0" * 400 + b"}",  # integer too large for a double
+        b'{"w": 1' + b"0" * 5000 + b"}",  # past int()'s default digit limit
+        b'{"w": -1' + b"0" * 5000 + b"}",
+        b'{"w": 1.7976931348623159e308}',  # just past the largest double
         b'{"s": "\\ud800"}',  # unpaired high surrogate
         b'{"s": "x\\udc00y"}',  # unpaired low surrogate
         b'{"\\ud800": 1}',  # in a key
@@ -62,6 +65,13 @@ def test_numbers_that_round_to_a_double_are_allowed():
         "b": 0.0,
         "c": 9007199254740993,
     }
+
+
+def test_numbers_at_the_edge_of_the_double_range():
+    # Rounds down to the largest double, so it is finite (spec 3.1).
+    assert loads(b'{"w": 1.7976931348623158e308}') == {"w": 1.7976931348623157e308}
+    # The largest double written as an integer: 309 digits.
+    assert loads(b'{"w": ' + str(int(1.7976931348623157e308)).encode() + b"}")
 
 
 def test_paired_surrogates_are_fine():

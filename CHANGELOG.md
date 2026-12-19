@@ -102,3 +102,13 @@ v0.1.
 - Fifth consistency review of the spec (D41): `version.unsupported`
   points to `/cldif`; version numbers have no leading zeros; a note
   recommends ASCII file names for shared models.
+
+### Fixed
+
+- The reference validator reported an integer with more than 4300
+  digits as `json.parse-error`, because of Python's limit on digits in
+  `int()`. It is now `json.not-i-json`, like any other integer too
+  large for a double (spec 3.1).
+- `cldif hash`, `cldif flatten`, `cldif fmt`, `cldif validate --json`
+  and include hash pins crashed on deeply nested extension data
+  (Python's recursion limit). The serializer is now iterative.

@@ -95,3 +95,25 @@ def test_storage_and_hash_forms_differ_only_in_whitespace():
     stored = storage_form(value)
     assert json.loads(stored) == json.loads(canonicalize(value))
     assert canonicalize(json.loads(stored)) == canonicalize(value)
+
+
+def test_deep_nesting_does_not_hit_the_recursion_limit():
+    depth = 5000
+    value: object = []
+    for _ in range(depth):
+        value = [value]
+    assert canonicalize(value) == b"[" * (depth + 1) + b"]" * (depth + 1)
+    stored = storage_form({"a": value})
+    assert stored.startswith('{\n  "a": [\n    [\n') and stored.endswith("]\n}\n")
+    assert (
+        stored.replace(" ", "").replace("\n", "")
+        == '{"a":' + "[" * (depth + 1) + "]" * (depth + 1) + "}"
+    )
+
+
+def test_serialize_can_keep_key_order():
+    from cldif.jcs import serialize
+
+    assert serialize({"b": 1, "a": [2]}, "  ", sort_keys=False) == (
+        '{\n  "b": 1,\n  "a": [\n    2\n  ]\n}'
+    )
