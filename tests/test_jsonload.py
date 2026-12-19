@@ -1,0 +1,68 @@
+"""Strict JSON loading (spec 3.1)."""
+
+import pytest
+
+from cldif.jsonload import LoadError, loads
+
+
+def code_of(data: bytes) -> str:
+    with pytest.raises(LoadError) as info:
+        loads(data)
+    return info.value.code
+
+
+def test_plain_object():
+    assert loads(b'{"cldif": "0.1", "n": 1.5}') == {"cldif": "0.1", "n": 1.5}
+
+
+@pytest.mark.parametrize(
+    "data",
+    [
+        b'{"cldif": "0.1",}',  # trailing comma
+        b"\xef\xbb\xbf{}",  # byte-order mark
+        b'{"a": "\xff"}',  # not UTF-8
+        b'{"a": NaN}',  # not JSON
+        b'{"a": Infinity}',
+        b'{"a": -Infinity}',
+        b"",
+    ],
+)
+def test_parse_errors(data):
+    assert code_of(data) == "json.parse-error"
+
+
+def test_duplicate_key_at_top_level():
+    assert code_of(b'{"a": 1, "a": 2}') == "json.duplicate-key"
+
+
+def test_duplicate_key_nested():
+    assert code_of(b'{"nodes": {"x": {}, "x": {}}}') == "json.duplicate-key"
+
+
+@pytest.mark.parametrize(
+    "data",
+    [
+        b'{"w": 1e400}',
+        b'{"w": -1e400}',
+        b'{"w": 1' + b"0" * 400 + b"}",  # integer too large for a double
+        b'{"s": "\\ud800"}',  # unpaired high surrogate
+        b'{"s": "x\\udc00y"}',  # unpaired low surrogate
+        b'{"\\ud800": 1}',  # in a key
+    ],
+)
+def test_not_i_json(data):
+    assert code_of(data) == "json.not-i-json"
+
+
+def test_numbers_that_round_to_a_double_are_allowed():
+    # 0.1 is not exactly representable but rounds to a finite double;
+    # 1e-400 underflows to zero (spec 3.1, D36).
+    assert loads(b'{"a": 0.1, "b": 1e-400, "c": 9007199254740993}') == {
+        "a": 0.1,
+        "b": 0.0,
+        "c": 9007199254740993,
+    }
+
+
+def test_paired_surrogates_are_fine():
+    assert loads(b'{"s": "\\ud83d\\ude00"}') == {"s": "\U0001F600"}

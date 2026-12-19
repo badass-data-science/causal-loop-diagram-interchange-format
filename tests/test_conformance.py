@@ -1,0 +1,113 @@
+"""The conformance suite: every case passes, and the suite is well formed."""
+
+import json
+import re
+
+import pytest
+from jsonschema import Draft202012Validator
+
+from cldif.conformance import case_dirs, compare, run_case
+from cldif.jcs import storage_form
+from cldif.jsonload import loads
+from cldif.validate import Result
+
+from .conftest import SPEC, SUITE
+
+CASES = case_dirs(SUITE)
+REGISTRY = json.loads((SUITE / "error-codes.json").read_text("utf-8"))["codes"]
+CLAUSES = set(re.findall(r"^\*Clause:\* `([^`]+)`", SPEC.read_text("utf-8"), re.M))
+
+
+def load_case(case_dir):
+    return json.loads((case_dir / "case.json").read_text("utf-8"))
+
+
+@pytest.mark.parametrize("case_dir", CASES, ids=lambda d: d.relative_to(SUITE / "cases").as_posix())
+def test_case_passes(case_dir):
+    outcome = run_case(case_dir)
+    assert outcome.passed, outcome.problems
+
+
+def test_index_lists_every_case_directory():
+    on_disk = sorted(p.parent.relative_to(SUITE / "cases").as_posix()
+                     for p in (SUITE / "cases").glob("*/*/case.json"))
+    listed = json.loads((SUITE / "index.json").read_text("utf-8"))["cases"]
+    assert listed == on_disk
+
+
+@pytest.mark.parametrize("case_dir", CASES, ids=lambda d: d.name)
+def test_case_is_well_formed(case_dir):
+    schema = json.loads((SUITE / "schemas" / "case.schema.json").read_text("utf-8"))
+    case = load_case(case_dir)
+    Draft202012Validator(schema).validate(case)
+    assert case["id"] == case_dir.relative_to(SUITE / "cases").as_posix()
+    assert set(case["spec"]) <= CLAUSES, set(case["spec"]) - CLAUSES
+    known = {c["code"] for c in REGISTRY}
+    for finding in case["expect"].get("errors", []) + case["expect"].get("warnings", []):
+        assert finding["code"] in known
+    assert (case_dir / "files" / case["root"]).is_file()
+    assert case["id"].startswith("valid/" if case["expect"]["valid"] else "invalid/")
+
+
+def test_one_invalid_case_per_v0_1_error_code():
+    tested = {e["code"] for d in CASES for e in load_case(d)["expect"].get("errors", [])}
+    v01 = {c["code"] for c in REGISTRY if c["kind"] == "error" and c["since"] == "0.1"}
+    untestable = {c["code"] for c in REGISTRY if "note" in c}
+    assert untestable == {"include.version-mismatch"}
+    assert v01 - untestable <= tested
+
+
+def test_one_case_per_v0_1_warning():
+    tested = {w["code"] for d in CASES for w in load_case(d)["expect"].get("warnings", [])}
+    v01 = {c["code"] for c in REGISTRY if c["kind"] == "warning" and c["since"] == "0.1"}
+    assert v01 <= tested
+
+
+def test_generated_suite_files_are_in_storage_form():
+    """case.json, expected files and the registries; fixtures may be hand-written."""
+    paths = [SUITE / "index.json", SUITE / "error-codes.json"]
+    paths += sorted((SUITE / "cases").glob("*/*/case.json"))
+    paths += sorted((SUITE / "cases").glob("*/*/expected/*.json"))
+    for path in paths:
+        raw = path.read_bytes()
+        assert raw.decode("utf-8") == storage_form(loads(raw)), path
+
+
+# -- the runner's comparison rules ---------------------------------------
+
+
+def _result(errors=(), warnings=()):
+    from cldif.findings import Finding
+    return Result(errors=[Finding(*e, "m") for e in errors],
+                  warnings=[Finding(*w, "m") for w in warnings])
+
+
+def test_runner_rejects_a_wrong_code():
+    case = {"expect": {"valid": False, "errors": [{"code": "loop.empty", "file": "m"}]}}
+    assert compare(case, SUITE, _result([("loop.not-closed", "m", "/loops/R")]))
+
+
+def test_runner_ignores_pointer_when_not_given_and_checks_it_when_given():
+    case = {"expect": {"valid": False, "errors": [{"code": "schema.invalid", "file": "m"}]}}
+    assert compare(case, SUITE, _result([("schema.invalid", "m", "/x")])) == []
+    case["expect"]["errors"][0]["pointer"] = "/y"
+    assert compare(case, SUITE, _result([("schema.invalid", "m", "/x")]))
+
+
+def test_runner_requires_an_error_for_invalid_cases():
+    case = {"expect": {"valid": False, "errors": [{"code": "loop.empty", "file": "m"}]}}
+    assert compare(case, SUITE, _result())
+
+
+def test_runner_treats_missing_warnings_as_none_for_valid_cases():
+    case = {"expect": {"valid": True}}
+    assert compare(case, SUITE, _result(warnings=[("node.duplicate-label", "m", "/nodes/b")]))
+
+
+def test_runner_multi_fault_needs_the_exact_set():
+    case = {"features": ["multi-fault"], "expect": {"valid": False, "errors": [
+        {"code": "loop.empty", "file": "m", "pointer": "/loops/A"},
+        {"code": "loop.empty", "file": "m", "pointer": "/loops/B"}]}}
+    assert compare(case, SUITE, _result([("loop.empty", "m", "/loops/A")]))
+    assert compare(case, SUITE, _result([("loop.empty", "m", "/loops/A"),
+                                         ("loop.empty", "m", "/loops/B")])) == []

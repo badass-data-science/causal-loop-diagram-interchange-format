@@ -1,0 +1,22 @@
+{
+  "description": "Two files include each other.",
+  "expect": {
+    "errors": [
+      {
+        "code": "include.cycle",
+        "file": "a.cldif.json",
+        "pointer": "/includes/0"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "includes"
+  ],
+  "id": "invalid/include-cycle",
+  "root": "model.cldif.json",
+  "spec": [
+    "include.loading"
+  ],
+  "stage": "include"
+}

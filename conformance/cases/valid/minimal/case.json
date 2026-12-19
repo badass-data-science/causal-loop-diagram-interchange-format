@@ -1,0 +1,15 @@
+{
+  "description": "The smallest valid model.",
+  "expect": {
+    "flattened": "expected/flattened.json",
+    "valid": true
+  },
+  "features": [],
+  "id": "valid/minimal",
+  "root": "model.cldif.json",
+  "spec": [
+    "file.members",
+    "flatten"
+  ],
+  "stage": "model"
+}

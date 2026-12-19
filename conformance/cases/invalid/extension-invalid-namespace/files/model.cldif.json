@@ -1,0 +1,10 @@
+{
+  "cldif": "0.1",
+  "extensions": {
+    "cldif.fcm": {
+      "weights": {
+        "l1": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "cldif": "0.1",
+  "extensions": {},
+  "includes": [
+    {
+      "path": "nodes.cldif.json"
+    }
+  ],
+  "links": {
+    "l1": {
+      "ambiguity": {
+        "dependsOn": [],
+        "reason": "regime-dependent"
+      },
+      "delayDetail": {},
+      "polarity": "ambiguous",
+      "source": "a",
+      "tags": [],
+      "target": "b"
+    },
+    "l2": {
+      "ambiguity": {},
+      "polarity": "+",
+      "source": "b",
+      "target": "a"
+    }
+  }
+}

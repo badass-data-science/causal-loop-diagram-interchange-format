@@ -1,0 +1,21 @@
+{
+  "description": "A version with a leading zero is malformed.",
+  "expect": {
+    "errors": [
+      {
+        "code": "schema.invalid",
+        "file": "model.cldif.json",
+        "pointer": "/cldif"
+      }
+    ],
+    "valid": false
+  },
+  "features": [],
+  "id": "invalid/schema-version-malformed",
+  "root": "model.cldif.json",
+  "spec": [
+    "file.version",
+    "file.string-patterns"
+  ],
+  "stage": "schema"
+}

@@ -6,9 +6,9 @@ Guidance for AI coding agents (and people) working in this repository.
 
 CLDIF, the Causal Loop Diagram Interchange Format: a proposed open
 standard for causal loop diagrams in JSON. It is in the design phase.
-The repository currently holds design documents and the draft v0.1
-prose specification; the JSON Schema, the Python reference validator
-and the conformance suite do not exist yet.
+The repository holds design documents, the draft v0.1 prose
+specification, and first drafts of the v0.1 JSON Schema, the Python
+reference validator and the conformance suite.
 
 ## Layout
 
@@ -21,6 +21,11 @@ and the conformance suite do not exist yet.
 | `docs/prior-art-review.md` | Existing formats and research, with verification status |
 | `docs/publication-venues.md` | Where the standard could be published |
 | `docs/cld-schema-and-lean.md` | The initial discussion (partly superseded; see D27) |
+| `src/cldif/` | Python reference validator and `cldif` command |
+| `src/cldif/schemas/cldif-0.1.schema.json` | JSON Schema for v0.1 |
+| `conformance/` | Language-neutral conformance suite and the code registry (`error-codes.json`) |
+| `tests/` | pytest suite for the validator, schema and conformance suite |
+| `pyproject.toml` | Package metadata for pip and PyPI |
 | `CHANGELOG.md` | Notable changes, newest first |
 | `CLAUDE.md` | Imports this file for Claude Code |
 
@@ -45,8 +50,10 @@ and the conformance suite do not exist yet.
 
 When you change one of these, update every place it appears:
 
-- **Error and warning codes:** the spec (Sections 12.5–12.7) and the
-  registry in `docs/conformance-suite-design.md`. Codes are dotted
+- **Error and warning codes:** the spec (Sections 12.5–12.7), the
+  registry in `docs/conformance-suite-design.md` and
+  `conformance/error-codes.json` (`tests/test_registry.py` checks all
+  three). Codes are dotted
   lowercase segments with hyphens (`loop.not-closed`), and once
   released are never renamed or reused.
 - **Clause names** (`loop.closed`, shown as *Clause:* under each spec
@@ -71,7 +78,7 @@ When you change one of these, update every place it appears:
 - Use synthetic examples only; never real organizational models
   (D29.4).
 
-## Code (when it exists)
+## Code
 
 - Python 3.11 or later, with `jsonschema` as the only runtime
   dependency (D29.11). JSON Schema draft 2020-12 (D29.5).
@@ -85,6 +92,9 @@ When you change one of these, update every place it appears:
   compared by error code, file and JSON Pointer, never by message
   (D15).
 - The command and package are named `cldif` (D28).
+- Set up with `uv venv .venv && uv pip install -e '.[test]'`, then run
+  `.venv/bin/python -m pytest` and `.venv/bin/cldif conformance`.
+- Don't publish to PyPI without the maintainer's go-ahead.
 
 ## Git
 
@@ -119,6 +129,10 @@ commit's `Co-Authored-By` trailer, not here.
 | `AGENTS.md` | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
 | `CHANGELOG.md` | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
 | `CLAUDE.md` | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
+| `pyproject.toml` | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
+| `src/cldif/` (all files, including the schema) | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
+| `tests/` (all files) | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
+| `conformance/` (all files, including every case) | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
 
 For files created in earlier sessions, the model comes from their
 commits' `Co-Authored-By` trailers; the Claude Code version used for

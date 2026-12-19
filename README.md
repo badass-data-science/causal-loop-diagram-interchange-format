@@ -5,8 +5,9 @@ CLDIF is a proposed open standard for describing **causal loop diagrams
 computed on, and exchanged between tools.
 
 > **Status: design phase, pre-release.** The design decisions are
-> recorded in [`docs/`](docs/). The v0.1 schema, reference validator and
-> conformance suite are being drafted. Nothing here is stable yet.
+> recorded in [`docs/`](docs/). First drafts of the v0.1 schema,
+> reference validator and conformance suite are here. Nothing is
+> stable yet.
 
 ## Why a new format
 
@@ -25,8 +26,8 @@ The evidence is in the [prior-art review](docs/prior-art-review.md).
 
 ## What a model looks like
 
-An illustrative sketch only; the v0.1 schema is still being drafted and
-field names may change.
+A sketch following the draft v0.1 schema; field names may still
+change.
 
 ```json
 {
@@ -55,6 +56,26 @@ loop lists its links, which the validator checks join into a closed,
 elementary cycle with the asserted polarity. All other loops are
 computed on demand rather than stored.
 
+## Validating a model
+
+The reference validator needs Python 3.11 or later. It isn't on PyPI
+yet, so install it from a clone of this repository:
+
+```
+pip install .
+cldif validate model.cldif.json
+```
+
+`cldif validate --json` prints the result in the conformance suite's
+format. `cldif flatten` and `cldif hash` print a valid model's
+flattened form and its `sha256:` identity, `cldif fmt` rewrites files
+in the canonical storage form, and `cldif conformance` runs the
+[conformance suite](conformance/). Run the tests with
+`pip install -e '.[test]'` and `pytest`.
+
+A valid model is internally consistent. Validation doesn't show that
+its links exist or that their polarities are right.
+
 ## Scope
 
 CLDIF describes causal loop diagrams only. Stock-and-flow models,
@@ -79,7 +100,8 @@ a later formalization in Lean, can run the same cases.
 
 | Document | Contents |
 |---|---|
-| [spec/cldif-0.1.md](docs/spec/cldif-0.1.md) | Draft of the normative v0.1 prose specification, with open questions |
+| [spec/cldif-0.1.md](docs/spec/cldif-0.1.md) | Draft of the normative v0.1 prose specification |
+| [conformance/](conformance/README.md) | The conformance suite and the registry of error codes |
 | [design-decisions.md](docs/design-decisions.md) | Scope and every design decision (D1–D41), with reasoning |
 | [prior-art-review.md](docs/prior-art-review.md) | Review of existing formats and research, with sources and verification status |
 | [conformance-suite-design.md](docs/conformance-suite-design.md) | How the conformance suite is structured, and the error-code registry |

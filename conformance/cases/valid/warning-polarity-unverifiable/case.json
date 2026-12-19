@@ -1,0 +1,23 @@
+{
+  "description": "A loop asserts reinforcing, but one of its links is unknown.",
+  "expect": {
+    "valid": true,
+    "warnings": [
+      {
+        "code": "loop.polarity-unverifiable",
+        "file": "model.cldif.json",
+        "pointer": "/loops/R1"
+      }
+    ]
+  },
+  "features": [
+    "named-loops",
+    "unknown-polarity"
+  ],
+  "id": "valid/warning-polarity-unverifiable",
+  "root": "model.cldif.json",
+  "spec": [
+    "loop.polarity"
+  ],
+  "stage": "model"
+}

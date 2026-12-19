@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:cldif:conformance:result",
+  "title": "Output of a CLDIF implementation for one model (the result protocol)",
+  "type": "object",
+  "required": ["valid", "errors", "warnings", "flattened"],
+  "properties": {
+    "valid": { "type": "boolean" },
+    "errors": { "type": "array", "items": { "$ref": "#/$defs/finding" } },
+    "warnings": { "type": "array", "items": { "$ref": "#/$defs/finding" } },
+    "flattened": { "type": ["object", "null"] }
+  },
+  "$defs": {
+    "finding": {
+      "type": "object",
+      "required": ["code", "file"],
+      "properties": {
+        "code": { "type": "string" },
+        "file": { "type": "string" },
+        "pointer": { "type": ["string", "null"] },
+        "message": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "description": "dependsOn with a reason other than interaction.",
+  "expect": {
+    "errors": [
+      {
+        "code": "link.depends-on-without-interaction",
+        "file": "model.cldif.json",
+        "pointer": "/links/l1/ambiguity/dependsOn"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "ambiguous-polarity"
+  ],
+  "id": "invalid/link-depends-on-without-interaction",
+  "root": "model.cldif.json",
+  "spec": [
+    "link.ambiguity"
+  ],
+  "stage": "model"
+}

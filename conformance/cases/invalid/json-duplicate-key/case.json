@@ -1,0 +1,21 @@
+{
+  "description": "An object repeats a key.",
+  "expect": {
+    "errors": [
+      {
+        "code": "json.duplicate-key",
+        "file": "model.cldif.json"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "duplicate-keys"
+  ],
+  "id": "invalid/json-duplicate-key",
+  "root": "model.cldif.json",
+  "spec": [
+    "file.encoding"
+  ],
+  "stage": "parse"
+}

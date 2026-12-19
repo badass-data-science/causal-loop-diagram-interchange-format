@@ -1,0 +1,15 @@
+{
+  "cldif": "0.1",
+  "metadata": {},
+  "nodes": {
+    "a": {
+      "label": "A",
+      "provenance": {},
+      "roles": []
+    },
+    "b": {
+      "label": "B",
+      "sameAs": []
+    }
+  }
+}

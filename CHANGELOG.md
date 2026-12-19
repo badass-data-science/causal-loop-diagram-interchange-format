@@ -14,6 +14,19 @@ v0.1.
 
 ### Added
 
+- First draft of the v0.1 JSON Schema,
+  `src/cldif/schemas/cldif-0.1.schema.json` (draft 2020-12).
+- The Python reference validator, package and command `cldif`:
+  `validate` (with `--json` for the result protocol), `flatten`,
+  `hash`, `fmt` and `conformance`. It is packaged for pip and PyPI
+  but not yet published.
+- The first conformance suite: 36 cases, with one invalid case for
+  every v0.1 error code except `include.version-mismatch`, which no
+  single-version validator can reach. Also a valid case for each
+  warning, and `error-codes.json`.
+- A pytest suite of 308 tests, including the RFC 8785 number examples
+  and checks that the spec, the design document and
+  `error-codes.json` agree.
 - Draft of the normative v0.1 prose specification,
   `docs/spec/cldif-0.1.md`, covering model documents, includes,
   extensions, flattening, hashing, validation and conformance.
