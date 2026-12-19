@@ -38,7 +38,12 @@ what clause X says".
    lets include resolution be a **pure function** from a map of paths
    to file contents, which is what a Lean implementation (and a Lean
    proof) wants. The Python validator works the same way in its test
-   runner.
+   runner. Two consequences: paths in a case are compared exactly,
+   including case, so the exact-case rule (D40) is testable; but a case
+   cannot contain symbolic links, so the rule that validators must not
+   follow links leading outside the root directory (D39) is not covered
+   by the suite and has to be tested separately by each
+   implementation.
 7. **Compare JSON values, not bytes, by default.** Expected outputs
    (such as a flattened model) are compared as parsed JSON values, with
    object key order ignored. Byte-exact canonical output is tested only
@@ -142,11 +147,16 @@ Fields:
 - `id`: equal to the case's path under `cases/`. Never reused.
 - `spec`: the clause names of the spec clauses the case tests.
 - `stage`: one of
-  - `parse`: the file is not well-formed JSON, or has duplicate keys;
-  - `schema`: well-formed JSON that fails the JSON Schema;
+  - `parse`: the file is not well-formed JSON, has duplicate keys, or
+    is not I-JSON (D3, D34);
+  - `schema`: the file is not an object with a well-formed `cldif`
+    member, declares an unsupported version, or fails the JSON Schema
+    (spec Section 3.3; D30, D40, D41);
   - `include`: include resolution fails;
   - `model`: every file passes the schema and includes resolve, but the
-    merged model breaks a rule (D3, D10, D13).
+    merged model breaks a rule checked outside the schema, including
+    single-object checks such as `node.invalid-role` (D3, D10, D13, D30,
+    D37).
 - `features`: what the case needs, so partial implementations can skip
   what they don't support. Initial list: `includes`, `named-loops`,
   `self-loops`, `parallel-links`, `unknown-polarity`,
@@ -155,7 +165,11 @@ Fields:
 - `expect.errors`: for invalid cases, exactly one entry unless the case
   is tagged `multi-fault`. `pointer` is required for `include` and
   `model` errors and optional for `schema` errors, because different
-  JSON Schema validators locate the same failure differently.
+  JSON Schema validators locate the same failure differently. The
+  exception is the two version checks made before any schema is
+  applied, whose pointers the spec fixes (`/cldif`, or `""` for a file
+  that is not an object): cases for them give the pointer, and it is
+  compared.
 - `expect.warnings`: optional, same shape as errors. Compared separately,
   so that a case can expect a warning on an otherwise valid model.
 - `deprecated`: optional; the spec version from which the case no longer
@@ -255,7 +269,8 @@ whether a polarity mismatch is an error) are settled by D16 and D17.
 
 ## Things that need care in a Lean implementation
 
-These are known now, so the suite isolates them behind feature tags:
+These are known now. Where possible the suite isolates them behind
+feature tags:
 
 - **Duplicate keys.** Whether `Lean.Json`'s parser rejects or silently
   merges duplicate keys is unverified. If it merges them, the Lean
@@ -274,6 +289,12 @@ These are known now, so the suite isolates them behind feature tags:
   cases.
 - **Scale.** Generated cases with thousands of nodes are tagged `scale`,
   so a slow early implementation can skip them.
+- **Patterns in the model stage.** Lean has no regular-expression
+  library. Skipping the schema stage avoids most patterns, but two
+  model-stage checks use them: extension namespaces (spec Section 10.2)
+  and extension role names (spec Section 6.3). Both patterns are simple
+  enough to write as small hand-coded matchers; they must give the
+  same whole-string results as the ECMA-262 patterns (D39).
 
 ## Beyond validation: analysis expectations (later)
 
