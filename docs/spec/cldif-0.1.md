@@ -12,7 +12,7 @@ drafting, and their answers, are listed in
 and conformance suite are licensed under [Apache-2.0](../../LICENSE)
 (D29.1).
 
-**Basis:** decisions D1–D40 in [design-decisions.md](../design-decisions.md).
+**Basis:** decisions D1–D41 in [design-decisions.md](../design-decisions.md).
 [Appendix C](#appendix-c-traceability) maps each section to the
 decisions it comes from.
 
@@ -201,8 +201,8 @@ not check that file further.
 
 If a file's `cldif` value names a version the validator does not
 support (for example `"0.2"` read by a validator that supports only
-0.1), the validator MUST report `version.unsupported` and MUST NOT check
-that file further (D32.2). This check is made before any schema is
+0.1), the validator MUST report `version.unsupported`, with the
+pointer `/cldif`, and MUST NOT check that file further (D32.2, D41). This check is made before any schema is
 applied.
 
 ### 3.4 Top-level members
@@ -298,11 +298,13 @@ D40).
 ```
 
 **Spec version**, for `cldif` (3.3): `MAJOR.MINOR`, each a decimal
-number. Whether a validator supports the version is a separate check
+number with no leading zeros, so each version has exactly one spelling
+and comparing versions as text or as numbers gives the same answer
+(D41). Whether a validator supports the version is a separate check
 (Section 3.3).
 
 ```
-^[0-9]+\.[0-9]+$
+^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$
 ```
 
 The include-path rule also rejects a relative path whose first segment
@@ -859,8 +861,9 @@ others.
    - reaching the file on disk would pass through a symbolic link (or a
      similar redirection) to a location outside the root directory. A
      validator MUST NOT follow such a link (D39).
-4. Paths are case-sensitive: every segment MUST match the name of the
-   stored directory or file exactly, including case. A validator on a
+4. Paths are case-sensitive: every segment other than `.` and `..`
+   MUST match the name of the stored directory or file exactly,
+   including case, comparing code points. A validator on a
    file system that ignores case MUST compare the path with the actual
    names and report `include.not-found` when the case differs, so that
    a model is valid or invalid regardless of the machine it is checked
@@ -870,6 +873,12 @@ others.
    path relative to the root directory.
 5. An include path that names no file is reported as
    `include.not-found`.
+
+*Note (informative):* the same accented name, such as
+`modèle.cldif.json`, can be stored in composed or decomposed Unicode
+form depending on the system and tool that created it, and the two
+forms do not match under item 4. Models that are shared between
+systems are best kept to ASCII file and directory names.
 
 A validator checks item 3 before item 5 and never looks for a file
 outside the root directory, so a path that leaves the root directory
@@ -1398,11 +1407,11 @@ open.
 | 2.4 | D39 |
 | 2.5 | D32.19, D35 |
 | 3.1 | D3, D14, D34 |
-| 3.2, 3.3 | D28, D18.2, D32.2, D40 |
+| 3.2, 3.3 | D28, D18.2, D32.2, D40, D41 |
 | 3.4 | D29.10, D31, D32.3 |
 | 3.5 | D18.2 |
 | 3.6, 3.7 | D23, D24.2, D32.8 |
-| 3.8 | D29.5, D29.11, D32.5, D32.6, D32.10, D38, D39, D40 |
+| 3.8 | D29.5, D29.11, D32.5, D32.6, D32.10, D38, D39, D40, D41 |
 | 3.9 | D32.18, D40 |
 | 4 | D13.4, D22, D32.4, D32.5 |
 | 5 | D11, D13.7, D31, D32.6 |

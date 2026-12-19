@@ -875,6 +875,19 @@ Decided 2026-12-19, after the fourth consistency review of
 different machines, to disagree; item 4 makes validation and hashing
 agree on which documents mean the same thing.
 
+### D41. Fixed pointer for `version.unsupported`; one spelling per version
+
+Decided 2026-12-19, after the fifth consistency review of
+[spec/cldif-0.1.md](spec/cldif-0.1.md).
+
+1. `version.unsupported` is reported with the pointer `/cldif`, like
+   the other version check (D40).
+2. Version numbers have no leading zeros: the `cldif` pattern is
+   `^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$`. So `"0.01"` is malformed, and
+   comparing versions as text or as numbers gives the same result.
+
+*Why:* both close a way for validators to disagree on the same input.
+
 ## Proposed (awaiting decision)
 
 None open as of 2026-12-19. Deferred items are listed in

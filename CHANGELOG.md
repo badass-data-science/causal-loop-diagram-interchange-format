@@ -74,3 +74,6 @@ v0.1.
   optional arrays and objects count as absent everywhere (new Section
   3.9); patterns for the include hash and spec version; requirement
   keywords removed from informative sections.
+- Fifth consistency review of the spec (D41): `version.unsupported`
+  points to `/cldif`; version numbers have no leading zeros; a note
+  recommends ASCII file names for shared models.

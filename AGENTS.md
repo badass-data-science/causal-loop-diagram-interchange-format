@@ -31,7 +31,7 @@ and the conformance suite do not exist yet.
   (D27, D32.1). A Lean formalization is planned but not normative.
 - **Decisions live in `docs/design-decisions.md`.** Don't change
   behavior in the spec without a decision that says so. A new decision
-  gets the next free number (`D41`, …), a "Decided YYYY-MM-DD" line, and
+  gets the next free number (`D42`, …), a "Decided YYYY-MM-DD" line, and
   a *Why:* paragraph. Decisions are never renumbered; a later decision
   that changes an earlier one says "Refines Dn" or "Supersedes Dn", and
   the earlier one gets a short pointer to it.
@@ -53,7 +53,7 @@ When you change one of these, update every place it appears:
   heading): stable identifiers that conformance cases cite. Never
   rename or reuse one after v0.1 is released; renumbering sections is
   fine (D35).
-- **Decision ranges** quoted in `README.md` ("D1–D40") and at the top of
+- **Decision ranges** quoted in `README.md` ("D1–D41") and at the top of
   `docs/conformance-suite-design.md`.
 - **Traceability:** spec Appendix C maps sections to decisions; spec
   Appendix B records the questions raised while drafting.
