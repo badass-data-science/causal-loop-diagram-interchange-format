@@ -112,7 +112,7 @@ commit's `Co-Authored-By` trailer, not here.
 | `docs/spec/cldif-0.1.md` | 2026-12-19 (`61beb96`) | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
 | `AGENTS.md` | 2026-12-19 (`58c6fcf`) | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
 | `CHANGELOG.md` | 2026-12-19 (`58c6fcf`) | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
-| `CLAUDE.md` | 2026-12-19 (this commit) | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
+| `CLAUDE.md` | 2026-12-19 (`fdf836d`) | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
 
 For files created in earlier sessions, the model comes from their
 commits' `Co-Authored-By` trailers; the Claude Code version used for
