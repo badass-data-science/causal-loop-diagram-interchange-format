@@ -7,8 +7,9 @@ adopts the standard, and ways of thinking about CLDs the design misses.
 
 Items are sorted by how much they matter, not by category. Mitigations
 that are cheap now and expensive later are proposed as P4–P10 in
-design-decisions.md. P4, P6 and P8 were decided on 2026-12-19 as D18
-(extensions), D19 (polarity) and D20 (node roles).
+design-decisions.md. All were decided on 2026-12-19: P4, P6 and P8 as D18
+(extensions), D19 (polarity) and D20 (node roles); P5 (revised), P7,
+P9 and P10 as D22, D23, D24 and D25. P2 (views) became D21.
 
 ## 1. Short-term risks
 

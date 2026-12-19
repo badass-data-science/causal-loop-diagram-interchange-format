@@ -360,49 +360,126 @@ links":* the declaration records a boundary decision ("we chose not to
 model this variable's causes"), which the structure alone can't
 distinguish from an unfinished model.
 
+### D21. Views select subsets with set-based selectors
+
+Decided 2026-12-19 (formerly P2).
+
+A view is a separate document that points to a model's root file and
+may pin the model's hash.
+
+1. **Selection is set-based:** everything matched by any `include`
+   selector, minus everything matched by any `exclude` selector. Order
+   never matters.
+2. **Selectors:** `ids` (nodes or links), `loops` (all nodes and links of
+   named loops), `roles` (D20), `tags` (D23) and `idPrefix` (D13's
+   prefix convention). Selecting a link brings both its end nodes.
+3. **Links with one end in the view** follow `boundaryLinks`: `"hide"`
+   (default; show a link only if both ends are in the view) or
+   `"ghost"` (add the outside node as a ghost, drawn differently, like
+   Vensim and Stella's shadow variables).
+4. **Styling is rule-based** (a rule matches elements and sets their
+   style, as in Kumu and Cytoscape stylesheets), with a few per-element
+   overrides. Positions are optional; nodes without one are laid out
+   automatically.
+5. A view never changes what the model means (D1).
+6. Codes: error `view.unknown-reference`; warnings
+   `view.unused-position` (a position for a node the view doesn't
+   select) and `view.partial-loop` (a named loop only partly in the view,
+   so its icon is omitted).
+7. Deferred: ordered reveal steps for loop-by-loop presentation.
+
+### D22. Identity: short ASCII local IDs, a model URI, and `sameAs`
+
+Decided 2026-12-19 (formerly P5, revised).
+
+1. **Local IDs** start with an ASCII letter, followed by ASCII letters,
+   digits, `.`, `_` or `-`, up to 128 characters. They are
+   case-sensitive, compared exactly, and contain no colons. Labels carry
+   any Unicode.
+2. **A model may declare its own `uri`.** An element's global identity
+   is then `model-uri#local-id`, as with RDF and XML namespaces.
+3. **Nodes may carry `sameAs`**, a list of absolute URIs naming the same
+   variable elsewhere (another model, a Wikidata entry). Cross-model
+   alignment later builds on this.
+
+Invalid IDs are reported as `schema.invalid`.
+
+*Why revised:* URIs as IDs would put long strings in every key, link
+endpoint and loop link list. ASCII-only local IDs also remove Unicode
+normalization questions and sort identically in every canonical form
+(D24).
+
+### D23. Optional link and node fields, with no non-integer numbers in the core
+
+Decided 2026-12-19 (formerly P7).
+
+| Field | On | Values |
+|---|---|---|
+| `mechanism` | links | free text: why the source affects the target |
+| `description` | nodes | free text |
+| `confidence` | links | `low`, `medium`, `high` (that the link exists at all) |
+| `strength` | links | `weak`, `moderate`, `strong` (magnitude only; the sign stays in `polarity`) |
+| `delayDetail` | links | `magnitude` (`short`, `medium`, `long`) and optional free-text `timeScale`; only when `delay` is true |
+| `evidence` | links | list of `{type, ref, note}`; `type` is `citation`, `data`, `expert`, `interview` or `other`; references are never fetched |
+| `provenance` | links, nodes | `addedBy`, `addedOn`, `reviewedBy`, `status` (`draft`, `reviewed`, `disputed`) |
+| `tags` | links, nodes | list of short strings, used by views (D21) |
+
+`addedBy` may be a role or pseudonym, and the reference tool can strip
+provenance before sharing. Numeric weights for fuzzy cognitive maps go
+in a reserved `cld.fcm` extension (D18), to be standardized when needed.
+
+Code: error `link.delay-detail-without-delay`.
+
+*Why ordinal scales:* they match how practitioners judge links, avoid
+false precision, and keep canonical hashing (D24) and a future Lean
+implementation simple.
+
+### D24. Canonical forms: one for hashing, one for storage
+
+Decided 2026-12-19 (formerly P9).
+
+1. **Hash form:** the flattened model (D13) serialized with the JSON
+   Canonicalization Scheme (RFC 8785, to verify), then SHA-256. A
+   model's identity is `sha256:<hex>`. Views and analysis documents are
+   hashed separately.
+2. With no non-integer numbers in the core (D23), RFC 8785's hardest
+   part (number formatting) arises only in view positions and
+   extensions.
+3. Include pins (D13) hash each file's canonical form, not its raw
+   bytes, so reformatting doesn't break pins.
+4. **Storage form (in git):** UTF-8, LF line endings, 2-space
+   indentation, keys sorted as in RFC 8785, a trailing newline, no
+   trailing whitespace. The reference tool provides `fmt` and
+   `fmt --check`.
+5. Formatting is a lint, not validity; CI may enforce it.
+
+### D25. Analysis documents for interpretations; named loops stay in the model
+
+Decided 2026-12-19 (formerly P10).
+
+Named loops stay in the model: they are structural references with
+strict validation (D10, D16, D17), "R1" and "B2" are part of how models
+are discussed, and views draw their icons.
+
+Interpretations go in separate analysis documents that reference model
+IDs (including loop IDs):
+
+1. **Archetype instances:** an archetype name, a `status` (`candidate`
+   from a tool, `confirmed` by a person, `rejected` and kept so tools
+   don't suggest it again), role bindings to model IDs, and provenance.
+2. **Archetype list:** Kim and Anderson's eight, each with role names,
+   plus more through extension namespaces. In v1 the validator checks
+   role names and IDs only, not whether the structure matches; that is
+   the later Lean work.
+3. **`hypotheses`:** a slot for reference modes and dynamic hypotheses
+   attached to model elements; contents to be designed.
+4. A model may have several analysis documents (different analysts or
+   stakeholders).
+5. Analysis never changes the model (as D1 for views).
+6. Codes: errors `analysis.unknown-reference` and
+   `analysis.unknown-archetype-role`.
+
 ## Proposed (awaiting decision)
 
-### P2. How a view selects its subset
-
-Open. By explicit ID lists, by rules (tags, prefixes, selectors), or
-both? What happens to links with only one end in the subset?
-
-
-The following proposals come from
-[risk-assessment.md](risk-assessment.md) (2026-12-19). Each is cheap to
-add now and expensive to add after adoption. (P4, P6 and P8 from that
-list were decided as D18, D19 and D20.)
-
-### P5. ID rules that allow URIs
-
-The ID grammar admits URIs as well as short local IDs, so a model can
-later refer to a variable defined elsewhere ("the same variable as in
-that published model"). How variables are aligned across models is
-deferred.
-
-### P7. Optional link attributes
-
-Optional fields on a link: confidence that the link exists, evidence
-or sources, strength or weight, and delay detail (for example a rough
-length or order) beyond the yes/no delay of D1. All stay model data
-(D1).
-
-*Why:* practitioners record these (SD-JSON's `reasoning`, LOOPY and
-Kumu strength), and weights open the format to fuzzy cognitive maps.
-
-### P9. Separate canonical forms for hashing and storage
-
-A compact canonical form (for example RFC 8785) defines a model's hash.
-A pretty-printed storage form (sorted keys, one element per line,
-fixed indentation) is what goes into git. The flattened model of D13
-uses the hash form for identity.
-
-*Why:* one form can't serve both. The hash form puts everything on one
-line, which defeats git diffs.
-
-### P10. Restore an analysis layer for interpretations
-
-A place for claims about the model that aren't structure, such as
-archetype labels and other interpretations, referencing model IDs.
-Whether named loops (D5, D16, D17) stay in the model or move there is
-part of this decision.
+None open as of 2026-12-19. Deferred items are listed in
+[risk-assessment.md](risk-assessment.md).

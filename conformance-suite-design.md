@@ -1,6 +1,6 @@
 # Conformance suite design
 
-Status: proposed 2026-12-19. Builds on D3, D10, D13, D14 and D16–D20 in
+Status: proposed 2026-12-19. Builds on D3, D10, D13, D14 and D16–D25 in
 [design-decisions.md](design-decisions.md).
 
 The suite ships with the first draft of the schema, alongside the
@@ -227,6 +227,10 @@ Initial codes, from the decisions so far:
 | `link.ambiguity-without-ambiguous` | model | A link has an `ambiguity` object but its polarity isn't `"ambiguous"` | D19 |
 | `link.depends-on-unknown-node` | model | An ambiguity's `dependsOn` names a node that doesn't exist | D19 |
 | `extension.invalid-namespace` | schema | An `extensions` key isn't a valid namespace | D18 |
+| `link.delay-detail-without-delay` | model | A link has `delayDetail` but `delay` isn't true | D23 |
+| `view.unknown-reference` | model | A view names an ID that doesn't exist in its model | D21 |
+| `analysis.unknown-reference` | model | An analysis document names an ID that doesn't exist in its model | D25 |
+| `analysis.unknown-archetype-role` | model | An archetype binding uses a role the archetype doesn't have | D25 |
 
 Initial warning codes (reported in `warnings`, never affect validity):
 
@@ -236,6 +240,8 @@ Initial warning codes (reported in `warnings`, never affect validity):
 | `loop.polarity-unverifiable` | model | A loop asserts reinforcing or balancing, but its derived polarity is unknown or ambiguous | D17 |
 | `link.opposing-mechanisms` | model | A link is ambiguous because of opposing mechanisms; consider splitting it into parallel links | D19 |
 | `node.exogenous-has-inputs` | model | A node with role `exogenous` has incoming links | D20 |
+| `view.unused-position` | model | A view gives a position for a node it doesn't select | D21 |
+| `view.partial-loop` | model | A named loop is only partly in a view, so its icon is omitted | D21 |
 
 The earlier open questions (elementary loops, repeated links, and
 whether a polarity mismatch is an error) are settled by D16 and D17.
@@ -254,10 +260,11 @@ These are known now, so the suite isolates them behind feature tags:
 - **Canonical bytes.** Byte-exact canonical JSON, including number
   formatting, is isolated under `canonical-bytes`. (Models should need
   few or no non-integer numbers anyway, which keeps this rare.)
-- **Unicode in IDs.** IDs compare by exact code points with no
-  normalization, unlike XMILE's names. The suite will include IDs that
-  look identical but differ in normalization, to pin this down. This
-  depends on the ID rules chosen in the schema draft.
+- **Unicode in IDs.** Settled by D22: IDs are ASCII-only and compared
+  exactly, so normalization can't arise in IDs. Unicode still appears in
+  labels and free text, which are compared as exact code points where
+  compared at all. The suite includes non-ASCII IDs as `schema.invalid`
+  cases.
 - **Scale.** Generated cases with thousands of nodes are tagged `scale`,
   so a slow early implementation can skip them.
 
