@@ -32,27 +32,37 @@ runner, which follows the comparison rules in `conformance/README.md`.
 
 ### Results
 
-- It passes all 126 conformance cases.
+- It passes all 138 conformance cases, and gives the expected hash
+  for every valid one.
 - Mutation checks: breaking the key order, the number format, the
   location of a cycle, the precedence of unknown over ambiguous, or
-  the pruning of empty values each makes at least one case fail.
+  the pruning of empty values each makes at least one case fail. So
+  does moving the nesting limit one level either way.
   Matching paths without regard to case fails only on file systems
   that ignore case, which is where those cases matter. CI runs the
   suite on macOS and Windows too.
-- Differential fuzzing (below) over 18,000 random models found no
-  disagreement with the reference validator.
+- Differential fuzzing (below) found no disagreement with the
+  reference validator: 18,000 random models before decisions D44–D47,
+  and 23,000 after, including files on both sides of the nesting
+  limit.
 
 ### What it found
 
-- Section 9.3 does not say whether the directories named before a
+Writing it raised four questions, settled as D44–D47:
+
+- Section 9.3 did not say whether the directories named before a
   `..` must exist (`missing/../nodes.cldif.json`). Both
-  implementations normalize the path text first and accept it. The
-  question is open as proposal P11.
-- Nothing limits nesting depth. At 20,000 levels, the reference
-  validator reports `json.parse-error` and this implementation accepts
-  the file; with Python 3.11 the reference validator already gives up
-  at 1000. That is proposal P12. It also led to fixing a crash in the
+  implementations normalized the path text first and accepted it.
+  D44 makes that the rule.
+- Nothing limited nesting depth. At 20,000 levels, the reference
+  validator reported `json.parse-error` and this implementation
+  accepted the file; with Python 3.11 the reference validator already
+  gave up at 1000. D45 sets a limit of 64 levels, reported as
+  `json.too-deep`. The question also led to fixing a crash in the
   reference validator's `hash` at about 1000 levels.
+- D46 says what a validator that reports every error reports for
+  several include cycles, pins on broken files and duplicated IDs.
+- D47 adds expected model hashes to the conformance cases.
 
 ### Limits
 
@@ -72,7 +82,8 @@ Generates random multi-file models, runs both implementations on each,
 and reports every model where they disagree on validity, errors,
 warnings, the flattened model or the hash. About 60% of the models are
 mostly valid, so that flattening and hashing get compared; the rest
-mix in faults from every stage after parsing. Run it from the
+mix in faults from every stage after parsing. Some extension values
+nest close to the depth limit, on either side of it. Run it from the
 repository root after setting up the Python environment:
 
 ```
