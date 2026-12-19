@@ -12,7 +12,7 @@ drafting, and their answers, are listed in
 and conformance suite are licensed under [Apache-2.0](../../LICENSE)
 (D29.1).
 
-**Basis:** decisions D1–D43 in [design-decisions.md](../design-decisions.md).
+**Basis:** decisions D1–D47 in [design-decisions.md](../design-decisions.md).
 [Appendix C](#appendix-c-traceability) maps each section to the
 decisions it comes from.
 
@@ -171,6 +171,18 @@ error codes, even where they look alike (`loop.closed` is the rule;
    2⁵³ − 1. Larger integers are rounded to the nearest double when a
    model is hashed, so two different values can hash the same. Values
    that need more precision SHOULD be written as strings.
+5. A file MUST NOT nest arrays and objects more than 64 levels deep,
+   counting the file's top-level value as level 1. So `{}` has depth
+   1 and `{"a": [{}]}` has depth 3. A validator MUST accept files up
+   to that depth, and MUST report a deeper file as `json.too-deep`
+   (D45). Depth can be measured on the text, before or while parsing.
+   A file that is too deep and also breaks another rule of this
+   section may be reported with either code.
+
+*Note (informative):* the core needs at most 5 levels (file, `links`,
+a link, `ambiguity`, `dependsOn`); the rest of the limit is for
+extension data. Without a limit, parsers disagree: some stop at a few
+hundred levels and recursive ones run out of stack.
 
 ### 3.2 Names and media type
 
@@ -861,16 +873,19 @@ others.
    - reaching the file on disk would pass through a symbolic link (or a
      similar redirection) to a location outside the root directory. A
      validator MUST NOT follow such a link (D39).
-4. Paths are case-sensitive: every segment other than `.` and `..`
+4. A path is **normalized** by resolving it against the including
+   file's directory, removing `.` segments and resolving each `..`
+   segment against the segment before it, giving a path relative to
+   the root directory. A validator normalizes a path before it touches
+   the file system, so segments that a `..` removes need not exist:
+   `missing/../nodes.cldif.json` names `nodes.cldif.json` (D44).
+   Paths are case-sensitive: every segment of the normalized path
    MUST match the name of the stored directory or file exactly,
    including case, comparing code points. A validator on a
    file system that ignores case MUST compare the path with the actual
    names and report `include.not-found` when the case differs, so that
    a model is valid or invalid regardless of the machine it is checked
-   on (D40). A path is **normalized** by resolving it
-   against the including file's directory, removing `.` segments and
-   resolving each `..` segment against the segment before it, giving a
-   path relative to the root directory.
+   on (D40).
 5. An include path that names no file is reported as
    `include.not-found`.
 
@@ -896,13 +911,18 @@ pointer to the include entry (for example `/includes/0`).
    loaded once, identified by its normalized path (D13.6).
 2. If following includes from a file leads back to that file, the
    includes form a cycle. This is reported as `include.cycle`, and the
-   report SHOULD name every file in the cycle.
+   report SHOULD name every file in the cycle. When the includes
+   contain several cycles, a validator that reports every error
+   reports `include.cycle` at least once, at the location below for
+   one of them; which others it reports is not specified (D46).
 3. If an include entry has a `hash`, the validator computes the
    SHA-256 of the included file's **canonical form** (Section 11.2:
    the file's parsed JSON value serialized as in RFC 8785), not of its
    raw bytes, so that reformatting a file does not break pins
    (D24.3). A pin covers that one file, not the files it in turn
-   includes. A mismatch is reported as `include.hash-mismatch`.
+   includes. A mismatch is reported as `include.hash-mismatch`. A pin
+   is checked only when the included file passed the `parse` and
+   `schema` stages (D46).
 
 Locations (D36):
 
@@ -927,7 +947,10 @@ those members across all its files (D13.3).
   that reports are deterministic, the error is located at the
   definition that comes later in this order: first by the normalized
   path of its file, then by the name of its collection (`links`,
-  `loops`, `nodes`), comparing code points (D32.14).
+  `loops`, `nodes`), comparing code points (D32.14). Within each
+  collection, the other model-stage checks use only the first
+  definition of an ID in that order; later definitions get only
+  `model.duplicate-id` (D46).
 - Nothing overrides anything. Because of that, the order of includes,
   and of entries within `includes`, never changes the resolved model.
 
@@ -1107,7 +1130,7 @@ exactly one stage (D14, D15):
 
 | Stage | Checks |
 |---|---|
-| `parse` | each file is well-formed UTF-8 JSON, without duplicate keys, and I-JSON (Section 3.1) |
+| `parse` | each file is well-formed UTF-8 JSON, without duplicate keys, I-JSON, and no deeper than 64 levels (Section 3.1) |
 | `schema` | each file conforms to the JSON Schema for its declared version |
 | `include` | includes resolve: paths, cycles, hash pins, version agreement, root-only members (Section 9) |
 | `model` | the resolved model satisfies the rules checked outside the schema (Sections 4.1, 6, 7, 8, 10.2) |
@@ -1124,6 +1147,8 @@ Each file reached by includes is parsed and checked against the schema
 before its own includes are followed. Model-stage checks run only if
 every file passed the earlier stages. A validator MAY stop at the first
 error, or MAY report every error it finds; both are conforming.
+Sections 9.4 and 9.5 say what one that reports every error reports
+where the list would otherwise depend on the implementation (D46).
 
 ### 12.2 Validity
 
@@ -1175,6 +1200,7 @@ code points of the IDs, which for ASCII IDs is byte order.
 | `json.parse-error` | parse | A file is not well-formed JSON | 3.1 |
 | `json.duplicate-key` | parse | An object repeats a key | 3.1 |
 | `json.not-i-json` | parse | A file has an unpaired surrogate or a number outside the double range | 3.1 |
+| `json.too-deep` | parse | A file nests arrays and objects more than 64 levels deep | 3.1 |
 | `version.unsupported` | schema | A file declares a spec version the validator does not support | 3.3 |
 | `schema.invalid` | schema | A file fails the JSON Schema (including invalid IDs, unknown members, invalid values and invalid paths) | 3–11 |
 | `include.not-found` | include | An include path names no file | 9.3 |
@@ -1284,7 +1310,9 @@ The conformance suite, designed in
 of language-neutral JSON test cases. Each case names the clauses of
 this specification it tests (Section 2.5). Where this text is unclear,
 the suite settles what implementations must do until the text is fixed
-(D27).
+(D27). Every valid case also gives the model's identity (Section
+11.2); a validator that computes it can check it against the case
+(D47).
 The suite uses synthetic models only (D29.4).
 
 ## 14. Later releases (informative)
@@ -1366,8 +1394,7 @@ ambiguous and cause the warning `loop.polarity-unverifiable`.
 
 ## Appendix B. Open questions
 
-Questions raised while drafting, and how they were settled. Q26–Q29
-are open; each has a proposal in the decisions log.
+Questions raised while drafting, and how they were settled.
 
 | ID | Section | Question | Status |
 |---|---|---|---|
@@ -1396,10 +1423,10 @@ are open; each has a proposal in the decisions log.
 | Q23 | 12.5 | Stage of the single-link consistency errors | Model stage (D30) |
 | Q24 | 13.4 | How conformance cases cite the spec | Clause names, assigned (D32.19, D35) |
 | Q25 | 6.3 | Grammar of extension role names | Section 6.3 (D33); checked as `node.invalid-role` (D37) |
-| Q26 | 9.3 | Whether segments before a `..` must exist on disk | Open: proposal P11 |
-| Q27 | 3.1 | Whether nesting depth is limited | Open: proposal P12 |
-| Q28 | 9.4, 9.5, 12.1 | What a validator that reports every error reports after the first | Open: proposal P13 |
-| Q29 | 11.2, 13.4 | Whether the conformance suite states model hashes | Open: proposal P14 |
+| Q26 | 9.3 | Whether segments before a `..` must exist on disk | No; paths are normalized first (D44) |
+| Q27 | 3.1 | Whether nesting depth is limited | 64 levels, `json.too-deep` (D45) |
+| Q28 | 9.4, 9.5, 12.1 | What a validator that reports every error reports after the first | Sections 9.4, 9.5 (D46) |
+| Q29 | 11.2, 13.4 | Whether the conformance suite states model hashes | Yes, for valid cases (D47) |
 
 ## Appendix C. Traceability
 
@@ -1410,7 +1437,7 @@ are open; each has a proposal in the decisions log.
 | 2.1 | D27, D29.5, D32.1 |
 | 2.4 | D39 |
 | 2.5 | D32.19, D35 |
-| 3.1 | D3, D14, D34 |
+| 3.1 | D3, D14, D34, D45 |
 | 3.2, 3.3 | D28, D18.2, D32.2, D40, D41 |
 | 3.4 | D29.10, D31, D32.3 |
 | 3.5 | D18.2 |
@@ -1425,11 +1452,11 @@ are open; each has a proposal in the decisions log.
 | 7.6 | D1, D23, D29.8 |
 | 7.7–7.9 | D23, D32.10 |
 | 8 | D5, D9, D10, D16, D17, D29.9, D32.11, D32.12, D36 |
-| 9 | D2, D13, D24.3, D29.6, D31, D32.13, D32.14, D36, D38, D39, D40, D42 |
+| 9 | D2, D13, D24.3, D29.6, D31, D32.13, D32.14, D36, D38, D39, D40, D42, D44, D46 |
 | 10 | D1, D18, D23, D28, D30, D31, D32.15–17 |
-| 11 | D13.8, D24, D32.18, D34 |
-| 12 | D13.9, D14, D15, D17, D26, D30, D31, D32.2, D34, D36, D37, D38, D40 |
-| 13 | D12, D15, D27, D29.4, D32.19, D40, D42, D43 |
+| 11 | D13.8, D24, D32.18, D34, D47 |
+| 12 | D13.9, D14, D15, D17, D26, D30, D31, D32.2, D34, D36, D37, D38, D40, D45, D46 |
+| 13 | D12, D15, D27, D29.4, D32.19, D40, D42, D43, D47 |
 | 14 | D21, D25, D26 |
 
 ## References

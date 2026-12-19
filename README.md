@@ -116,7 +116,7 @@ differential fuzzing (see [implementations/](implementations/README.md)).
 | [spec/cldif-0.1.md](docs/spec/cldif-0.1.md) | Draft of the normative v0.1 prose specification |
 | [conformance/](conformance/README.md) | The conformance suite and the registry of error codes |
 | [implementations/](implementations/README.md) | A second implementation in Java, and a differential fuzzer |
-| [design-decisions.md](docs/design-decisions.md) | Scope and every design decision (D1–D43), with reasoning |
+| [design-decisions.md](docs/design-decisions.md) | Scope and every design decision (D1–D47), with reasoning |
 | [prior-art-review.md](docs/prior-art-review.md) | Review of existing formats and research, with sources and verification status |
 | [conformance-suite-design.md](docs/conformance-suite-design.md) | How the conformance suite is structured, and the error-code registry |
 | [risk-assessment.md](docs/risk-assessment.md) | Short-term and adoption risks, and known limitations |
