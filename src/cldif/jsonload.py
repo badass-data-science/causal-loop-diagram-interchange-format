@@ -11,6 +11,9 @@ from __future__ import annotations
 import json
 import math
 from dataclasses import dataclass
+from typing import NoReturn
+
+from .findings import JSONObject
 
 
 class LoadError(Exception):
@@ -31,8 +34,8 @@ class _NotIJson(Exception):
     pass
 
 
-def _pairs_hook(pairs: list[tuple[str, object]]) -> dict:
-    out: dict = {}
+def _pairs_hook(pairs: list[tuple[str, object]]) -> JSONObject:
+    out: JSONObject = {}
     for key, value in pairs:
         if key in out:
             raise _Duplicate(key)
@@ -40,7 +43,7 @@ def _pairs_hook(pairs: list[tuple[str, object]]) -> dict:
     return out
 
 
-def _parse_constant(name: str):
+def _parse_constant(name: str) -> NoReturn:
     # NaN, Infinity and -Infinity are not JSON (RFC 8259).
     raise ValueError(f"{name} is not valid JSON")
 

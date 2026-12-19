@@ -14,6 +14,14 @@ v0.1.
 
 ### Added
 
+- Decisions D42 (error codes that a single-version validator cannot
+  reach, starting with `include.version-mismatch`) and D43 (how the
+  conformance runner compares warnings).
+- CI on GitHub Actions: ruff, mypy (strict), the tests on Python
+  3.11–3.14 and on macOS and Windows, the conformance suite, and a
+  package build check. CI badges in the README.
+- `.gitattributes`, keeping LF line endings so the conformance files'
+  bytes are the same on every platform.
 - First draft of the v0.1 JSON Schema,
   `src/cldif/schemas/cldif-0.1.schema.json` (draft 2020-12).
 - The Python reference validator, package and command `cldif`:

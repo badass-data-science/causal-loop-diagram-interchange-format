@@ -20,29 +20,31 @@ from pathlib import Path
 from . import __version__, jcs
 from .conformance import run_suite
 from .jsonload import LoadError, loads
-from .validate import validate
+from .validate import Result, validate
 
 
-def _print_findings(result) -> None:
+def _print_findings(result: Result) -> None:
     for label, findings in (("error", result.errors), ("warning", result.warnings)):
         for f in findings:
             where = f.file + (f"#{f.pointer}" if f.pointer else "")
             print(f"{label}: {f.code} at {where}: {f.message}")
 
 
-def _cmd_validate(args) -> int:
+def _cmd_validate(args: argparse.Namespace) -> int:
     result = validate(args.model)
     if args.json:
         print(json.dumps(result.to_json(), ensure_ascii=False, indent=2))
     else:
         _print_findings(result)
         print("valid" if result.valid else "invalid")
-        print("Note: a valid model is internally consistent. Validation does not "
-              "show that its links exist or that their polarities are right.")
+        print(
+            "Note: a valid model is internally consistent. Validation does not "
+            "show that its links exist or that their polarities are right."
+        )
     return 0 if result.valid else 1
 
 
-def _cmd_flatten(args) -> int:
+def _cmd_flatten(args: argparse.Namespace) -> int:
     result = validate(args.model)
     if not result.valid:
         _print_findings(result)
@@ -51,7 +53,7 @@ def _cmd_flatten(args) -> int:
     return 0
 
 
-def _cmd_hash(args) -> int:
+def _cmd_hash(args: argparse.Namespace) -> int:
     result = validate(args.model)
     if not result.valid:
         _print_findings(result)
@@ -60,7 +62,7 @@ def _cmd_hash(args) -> int:
     return 0
 
 
-def _cmd_fmt(args) -> int:
+def _cmd_fmt(args: argparse.Namespace) -> int:
     status = 0
     for name in args.files:
         path = Path(name)
@@ -83,7 +85,7 @@ def _cmd_fmt(args) -> int:
     return status
 
 
-def _cmd_conformance(args) -> int:
+def _cmd_conformance(args: argparse.Namespace) -> int:
     outcomes = run_suite(Path(args.suite))
     failed = [o for o in outcomes if not o.passed]
     for outcome in failed:
@@ -126,7 +128,8 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
-        return args.func(args)
+        status: int = args.func(args)
+        return status
     except (FileNotFoundError, OSError) as exc:
         print(f"cldif: {exc}", file=sys.stderr)
         return 2

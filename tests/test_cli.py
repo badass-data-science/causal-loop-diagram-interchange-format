@@ -10,8 +10,11 @@ from cldif.jcs import storage_form
 from .conftest import ROOT_NAME, SUITE
 
 M = ROOT_NAME
-VALID = {"cldif": "0.1", "nodes": {"a": {"label": "A"}},
-         "links": {"l": {"source": "a", "target": "a", "polarity": "+"}}}
+VALID = {
+    "cldif": "0.1",
+    "nodes": {"a": {"label": "A"}},
+    "links": {"l": {"source": "a", "target": "a", "polarity": "+"}},
+}
 
 
 def test_validate_valid(model, capsys):
@@ -21,8 +24,9 @@ def test_validate_valid(model, capsys):
 
 
 def test_validate_invalid(model, capsys):
-    root = model({M: {"cldif": "0.1", "links": {"l": {"source": "a", "target": "b",
-                                                      "polarity": "+"}}}})
+    root = model(
+        {M: {"cldif": "0.1", "links": {"l": {"source": "a", "target": "b", "polarity": "+"}}}}
+    )
     assert main(["validate", str(root)]) == 1
     assert "model.dangling-reference" in capsys.readouterr().out
 

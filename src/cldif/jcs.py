@@ -36,12 +36,12 @@ def format_number(value: int | float) -> str:
     # repr gives the shortest digits that round-trip, as ECMAScript does.
     parts = Decimal(repr(abs(x))).as_tuple()
     digits = "".join(map(str, parts.digits))
-    exponent = parts.exponent
+    exponent = int(parts.exponent)  # finite, so never 'n', 'N' or 'F'
     while len(digits) > 1 and digits.endswith("0"):
         digits = digits[:-1]
         exponent += 1
     k = len(digits)
-    n = exponent + k  # value = 0.digits × 10^n
+    n = exponent + k  # value = 0.digits * 10^n
     if k <= n <= 21:
         body = digits + "0" * (n - k)
     elif 0 < n <= 21:
@@ -86,7 +86,9 @@ def _serialize(value: object, indent: str | None, level: int) -> str:
             return "{}"
         keys = sorted(value, key=_sort_key)
         if indent is None:
-            return "{" + ",".join(f"{_string(k)}:{_serialize(value[k], None, 0)}" for k in keys) + "}"
+            return (
+                "{" + ",".join(f"{_string(k)}:{_serialize(value[k], None, 0)}" for k in keys) + "}"
+            )
         inner = indent * (level + 1)
         members = [f"{inner}{_string(k)}: {_serialize(value[k], indent, level + 1)}" for k in keys]
         return "{\n" + ",\n".join(members) + "\n" + indent * level + "}"

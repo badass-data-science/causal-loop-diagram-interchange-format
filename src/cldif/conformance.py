@@ -18,6 +18,7 @@ import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from .findings import JSONObject
 from .validate import Result, validate
 
 
@@ -28,17 +29,17 @@ class CaseOutcome:
     problems: list[str] = field(default_factory=list)
 
 
-def _matches(reported: dict, expected: dict) -> bool:
+def _matches(reported: JSONObject, expected: JSONObject) -> bool:
     if reported["code"] != expected["code"] or reported["file"] != expected["file"]:
         return False
     return "pointer" not in expected or reported["pointer"] == expected["pointer"]
 
 
-def _key(finding: dict) -> tuple:
+def _key(finding: JSONObject) -> tuple[str, str, str | None]:
     return (finding["code"], finding["file"], finding.get("pointer"))
 
 
-def compare(case: dict, case_dir: Path, result: Result) -> list[str]:
+def compare(case: JSONObject, case_dir: Path, result: Result) -> list[str]:
     """Problems with ``result`` against ``case``; empty if it passes."""
     expect = case["expect"]
     out = result.to_json()

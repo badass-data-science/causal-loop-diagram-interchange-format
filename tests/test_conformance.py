@@ -29,8 +29,10 @@ def test_case_passes(case_dir):
 
 
 def test_index_lists_every_case_directory():
-    on_disk = sorted(p.parent.relative_to(SUITE / "cases").as_posix()
-                     for p in (SUITE / "cases").glob("*/*/case.json"))
+    on_disk = sorted(
+        p.parent.relative_to(SUITE / "cases").as_posix()
+        for p in (SUITE / "cases").glob("*/*/case.json")
+    )
     listed = json.loads((SUITE / "index.json").read_text("utf-8"))["cases"]
     assert listed == on_disk
 
@@ -78,8 +80,10 @@ def test_generated_suite_files_are_in_storage_form():
 
 def _result(errors=(), warnings=()):
     from cldif.findings import Finding
-    return Result(errors=[Finding(*e, "m") for e in errors],
-                  warnings=[Finding(*w, "m") for w in warnings])
+
+    return Result(
+        errors=[Finding(*e, "m") for e in errors], warnings=[Finding(*w, "m") for w in warnings]
+    )
 
 
 def test_runner_rejects_a_wrong_code():
@@ -105,9 +109,20 @@ def test_runner_treats_missing_warnings_as_none_for_valid_cases():
 
 
 def test_runner_multi_fault_needs_the_exact_set():
-    case = {"features": ["multi-fault"], "expect": {"valid": False, "errors": [
-        {"code": "loop.empty", "file": "m", "pointer": "/loops/A"},
-        {"code": "loop.empty", "file": "m", "pointer": "/loops/B"}]}}
+    case = {
+        "features": ["multi-fault"],
+        "expect": {
+            "valid": False,
+            "errors": [
+                {"code": "loop.empty", "file": "m", "pointer": "/loops/A"},
+                {"code": "loop.empty", "file": "m", "pointer": "/loops/B"},
+            ],
+        },
+    }
     assert compare(case, SUITE, _result([("loop.empty", "m", "/loops/A")]))
-    assert compare(case, SUITE, _result([("loop.empty", "m", "/loops/A"),
-                                         ("loop.empty", "m", "/loops/B")])) == []
+    assert (
+        compare(
+            case, SUITE, _result([("loop.empty", "m", "/loops/A"), ("loop.empty", "m", "/loops/B")])
+        )
+        == []
+    )

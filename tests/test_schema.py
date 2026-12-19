@@ -24,23 +24,50 @@ def test_full_document():
     doc = {
         "cldif": "0.1",
         "uri": "https://example.org/models/population",
-        "metadata": {"title": "Population", "description": "", "version": "3",
-                     "authors": ["Analyst A"], "created": "2026-12-19",
-                     "modified": "2026-12-19", "license": "CC-BY-4.0"},
+        "metadata": {
+            "title": "Population",
+            "description": "",
+            "version": "3",
+            "authors": ["Analyst A"],
+            "created": "2026-12-19",
+            "modified": "2026-12-19",
+            "license": "CC-BY-4.0",
+        },
         "includes": [{"path": "shared/n.cldif.json", "hash": "sha256:" + "0" * 64}],
-        "nodes": {"p": {"label": "Population", "description": "People", "roles": ["stock"],
-                        "tags": ["core"], "sameAs": ["https://www.wikidata.org/wiki/Q2625603"],
-                        "provenance": {"addedBy": "analyst", "addedOn": "2026-12-19",
-                                       "reviewedBy": "reviewer", "status": "reviewed"},
-                        "extensions": {"org.example": {"any": [1, 2.5]}}}},
-        "links": {"l1": {"source": "p", "target": "p", "polarity": "ambiguous",
-                         "ambiguity": {"reason": "interaction", "dependsOn": ["p"], "note": "n"},
-                         "delay": True, "delayDetail": {"magnitude": "long", "timeScale": "years"},
-                         "mechanism": "m", "confidence": "high", "strength": "weak",
-                         "evidence": [{"type": "citation", "ref": "r", "note": "n"}],
-                         "tags": ["core"]}},
-        "loops": {"R1": {"links": ["l1"], "label": "Growth", "description": "d",
-                         "polarity": "ambiguous"}},
+        "nodes": {
+            "p": {
+                "label": "Population",
+                "description": "People",
+                "roles": ["stock"],
+                "tags": ["core"],
+                "sameAs": ["https://www.wikidata.org/wiki/Q2625603"],
+                "provenance": {
+                    "addedBy": "analyst",
+                    "addedOn": "2026-12-19",
+                    "reviewedBy": "reviewer",
+                    "status": "reviewed",
+                },
+                "extensions": {"org.example": {"any": [1, 2.5]}},
+            }
+        },
+        "links": {
+            "l1": {
+                "source": "p",
+                "target": "p",
+                "polarity": "ambiguous",
+                "ambiguity": {"reason": "interaction", "dependsOn": ["p"], "note": "n"},
+                "delay": True,
+                "delayDetail": {"magnitude": "long", "timeScale": "years"},
+                "mechanism": "m",
+                "confidence": "high",
+                "strength": "weak",
+                "evidence": [{"type": "citation", "ref": "r", "note": "n"}],
+                "tags": ["core"],
+            }
+        },
+        "loops": {
+            "R1": {"links": ["l1"], "label": "Growth", "description": "d", "polarity": "ambiguous"}
+        },
         "extensions": {"org.example": {}},
     }
     assert errors(doc) == []
@@ -67,9 +94,21 @@ def test_invalid_documents(doc):
 
 def test_empty_optional_objects_are_accepted():
     """Spec 3.9: {} counts as absent, even where members would be required."""
-    doc = {"cldif": "0.1", "links": {"l": {"source": "a", "target": "b", "polarity": "+",
-                                           "ambiguity": {}, "delayDetail": {}, "evidence": []}},
-           "metadata": {}, "extensions": {}}
+    doc = {
+        "cldif": "0.1",
+        "links": {
+            "l": {
+                "source": "a",
+                "target": "b",
+                "polarity": "+",
+                "ambiguity": {},
+                "delayDetail": {},
+                "evidence": [],
+            }
+        },
+        "metadata": {},
+        "extensions": {},
+    }
     assert errors(doc) == []
 
 
@@ -78,9 +117,15 @@ def test_rules_with_their_own_codes_are_not_in_the_schema():
     doc = {
         "cldif": "0.1",
         "nodes": {"a": {"label": "A", "roles": ["exogenus"]}},
-        "links": {"l": {"source": "a", "target": "a", "polarity": "+",
-                        "ambiguity": {"reason": "regime-dependent", "dependsOn": ["a"]},
-                        "delayDetail": {"magnitude": "long"}}},
+        "links": {
+            "l": {
+                "source": "a",
+                "target": "a",
+                "polarity": "+",
+                "ambiguity": {"reason": "regime-dependent", "dependsOn": ["a"]},
+                "delayDetail": {"magnitude": "long"},
+            }
+        },
         "loops": {"R1": {"links": []}},
         "extensions": {"cldif.fcm": {"w": 1}, "Bad": {}},
     }

@@ -11,13 +11,14 @@ CLAUSES = set(re.findall(r"^\*Clause:\* `([^`]+)`", TEXT, re.M))
 
 
 def section(start: str, end: str) -> str:
-    return TEXT[TEXT.index(start):TEXT.index(end)]
+    return TEXT[TEXT.index(start) : TEXT.index(end)]
 
 
 def test_errors_match_spec_12_5():
     rows = re.findall(r"^\| `([a-z.-]+)` \| ([a-z]+) \|", section("### 12.5", "### 12.6"), re.M)
-    registry = {(c["code"], c["stage"]) for c in REGISTRY
-                if c["kind"] == "error" and c["since"] == "0.1"}
+    registry = {
+        (c["code"], c["stage"]) for c in REGISTRY if c["kind"] == "error" and c["since"] == "0.1"
+    }
     assert set(rows) == registry
 
 
@@ -36,8 +37,10 @@ def test_reserved_codes_match_spec_12_7():
 
 def test_registry_matches_the_design_document():
     design = (REPO / "docs" / "conformance-suite-design.md").read_text("utf-8")
-    rows = {(code, stage) for code, stage in
-            re.findall(r"^\| `([a-z.-]+)` \| ([a-z]+) \|", design, re.M)}
+    rows = {
+        (code, stage)
+        for code, stage in re.findall(r"^\| `([a-z.-]+)` \| ([a-z]+) \|", design, re.M)
+    }
     assert rows == {(c["code"], c["stage"]) for c in REGISTRY}
 
 

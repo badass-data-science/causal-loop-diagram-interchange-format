@@ -11,9 +11,7 @@ import re
 
 LOCAL_ID = re.compile(r"[A-Za-z][A-Za-z0-9._-]{0,127}")
 NAMESPACE = re.compile(r"[a-z][a-z0-9-]*(\.[a-z][a-z0-9-]*)+")
-EXTENSION_ROLE = re.compile(
-    r"[a-z][a-z0-9-]*(\.[a-z][a-z0-9-]*)+:[A-Za-z][A-Za-z0-9._-]{0,127}"
-)
+EXTENSION_ROLE = re.compile(r"[a-z][a-z0-9-]*(\.[a-z][a-z0-9-]*)+:[A-Za-z][A-Za-z0-9._-]{0,127}")
 VERSION = re.compile(r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)")
 
 CORE_ROLES = frozenset({"stock", "exogenous", "goal", "policy"})

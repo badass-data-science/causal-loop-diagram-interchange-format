@@ -3,6 +3,10 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import Any
+
+JSONObject = dict[str, Any]
+"""A parsed JSON object."""
 
 
 @dataclass(frozen=True)
@@ -20,7 +24,7 @@ class Finding:
     pointer: str | None
     message: str
 
-    def to_json(self) -> dict:
+    def to_json(self) -> JSONObject:
         return {
             "code": self.code,
             "file": self.file,

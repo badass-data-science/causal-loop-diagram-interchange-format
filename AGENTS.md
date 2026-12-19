@@ -25,7 +25,8 @@ reference validator and the conformance suite.
 | `src/cldif/schemas/cldif-0.1.schema.json` | JSON Schema for v0.1 |
 | `conformance/` | Language-neutral conformance suite and the code registry (`error-codes.json`) |
 | `tests/` | pytest suite for the validator, schema and conformance suite |
-| `pyproject.toml` | Package metadata for pip and PyPI |
+| `pyproject.toml` | Package metadata for pip and PyPI; ruff and mypy settings |
+| `.github/workflows/ci.yml` | CI: lint, type check, tests, conformance suite, package build |
 | `CHANGELOG.md` | Notable changes, newest first |
 | `CLAUDE.md` | Imports this file for Claude Code |
 
@@ -60,7 +61,7 @@ When you change one of these, update every place it appears:
   heading): stable identifiers that conformance cases cite. Never
   rename or reuse one after v0.1 is released; renumbering sections is
   fine (D35).
-- **Decision ranges** quoted in `README.md` ("D1–D41") and at the top of
+- **Decision ranges** quoted in `README.md` ("D1–D43") and at the top of
   `docs/conformance-suite-design.md`.
 - **Traceability:** spec Appendix C maps sections to decisions; spec
   Appendix B records the questions raised while drafting.
@@ -92,8 +93,12 @@ When you change one of these, update every place it appears:
   compared by error code, file and JSON Pointer, never by message
   (D15).
 - The command and package are named `cldif` (D28).
-- Set up with `uv venv .venv && uv pip install -e '.[test]'`, then run
-  `.venv/bin/python -m pytest` and `.venv/bin/cldif conformance`.
+- Set up with `uv venv .venv && uv pip install -e '.[test,lint]'`.
+  Before committing, run `ruff check .`, `ruff format --check .`,
+  `mypy` (strict, on `src/`), `python -m pytest` and
+  `cldif conformance`, all from `.venv/bin/`. CI
+  (`.github/workflows/ci.yml`) runs the same checks, and the tests on
+  Python 3.11–3.14, macOS and Windows.
 - Don't publish to PyPI without the maintainer's go-ahead.
 
 ## Git
@@ -133,6 +138,8 @@ commit's `Co-Authored-By` trailer, not here.
 | `src/cldif/` (all files, including the schema) | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
 | `tests/` (all files) | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
 | `conformance/` (all files, including every case) | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
+| `.github/workflows/ci.yml` | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
+| `.gitattributes` | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
 
 For files created in earlier sessions, the model comes from their
 commits' `Co-Authored-By` trailers; the Claude Code version used for
