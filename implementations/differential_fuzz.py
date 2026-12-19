@@ -4,7 +4,8 @@ Generates random multi-file models, validates each with the Python
 reference validator and with the Java implementation, and reports every
 model on which they disagree: validity, errors and warnings (by code,
 file and pointer; schema.invalid by code and file only, since schema
-pointers may differ, spec 12.3), the flattened model, and the hash.
+pointers may differ, spec 12.3), the flattened model, and the hash
+(from both the result protocol and the ``hash`` command).
 
 Usage, from the repository root:
 
@@ -14,7 +15,8 @@ COUNT defaults to 1000 and SEED to 1. Models are written to OUTDIR (a
 temporary directory by default). The exit status is 1 if the two
 implementations disagree on any model. About 60% of models are "clean"
 (mostly valid, so that flattening and hashing are compared); the rest
-mix in faults from every stage after parsing.
+mix in faults from every stage after parsing. Some extension values
+nest close to the depth limit of 64 (spec 3.1), on either side of it.
 """
 
 from __future__ import annotations
@@ -41,6 +43,13 @@ FILES = ["model.cldif.json", "a.cldif.json", "sub/b.cldif.json", "a-b.cldif.json
 VALUES = [1, 1.5, -0.0, 1e21, 0.1, "s", None, [], {"z": [1]}, "\u00e9\n"]
 
 
+def nested(levels: int) -> list:
+    value: list = []
+    for _ in range(levels - 1):
+        value = [value]
+    return value
+
+
 class Generator:
     def __init__(self, seed: int):
         self.rng = random.Random(seed)
@@ -57,9 +66,16 @@ class Generator:
             return None
         names = NAMESPACES[:2] if self.clean else NAMESPACES
         return {
-            self.pick(names): self.pick([{}, {"k": self.pick(VALUES)}])
+            self.pick(names): self.pick([{}, {"k": self.value()}])
             for _ in range(self.rng.randint(0, 2))
         }
+
+    def value(self) -> object:
+        # An extension value sits 4 to 6 levels down, so these give files
+        # between about 57 and 70 levels deep.
+        if self.maybe(0.1):
+            return nested(self.rng.randint(53, 64))
+        return self.pick(VALUES)
 
     def node(self) -> dict:
         n: dict = {"label": self.pick(LABELS)}
@@ -221,6 +237,8 @@ def main() -> int:
             p, j = keys(py[kind]), keys(jv[kind])
             if p != j:
                 problems.append(f"{kind}: only Python {sorted(p - j)}; only Java {sorted(j - p)}")
+        if py["hash"] != jv["hash"]:
+            problems.append(f"result hash: Python {py['hash']}, Java {jv['hash']}")
         if py["valid"]:
             valid += 1
             if py["flattened"] != jv["flattened"]:

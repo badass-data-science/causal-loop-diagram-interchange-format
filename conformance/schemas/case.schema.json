@@ -36,8 +36,15 @@
         "valid": { "type": "boolean" },
         "errors": { "type": "array", "items": { "$ref": "#/$defs/finding" } },
         "warnings": { "type": "array", "items": { "$ref": "#/$defs/finding" } },
-        "flattened": { "type": "string" }
-      }
+        "flattened": { "type": "string" },
+        "hash": {
+          "description": "The model's identity (spec 11.2); only for valid cases (D47).",
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        }
+      },
+      "if": { "properties": { "valid": { "const": false } } },
+      "then": { "not": { "required": ["hash"] } }
     }
   },
   "$defs": {

@@ -1,6 +1,7 @@
 {
   "description": "Duplicate labels are reported after the first in code point order of IDs: B sorts before a.",
   "expect": {
+    "hash": "sha256:a61e4c1f82b13de3de175a951cf4d3f1fabaf3506fbf32ecc96ec6b29c5d7ad1",
     "valid": true,
     "warnings": [
       {

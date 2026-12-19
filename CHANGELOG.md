@@ -14,6 +14,26 @@ v0.1.
 
 ### Added
 
+- Decisions D44–D47, accepting proposals P11–P14 of the sixth
+  consistency review:
+  - D44: include paths are normalized before lookup, so segments that
+    a `..` removes need not exist (spec 9.3).
+  - D45: files may nest arrays and objects at most 64 levels deep; a
+    deeper file is the new parse-stage error `json.too-deep` (spec
+    3.1, 12.5). Both validators measure depth before building deeper
+    values, so their answer no longer depends on the parser or the
+    Python version.
+  - D46: what a validator that reports every error reports for
+    several include cycles, hash pins on files that failed the schema
+    stage, and duplicated IDs (spec 9.4, 9.5).
+  - D47: `expect.hash` in conformance cases and `hash` in the result
+    protocol, compared when both are present. Every valid case gives
+    it, and `cldif validate --json` now prints it.
+- 12 more conformance cases, for 138 in all, for D44–D46, including a
+  second `multi-fault` case. The differential fuzzer now also
+  generates files on both sides of the nesting limit, and compares
+  the `hash` member of the result protocol; 23,000 models showed no
+  disagreement.
 - A second implementation, `implementations/java/Cldif.java`: a
   complete validator in one dependency-free Java file (Java 21 or
   later), written from the prose specification. It passes all 126
@@ -78,9 +98,9 @@ v0.1.
 ### Changed
 
 - Sixth consistency review, of the spec, schema and reference validator
-  against each other. Four questions it raised are proposals P11–P14 in
-  the decisions log, awaiting decision, and open questions Q26–Q29 in
-  the spec's Appendix B: segments before a `..` in include paths, a
+  against each other. Four questions it raised became proposals P11–P14
+  and questions Q26–Q29 in the spec's Appendix B, since accepted as
+  D44–D47: segments before a `..` in include paths, a
   nesting-depth limit, what a validator that reports every error
   reports, and model hashes in the conformance suite. Editorial fixes:
   the spec's basis is D1–D43, Appendix C cites D42 and D43, and D40

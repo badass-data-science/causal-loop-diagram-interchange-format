@@ -2,18 +2,28 @@
 
 Python's ``json`` module is too lenient for CLDIF: it keeps the last of
 two repeated keys, accepts ``NaN`` and ``Infinity``, turns ``1e400`` into
-infinity, and accepts unpaired surrogate escapes. This module rejects
-all of those, with the codes the spec gives.
+infinity, and accepts unpaired surrogate escapes. Its parser also
+gives up at a depth that depends on the Python version. This module
+rejects all of those, with the codes the spec gives, and limits nesting
+to ``MAX_DEPTH`` levels (D45).
 """
 
 from __future__ import annotations
 
 import json
 import math
+import re
 from dataclasses import dataclass
 from typing import NoReturn
 
 from .findings import JSONObject
+
+MAX_DEPTH = 64
+"""The deepest nesting of arrays and objects a file may have (spec 3.1)."""
+
+# A string (possibly unterminated) or a bracket. Brackets inside strings
+# are skipped along with the string.
+_TOKEN = re.compile(r'"(?:[^"\\]|\\.)*"?|[\[\]{}]', re.DOTALL)
 
 
 class LoadError(Exception):
@@ -90,11 +100,28 @@ def _has_lone_surrogate(value: object) -> bool:
     return False
 
 
+def depth(text: str) -> int:
+    """The deepest nesting of arrays and objects in ``text``.
+
+    The top-level value counts as level 1, so ``{}`` has depth 1. It is
+    measured on the text, so it is defined even for malformed JSON.
+    """
+    level = deepest = 0
+    for match in _TOKEN.finditer(text):
+        char = match.group()[0]
+        if char in "[{":
+            level += 1
+            deepest = max(deepest, level)
+        elif char in "]}":
+            level -= 1
+    return deepest
+
+
 def loads(data: bytes) -> object:
     """Parse the bytes of a CLDIF file.
 
     Raises ``LoadError`` with code ``json.parse-error``,
-    ``json.duplicate-key`` or ``json.not-i-json``.
+    ``json.duplicate-key``, ``json.not-i-json`` or ``json.too-deep``.
     """
     if data.startswith(b"\xef\xbb\xbf"):
         raise LoadError("json.parse-error", "file starts with a byte-order mark")
@@ -102,6 +129,11 @@ def loads(data: bytes) -> object:
         text = data.decode("utf-8")
     except UnicodeDecodeError as exc:
         raise LoadError("json.parse-error", f"file is not valid UTF-8: {exc}") from None
+    # Checked first, so the parser never recurses deeper than the limit.
+    if (found := depth(text)) > MAX_DEPTH:
+        raise LoadError(
+            "json.too-deep", f"arrays and objects nest {found} levels deep; at most {MAX_DEPTH}"
+        )
     try:
         value = json.loads(
             text,
@@ -114,7 +146,7 @@ def loads(data: bytes) -> object:
         raise LoadError("json.duplicate-key", f"repeated key {exc.key!r}") from None
     except _NotIJson as exc:
         raise LoadError("json.not-i-json", str(exc)) from None
-    except (ValueError, RecursionError) as exc:
+    except ValueError as exc:
         raise LoadError("json.parse-error", f"not well-formed JSON: {exc}") from None
     if _has_lone_surrogate(value):
         raise LoadError("json.not-i-json", "a string contains an unpaired surrogate")

@@ -1,0 +1,16 @@
+{
+  "description": "The path nodes.cldif.json/../nodes.cldif.json names nodes.cldif.json, although its first segment is a file, not a directory.",
+  "expect": {
+    "hash": "sha256:5655fadc4c8e91b5843ceeda036845de5fb045993e72c8f0b1bdeb2fc1287e7b",
+    "valid": true
+  },
+  "features": [
+    "includes"
+  ],
+  "id": "valid/include-dotdot-after-file",
+  "root": "model.cldif.json",
+  "spec": [
+    "include.paths"
+  ],
+  "stage": "include"
+}

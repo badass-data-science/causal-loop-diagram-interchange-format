@@ -1,0 +1,23 @@
+{
+  "description": "A pinned file declares an unsupported version. Its pin is wrong too, but a pin is checked only when the file passed the parse and schema stages.",
+  "expect": {
+    "errors": [
+      {
+        "code": "version.unsupported",
+        "file": "part.cldif.json",
+        "pointer": "/cldif"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "includes"
+  ],
+  "id": "invalid/include-pin-on-unsupported-version",
+  "root": "model.cldif.json",
+  "spec": [
+    "include.loading",
+    "file.version"
+  ],
+  "stage": "schema"
+}

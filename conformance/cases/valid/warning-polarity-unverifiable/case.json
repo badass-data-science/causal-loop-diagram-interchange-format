@@ -1,6 +1,7 @@
 {
   "description": "A loop asserts reinforcing, but one of its links is unknown.",
   "expect": {
+    "hash": "sha256:9bb5bf9bc1e59b4ed90f51b3160d58d739302ecf375c1788dc60f3097ab1ad55",
     "valid": true,
     "warnings": [
       {

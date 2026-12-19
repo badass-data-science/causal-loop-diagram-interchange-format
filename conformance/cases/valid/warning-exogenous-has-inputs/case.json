@@ -1,6 +1,7 @@
 {
   "description": "An exogenous node is the target of a link.",
   "expect": {
+    "hash": "sha256:2ba7f2520abfbd5d8efc743b37a27f4f8038c937f83dca5c23d91b676bef66e8",
     "valid": true,
     "warnings": [
       {

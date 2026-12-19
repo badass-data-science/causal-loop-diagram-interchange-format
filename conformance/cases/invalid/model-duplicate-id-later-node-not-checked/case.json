@@ -1,0 +1,24 @@
+{
+  "description": "Node b is defined twice. The later definition has an invalid role and is exogenous with an input, but it gets only model.duplicate-id.",
+  "expect": {
+    "errors": [
+      {
+        "code": "model.duplicate-id",
+        "file": "part.cldif.json",
+        "pointer": "/nodes/b"
+      }
+    ],
+    "valid": false,
+    "warnings": []
+  },
+  "features": [
+    "includes"
+  ],
+  "id": "invalid/model-duplicate-id-later-node-not-checked",
+  "root": "model.cldif.json",
+  "spec": [
+    "id.local",
+    "include.merge"
+  ],
+  "stage": "model"
+}

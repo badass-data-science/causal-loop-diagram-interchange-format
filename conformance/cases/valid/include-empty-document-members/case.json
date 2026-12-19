@@ -2,6 +2,7 @@
   "description": "Empty metadata, extensions and includes in a fragment count as absent, so they are not errors.",
   "expect": {
     "flattened": "expected/flattened.json",
+    "hash": "sha256:5cda61b01895a7474e05ecd5db62ef4390f3e05779c2ae3d166604e8b5f9a459",
     "valid": true
   },
   "features": [

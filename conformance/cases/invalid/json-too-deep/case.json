@@ -1,0 +1,19 @@
+{
+  "description": "Arrays and objects nested 65 levels deep, one more than the limit.",
+  "expect": {
+    "errors": [
+      {
+        "code": "json.too-deep",
+        "file": "model.cldif.json"
+      }
+    ],
+    "valid": false
+  },
+  "features": [],
+  "id": "invalid/json-too-deep",
+  "root": "model.cldif.json",
+  "spec": [
+    "file.encoding"
+  ],
+  "stage": "parse"
+}

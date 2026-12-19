@@ -2,6 +2,7 @@
   "description": "Extension values are kept unchanged, including empty objects and arrays inside them; an empty extensions object is dropped.",
   "expect": {
     "flattened": "expected/flattened.json",
+    "hash": "sha256:3d9c0f39ff84571938fa89ccc24eca76d55fe8c62bb915a559fdace569d9e2ab",
     "valid": true
   },
   "features": [],

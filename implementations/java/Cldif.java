@@ -88,6 +88,9 @@ public final class Cldif {
         private int i;
         private String iJsonProblem; // reported only if the text is well formed
         private String duplicate;    // likewise
+        private int depth;           // arrays and objects open at i
+
+        static final int MAX_DEPTH = 64; // Section 3.1 item 5
 
         private Parser(String s) { this.s = s; }
 
@@ -106,15 +109,10 @@ public final class Cldif {
                 throw new LoadError("json.parse-error", "the file is not valid UTF-8");
             }
             Parser p = new Parser(text);
-            Object value;
-            try {
-                p.ws();
-                value = p.value();
-                p.ws();
-                if (p.i != p.s.length()) throw p.fail("unexpected text after the value");
-            } catch (StackOverflowError e) {
-                throw new LoadError("json.parse-error", "nesting is too deep for this implementation");
-            }
+            p.ws();
+            Object value = p.value();
+            p.ws();
+            if (p.i != p.s.length()) throw p.fail("unexpected text after the value");
             // A duplicate key is found while parsing, but the text must
             // first be known to be JSON; both are parse-stage findings.
             if (p.duplicate != null) {
@@ -158,11 +156,21 @@ public final class Cldif {
             return v;
         }
 
+        // Called on each '[' or '{'. Throwing here, before going deeper,
+        // keeps the recursion within MAX_DEPTH + 1 frames.
+        private void enter() throws LoadError {
+            if (++depth > MAX_DEPTH) {
+                throw new LoadError("json.too-deep",
+                        "arrays and objects nest more than " + MAX_DEPTH + " levels deep");
+            }
+        }
+
         private Map<String, Object> object() throws LoadError {
             i++; // {
+            enter();
             Map<String, Object> out = new LinkedHashMap<>();
             ws();
-            if (i < s.length() && s.charAt(i) == '}') { i++; return out; }
+            if (i < s.length() && s.charAt(i) == '}') { i++; depth--; return out; }
             while (true) {
                 ws();
                 if (i >= s.length() || s.charAt(i) != '"') throw fail("expected a string key");
@@ -177,23 +185,24 @@ public final class Cldif {
                 ws();
                 if (i >= s.length()) throw fail("unexpected end of text");
                 char c = s.charAt(i++);
-                if (c == '}') return out;
+                if (c == '}') { depth--; return out; }
                 if (c != ',') throw fail("expected ',' or '}'");
             }
         }
 
         private List<Object> array() throws LoadError {
             i++; // [
+            enter();
             List<Object> out = new ArrayList<>();
             ws();
-            if (i < s.length() && s.charAt(i) == ']') { i++; return out; }
+            if (i < s.length() && s.charAt(i) == ']') { i++; depth--; return out; }
             while (true) {
                 ws();
                 out.add(value());
                 ws();
                 if (i >= s.length()) throw fail("unexpected end of text");
                 char c = s.charAt(i++);
-                if (c == ']') return out;
+                if (c == ']') { depth--; return out; }
                 if (c != ',') throw fail("expected ',' or ']'");
             }
         }
@@ -732,6 +741,7 @@ public final class Cldif {
             m.put("errors", e);
             m.put("warnings", w);
             m.put("flattened", flattened == null ? NULL : flattened);
+            m.put("hash", flattened == null ? NULL : sha256Id(flattened));
             return m;
         }
     }
@@ -1159,6 +1169,11 @@ public final class Cldif {
                 problems.add("flattened model differs from " + expect.get("flattened"));
             }
         }
+        // D47: compared when the case gives a hash; this implementation always does.
+        if (expect.containsKey("hash") && result.flattened != null
+                && !sha256Id(result.flattened).equals(expect.get("hash"))) {
+            problems.add("hash " + sha256Id(result.flattened) + " differs from " + expect.get("hash"));
+        }
         return problems;
     }
 
@@ -1247,22 +1262,14 @@ public final class Cldif {
     }
 
     public static void main(String[] args) throws Exception {
-        // A large stack, so deeply nested JSON parses without overflowing.
-        int[] status = {2};
-        Throwable[] failure = {null};
-        Thread t = new Thread(null, () -> {
-            try {
-                status[0] = run(args);
-            } catch (Throwable e) {
-                failure[0] = e;
-            }
-        }, "cldif", 1L << 29);
-        t.start();
-        t.join();
-        if (failure[0] != null) {
-            System.err.println("cldif: " + failure[0]);
-            System.exit(2);
+        // Nesting is limited to Parser.MAX_DEPTH, so the default stack is enough.
+        int status;
+        try {
+            status = run(args);
+        } catch (Exception e) {
+            System.err.println("cldif: " + e);
+            status = 2;
         }
-        System.exit(status[0]);
+        System.exit(status);
     }
 }

@@ -2,6 +2,7 @@
   "description": "A root includes a fragment of nodes, pinned by hash; links cross files.",
   "expect": {
     "flattened": "expected/flattened.json",
+    "hash": "sha256:349c2b995529b370f0e5a50e6b07ef619712e3d48a7d56c848fa39179e983c89",
     "valid": true
   },
   "features": [

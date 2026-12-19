@@ -1,7 +1,7 @@
 # Conformance suite design
 
 Status: adopted 2026-12-19 as D15. Builds on D3, D10, D13, D14,
-D16–D25, D29–D43 in [design-decisions.md](design-decisions.md).
+D16–D25, D29–D47 in [design-decisions.md](design-decisions.md).
 The suite and its error codes are unstable until v0.1 is released.
 
 The suite ships with the first draft of the schema, alongside the
@@ -147,8 +147,8 @@ Fields:
 - `id`: equal to the case's path under `cases/`. Never reused.
 - `spec`: the clause names of the spec clauses the case tests.
 - `stage`: one of
-  - `parse`: the file is not well-formed JSON, has duplicate keys, or
-    is not I-JSON (D3, D34);
+  - `parse`: the file is not well-formed JSON, has duplicate keys, is
+    not I-JSON, or nests too deeply (D3, D34, D45);
   - `schema`: the file is not an object with a well-formed `cldif`
     member, declares an unsupported version, or fails the JSON Schema
     (spec Section 3.3; D30, D40, D41);
@@ -170,6 +170,11 @@ Fields:
   applied, whose pointers the spec fixes (`/cldif`, or `""` for a file
   that is not an object): cases for them give the pointer, and it is
   compared.
+- `expect.hash`: optional, and only for cases expected to be valid:
+  the model's identity (spec 11.2), as `sha256:` and 64 lowercase hex
+  digits. Every valid case in the suite gives it (D47).
+- `multi-fault` cases contain at most one include cycle, because which
+  of several cycles a validator reports is not specified (D46).
 - `expect.warnings`: optional, same shape as errors. Compared separately,
   so that a case can expect a warning on an otherwise valid model. For
   a case expected to be valid, a missing list means no warnings; for an
@@ -190,9 +195,14 @@ object:
     { "code": "loop.not-closed", "file": "model.json", "pointer": "/loops/growth", "message": "..." }
   ],
   "warnings": [],
-  "flattened": null
+  "flattened": null,
+  "hash": null
 }
 ```
+
+`hash` is optional: the identity of a valid model (spec 11.2), or
+`null`. An implementation that does not compute identities leaves it
+out (D47).
 
 A runner, written once in any language, compares this against
 `case.json`:
@@ -210,6 +220,8 @@ A runner, written once in any language, compares this against
 - `message` is ignored.
 - For valid cases with an expected `flattened` file: the output must
   equal it as a JSON value.
+- When the case gives `expect.hash` and the output gives `hash`, they
+  must be equal (D47).
 
 A Lean implementation only has to produce this JSON from a small
 executable; the runner does the rest.
@@ -232,6 +244,7 @@ Initial codes, from the decisions so far:
 | `json.parse-error` | parse | A file is not well-formed JSON | — |
 | `json.duplicate-key` | parse | An object repeats a key | D3 |
 | `json.not-i-json` | parse | A file has an unpaired surrogate or a number outside the double range | D34 |
+| `json.too-deep` | parse | A file nests arrays and objects more than 64 levels deep | D45 |
 | `version.unsupported` | schema | A file declares a spec version the validator does not support | D32 |
 | `schema.invalid` | schema | A file fails the JSON Schema | D30 |
 | `include.not-found` | include | An included path does not exist in the case | D13 |

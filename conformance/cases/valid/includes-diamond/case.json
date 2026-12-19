@@ -2,6 +2,7 @@
   "description": "A file included by two other files is loaded once.",
   "expect": {
     "flattened": "expected/flattened.json",
+    "hash": "sha256:665f8c279c0b90b9cb90b97dfdeb731965010e3645f08605dec65ad4a3b252cd",
     "valid": true
   },
   "features": [

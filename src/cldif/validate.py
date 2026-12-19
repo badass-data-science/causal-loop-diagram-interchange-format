@@ -36,12 +36,18 @@ class Result:
     def valid(self) -> bool:
         return not self.errors
 
+    @property
+    def hash(self) -> str | None:
+        """The model's identity (spec 11.2), or None if it is not valid."""
+        return None if self.flattened is None else jcs.sha256_id(self.flattened)
+
     def to_json(self) -> JSONObject:
         return {
             "valid": self.valid,
             "errors": [f.to_json() for f in self.errors],
             "warnings": [f.to_json() for f in self.warnings],
             "flattened": self.flattened,
+            "hash": self.hash,
         }
 
 

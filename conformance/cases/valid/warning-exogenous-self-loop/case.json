@@ -1,6 +1,7 @@
 {
   "description": "A self-loop on an exogenous node counts as an input.",
   "expect": {
+    "hash": "sha256:2fda871e93a6f7471784c4cbf0582f05a2595a4ff968565c9758c632e32d4022",
     "valid": true,
     "warnings": [
       {

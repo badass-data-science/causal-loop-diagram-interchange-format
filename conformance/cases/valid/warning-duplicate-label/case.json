@@ -1,6 +1,7 @@
 {
   "description": "Two nodes share a label.",
   "expect": {
+    "hash": "sha256:16e8a806d592faaa4441ea0568148b36af4e92f893cc8d15c423792a4ddcfe6a",
     "valid": true,
     "warnings": [
       {

@@ -2,6 +2,7 @@
   "description": "IDs of 1 and 128 characters, with upper case, digits, dots, underscores and hyphens.",
   "expect": {
     "flattened": "expected/flattened.json",
+    "hash": "sha256:16646f218e8e0ec166a22002f1ac6aa35e80f228a9f6e9007426b0c19305ffa9",
     "valid": true
   },
   "features": [],

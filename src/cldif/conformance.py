@@ -9,7 +9,8 @@ Results are compared by code, file and pointer, never by message:
 - ``multi-fault`` cases: the reported errors must equal the expected set;
 - warnings, when the model is expected to be valid: the reported
   warnings must equal ``expect.warnings`` (an absent list means none);
-- an expected ``flattened`` file must equal the output as a JSON value.
+- an expected ``flattened`` file must equal the output as a JSON value;
+- an expected ``hash`` must equal the output's (D47).
 """
 
 from __future__ import annotations
@@ -65,6 +66,8 @@ def compare(case: JSONObject, case_dir: Path, result: Result) -> list[str]:
         wanted = json.loads((case_dir / expect["flattened"]).read_text("utf-8"))
         if out["flattened"] != wanted:
             problems.append("flattened model differs from " + expect["flattened"])
+    if "hash" in expect and out.get("hash") is not None and out["hash"] != expect["hash"]:
+        problems.append(f"hash {out['hash']} differs from {expect['hash']}")
     return problems
 
 

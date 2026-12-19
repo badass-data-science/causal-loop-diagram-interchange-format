@@ -2,6 +2,7 @@
   "description": "The example of spec Appendix A, unchanged.",
   "expect": {
     "flattened": "expected/flattened.json",
+    "hash": "sha256:a94ec4042ddd0c3cc94c4d088ed98c85cd883446b95293ab639bbf68b945a982",
     "valid": true
   },
   "features": [

@@ -2,6 +2,7 @@
   "description": "Parallel links each have their own polarity; loops over them are different loops.",
   "expect": {
     "flattened": "expected/flattened.json",
+    "hash": "sha256:8fd4de3d15c76958d3d9f2b965ec0e1e661348c6cb7973bed745650edf88b3d0",
     "valid": true
   },
   "features": [
