@@ -22,6 +22,7 @@ in Java.
 | `docs/release-checklist.md` | Readiness review and the steps of a release |
 | `docs/release-notes-0.1.md` | Draft release notes for v0.1 |
 | `docs/reviewer-guide.md` | What outside reviewers should read and answer, and how to send feedback |
+| `docs/expressiveness-review.md` | What CLDIF 0.1 can and cannot express, tested on example models |
 | `docs/prior-art-review.md` | Existing formats and research, with verification status |
 | `docs/publication-venues.md` | Where the standard could be published |
 | `docs/cld-schema-and-lean.md` | The initial discussion (partly superseded; see D27) |
@@ -29,6 +30,7 @@ in Java.
 | `src/cldif/schemas/cldif-0.1.schema.json` | JSON Schema for v0.1 |
 | `conformance/` | Language-neutral conformance suite and the code registry (`error-codes.json`) |
 | `tests/` | pytest suite for the validator, schema and conformance suite |
+| `examples/` | Made-up example models (system archetypes and common practices), checked by `tests/test_examples.py` |
 | `implementations/` | Second implementation (`java/Cldif.java`, written from the spec) and `differential_fuzz.py`, which compares it with the reference validator |
 | `pyproject.toml` | Package metadata for pip and PyPI; ruff and mypy settings |
 | `.github/workflows/ci.yml` | CI: lint, type check, tests, conformance suite (Python and Java), Error Prone on the Java code, differential fuzzing, package build |
@@ -159,6 +161,8 @@ commit's `Co-Authored-By` trailer, not here.
 | `docs/release-checklist.md` | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
 | `docs/release-notes-0.1.md` | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
 | `docs/reviewer-guide.md` | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
+| `docs/expressiveness-review.md` | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
+| `examples/` (all files) | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
 
 For files created in earlier sessions, the model comes from their
 commits' `Co-Authored-By` trailers; the Claude Code version used for

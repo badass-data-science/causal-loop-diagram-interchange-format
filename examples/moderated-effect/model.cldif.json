@@ -1,0 +1,43 @@
+{
+  "cldif": "0.1",
+  "links": {
+    "l1": {
+      "ambiguity": {
+        "dependsOn": [
+          "experience"
+        ],
+        "note": "Always positive; stronger with more experience.",
+        "reason": "interaction"
+      },
+      "polarity": "ambiguous",
+      "source": "training",
+      "target": "productivity"
+    },
+    "l2": {
+      "delay": true,
+      "polarity": "+",
+      "source": "productivity",
+      "target": "experience"
+    },
+    "l3": {
+      "polarity": "+",
+      "source": "experience",
+      "target": "productivity"
+    }
+  },
+  "metadata": {
+    "description": "Training raises productivity, more strongly for experienced staff. The only way to record the dependence on experience is an ambiguous link with reason interaction, which drops the known positive sign.",
+    "title": "A moderated effect"
+  },
+  "nodes": {
+    "experience": {
+      "label": "Staff experience"
+    },
+    "productivity": {
+      "label": "Productivity"
+    },
+    "training": {
+      "label": "Training"
+    }
+  }
+}

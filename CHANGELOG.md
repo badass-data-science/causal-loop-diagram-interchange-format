@@ -14,6 +14,13 @@ v0.1.
 
 ### Added
 
+- An expressiveness test, `docs/expressiveness-review.md`, with 15
+  made-up example models in `examples/` (eight system archetypes,
+  ambiguous and split links, a moderated effect, a contested link, a
+  self-loop, a three-file workshop model, multilingual labels), all
+  checked by `tests/test_examples.py`. Main findings: a moderated
+  effect cannot keep its sign, and figure-eight dynamics such as
+  Escalation's cannot be named as loops.
 - Proposal P15, awaiting decision: freeze error codes, warning codes,
   clause names and case IDs at 1.0 rather than at 0.1, so that 0.x
   releases can still rename them (never reuse them), with each rename

@@ -1,0 +1,47 @@
+{
+  "cldif": "0.1",
+  "links": {
+    "l1": {
+      "polarity": "+",
+      "source": "trust",
+      "target": "cooperation"
+    },
+    "l2": {
+      "delay": true,
+      "polarity": "+",
+      "source": "cooperation",
+      "target": "trust"
+    }
+  },
+  "loops": {
+    "R1": {
+      "links": [
+        "l1",
+        "l2"
+      ],
+      "polarity": "reinforcing"
+    }
+  },
+  "metadata": {
+    "description": "Spec 14 defers multilingual labels; this uses an extension.",
+    "title": "Labels in two languages"
+  },
+  "nodes": {
+    "cooperation": {
+      "extensions": {
+        "org.example.i18n": {
+          "de": "Zusammenarbeit"
+        }
+      },
+      "label": "Cooperation"
+    },
+    "trust": {
+      "extensions": {
+        "org.example.i18n": {
+          "de": "Vertrauen"
+        }
+      },
+      "label": "Trust"
+    }
+  }
+}

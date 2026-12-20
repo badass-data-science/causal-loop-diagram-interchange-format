@@ -1,0 +1,80 @@
+{
+  "cldif": "0.1",
+  "links": {
+    "l1": {
+      "polarity": "+",
+      "source": "goal",
+      "target": "gap"
+    },
+    "l2": {
+      "polarity": "-",
+      "source": "actual",
+      "target": "gap"
+    },
+    "l3": {
+      "polarity": "+",
+      "source": "gap",
+      "target": "action"
+    },
+    "l4": {
+      "delay": true,
+      "polarity": "+",
+      "source": "action",
+      "target": "actual"
+    },
+    "l5": {
+      "polarity": "+",
+      "source": "gap",
+      "target": "pressure"
+    },
+    "l6": {
+      "polarity": "-",
+      "source": "pressure",
+      "target": "goal"
+    }
+  },
+  "loops": {
+    "B1": {
+      "label": "Corrective action",
+      "links": [
+        "l3",
+        "l4",
+        "l2"
+      ],
+      "polarity": "balancing"
+    },
+    "B2": {
+      "label": "Eroding goal",
+      "links": [
+        "l5",
+        "l6",
+        "l1"
+      ],
+      "polarity": "balancing"
+    }
+  },
+  "metadata": {
+    "description": "Generic archetype: a gap between goal and actual is closed partly by lowering the goal.",
+    "title": "Drifting goals"
+  },
+  "nodes": {
+    "action": {
+      "label": "Corrective action"
+    },
+    "actual": {
+      "label": "Actual condition"
+    },
+    "gap": {
+      "label": "Gap"
+    },
+    "goal": {
+      "label": "Goal",
+      "roles": [
+        "goal"
+      ]
+    },
+    "pressure": {
+      "label": "Pressure to lower the goal"
+    }
+  }
+}

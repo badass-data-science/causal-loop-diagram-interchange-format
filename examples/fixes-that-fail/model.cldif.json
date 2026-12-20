@@ -1,0 +1,61 @@
+{
+  "cldif": "0.1",
+  "links": {
+    "l1": {
+      "polarity": "+",
+      "source": "problem",
+      "target": "fix"
+    },
+    "l2": {
+      "polarity": "-",
+      "source": "fix",
+      "target": "problem"
+    },
+    "l3": {
+      "delay": true,
+      "polarity": "+",
+      "source": "fix",
+      "target": "consequence"
+    },
+    "l4": {
+      "polarity": "+",
+      "source": "consequence",
+      "target": "problem"
+    }
+  },
+  "loops": {
+    "B1": {
+      "links": [
+        "l1",
+        "l2"
+      ],
+      "polarity": "balancing"
+    },
+    "R1": {
+      "links": [
+        "l1",
+        "l3",
+        "l4"
+      ],
+      "polarity": "reinforcing"
+    }
+  },
+  "metadata": {
+    "description": "Generic archetype: a fix relieves a problem now and worsens it later.",
+    "title": "Fixes that fail"
+  },
+  "nodes": {
+    "consequence": {
+      "label": "Unintended consequence"
+    },
+    "fix": {
+      "label": "Fix",
+      "roles": [
+        "policy"
+      ]
+    },
+    "problem": {
+      "label": "Problem"
+    }
+  }
+}

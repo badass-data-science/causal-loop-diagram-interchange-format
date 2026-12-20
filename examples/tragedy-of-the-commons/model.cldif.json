@@ -1,0 +1,120 @@
+{
+  "cldif": "0.1",
+  "links": {
+    "l1": {
+      "polarity": "+",
+      "source": "actA",
+      "target": "gainA"
+    },
+    "l10": {
+      "polarity": "+",
+      "source": "limit",
+      "target": "yield"
+    },
+    "l2": {
+      "polarity": "+",
+      "source": "gainA",
+      "target": "actA"
+    },
+    "l3": {
+      "polarity": "+",
+      "source": "actB",
+      "target": "gainB"
+    },
+    "l4": {
+      "polarity": "+",
+      "source": "gainB",
+      "target": "actB"
+    },
+    "l5": {
+      "polarity": "+",
+      "source": "actA",
+      "target": "total"
+    },
+    "l6": {
+      "polarity": "+",
+      "source": "actB",
+      "target": "total"
+    },
+    "l7": {
+      "delay": true,
+      "polarity": "-",
+      "source": "total",
+      "target": "yield"
+    },
+    "l8": {
+      "polarity": "+",
+      "source": "yield",
+      "target": "gainA"
+    },
+    "l9": {
+      "polarity": "+",
+      "source": "yield",
+      "target": "gainB"
+    }
+  },
+  "loops": {
+    "B1": {
+      "links": [
+        "l5",
+        "l7",
+        "l8",
+        "l2"
+      ],
+      "polarity": "balancing"
+    },
+    "B2": {
+      "links": [
+        "l6",
+        "l7",
+        "l9",
+        "l4"
+      ],
+      "polarity": "balancing"
+    },
+    "R1": {
+      "links": [
+        "l1",
+        "l2"
+      ],
+      "polarity": "reinforcing"
+    },
+    "R2": {
+      "links": [
+        "l3",
+        "l4"
+      ],
+      "polarity": "reinforcing"
+    }
+  },
+  "metadata": {
+    "description": "Generic archetype: two users of a shared resource each grow their use; total use lowers the gain per unit of activity for both.",
+    "title": "Tragedy of the commons"
+  },
+  "nodes": {
+    "actA": {
+      "label": "Activity of A"
+    },
+    "actB": {
+      "label": "Activity of B"
+    },
+    "gainA": {
+      "label": "Net gain for A"
+    },
+    "gainB": {
+      "label": "Net gain for B"
+    },
+    "limit": {
+      "label": "Resource limit",
+      "roles": [
+        "exogenous"
+      ]
+    },
+    "total": {
+      "label": "Total activity"
+    },
+    "yield": {
+      "label": "Gain per unit of activity"
+    }
+  }
+}
