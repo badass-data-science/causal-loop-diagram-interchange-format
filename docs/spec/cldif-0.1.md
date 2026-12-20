@@ -586,9 +586,7 @@ a quotation. Its counterfactual reading follows Sterman (2001,
 pp. 18–19), who explains a positive link as one where an increase in
 the cause makes the effect "rise above the number that would have
 occurred without the increase", and a decrease makes it "fall below
-what it would have been". Secondary sources report a fuller treatment,
-including links into stocks, in Table 5-1 of Sterman's *Business
-Dynamics* (2000); that table has not been checked against the book.
+what it would have been".
 
 ### 7.4 Polarity values
 
@@ -1406,7 +1404,7 @@ Questions raised while drafting, and how they were settled.
 | Q6 | 5 | The fields of `metadata` | Listed in Section 5 (D32.6) |
 | Q7 | 6.3 | Whether a self-loop counts for `node.exogenous-has-inputs` | It counts (D32.7) |
 | Q8 | 3.7, 6.4 | String constraints | Sections 3.7 and 6.4 (D32.8) |
-| Q9 | 7.3 | Source and wording of the counterfactual polarity definition | Sterman (2001) confirmed; *Business Dynamics* Table 5-1 not checked |
+| Q9 | 7.3 | Source and wording of the counterfactual polarity definition | Sterman (2001), checked; the unchecked *Business Dynamics* citation was dropped |
 | Q10 | 7.5 | `dependsOn` and `reason` in `ambiguity` | Section 7.5 (D32.9) |
 | Q11 | 7.9 | Provenance formats | Section 7.9 (D32.10) |
 | Q12 | 8 | Whether loops have a `label` or `description` | Both, optional (D32.11) |
@@ -1474,9 +1472,6 @@ Questions raised while drafting, and how they were settled.
 - JSON Schema, draft 2020-12.
 - OASIS XMILE 1.0.
 - SPDX license expressions (SPDX specification, Annex D).
-- Sterman, J. D. (2000). *Business Dynamics: Systems Thinking and
-  Modeling for a Complex World*. Irwin/McGraw-Hill. (Chapter 5,
-  Table 5-1, cited from secondary sources; not checked.)
 - Sterman, J. D. (2001). System dynamics modeling: tools for learning in
   a complex world. *California Management Review*, 43(4), 8–25.
   Reprint read 2026-12-19:

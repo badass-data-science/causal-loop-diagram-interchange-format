@@ -345,7 +345,9 @@ makes it "fall below what it would have been". Citation: Sterman, J. D. (2001). 
 complex world. *California Management Review*, 43(4), 8–25;
 reprint read 2026-12-19 at <https://faculty.sites.iastate.edu/tesfatsi/archive/tesfatsi/SystemDynamics.JohnSterman2001.pdf>.
 Secondary sources place the fuller form in *Business Dynamics* (2000),
-Table 5-1, which has not been checked against the book.
+Table 5-1, which has not been checked against the book. The spec does
+not cite it: the citation was dropped on 2026-12-19, at the
+maintainer's request, rather than checked.
 
 **Values**, one spelling each (authoring tools may accept aliases):
 `"+"`, `"-"`, `"unknown"` (not yet determined), `"ambiguous"` (no single

@@ -38,14 +38,15 @@ Gaps found, to settle before the release:
    all written by the same AI model, so they may share blind spots.
    Error codes and clause names are frozen once v0.1 is released (spec
    2.5, 12.8). See [reviewer-guide.md](reviewer-guide.md).
-2. **Provenance stripping.** D23 says the reference tool "can strip
-   provenance before sharing", but `cldif` has no command for it. Spec
-   7.9 only says tools that publish models SHOULD offer it. Either add
-   a command (for example `cldif strip-provenance`) or reword D23.
-3. **An unchecked citation in the spec.** Spec 7.3 and its References
-   cite *Business Dynamics* (Sterman 2000), Table 5-1, from secondary
-   sources. Check it against the book, or drop the citation and rely
-   on Sterman (2001), which has been checked.
+2. ~~**Provenance stripping.**~~ Settled 2026-12-19: D23 said the
+   reference tool "can strip provenance before sharing", but `cldif`
+   had no command for it. The maintainer chose to add one:
+   `cldif strip-provenance`.
+3. ~~**An unchecked citation in the spec.**~~ Settled 2026-12-19: spec
+   7.3 and its References cited *Business Dynamics* (Sterman 2000),
+   Table 5-1, from secondary sources. The maintainer chose to drop the
+   citation; the spec relies on Sterman (2001), which has been
+   checked.
 4. **The README on PyPI.** The README is the package's PyPI page, and
    17 of its lines use relative links (`docs/…`, `LICENSE`,
    `pyproject.toml`) that will not resolve there. Before the first
@@ -58,8 +59,8 @@ Gaps found, to settle before the release:
 A release candidate is a tagged snapshot that reviewers can cite and
 test, with the "unstable" notes still in place.
 
-- [ ] Gaps 2–4 above are settled, or deliberately left for the final
-      release.
+- [ ] Gap 4 above is settled, or deliberately left for the final
+      release. (Gaps 2 and 3 are settled.)
 - [ ] `src/cldif/__init__.py`: `__version__ = "0.1.0rc1"`.
 - [ ] `CHANGELOG.md`: a `## [0.1.0rc1] - YYYY-MM-DD` heading above the
       unreleased entries.
@@ -74,7 +75,7 @@ test, with the "unstable" notes still in place.
 
 - [ ] Reviewers' findings are answered: each becomes a decision (D48,
       …), a fix, or a recorded "won't change", with the reasoning.
-- [ ] Gap 1 (outside review) is closed, and gaps 2–4 are settled.
+- [ ] Gap 1 (outside review) is closed, and gap 4 is settled.
 - [ ] The freeze: remove the "unstable" and "working draft" notes.
       They are in the spec's status line, the last sentence of spec
       12.8, `conformance/README.md` and the README's status box.

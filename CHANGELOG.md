@@ -120,6 +120,11 @@ v0.1.
 
 ### Changed
 
+- Spec 7.3 no longer cites *Business Dynamics* (Sterman 2000), Table
+  5-1, which had only been cited from secondary sources; it relies on
+  Sterman (2001), which was checked. Appendix B, the risk assessment
+  and the release checklist record this, and gaps 2 and 3 of the
+  checklist as settled.
 - Risk assessment brought up to date: every risk now ends with a
   status line (resolved, by which decision, or still open). Sources
   checked for the "To verify before citing" list: the two polarity

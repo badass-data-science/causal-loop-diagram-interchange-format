@@ -161,12 +161,15 @@ of each item is kept, so the reasoning stays readable.
    dynamics, such as blame, power or failure loops. Publishing models
    widely raises data-protection questions.
    *Mitigation:* make it easy to strip provenance before sharing.
-   *Status:* partly addressed. Spec 7.9 allows roles or pseudonyms in
-   `addedBy`, records dates without times (D32.10), and says tools
-   that publish models SHOULD offer to remove provenance. D23 says the
-   reference tool can strip provenance, but `cldif` has no such
-   command yet. That gap is listed in the
-   [release checklist](release-checklist.md).
+   *Status:* addressed for the core. Spec 7.9 allows roles or
+   pseudonyms in `addedBy`, records dates without times (D32.10), and
+   says tools that publish models SHOULD offer to remove provenance.
+   `cldif strip-provenance` does that for a whole model (D23): it
+   removes every `provenance` member, updates the include hash pins
+   that the change would break, and can write a stripped copy
+   (`--out`) or only report (`--check`). Personal data elsewhere, such
+   as in `metadata.authors`, `evidence` notes or extension data, is
+   left to the person sharing the model.
 
 7. **Smaller items**
    - **Labels are single strings.** Multilingual participatory work
@@ -357,9 +360,9 @@ of each item is kept, so the reasoning stays readable.
       a complex world, *California Management Review* 43(4), 8–25,
       pp. 18–19; reprint at
       <https://faculty.sites.iastate.edu/tesfatsi/archive/tesfatsi/SystemDynamics.JohnSterman2001.pdf>.
-- [ ] Sterman, *Business Dynamics* (2000), Chapter 5, Table 5-1: check
-      the definitions of link polarity against the book before citing
-      it (secondary sources only so far). Tried 2026-12-19: no
-      legitimate online copy of the table was found. Sterman (2001),
-      above, is excerpted from the book and agrees on the notation,
-      but does not reproduce the table. Needs the book itself.
+- [x] Sterman, *Business Dynamics* (2000), Chapter 5, Table 5-1: no
+      longer cited. Tried 2026-12-19: no legitimate online copy of the
+      table was found, and Sterman (2001), above, is excerpted from
+      the book but does not reproduce it. The maintainer chose to drop
+      the citation from the spec (2026-12-19) rather than check it
+      against the book. Check the book before citing it again.
