@@ -7,11 +7,6 @@
       "target": "births"
     },
     "l2": {
-      "delay": true,
-      "delayDetail": {
-        "magnitude": "long",
-        "timeScale": "about 20 years"
-      },
       "polarity": "+",
       "source": "births",
       "target": "population"
@@ -27,13 +22,28 @@
       "target": "population"
     },
     "l5": {
-      "ambiguity": {
-        "note": "crowding at high density",
-        "reason": "regime-dependent"
-      },
-      "polarity": "ambiguous",
+      "polarity": "+",
       "source": "population",
+      "target": "crowding"
+    },
+    "l6": {
+      "delay": true,
+      "delayDetail": {
+        "magnitude": "medium",
+        "timeScale": "a few years"
+      },
+      "mechanism": "crowding lowers fertility",
+      "polarity": "-",
+      "source": "crowding",
       "target": "births"
+    },
+    "l7": {
+      "moderatedBy": [
+        "healthcare"
+      ],
+      "polarity": "+",
+      "source": "crowding",
+      "target": "deaths"
     }
   },
   "loops": {
@@ -42,6 +52,15 @@
       "links": [
         "l3",
         "l4"
+      ],
+      "polarity": "balancing"
+    },
+    "B2": {
+      "label": "Crowding",
+      "links": [
+        "l5",
+        "l6",
+        "l2"
       ],
       "polarity": "balancing"
     },
@@ -55,14 +74,24 @@
     }
   },
   "metadata": {
+    "language": "en",
     "title": "Population growth"
   },
   "nodes": {
     "births": {
       "label": "Births"
     },
+    "crowding": {
+      "label": "Crowding"
+    },
     "deaths": {
       "label": "Deaths"
+    },
+    "healthcare": {
+      "label": "Healthcare",
+      "roles": [
+        "exogenous"
+      ]
     },
     "population": {
       "label": "Population",

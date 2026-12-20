@@ -1,6 +1,8 @@
 """The validator's stages, model checks and flattening (spec 3-12)."""
 
 import importlib
+import os
+import sys
 
 import pytest
 
@@ -151,6 +153,54 @@ def test_empty_document_members_in_a_fragment_are_absent(model):
 def test_case_mismatch_is_not_found(model):
     root = model({M: doc(includes=[{"path": "nodes.cldif.json"}]), "Nodes.cldif.json": doc()})
     assert codes(validate(root).errors) == [("include.not-found", M, "/includes/0")]
+
+
+_NO_PERMISSIONS = sys.platform == "win32" or (hasattr(os, "geteuid") and os.geteuid() == 0)
+
+
+@pytest.mark.skipif(_NO_PERMISSIONS, reason="needs POSIX permissions and a non-root user")
+def test_unreadable_file_is_not_reported_as_missing(model):
+    """D54: a file that exists but cannot be read gets its own code."""
+    root = model({M: doc(includes=[{"path": "f.cldif.json"}]), "f.cldif.json": doc()})
+    target = root.parent / "f.cldif.json"
+    target.chmod(0)
+    try:
+        assert codes(validate(root).errors) == [("include.unreadable", M, "/includes/0")]
+    finally:
+        target.chmod(0o644)
+
+
+@pytest.mark.skipif(_NO_PERMISSIONS, reason="needs POSIX permissions and a non-root user")
+def test_unlistable_directory_is_unreadable(model):
+    root = model({M: doc(includes=[{"path": "d/f.cldif.json"}]), "d/f.cldif.json": doc()})
+    directory = root.parent / "d"
+    directory.chmod(0)
+    try:
+        assert codes(validate(root).errors) == [("include.unreadable", M, "/includes/0")]
+    finally:
+        directory.chmod(0o755)
+
+
+def test_moderated_by_keeps_the_sign_and_names_nodes(model):
+    """D50: moderatedBy works with any polarity and must name nodes."""
+    links = {
+        "l1": {"source": "a", "target": "b", "polarity": "+", "moderatedBy": ["c"]},
+        "l2": {"source": "b", "target": "a", "polarity": "+"},
+    }
+    loops = {"R1": {"links": ["l1", "l2"], "polarity": "reinforcing"}}
+    good = validate(model({M: doc(nodes=nodes("a", "b", "c"), links=links, loops=loops)}))
+    assert good.valid and good.warnings == []
+    links["l1"]["moderatedBy"] = ["c", "x"]
+    bad = validate(model({M: doc(nodes=nodes("a", "b", "c"), links=links)}))
+    assert codes(bad.errors) == [("link.moderated-by-unknown-node", M, "/links/l1/moderatedBy/1")]
+
+
+def test_flattening_sorts_order_free_arrays_by_utf16(model):
+    """D51: sorted by code units, so upper case before lower; authors keep order."""
+    n = {"a": {"label": "A", "tags": ["b", "a", "B", "a-1"]}}
+    flat = flatten(model({M: doc(nodes=n, metadata={"authors": ["Zed", "Abe"]})}))
+    assert flat["nodes"]["a"]["tags"] == ["B", "a", "a-1", "b"]
+    assert flat["metadata"]["authors"] == ["Zed", "Abe"]
 
 
 def test_root_in_a_subdirectory_reports_paths_from_its_directory(tmp_path):

@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from . import jcs, patterns
-from .files import DiskSource, NotFound, OutsideRoot, normalize
+from .files import DiskSource, NotFound, OutsideRoot, Unreadable, normalize
 from .findings import Finding, JSONObject, pointer
 from .jsonload import LoadError, loads
 from .schema import SUPPORTED_VERSIONS, validator_for
@@ -87,6 +87,31 @@ def _drop_defaults(link: JSONObject) -> JSONObject:
     if link.get("delay") is False:
         link = {k: v for k, v in link.items() if k != "delay"}
     return link
+
+
+# Arrays whose order means nothing; flattening sorts them (spec 11.1, D51).
+ORDER_FREE = frozenset({"roles", "tags", "sameAs", "dependsOn", "moderatedBy"})
+
+
+def _utf16(text: str) -> bytes:
+    """A sort key that orders strings by UTF-16 code units, as RFC 8785 does."""
+    return text.encode("utf-16-be", "surrogatepass")
+
+
+def _normalize_element(collection: str, element: JSONObject) -> JSONObject:
+    """Sort order-free arrays and drop what means the same as absence (D51)."""
+    out: JSONObject = {}
+    for key, value in element.items():
+        if key in ORDER_FREE and isinstance(value, list):
+            value = sorted(value, key=_utf16)
+        elif key == "ambiguity" and isinstance(value, dict) and "dependsOn" in value:
+            value = {**value, "dependsOn": sorted(value["dependsOn"], key=_utf16)}
+        out[key] = value
+    if collection == "links":
+        out = _drop_defaults(out)
+    if collection == "loops" and out.get("polarity") == "unknown":
+        del out["polarity"]
+    return out
 
 
 # -- the run -----------------------------------------------------------------
@@ -205,6 +230,9 @@ class _Run:
                 return
             except NotFound:
                 self.error("include.not-found", norm, at, f"no file is named exactly {target}")
+                return
+            except Unreadable:
+                self.error("include.unreadable", norm, at, f"{target} exists but cannot be read")
                 return
             data = self.load(target, raw)
             self.loaded[target] = data
@@ -361,6 +389,14 @@ class _Run:
                         at,
                         "consider splitting this link into one link per mechanism",
                     )
+            for i, node_id in enumerate(link.get("moderatedBy", [])):
+                if node_id not in nodes:
+                    self.error(
+                        "link.moderated-by-unknown-node",
+                        norm,
+                        pointer("links", link_id, "moderatedBy", i),
+                        f"{node_id!r} is not a node",
+                    )
             if "delayDetail" in link and link.get("delay") is not True:
                 self.error(
                     "link.delay-detail-without-delay", norm, at, 'delayDetail needs "delay": true'
@@ -490,7 +526,7 @@ def _flatten(root: JSONObject, model: Model) -> JSONObject:
     for collection in COLLECTIONS:
         elements = {}
         for element_id, (_, element) in model[collection].items():
-            elements[element_id] = _drop_defaults(element) if collection == "links" else element
+            elements[element_id] = _normalize_element(collection, element)
         if elements:
             out[collection] = elements
     return out

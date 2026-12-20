@@ -23,7 +23,8 @@
     }
   },
   "metadata": {
-    "description": "Spec 14 defers multilingual labels; this uses an extension.",
+    "description": "The labels are in English (metadata.language, D53); German labels are in an extension, since several languages per label are deferred (spec 14).",
+    "language": "en",
     "title": "Labels in two languages"
   },
   "nodes": {

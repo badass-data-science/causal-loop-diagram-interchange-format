@@ -1,0 +1,20 @@
+{
+  "description": "moderatedBy holds unique node IDs.",
+  "expect": {
+    "errors": [
+      {
+        "code": "schema.invalid",
+        "file": "model.cldif.json",
+        "pointer": "/links/l1/moderatedBy"
+      }
+    ],
+    "valid": false
+  },
+  "features": [],
+  "id": "invalid/schema-moderated-by-repeated",
+  "root": "model.cldif.json",
+  "spec": [
+    "link.moderated-by"
+  ],
+  "stage": "schema"
+}

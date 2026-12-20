@@ -14,6 +14,32 @@ v0.1.
 
 ### Added
 
+- Decisions D49–D55, accepting proposals P16–P22 from the cold reads
+  and the expressiveness test:
+  - D49: a link's polarity is the effect through its own mechanism;
+    parallel links of opposite sign do not conflict; ratchets,
+    reversals over time and missing links are explained (spec 7.1–7.3).
+    The Appendix A example is reworked.
+  - D50: `moderatedBy` on any link (spec 7.10), with the new error
+    `link.moderated-by-unknown-node`; `interaction` now means the sign
+    depends on another variable, and `regime-dependent` that it depends
+    on the link's own variables.
+  - D51: flattening sorts `roles`, `tags`, `sameAs`, `dependsOn` and
+    `moderatedBy`, and omits a loop's `"polarity": "unknown"`, so order
+    no longer changes a model's hash. **Hashes of models with such
+    arrays out of order change.**
+  - D52: include paths reject U+007F–U+009F as well as U+0000–U+001F.
+  - D53: `metadata.language`, a BCP 47 tag (RFC 5646, checked
+    2026-12-19).
+  - D54: the error `include.unreadable`, for a file that exists but
+    cannot be read.
+  - D55: tools SHOULD update named loops when they split a link (spec
+    13.3); notes on loop repair (8.1) and disputed signs (7.4).
+- Ten conformance cases for D50–D53 (151 in all), and the
+  `spec-example`, `all-members`, `roles` and `loop-polarity-agreement`
+  cases updated. Both implementations pass all of them, and
+  differential fuzzing, extended to the new members, found no
+  disagreement on 21,000 models.
 - Four AI cold reads of the draft (practitioner, researcher,
   standards editor, implementer), kept in `docs/cold-reads/`, and
   their triage in `docs/cold-read-review.md`. They stand in for

@@ -112,7 +112,7 @@ have no single sign.
 
 ### D8. Self-loops and parallel links are allowed
 
-Decided 2026-12-19.
+Decided 2026-12-19. Refined by D49 (what parallel links mean).
 
 A link may have the same source and target. Two or more links may join
 the same pair of nodes, for example to record different mechanisms;
@@ -124,7 +124,7 @@ Decided 2026-12-19. Restates and confirms D5.
 
 ### D10. A named loop is a list of link IDs
 
-Decided 2026-12-19.
+Decided 2026-12-19. Refined by D55 (keeping loops through edits).
 
 The validator checks that the listed links join end to end (each
 link's target is the next link's source, and the last link's target is
@@ -328,7 +328,8 @@ forbids extensions that change meaning).
 
 ### D19. Polarity: one counterfactual definition, four values, typed ambiguity
 
-Decided 2026-12-19 (formerly P6).
+Decided 2026-12-19 (formerly P6). The definition is refined by D49, and
+the ambiguity reasons by D50.
 
 **Definition (normative prose; Lean formalization later).** A link
 X → Y is *positive* if, all else equal, an increase in X causes Y to be
@@ -710,7 +711,7 @@ Decided 2026-12-19. Each item names its question in
 17. **Q20, extension schemas:** the namespace-to-schema mapping of D18.5
     is deferred beyond v0.1. A later minor version can add it without
     breaking documents.
-18. **Q21, flattening normalizes:** the flattened model omits every
+18. **Q21, flattening normalizes** (refined by D51): the flattened model omits every
     optional core member whose value is its default (`delay: false`),
     an empty object or an empty array, so models that mean the same
     thing hash the same.
@@ -834,7 +835,8 @@ different results for the same input.
 ### D39. Portable patterns, and include paths that leave the root
 
 Decided 2026-12-19, after the third consistency review of
-[spec/cldif-0.1.md](spec/cldif-0.1.md). Item 4 is refined by D44.
+[spec/cldif-0.1.md](spec/cldif-0.1.md). Item 4 is refined by D44; the
+control characters in include paths by D52.
 
 1. **Patterns are ECMA-262 and match the whole value.** Python's `$`
    also matches before a final newline, and its `\s` covers different
@@ -1062,150 +1064,139 @@ from several versions can map old names with the table of item 3. The
 cost is that tools written against 0.x may need updating when a name
 changes, which D29.6 already allows for everything else.
 
-## Proposed (awaiting decision)
+### D49. Polarity is a property of each link's mechanism
 
-P16–P22 come from the cold reads and the expressiveness test of
-2026-12-19 ([cold-read-review.md](cold-read-review.md),
-[expressiveness-review.md](expressiveness-review.md)). Deferred items
-are listed in [risk-assessment.md](risk-assessment.md).
-
-### P16. Polarity is a property of each link's mechanism
-
-*Raised by:* the researcher and practitioner cold reads, both as a
-blocker. *Changes:* spec 7.1–7.3 and Appendix A; no change to the
-schema or to validation.
-
-Spec 7.3 defines polarity by what happens to the target "all else
-equal", but does not say what is held equal or when. Read as the total
-effect of X on Y, it contradicts parallel links of opposite sign,
-which 7.2 allows and 7.5 rule 4 recommends; Appendix A has such a pair
-(`l1`, `"+"`, and `l5`, `"ambiguous"`).
-
-*Proposal:*
+Decided 2026-12-19, accepting proposal P16 (from the practitioner and
+researcher cold reads). Refines D8 and D19.
 
 1. A link's polarity is the direct effect of the source on the target
    through that link's mechanism, with the target's other inputs,
    parallel links included, held fixed. Parallel links of opposite
-   sign do not contradict each other; this specification does not
-   define a net effect of one node on another.
+   sign do not contradict each other; the specification defines no net
+   effect of one node on another.
 2. A link whose target responds in one direction only (a ratchet)
-   takes the sign of the response it has; the asymmetry goes in
-   `mechanism` or `description`.
+   takes the sign of the response it has; the asymmetry is described
+   in `mechanism` or `description`.
 3. An effect that reverses over time ("worse before better") is
    recorded as parallel links, each with its own sign and delay.
-4. A missing link claims nothing: the model is not a claim that no
-   other influence exists (open world).
-5. Appendix A is reworked: crowding becomes its own node with its own
-   balancing loop, and the long delay moves to a link where it makes
-   sense.
+4. A missing link claims nothing: a model does not say that no other
+   influence exists.
+5. The spec's Appendix A example is reworked so that crowding is its
+   own node with its own balancing loop, and the long delay sits on a
+   link where it makes sense.
 
-*Recommendation:* accept. It is how practitioners already read
-parallel links, and it makes 7.2, 7.3 and 7.5 agree.
+*Why:* read as the total effect of X on Y, the old wording contradicted
+parallel links of opposite sign, which D8 allows and spec 7.5
+recommends, and the spec's own example had such a pair. Practitioners
+already read parallel links as separate mechanisms. Nothing in the
+schema or in validation changes.
 
-### P17. Moderators on any link
+### D50. Moderators on any link
 
-*Raised by:* the expressiveness test (finding 2) and the practitioner
-and researcher cold reads. *Changes:* spec 7.5, the schema, a new
-error code, the suite and both validators.
+Decided 2026-12-19, accepting proposal P17 (from the expressiveness
+review and the practitioner and researcher cold reads). Refines D19.
 
-To name the variable that moderates an effect, a link must today be
-`"ambiguous"` with reason `interaction`, so a known sign is lost and
-every loop through the link becomes unverifiable. `regime-dependent`
-and `interaction` also overlap.
+1. A link MAY carry `moderatedBy`, an array of unique node IDs: the
+   variables whose level changes the size of the effect, whatever the
+   link's polarity. Each ID must name a node in the resolved model;
+   otherwise `link.moderated-by-unknown-node` is reported, with a
+   pointer to the array item.
+2. Ambiguity reason `interaction` means that the *sign* depends on
+   another variable, named in `dependsOn`.
+3. Ambiguity reason `regime-dependent` means that the sign depends on
+   the level of the link's own source or target, as in an inverted U.
 
-*Proposal:*
+*Why:* to name a moderating variable, a link had to become
+`"ambiguous"`, losing a known sign and making every loop through it
+unverifiable. Moderation that keeps its sign is the common case.
+Items 2 and 3 remove the overlap between the two reasons. Interaction
+effects beyond naming the variables stay deferred.
 
-1. A new optional link member, `moderatedBy`: an array of unique node
-   IDs, allowed with any polarity. Every ID must name a node, or
-   `link.moderated-by-unknown-node` is reported.
-2. Reason `interaction` means that the *sign* depends on another
-   variable, named in `dependsOn`.
-3. Reason `regime-dependent` means that the sign depends on the level
-   of the link's own source or target (an inverted U).
+### D51. Order-free arrays hash the same in any order
 
-*Recommendation:* accept. It is the one finding that changes the core
-for a common case; interaction effects proper stay deferred.
+Decided 2026-12-19, accepting proposal P18 (from the standards cold
+read). Refines D32.18.
 
-### P18. Order-free arrays hash the same in any order
+1. Flattening sorts the items of `roles`, `tags`, `sameAs`,
+   `dependsOn` and `moderatedBy`, comparing strings by UTF-16 code
+   units, as RFC 8785 sorts keys.
+2. Flattening omits a loop's `"polarity": "unknown"`, which means the
+   same as no polarity (spec 8.5).
+3. `authors` keeps its order, which records credit. So do `evidence`
+   and a loop's `links`.
+4. Include hash pins are unchanged: they are computed over a file's own
+   canonical form, not the flattened model (spec 9.4).
 
-*Raised by:* the standards cold read (as a blocker). *Changes:* spec
-11.1, both validators and the hashes of affected suite cases.
+*Why:* these arrays hold unique items whose order means nothing, so
+two documents that mean the same thing should have the same identity.
+Doing this before any tool stores hashes costs nothing.
 
-Spec 11.1 now says plainly that reordering `roles`, `tags`, `sameAs`,
-`dependsOn` or `authors` changes the hash. These arrays hold unique
-items whose order means nothing, except `authors`, whose order is
-credit.
+### D52. No control characters in include paths
 
-*Proposal:* flattening sorts `roles`, `tags`, `sameAs` and `dependsOn`
-(by UTF-16 code units, as RFC 8785 sorts keys) and omits a loop's
-`"polarity": "unknown"`, which means the same as no polarity
-(spec 8.5). `authors` keeps its order.
+Decided 2026-12-19, accepting proposal P19 (from the implementer cold
+read). Refines D39.
 
-*Recommendation:* accept, before tools store hashes. The alternative is
-to keep today's wording, which is honest but makes the identity
-depend on the order of tags.
+The include-path pattern rejects every character of Unicode category
+Cc: U+0000–U+001F and U+007F–U+009F. The old pattern rejected only
+U+0000–U+001F, although the prose already said "no control
+characters".
 
-### P19. No control characters in include paths, as the prose says
+*Why:* the prose wins over the schema (D27), and no sensible file name
+contains these characters.
 
-*Raised by:* the implementer cold read. *Changes:* the schema's
-include-path pattern, the Java implementation and new suite cases.
+### D53. The language of a model's text
 
-Spec 3.8 says include paths contain "no control characters", but the
-pattern rejects only U+0000–U+001F. U+007F and U+0080–U+009F (C1
-controls) pass.
+Decided 2026-12-19, accepting proposal P20 (from the practitioner cold
+read).
 
-*Proposal:* reject every character of Unicode category Cc
-(U+0000–U+001F and U+007F–U+009F), and say so by range in spec 3.8.
+`metadata` MAY have `language`, a BCP 47 language tag (RFC 5646) for
+the language of the model's labels and descriptions. The schema checks
+only its general shape: subtags of one to eight ASCII letters or
+digits, separated by `-`, the first made of letters. Validators need
+not check tags against the language subtag registry, and tags are
+compared without regard to case, as RFC 5646 section 2.1.1 says.
+Labels in several languages stay deferred.
 
-*Recommendation:* accept. The prose already says this (D27: the prose
-wins), and no sensible file name contains these characters.
+*Why:* translated workshop models are routine, and a tool that cannot
+tell the language of the labels cannot show or search them properly.
+Adding one optional member now is cheap; retrofitting it once tools
+exist is not.
 
-### P20. The language of the labels
+### D54. A file that exists but cannot be read
 
-*Raised by:* the practitioner cold read. *Changes:* spec 5, the
-schema, a suite case.
+Decided 2026-12-19, accepting proposal P21 (from the implementer cold
+read).
 
-*Proposal:* an optional `metadata.language`, a BCP 47 language tag
-for the model's labels and descriptions. The schema checks only its
-general shape. Labels in several languages stay deferred.
+A new error code, `include.unreadable`: an include path names a file
+(or passes through a directory) that the validator finds but cannot
+read, for example for lack of permission or because of an I/O error.
+It is reported like `include.not-found`, in the including file with a
+pointer to the include entry. The conformance suite cannot test it
+portably, so it is listed as not covered.
 
-*Recommendation:* accept. It is cheap now and costly to retrofit once
-tools exist.
+*Why:* telling a user that a file they can see does not exist sends
+them looking for the wrong fault.
 
-### P21. A file that exists but cannot be read
+### D55. Keeping named loops through edits, and recording a disputed sign
 
-*Raised by:* the implementer cold read. *Changes:* spec 9.3 and 12.5,
-the registry, both validators.
+Decided 2026-12-19, accepting proposal P22 (from the researcher and
+practitioner cold reads). Refines D10.
 
-Today a file that exists but cannot be read (permissions, an I/O error)
-has no code of its own; `include.not-found` would misreport it.
+1. A tool that splits, merges or re-routes a link SHOULD update every
+   named loop that uses the link (spec 13.3).
+2. Spec 8.1 says, informatively, how hand edits break a loop and that
+   the loop's ID survives the repair.
+3. Spec 7.4 says, informatively, how to record a sign that
+   stakeholders dispute: `"unknown"` with `provenance.status:
+   "disputed"`, or parallel links each marked disputed, until variants
+   exist.
 
-*Proposal:* a new code, `include.unreadable`. The suite cannot test it
-portably, so, like `include.version-mismatch`, it is listed as not
-covered.
+*Why:* inserting a variable on a link is the most common CLD edit, and
+loops listed by node IDs would break under it too (D10), so the fix
+belongs in tools. SHOULD rather than MUST, because a tool that does not
+offer such edits has nothing to do.
 
-*Recommendation:* accept; a user should not be told that a file they
-can see is missing.
+## Proposed (awaiting decision)
 
-### P22. Keeping named loops through edits, and recording a disputed sign
-
-*Raised by:* the researcher cold read (important) and the practitioner
-cold read (minor). *Changes:* spec 8.1, 13.3 and 7.4, text only.
-
-Inserting a variable on a link, the most common edit to a CLD, breaks
-every named loop through it (`loop.not-closed` or `loop.unknown-link`).
-Separately, workshops often cannot agree on a sign, and the spec does
-not say how to record that.
-
-*Proposal:*
-
-1. Spec 13.3: a tool that splits, merges or re-routes a link SHOULD
-   update every named loop that uses it.
-2. Spec 8.1, informative: how a hand edit breaks a loop, and that the
-   loop's ID survives the repair.
-3. Spec 7.4, informative: a sign disputed between stakeholders is
-   recorded as `"unknown"` with `provenance.status: "disputed"`, or as
-   parallel links marked disputed, until variants exist.
-
-*Recommendation:* accept with SHOULD, not MUST: loops over link IDs
-stay (D10), since node lists break under the same edit.
+None at present. Deferred items are listed in
+[risk-assessment.md](risk-assessment.md).

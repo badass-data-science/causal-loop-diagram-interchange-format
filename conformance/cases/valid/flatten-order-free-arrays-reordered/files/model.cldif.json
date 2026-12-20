@@ -1,0 +1,71 @@
+{
+  "cldif": "0.1",
+  "links": {
+    "l1": {
+      "ambiguity": {
+        "dependsOn": [
+          "m",
+          "n"
+        ],
+        "reason": "interaction"
+      },
+      "polarity": "ambiguous",
+      "source": "a",
+      "tags": [
+        "x",
+        "y"
+      ],
+      "target": "b"
+    },
+    "l2": {
+      "moderatedBy": [
+        "m",
+        "n"
+      ],
+      "polarity": "+",
+      "source": "b",
+      "target": "a"
+    }
+  },
+  "loops": {
+    "L1": {
+      "links": [
+        "l1",
+        "l2"
+      ]
+    }
+  },
+  "metadata": {
+    "authors": [
+      "Zed",
+      "Abe"
+    ]
+  },
+  "nodes": {
+    "a": {
+      "label": "A",
+      "roles": [
+        "goal",
+        "stock"
+      ],
+      "sameAs": [
+        "https://example.org/a",
+        "https://example.org/z"
+      ],
+      "tags": [
+        "B",
+        "a",
+        "z"
+      ]
+    },
+    "b": {
+      "label": "B"
+    },
+    "m": {
+      "label": "M"
+    },
+    "n": {
+      "label": "N"
+    }
+  }
+}

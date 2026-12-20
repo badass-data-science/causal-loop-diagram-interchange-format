@@ -3,6 +3,8 @@
   "nodes": {
     "population": { "label": "Population", "roles": ["stock"] },
     "births": { "label": "Births" },
-    "deaths": { "label": "Deaths" }
+    "deaths": { "label": "Deaths" },
+    "crowding": { "label": "Crowding" },
+    "healthcare": { "label": "Healthcare", "roles": ["exogenous"] }
   }
 }

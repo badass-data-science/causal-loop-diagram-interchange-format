@@ -1,0 +1,19 @@
+{
+  "description": "A moderated link keeps its sign, so the loop through it is checked with no warning (D50).",
+  "expect": {
+    "flattened": "expected/flattened.json",
+    "hash": "sha256:854f8f3506575dc844c27f7f41251369167eb76b92563a2a2e3add2ab5b23f1d",
+    "valid": true
+  },
+  "features": [
+    "named-loops"
+  ],
+  "id": "valid/link-moderated-by",
+  "root": "model.cldif.json",
+  "spec": [
+    "link.moderated-by",
+    "loop.polarity",
+    "flatten"
+  ],
+  "stage": "model"
+}

@@ -2,20 +2,19 @@
   "description": "The example of spec Appendix A, unchanged.",
   "expect": {
     "flattened": "expected/flattened.json",
-    "hash": "sha256:a94ec4042ddd0c3cc94c4d088ed98c85cd883446b95293ab639bbf68b945a982",
+    "hash": "sha256:b128282972b1a180795857fa8815df8699217c37411a94fa1448ede6ba748b18",
     "valid": true
   },
   "features": [
     "includes",
-    "named-loops",
-    "parallel-links",
-    "ambiguous-polarity"
+    "named-loops"
   ],
   "id": "valid/spec-example",
   "root": "model.cldif.json",
   "spec": [
     "include.check-scope",
-    "link.self-and-parallel",
+    "link.polarity-meaning",
+    "link.moderated-by",
     "loop.polarity"
   ],
   "stage": "model"

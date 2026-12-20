@@ -1,7 +1,7 @@
 # Conformance suite design
 
 Status: adopted 2026-12-19 as D15. Builds on D3, D10, D13, D14,
-D16–D25, D29–D48 in [design-decisions.md](design-decisions.md).
+D16–D25, D29–D55 in [design-decisions.md](design-decisions.md).
 The suite and its error codes are unstable until v0.1 is released.
 
 The suite ships with the first draft of the schema, alongside the
@@ -252,6 +252,7 @@ Initial codes, from the decisions so far:
 | `schema.invalid` | schema | A file fails the JSON Schema | D30 |
 | `include.not-found` | include | An included path does not exist in the case | D13 |
 | `include.outside-root` | include | An include path escapes the model's root directory | D13 |
+| `include.unreadable` | include | An include path names a file that exists but cannot be read (no case: needs permissions or I/O errors) | D54 |
 | `include.cycle` | include | Includes form a cycle | D13 |
 | `include.hash-mismatch` | include | A pinned SHA-256 does not match | D13 |
 | `include.version-mismatch` | include | A file's spec version does not agree with the root (major and minor below 1.0, major from 1.0) | D13, D29 |
@@ -269,6 +270,7 @@ Initial codes, from the decisions so far:
 | `link.depends-on-unknown-node` | model | An ambiguity's `dependsOn` names a node that doesn't exist | D19 |
 | `extension.invalid-namespace` | model | An `extensions` key isn't a valid or permitted namespace | D18, D30, D32 |
 | `link.delay-detail-without-delay` | model | A link has `delayDetail` but `delay` isn't true | D23 |
+| `link.moderated-by-unknown-node` | model | A link's `moderatedBy` names a node that does not exist | D50 |
 | `view.unknown-reference` | model | A view names an ID that doesn't exist in its model | D21 |
 | `analysis.unknown-reference` | model | An analysis document names an ID that doesn't exist in its model | D25 |
 | `analysis.unknown-archetype-role` | model | An archetype binding uses a role the archetype doesn't have | D25 |

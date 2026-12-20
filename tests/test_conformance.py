@@ -55,7 +55,7 @@ def test_one_invalid_case_per_v0_1_error_code():
     tested = {e["code"] for d in CASES for e in load_case(d)["expect"].get("errors", [])}
     v01 = {c["code"] for c in REGISTRY if c["kind"] == "error" and c["since"] == "0.1"}
     untestable = {c["code"] for c in REGISTRY if "note" in c}
-    assert untestable == {"include.version-mismatch"}
+    assert untestable == {"include.version-mismatch", "include.unreadable"}
     assert v01 - untestable <= tested
 
 

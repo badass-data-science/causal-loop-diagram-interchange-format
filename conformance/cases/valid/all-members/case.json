@@ -2,7 +2,7 @@
   "description": "Every optional member of the file, metadata, nodes, links and loops.",
   "expect": {
     "flattened": "expected/flattened.json",
-    "hash": "sha256:b7da90dd82629814cfbf251a476037f167c71858fddc7e9b23311abacb96401c",
+    "hash": "sha256:7440cd42be52a1c1f677da96392a14e37b73606903299171b9340bbb966f10b4",
     "valid": true
   },
   "features": [
@@ -12,18 +12,19 @@
   "id": "valid/all-members",
   "root": "model.cldif.json",
   "spec": [
+    "element.provenance",
     "file.members",
-    "metadata",
-    "node",
+    "flatten",
+    "id.model-uri",
+    "id.same-as",
     "link",
     "link.annotations",
     "link.evidence",
-    "element.provenance",
-    "id.model-uri",
-    "id.same-as",
-    "node.tags",
+    "link.moderated-by",
     "loop",
-    "flatten"
+    "metadata",
+    "node",
+    "node.tags"
   ],
   "stage": "model"
 }

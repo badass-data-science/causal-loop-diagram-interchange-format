@@ -12,7 +12,7 @@ drafting, and their answers, are listed in
 and conformance suite are licensed under [Apache-2.0](../../LICENSE)
 (D29.1).
 
-**Basis:** decisions D1–D48 in [design-decisions.md](../design-decisions.md).
+**Basis:** decisions D1–D55 in [design-decisions.md](../design-decisions.md).
 [Appendix C](#appendix-c-traceability) maps each section to the
 decisions it comes from.
 
@@ -300,11 +300,11 @@ only, no `#`.
 non-empty segments separated by single `/` characters, so no leading
 or trailing `/` and no `//`; not starting with a URI scheme or drive
 letter followed by `:` (such as `https:` or `C:`); and containing no
-`\` and no control characters, so the separator is always `/` (D39,
-D40).
+`\` and no control characters (Unicode category Cc: U+0000–U+001F
+and U+007F–U+009F), so the separator is always `/` (D39, D40, D52).
 
 ```
-^(?![A-Za-z][A-Za-z0-9+.-]*:)[^\u0000-\u001F\\/]+(/[^\u0000-\u001F\\/]+)*$
+^(?![A-Za-z][A-Za-z0-9+.-]*:)[^\u0000-\u001F\u007F-\u009F\\/]+(/[^\u0000-\u001F\u007F-\u009F\\/]+)*$
 ```
 
 **Include hash**, for the `hash` of an include entry (9.2):
@@ -428,10 +428,23 @@ members are optional:
 | `created` | date, as an RFC 3339 `full-date` |
 | `modified` | date, as an RFC 3339 `full-date` |
 | `license` | string: an SPDX license expression |
+| `language` | string: a BCP 47 language tag, such as `en` or `pt-BR` |
 
 Dates are checked as in Section 3.8. Validators are not required to
 check that `license` is a valid SPDX expression. Later minor versions
 may add members.
+
+`language` names the language of the model's labels and descriptions
+(D53). The schema checks only its general shape, with this pattern:
+subtags of one to eight ASCII letters or digits separated by `-`, the
+first made of letters. Every well-formed BCP 47 tag has this shape.
+Validators are not required to check a tag against the language subtag
+registry. Tags are compared without regard to case (RFC 5646, section
+2.1.1). Labels in several languages are deferred (Section 14).
+
+```
+^[A-Za-z]{1,8}(-[A-Za-z0-9]{1,8})*$
+```
 
 ## 6. Nodes
 
@@ -546,6 +559,7 @@ objects (D3). A link object has these members:
 | `evidence` | no | array of evidence objects | 7.8 |
 | `provenance` | no | provenance object | 7.9 |
 | `tags` | no | array of strings | 6.4 |
+| `moderatedBy` | no | array of unique node IDs | 7.10 |
 | `extensions` | no | extensions object | 10 |
 
 ### 7.1 Source and target
@@ -553,7 +567,9 @@ objects (D3). A link object has these members:
 *Clause:* `link.endpoints`
 
 A link is a direct causal influence of its `source` node on its
-`target` node. Both MUST be IDs of nodes in the resolved model, which
+`target` node through one mechanism. "Direct" is relative to the
+model's own nodes: inserting a node between them replaces the link
+with two. Both MUST be IDs of nodes in the resolved model, which
 may be defined in a different file from the link (D13.5). A reference
 that does not resolve is reported as `model.dangling-reference`, with a
 pointer to the `source` or `target` member.
@@ -565,7 +581,9 @@ pointer to the `source` or `target` member.
 A link MAY have the same source and target (a self-loop). Two or more
 links MAY join the same source to the same target, for example to
 record different mechanisms; each is a separate link with its own ID
-and its own polarity (D8).
+and its own polarity (D8). Parallel links of opposite sign do not
+contradict each other, since each gives the effect through its own
+mechanism (Section 7.3).
 
 ### 7.3 Meaning of polarity
 
@@ -574,6 +592,11 @@ and its own polarity (D8).
 Polarity is part of the model, not of any drawing of it. A view may
 choose how to show polarity, but never whether a link has it (D1).
 
+A link's polarity is the effect of its source on its target through
+the link's own mechanism, with the target's other inputs held fixed,
+including any parallel links (D49). "All else equal" below means
+exactly this.
+
 A link X → Y is **positive** (`"+"`) if, all else equal, an increase in
 X causes Y to be higher than it would otherwise have been, and a
 decrease in X causes Y to be lower than it would otherwise have been.
@@ -581,6 +604,21 @@ decrease in X causes Y to be lower than it would otherwise have been.
 A link X → Y is **negative** (`"-"`) if, all else equal, an increase in
 X causes Y to be lower than it would otherwise have been, and a
 decrease in X causes Y to be higher than it would otherwise have been.
+
+So:
+
+1. This specification defines no net effect of one node on another.
+   Parallel links of opposite sign, such as a price that raises revenue
+   per unit and lowers units sold, state two effects, not a
+   contradiction.
+2. A link whose target responds in one direction only (a ratchet, such
+   as prices that follow costs up but not down) takes the sign of the
+   response it has. The asymmetry is described in `mechanism`.
+3. An effect that reverses over time ("worse before better") is
+   recorded as parallel links, each with its own sign and its own
+   delay (Section 7.6).
+4. A missing link claims nothing. A model states the influences it
+   contains; it does not state that no others exist.
 
 This one definition applies to every link, including links into
 accumulating variables: an increase in an inflow raises a stock above
@@ -612,6 +650,14 @@ Unknown polarity is a deliberate statement and MUST be written as
 `"unknown"`; there is no default. Authoring tools MAY accept other
 spellings from users (such as `"−"` or `"?"`) but MUST write these four.
 
+*Note (informative):* a sign that stakeholders dispute, each group sure
+of its own, is neither unknown nor ambiguous in the sense above. Until
+variants exist (Section 14), it can be recorded as `"unknown"` with
+`provenance.status: "disputed"` (Section 7.9), or as parallel links,
+one per position, each marked `"disputed"` and tagged with who holds
+it (D55). In the second form, tools that derive loops treat both links
+as present.
+
 ### 7.5 Typed ambiguity
 
 *Clause:* `link.ambiguity`
@@ -625,11 +671,16 @@ with these members (D19):
 | `dependsOn` | no; only with `interaction` | array of unique node IDs |
 | `note` | no | string |
 
-- `regime-dependent`: the sign depends on the operating point.
+- `regime-dependent`: the sign depends on the level of the link's own
+  source or target, as in an inverted U (D50).
 - `opposing-mechanisms`: several mechanisms push the target in
   opposite directions.
-- `interaction`: the effect depends on the level of another variable,
-  named in `dependsOn`.
+- `interaction`: the sign depends on the level of another variable,
+  named in `dependsOn` (D50).
+
+An effect whose sign is known but whose size depends on another
+variable is not ambiguous: it keeps its sign and names the variable in
+`moderatedBy` (Section 7.10).
 
 Rules:
 
@@ -713,6 +764,21 @@ remove provenance before sharing (D23).
 A date without a time is used deliberately, since it records less
 personal data (D32.10). Dates are checked as in Section 3.8.
 
+### 7.10 Moderators
+
+*Clause:* `link.moderated-by`
+
+A link MAY carry `moderatedBy`, an array of unique node IDs naming the
+variables whose level changes the size of the link's effect, whatever
+its polarity (D50). For example, training raises productivity, more so
+for experienced staff: a `"+"` link from training to productivity with
+`"moderatedBy": ["experience"]`.
+
+Every ID in `moderatedBy` MUST name a node in the resolved model;
+otherwise `link.moderated-by-unknown-node` is reported, with a pointer
+to the offending array item. `moderatedBy` never affects polarity,
+loop polarity or validity otherwise.
+
 ## 8. Named loops
 
 *Clause:* `loop`
@@ -753,6 +819,13 @@ l₁, l₂, …, lₙ.
 The order in which the links are written is kept as written. Where a
 loop starts can matter for how it is explained, so tools MUST NOT
 reorder it (D16).
+
+*Note (informative):* inserting a node on a link of a named loop, the
+most common edit to a causal loop diagram, breaks the loop until its
+list is updated: deleting the old link gives `loop.unknown-link`, and
+changing its target gives `loop.not-closed` (Section 8.2). The loop
+keeps its ID through the repair, so names such as "R1" survive. Tools
+that make such edits update the loop for the user (Section 13.3, D55).
 
 ### 8.2 A loop is closed
 
@@ -892,6 +965,10 @@ others.
    on (D40).
 5. An include path that names no file is reported as
    `include.not-found`.
+6. An include path that names a file the validator finds but cannot
+   read, for example for lack of permission or because of an I/O
+   error, is reported as `include.unreadable` (D54). So is one whose
+   directories cannot be listed to check item 4.
 
 *Note (informative):* the same accented name, such as
 `modèle.cldif.json`, can be stored in composed or decomposed Unicode
@@ -1057,16 +1134,24 @@ model:
   (`"delay": false`), an empty object or an empty array (D32.18;
   Section 3.9). An `extensions` object that is empty is therefore
   omitted;
+- sorts the items of every `roles`, `tags`, `sameAs`, `dependsOn` and
+  `moderatedBy` array, comparing strings by UTF-16 code units as in
+  Section 11.2 (D51). The order of these items means nothing. Other
+  arrays keep their order: `authors` records credit, and a loop's
+  `links` say where the loop starts;
+- omits a loop's `"polarity": "unknown"`, which means the same as no
+  `polarity` (Section 8.5, D51);
 - otherwise keeps every element's `extensions` object, with the value
   under each namespace unchanged.
 
-The omission rule means that documents which differ only in such
-members, such as a link with `"delay": false` and one with no `delay`
-member, flatten and hash the same. Other differences change the hash
-even where they do not change the meaning: the order of items in
-`roles`, `tags`, `sameAs`, `dependsOn` or `authors`, a loop's
-`"polarity": "unknown"` against no `polarity`, and every change to
-`metadata`, `uri`, provenance and extensions. It applies only to core members: nothing inside the
+These rules mean that documents which differ only in such members or
+in the order of such items, such as a link with `"delay": false` and
+one with no `delay` member, or a node with `"tags": ["a", "b"]` and one
+with `"tags": ["b", "a"]`, flatten and hash the same. Other differences
+change the hash even where they do not change the meaning, such as the
+order of `authors` and every change to `metadata`, `uri`, provenance
+and extensions. Include hash pins are not affected: they are computed
+over each file's own canonical form (Section 9.4). It applies only to core members: nothing inside the
 value under an extension namespace is ever changed, even an empty
 object or array there.
 
@@ -1217,6 +1302,7 @@ code points of the IDs, which for ASCII IDs is byte order.
 | `schema.invalid` | schema | A file fails the JSON Schema (including invalid IDs, unknown members, invalid values and invalid paths) | 3–11 |
 | `include.not-found` | include | An include path names no file | 9.3 |
 | `include.outside-root` | include | An include path resolves outside the root directory | 9.3 |
+| `include.unreadable` | include | An include path names a file that exists but cannot be read | 9.3 |
 | `include.cycle` | include | Includes form a cycle | 9.4 |
 | `include.hash-mismatch` | include | A pinned hash does not match the included file | 9.4 |
 | `include.version-mismatch` | include | A file's spec version does not agree with the root | 9.6 |
@@ -1228,6 +1314,7 @@ code points of the IDs, which for ASCII IDs is byte order.
 | `link.depends-on-without-interaction` | model | `dependsOn` on an ambiguity whose reason is not `"interaction"` | 7.5 |
 | `link.depends-on-unknown-node` | model | `dependsOn` names a node that does not exist | 7.5 |
 | `link.delay-detail-without-delay` | model | `delayDetail` on a link whose `delay` is not `true` | 7.6 |
+| `link.moderated-by-unknown-node` | model | `moderatedBy` names a node that does not exist | 7.10 |
 | `loop.empty` | model | A named loop lists no links | 8.1 |
 | `loop.unknown-link` | model | A named loop lists a link that does not exist | 8.1 |
 | `loop.not-closed` | model | A named loop's links do not join into a closed cycle | 8.2 |
@@ -1314,6 +1401,10 @@ extensions (Section 10.3), MUST write polarity values with the
 spellings of Section 7.4, and MUST NOT write core members this
 specification does not define.
 
+A tool that splits, merges or re-routes a link SHOULD update every
+named loop that lists the link, so that the loop stays closed and
+keeps its ID (D55).
+
 A tool that reports validation results SHOULD say, where its users
 will see it, that a valid model is internally consistent and nothing
 more: validation does not show that links exist or that their
@@ -1347,8 +1438,8 @@ The suite uses synthetic models only (D29.4).
 
 Known limitations deferred beyond these releases include variants and
 overrides, module namespaces, multilingual labels, aligning variables
-across models, interaction effects beyond naming the variable an
-ambiguous link depends on (Section 7.5), levels of abstraction and
+across models, interaction effects beyond naming the variables a
+link depends on (Sections 7.5 and 7.10), levels of abstraction and
 links to
 XMILE models (see [risk-assessment.md](../risk-assessment.md)).
 
@@ -1363,31 +1454,35 @@ A model split across two files.
 ```json
 {
   "cldif": "0.1",
-  "metadata": { "title": "Population growth" },
+  "metadata": { "title": "Population growth", "language": "en" },
   "includes": [
     { "path": "shared/population.cldif.json" }
   ],
   "links": {
     "l1": { "source": "population", "target": "births", "polarity": "+" },
-    "l2": {
-      "source": "births",
-      "target": "population",
-      "polarity": "+",
-      "delay": true,
-      "delayDetail": { "magnitude": "long", "timeScale": "about 20 years" }
-    },
+    "l2": { "source": "births", "target": "population", "polarity": "+" },
     "l3": { "source": "population", "target": "deaths", "polarity": "+" },
     "l4": { "source": "deaths", "target": "population", "polarity": "-" },
-    "l5": {
-      "source": "population",
+    "l5": { "source": "population", "target": "crowding", "polarity": "+" },
+    "l6": {
+      "source": "crowding",
       "target": "births",
-      "polarity": "ambiguous",
-      "ambiguity": { "reason": "regime-dependent", "note": "crowding at high density" }
+      "polarity": "-",
+      "delay": true,
+      "delayDetail": { "magnitude": "medium", "timeScale": "a few years" },
+      "mechanism": "crowding lowers fertility"
+    },
+    "l7": {
+      "source": "crowding",
+      "target": "deaths",
+      "polarity": "+",
+      "moderatedBy": ["healthcare"]
     }
   },
   "loops": {
     "R1": { "links": ["l1", "l2"], "label": "Growth", "polarity": "reinforcing" },
-    "B1": { "links": ["l3", "l4"], "label": "Mortality", "polarity": "balancing" }
+    "B1": { "links": ["l3", "l4"], "label": "Mortality", "polarity": "balancing" },
+    "B2": { "links": ["l5", "l6", "l2"], "label": "Crowding", "polarity": "balancing" }
   }
 }
 ```
@@ -1400,22 +1495,27 @@ A model split across two files.
   "nodes": {
     "population": { "label": "Population", "roles": ["stock"] },
     "births": { "label": "Births" },
-    "deaths": { "label": "Deaths" }
+    "deaths": { "label": "Deaths" },
+    "crowding": { "label": "Crowding" },
+    "healthcare": { "label": "Healthcare", "roles": ["exogenous"] }
   }
 }
 ```
 
 The links in the root refer to nodes defined in the fragment, which is
-allowed (Section 9.8). `l1` and `l5` are parallel links (Section 7.2).
-Loop `R1` derives as reinforcing (two `"+"` links) and `B1` as
-balancing (one `"-"` link), so both assertions hold. A loop
-`{ "links": ["l5", "l2"], "polarity": "reinforcing" }` would derive as
-ambiguous and cause the warning `loop.polarity-unverifiable`.
+allowed (Section 9.8). Loop `R1` derives as reinforcing (two `"+"`
+links), `B1` as balancing (one `"-"` link) and `B2` as balancing (one
+`"-"` link), so all three assertions hold. Births have two inputs of
+opposite sign, `l1` and `l6`; each gives the effect through its own
+mechanism, so they do not conflict (Section 7.3). The delay is on
+`l6`, since crowding takes time to change fertility. `l7` keeps its
+sign while naming `healthcare` as the variable that changes its size
+(Section 7.10). A loop `{ "links": ["l5", "l6", "l2"], "polarity":
+"reinforcing" }` would be reported as `loop.polarity-mismatch`.
 
 ## Appendix B. Open questions
 
-Questions raised while drafting, and how they were settled. Q31–Q37
-are open; each has a proposal in the decisions log.
+Questions raised while drafting, and how they were settled.
 
 | ID | Section | Question | Status |
 |---|---|---|---|
@@ -1449,13 +1549,13 @@ are open; each has a proposal in the decisions log.
 | Q28 | 9.4, 9.5, 12.1 | What a validator that reports every error reports after the first | Sections 9.4, 9.5 (D46) |
 | Q29 | 11.2, 13.4 | Whether the conformance suite states model hashes | Yes, for valid cases (D47) |
 | Q30 | 2.5, 12.8 | Whether codes and clause names freeze at 0.1 or at 1.0 | At 1.0; never reused (D48) |
-| Q31 | 7.1–7.3, App. A | Whether polarity is per mechanism or the total effect; asymmetric and reversing links; what a missing link claims | Open: proposal P16 |
-| Q32 | 7.5 | How to name a moderating variable without losing a known sign | Open: proposal P17 |
-| Q33 | 11.1 | Whether the order of items in order-free arrays changes the hash | Open: proposal P18 |
-| Q34 | 3.8 | Which control characters include paths exclude | Open: proposal P19 |
-| Q35 | 5 | How to say what language the labels are in | Open: proposal P20 |
-| Q36 | 9.3, 12.5 | Which code a file that exists but cannot be read gets | Open: proposal P21 |
-| Q37 | 7.4, 8.1, 13.3 | How named loops survive edits; how to record a disputed sign | Open: proposal P22 |
+| Q31 | 7.1–7.3, App. A | Whether polarity is per mechanism or the total effect; asymmetric and reversing links; what a missing link claims | Per mechanism (D49) |
+| Q32 | 7.5 | How to name a moderating variable without losing a known sign | `moderatedBy` (D50) |
+| Q33 | 11.1 | Whether the order of items in order-free arrays changes the hash | No: they are sorted when flattening (D51) |
+| Q34 | 3.8 | Which control characters include paths exclude | All of category Cc (D52) |
+| Q35 | 5 | How to say what language the labels are in | `metadata.language` (D53) |
+| Q36 | 9.3, 12.5 | Which code a file that exists but cannot be read gets | `include.unreadable` (D54) |
+| Q37 | 7.4, 8.1, 13.3 | How named loops survive edits; how to record a disputed sign | Tools SHOULD update loops; a note on disputed signs (D55) |
 
 ## Appendix C. Traceability
 
@@ -1471,26 +1571,31 @@ are open; each has a proposal in the decisions log.
 | 3.4 | D29.10, D31, D32.3 |
 | 3.5 | D18.2 |
 | 3.6, 3.7 | D23, D24.2, D32.8 |
-| 3.8 | D29.5, D29.11, D32.5, D32.6, D32.10, D38, D39, D40, D41 |
+| 3.8 | D29.5, D29.11, D32.5, D32.6, D32.10, D38, D39, D40, D41, D52 |
 | 3.9 | D32.18, D40 |
 | 4 | D13.4, D22, D32.4, D32.5 |
-| 5 | D11, D13.7, D31, D32.6 |
+| 5 | D11, D13.7, D31, D32.6, D53 |
 | 6 | D3, D20, D22.3, D23, D29.7, D32.7, D32.8, D33, D37 |
-| 7.1, 7.2 | D3, D8, D13.5 |
-| 7.3–7.5 | D1, D7, D19, D29.2, D32.9 |
+| 7.1, 7.2 | D3, D8, D13.5, D49 |
+| 7.3–7.5 | D1, D7, D19, D29.2, D32.9, D49, D50, D55 |
 | 7.6 | D1, D23, D29.8 |
 | 7.7–7.9 | D23, D32.10 |
-| 8 | D5, D9, D10, D16, D17, D29.9, D32.11, D32.12, D36 |
-| 9 | D2, D13, D24.3, D29.6, D31, D32.13, D32.14, D36, D38, D39, D40, D42, D44, D46 |
+| 7.10 | D50 |
+| 8 | D5, D9, D10, D16, D17, D29.9, D32.11, D32.12, D36, D55 |
+| 9 | D2, D13, D24.3, D29.6, D31, D32.13, D32.14, D36, D38, D39, D40, D42, D44, D46, D54 |
 | 10 | D1, D18, D23, D28, D30, D31, D32.15–17 |
-| 11 | D13.8, D24, D32.18, D34, D47 |
-| 12 | D13.9, D14, D15, D17, D26, D30, D31, D32.2, D34, D36, D37, D38, D40, D45, D46, D48 |
-| 13 | D12, D15, D27, D29.4, D32.19, D40, D42, D43, D47 |
+| 11 | D13.8, D24, D32.18, D34, D47, D51 |
+| 12 | D13.9, D14, D15, D17, D26, D30, D31, D32.2, D34, D36, D37, D38, D40, D45, D46, D48, D50, D54 |
+| 13 | D12, D15, D27, D29.4, D32.19, D40, D42, D43, D47, D55 |
 | 14 | D21, D25, D26 |
 
 ## References
 
 - BCP 14: RFC 2119 and RFC 8174, requirement keywords.
+- BCP 47: RFC 5646, Tags for Identifying Languages. Phillips and
+  Davis (editors), September 2009, with RFC 4647. Read 2026-12-19:
+  <https://www.rfc-editor.org/rfc/rfc5646.html> (syntax in section
+  2.1, case in section 2.1.1).
 - RFC 3339, date and time on the Internet (`full-date`).
 - RFC 3986, Uniform Resource Identifier (URI): generic syntax.
 - RFC 6901, JSON Pointer.
