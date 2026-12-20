@@ -14,6 +14,13 @@ v0.1.
 
 ### Added
 
+- `cldif strip-provenance MODEL`, which removes every `provenance`
+  member from the nodes and links of a valid model before it is
+  shared, as D23 promised and spec 7.9 recommends. It updates the
+  include hash pins the change would break (innermost files first),
+  rewrites only files that change, and prints the model's new
+  identity. `--out DIR` writes a stripped copy instead, and `--check`
+  only reports (exit 1 if any provenance is found).
 - A reviewer guide, `docs/reviewer-guide.md`: reading paths for CLD
   practitioners, standards reviewers and implementers, 13 questions
   that matter most before codes and clause names freeze, and how to
@@ -113,6 +120,11 @@ v0.1.
 
 ### Changed
 
+- Spec 7.3 no longer cites *Business Dynamics* (Sterman 2000), Table
+  5-1, which had only been cited from secondary sources; it relies on
+  Sterman (2001), which was checked. Appendix B, the risk assessment
+  and the release checklist record this, and gaps 2 and 3 of the
+  checklist as settled.
 - Risk assessment brought up to date: every risk now ends with a
   status line (resolved, by which decision, or still open). Sources
   checked for the "To verify before citing" list: the two polarity
