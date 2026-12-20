@@ -72,9 +72,15 @@ test, with the "unstable" notes still in place.
 - [x] Annotated tag `v0.1.0rc1` on `main`, and a GitHub pre-release
       from it, using [release-notes-0.1.md](release-notes-0.1.md).
       Done 2026-12-19.
-- [ ] Send the reviewer guide, with the tag, to the reviewers.
-- [ ] PyPI: only with the maintainer's go-ahead. TestPyPI first is a
-      cheap rehearsal.
+- [ ] ~~Send the reviewer guide, with the tag, to the reviewers.~~
+      Skipped for 0.1.0rc1: the maintainer knows no reviewers to send it
+      to. Review is sought through the release itself (D48); outside
+      review is still required before 1.0.
+- [x] PyPI: published 2026-12-19 with the maintainer's go-ahead, at
+      https://pypi.org/project/cldif/0.1.0rc1/ (uploaded by the
+      maintainer with an API token; the file hashes match a build from
+      the tag, and a clean install passes the suite). TestPyPI was not
+      used.
 
 ## Final release
 

@@ -1,5 +1,6 @@
 # CLDIF: Causal Loop Diagram Interchange Format
 
+[![PyPI](https://img.shields.io/pypi/v/cldif?include_prereleases)](https://pypi.org/project/cldif/)
 [![CI](https://github.com/badass-data-science/cldif/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/badass-data-science/cldif/actions/workflows/ci.yml)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 [![Checked with mypy](https://www.mypy-lang.org/static/mypy_badge.svg)](https://mypy-lang.org/)

@@ -9,7 +9,9 @@ before 1.0, a minor version may break compatibility (D29.6).
 
 ## [Unreleased]
 
-Nothing yet.
+### Added
+
+- A PyPI badge in the README, now that 0.1.0rc1 is on PyPI.
 
 ## [0.1.0rc1] - 2026-12-19
 
