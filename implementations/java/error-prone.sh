@@ -55,7 +55,8 @@ fetch "$CENTRAL/io/github/eisop/dataflow-errorprone/$DATAFLOW_VERSION/dataflow-e
     "$DATAFLOW_JAR" "$DATAFLOW_SHA256"
 
 # The -J flags open javac's internals to the plugin (JEP 396), as in
-# https://errorprone.info/docs/installation ("Command Line").
+# https://errorprone.info/docs/installation ("Command Line"). Error
+# Prone refuses to start on JDK 21 without -XDaddTypeAnnotationsToSymbol.
 javac \
     -J--add-exports=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED \
     -J--add-exports=jdk.compiler/com.sun.tools.javac.file=ALL-UNNAMED \
@@ -68,6 +69,7 @@ javac \
     -J--add-opens=jdk.compiler/com.sun.tools.javac.code=ALL-UNNAMED \
     -J--add-opens=jdk.compiler/com.sun.tools.javac.comp=ALL-UNNAMED \
     -XDcompilePolicy=simple --should-stop=ifError=FLOW \
+    -XDaddTypeAnnotationsToSymbol=true \
     -processorpath "$EP_JAR:$DATAFLOW_JAR" \
     '-Xplugin:ErrorProne -Xep:DefaultPackage:OFF' \
     --release 21 -Xlint:all -Werror \
