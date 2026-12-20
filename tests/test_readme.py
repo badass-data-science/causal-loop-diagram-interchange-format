@@ -43,3 +43,36 @@ def test_links_into_the_repository_resolve():
             assert path.is_dir() if kind == "tree" else path.is_file(), target
         if anchor:
             assert anchor in _anchors(path.read_text("utf-8")), target
+
+
+def _example(tmp_path, change=None):
+    import json
+
+    block = re.findall(r"```json\n(.*?)```", README.read_text("utf-8"), re.S)[0]
+    model = json.loads(block)
+    if change:
+        change(model)
+    path = tmp_path / "model.cldif.json"
+    path.write_text(json.dumps(model), "utf-8")
+    return path
+
+
+def test_the_first_model_is_valid_as_shown(tmp_path, capsys):
+    from cldif.cli import main
+
+    assert main(["validate", str(_example(tmp_path))]) == 0
+    first_lines = capsys.readouterr().out.splitlines()[:2]
+    shown = README.read_text("utf-8").split("$ cldif validate model.cldif.json\n", 1)[1]
+    assert shown.splitlines()[:2] == first_lines
+
+
+def test_the_shown_error_is_what_the_validator_reports(tmp_path, capsys):
+    from cldif.cli import main
+
+    def flip(model):
+        model["links"]["l4"]["polarity"] = "+"
+
+    path = _example(tmp_path, flip)
+    assert main(["validate", str(path)]) == 1
+    error = capsys.readouterr().out.splitlines()[0]
+    assert f"```\n{error}\ninvalid\n```" in README.read_text("utf-8")

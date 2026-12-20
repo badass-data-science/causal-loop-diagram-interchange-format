@@ -8,14 +8,116 @@
 [![License: Apache-2.0 and CC BY 4.0](https://img.shields.io/badge/license-Apache--2.0%20%2F%20CC%20BY%204.0-blue)](https://github.com/badass-data-science/cldif#license)
 
 CLDIF is a proposed open standard for describing **causal loop diagrams
-(CLDs)** in JSON, so they can be formalized, versioned, reviewed and
-computed on, and exchanged between tools.
+(CLDs)** in JSON, so they can be formalized, versioned, reviewed,
+computed on and exchanged between tools. This package, `cldif`, is its
+reference validator and command-line tool.
 
-> **Status: design phase, pre-release.** The design decisions are
-> recorded in [`docs/`](https://github.com/badass-data-science/cldif/tree/main/docs). First drafts of the v0.1 schema,
-> reference validator and conformance suite are here. Nothing is
-> stable yet. Reviewers: start with the
-> [reviewer guide](https://github.com/badass-data-science/cldif/blob/main/docs/reviewer-guide.md).
+> **Status: draft v0.1, pre-release.** The
+> [specification](https://github.com/badass-data-science/cldif/blob/main/docs/spec/cldif-0.1.md),
+> JSON Schema, validator and
+> [conformance suite](https://github.com/badass-data-science/cldif/tree/main/conformance)
+> are complete drafts, and any of them may still change. Before 1.0,
+> error codes may be renamed (each rename is listed) but are never
+> reused. Feedback is welcome: see the
+> [reviewer guide](https://github.com/badass-data-science/cldif/blob/main/docs/reviewer-guide.md)
+> or [open an issue](https://github.com/badass-data-science/cldif/issues).
+
+## Installing
+
+```
+pip install --pre cldif
+```
+
+`--pre` is needed while only pre-releases are published. The package
+needs Python 3.11 or later, and its only dependency is
+[jsonschema](https://pypi.org/project/jsonschema/).
+
+## A first model
+
+Save this as `model.cldif.json`:
+
+```json
+{
+  "cldif": "0.1",
+  "metadata": { "title": "Population growth", "language": "en" },
+  "nodes": {
+    "population": { "label": "Population", "roles": ["stock"] },
+    "births": { "label": "Births" },
+    "deaths": { "label": "Deaths" }
+  },
+  "links": {
+    "l1": { "source": "population", "target": "births", "polarity": "+" },
+    "l2": { "source": "births", "target": "population", "polarity": "+" },
+    "l3": { "source": "population", "target": "deaths", "polarity": "+" },
+    "l4": { "source": "deaths", "target": "population", "polarity": "-" }
+  },
+  "loops": {
+    "R1": { "label": "Growth", "links": ["l1", "l2"], "polarity": "reinforcing" },
+    "B1": { "label": "Mortality", "links": ["l3", "l4"], "polarity": "balancing" }
+  }
+}
+```
+
+and validate it:
+
+```
+$ cldif validate model.cldif.json
+valid
+Note: a valid model is internally consistent. Validation does not show that its links exist or that their polarities are right.
+```
+
+Collections are keyed by ID, and every link states its polarity: `+`,
+`-`, `unknown` or `ambiguous`. A named loop lists its links; the
+validator checks that they join into a closed, elementary cycle and
+that the asserted polarity matches the one derived from the links.
+Change `l4` to `"+"` and the validator reports:
+
+```
+error: loop.polarity-mismatch at model.cldif.json#/loops/B1: asserted balancing, but the links make it reinforcing
+invalid
+```
+
+Links can also record delays, moderating variables, mechanisms,
+confidence, evidence and provenance; models can be split across files
+with includes; and namespaced extensions carry anything else. A fuller
+example is in
+[Appendix A of the specification](https://github.com/badass-data-science/cldif/blob/main/docs/spec/cldif-0.1.md#appendix-a-example-informative),
+and there are more in
+[examples/](https://github.com/badass-data-science/cldif/tree/main/examples),
+including the classic system archetypes.
+
+## Command line
+
+| Command | What it does |
+|---|---|
+| `cldif validate MODEL` | Validate a model from its root file; `--json` prints the result as JSON |
+| `cldif flatten MODEL` | Print a valid model as one file, with includes resolved |
+| `cldif hash MODEL` | Print a valid model's identity, `sha256:` and hex |
+| `cldif fmt FILE...` | Rewrite files in the canonical storage form; `--check` only reports |
+| `cldif strip-provenance MODEL` | Remove provenance (who added a link, and when) before sharing; `--check`, `--out DIR` |
+| `cldif conformance [SUITE]` | Run the conformance suite (see below) |
+
+`cldif validate` exits with 0 for a valid model, 1 for an invalid one
+and 2 for a usage or I/O error. Each error names a code, a file and a
+JSON Pointer, as above.
+
+## Python API
+
+```python
+from cldif import validate
+
+result = validate("model.cldif.json")
+if result.valid:
+    print(result.hash)  # the model's identity
+else:
+    for error in result.errors:
+        print(error.code, error.file, error.pointer, error.message)
+```
+
+`result.warnings` lists warnings, which never make a model invalid,
+and `result.flattened` holds the flattened model as a dict. `flatten`
+and `model_hash` are shortcuts that raise `ValueError` for an invalid
+model.
 
 ## Why a new format
 
@@ -30,65 +132,8 @@ the model, and no open format combines:
 - models split across several files with includes;
 - a published, versioned schema with conformance tests.
 
-The evidence is in the [prior-art review](https://github.com/badass-data-science/cldif/blob/main/docs/prior-art-review.md).
-
-## What a model looks like
-
-A sketch following the draft v0.1 schema; field names may still
-change.
-
-```json
-{
-  "cldif": "0.1",
-  "metadata": { "title": "Population growth" },
-  "nodes": {
-    "population": { "label": "Population", "roles": ["stock"] },
-    "births": { "label": "Births" },
-    "deaths": { "label": "Deaths" }
-  },
-  "links": {
-    "l1": { "source": "population", "target": "births", "polarity": "+" },
-    "l2": { "source": "births", "target": "population", "polarity": "+", "delay": true },
-    "l3": { "source": "population", "target": "deaths", "polarity": "+" },
-    "l4": { "source": "deaths", "target": "population", "polarity": "-" }
-  },
-  "loops": {
-    "growth": { "links": ["l1", "l2"], "polarity": "reinforcing" },
-    "mortality": { "links": ["l3", "l4"], "polarity": "balancing" }
-  }
-}
-```
-
-Collections are keyed by ID, every link states its polarity, and a named
-loop lists its links, which the validator checks join into a closed,
-elementary cycle with the asserted polarity. All other loops are
-computed on demand rather than stored.
-
-## Validating a model
-
-The reference validator needs Python 3.11 or later. It isn't on PyPI
-yet, so install it from a clone of this repository:
-
-```
-pip install .
-cldif validate model.cldif.json
-```
-
-`cldif validate --json` prints the result in the conformance suite's
-format. `cldif flatten` and `cldif hash` print a valid model's
-flattened form and its `sha256:` identity, `cldif fmt` rewrites files
-in the canonical storage form, `cldif strip-provenance` removes
-provenance (who added a link, and when) before a model is shared, and
-`cldif conformance` runs the
-[conformance suite](https://github.com/badass-data-science/cldif/tree/main/conformance). Run the tests with
-`pip install -e '.[test]'` and `pytest`. CI also runs
-[ruff](https://github.com/astral-sh/ruff) and
-[mypy](https://mypy-lang.org/) in strict mode
-(`pip install -e '.[lint]'`, then `ruff check .`, `ruff format --check .`
-and `mypy`).
-
-A valid model is internally consistent. Validation doesn't show that
-its links exist or that their polarities are right.
+The evidence is in the
+[prior-art review](https://github.com/badass-data-science/cldif/blob/main/docs/prior-art-review.md).
 
 ## Scope
 
@@ -98,6 +143,23 @@ equations and simulation are left to
 The full scope and non-goals are in
 [design-decisions.md](https://github.com/badass-data-science/cldif/blob/main/docs/design-decisions.md#scope-and-non-goals).
 
+## Specification and conformance
+
+The JSON Schema defines the syntax and the
+[prose specification](https://github.com/badass-data-science/cldif/blob/main/docs/spec/cldif-0.1.md)
+defines the meaning; where they disagree, the prose wins. The schema
+is bundled with this package. A Lean formalization is planned as a
+verified companion to the prose, not a replacement for it.
+
+The [conformance suite](https://github.com/badass-data-science/cldif/blob/main/conformance/README.md)
+is language-neutral JSON, so other implementations can run the same
+cases. It is not part of the installed package: get it from the
+repository (or the source distribution) and run
+`cldif conformance path/to/conformance`. A second implementation, in
+Java and written from the specification alone, passes the same suite
+and is compared with this one by differential fuzzing (see
+[implementations/](https://github.com/badass-data-science/cldif/blob/main/implementations/README.md)).
+
 ## Planned releases
 
 | Release | Contents |
@@ -105,13 +167,6 @@ The full scope and non-goals are in
 | v0.1 | Model documents with includes; reference validator; conformance suite |
 | v0.2 | View documents (selecting subsets of a model for rendering) |
 | v0.3 | Analysis documents (archetype instances) |
-
-The reference validator is written in Python. The conformance suite is
-language-neutral JSON, designed so that other implementations, including
-a later formalization in Lean, can run the same cases. A second
-implementation in Java, written from the specification, passes the
-same suite and is compared with the reference validator by
-differential fuzzing (see [implementations/](https://github.com/badass-data-science/cldif/blob/main/implementations/README.md)).
 
 ## Documents
 
@@ -130,16 +185,30 @@ differential fuzzing (see [implementations/](https://github.com/badass-data-scie
 | [release-checklist.md](https://github.com/badass-data-science/cldif/blob/main/docs/release-checklist.md) | Readiness review and the steps of a release |
 | [publication-venues.md](https://github.com/badass-data-science/cldif/blob/main/docs/publication-venues.md) | Where a standard like this can be published |
 | [cld-schema-and-lean.md](https://github.com/badass-data-science/cldif/blob/main/docs/cld-schema-and-lean.md) | The initial discussion that started the project (partly superseded) |
+| [CHANGELOG.md](https://github.com/badass-data-science/cldif/blob/main/CHANGELOG.md) | Notable changes |
 
-## Normative texts
+## Development
 
-The JSON Schema defines the syntax and the prose specification defines
-the meaning. A Lean formalization is planned as a verified companion to
-the prose, not a replacement for it.
+From a clone of the
+[repository](https://github.com/badass-data-science/cldif):
+
+```
+pip install -e '.[test,lint]'
+pytest
+cldif conformance
+ruff check . && ruff format --check . && mypy
+```
+
+CI also runs the tests on Python 3.11–3.14, macOS and Windows, the
+Java implementation, Error Prone and differential fuzzing. The spec,
+validators and tests were written with an AI model under the
+maintainer's decisions; see the provenance table in
+[AGENTS.md](https://github.com/badass-data-science/cldif/blob/main/AGENTS.md).
 
 ## License
 
 - Specification and documentation (including everything in `docs/`):
   [Creative Commons Attribution 4.0 International](https://github.com/badass-data-science/cldif/blob/main/LICENSE-docs)
   (CC BY 4.0).
-- Code, schemas and the conformance suite: [Apache License 2.0](https://github.com/badass-data-science/cldif/blob/main/LICENSE).
+- Code, schemas and the conformance suite:
+  [Apache License 2.0](https://github.com/badass-data-science/cldif/blob/main/LICENSE).
