@@ -103,6 +103,14 @@ v0.1.
 
 ### Changed
 
+- Risk assessment brought up to date: every risk now ends with a
+  status line (resolved, by which decision, or still open). Sources
+  checked for the "To verify before citing" list: the two polarity
+  definitions and Richardson's critique (through Schaffernicht 2007
+  and Sterman 2001; Richardson 1997 itself now needs a login), fuzzy
+  cognitive maps (Osoba and Kosko 2019), and Levins' loop analysis
+  (signed digraphs confirmed; the claim that self-loops are central
+  only partly). *Business Dynamics* Table 5-1 still needs the book.
 - Sixth consistency review, of the spec, schema and reference validator
   against each other. Four questions it raised became proposals P11–P14
   and questions Q26–Q29 in the spec's Appendix B, since accepted as
