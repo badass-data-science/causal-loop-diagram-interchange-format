@@ -120,6 +120,10 @@ v0.1.
 
 ### Changed
 
+- README links are now absolute URLs to the repository, so they work
+  on PyPI, where the README is the package page (gap 4 of the release
+  checklist). A test keeps them absolute and checks that each names a
+  file, folder or heading that exists.
 - Spec 7.3 no longer cites *Business Dynamics* (Sterman 2000), Table
   5-1, which had only been cited from secondary sources; it relies on
   Sterman (2001), which was checked. Appendix B, the risk assessment

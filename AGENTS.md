@@ -75,6 +75,11 @@ When you change one of these, update every place it appears:
 
 - Plain, short sentences; sentence-case headings.
 - Wrap Markdown prose at about 72 characters.
+- Links in `README.md` are absolute URLs
+  (`https://github.com/badass-data-science/cldif/blob/main/…`), because
+  the README is also the PyPI page, where relative links break.
+  `tests/test_readme.py` checks this. Other Markdown files use relative
+  links.
 - Use BCP 14 keywords (MUST, SHOULD, MAY) in capitals only in the
   spec's normative text.
 - Never cite a source you haven't checked. Unverified claims are marked
