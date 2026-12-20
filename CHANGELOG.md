@@ -14,6 +14,10 @@ v0.1.
 
 ### Added
 
+- A reviewer guide, `docs/reviewer-guide.md`: reading paths for CLD
+  practitioners, standards reviewers and implementers, 13 questions
+  that matter most before codes and clause names freeze, and how to
+  send feedback. Linked from the README.
 - A release checklist, `docs/release-checklist.md`, with a readiness
   review of v0.1. Four gaps to settle before the release: outside
   review, the provenance stripping D23 promises, the unchecked
