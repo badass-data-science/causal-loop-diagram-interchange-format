@@ -14,6 +14,13 @@ v0.1.
 
 ### Added
 
+- `cldif strip-provenance MODEL`, which removes every `provenance`
+  member from the nodes and links of a valid model before it is
+  shared, as D23 promised and spec 7.9 recommends. It updates the
+  include hash pins the change would break (innermost files first),
+  rewrites only files that change, and prints the model's new
+  identity. `--out DIR` writes a stripped copy instead, and `--check`
+  only reports (exit 1 if any provenance is found).
 - A reviewer guide, `docs/reviewer-guide.md`: reading paths for CLD
   practitioners, standards reviewers and implementers, 13 questions
   that matter most before codes and clause names freeze, and how to

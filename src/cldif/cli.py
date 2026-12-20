@@ -4,10 +4,13 @@
     cldif flatten MODEL              print the flattened model
     cldif hash MODEL                 print the model's identity
     cldif fmt [--check] FILE...      rewrite files in storage form
+    cldif strip-provenance [--check] [--out DIR] MODEL
+                                     remove provenance before sharing
     cldif conformance [SUITE]        run the conformance suite
 
 Exit status: 0 on success, 1 if a model is invalid, a file is not in
-storage form or a conformance case fails, 2 on a usage or I/O error.
+storage form, a model still has provenance (with --check) or a
+conformance case fails, 2 on a usage or I/O error.
 """
 
 from __future__ import annotations
@@ -19,6 +22,7 @@ from pathlib import Path
 from . import __version__, jcs
 from .conformance import run_suite
 from .jsonload import LoadError, loads
+from .strip import strip_provenance
 from .validate import Result, validate
 
 
@@ -84,6 +88,60 @@ def _cmd_fmt(args: argparse.Namespace) -> int:
     return status
 
 
+def _count(n: int, noun: str) -> str:
+    return f"{n} {noun}" + ("" if n == 1 else "s")
+
+
+def _cmd_strip_provenance(args: argparse.Namespace) -> int:
+    root = Path(args.model)
+    stripped = strip_provenance(root)
+    if not stripped.result.valid:
+        _print_findings(stripped.result)
+        print("invalid: provenance is stripped only from valid models")
+        return 1
+    if args.check:
+        for norm, ptr in stripped.removed:
+            print(f"provenance at {norm}#{ptr}")
+        if stripped.removed:
+            print(_count(len(stripped.removed), "provenance member") + " found")
+            return 1
+        print("no provenance found")
+        return 0
+    if args.out is not None:
+        out_dir = Path(args.out)
+        if out_dir.resolve() == root.parent.resolve():
+            print("cldif: --out must not be the model's own directory", file=sys.stderr)
+            return 2
+        for norm, data in stripped.files.items():
+            target = out_dir / norm
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data if data is not None else (root.parent / norm).read_bytes())
+        written = out_dir / root.name
+    else:
+        for norm in stripped.changed:
+            data = stripped.files[norm]
+            assert data is not None
+            (root.parent / norm).write_bytes(data)
+        written = root
+    for norm in stripped.changed:
+        print(
+            f"{norm}: provenance removed"
+            if any(f == norm for f, _ in stripped.removed)
+            else f"{norm}: hash pins updated"
+        )
+    removed = _count(len(stripped.removed), "provenance member")
+    print(f"{removed} removed from {_count(len(stripped.changed), 'file')}")
+    if args.out is not None:
+        print(f"stripped copy written to {out_dir}")
+    # Provenance is part of the flattened model, so the identity changes.
+    after = validate(written)
+    if after.flattened is None:  # pragma: no cover - stripping keeps a model valid
+        _print_findings(after)
+        return 1
+    print("new model identity: " + jcs.sha256_id(after.flattened))
+    return 0
+
+
 def _cmd_conformance(args: argparse.Namespace) -> int:
     outcomes = run_suite(Path(args.suite))
     failed = [o for o in outcomes if not o.passed]
@@ -117,6 +175,17 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--check", action="store_true", help="report files not in storage form")
     p.add_argument("files", nargs="+")
     p.set_defaults(func=_cmd_fmt)
+
+    p = sub.add_parser(
+        "strip-provenance",
+        help="remove provenance from every node and link of a model, before sharing it",
+    )
+    p.add_argument("model", help="the model's root file")
+    p.add_argument("--check", action="store_true", help="only report provenance; change nothing")
+    p.add_argument(
+        "--out", metavar="DIR", help="write a stripped copy of the model's files to DIR instead"
+    )
+    p.set_defaults(func=_cmd_strip_provenance)
 
     p = sub.add_parser("conformance", help="run the conformance suite")
     p.add_argument("suite", nargs="?", default="conformance")

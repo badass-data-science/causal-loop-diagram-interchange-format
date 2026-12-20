@@ -77,7 +77,9 @@ cldif validate model.cldif.json
 `cldif validate --json` prints the result in the conformance suite's
 format. `cldif flatten` and `cldif hash` print a valid model's
 flattened form and its `sha256:` identity, `cldif fmt` rewrites files
-in the canonical storage form, and `cldif conformance` runs the
+in the canonical storage form, `cldif strip-provenance` removes
+provenance (who added a link, and when) before a model is shared, and
+`cldif conformance` runs the
 [conformance suite](conformance/). Run the tests with
 `pip install -e '.[test]'` and `pytest`. CI also runs
 [ruff](https://github.com/astral-sh/ruff) and
