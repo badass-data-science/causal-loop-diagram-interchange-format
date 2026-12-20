@@ -14,7 +14,7 @@ Checked and ready:
 
 - **Checks.** On `main`: ruff, ruff format, mypy (strict), 533 tests on
   Python 3.11–3.14 and on macOS and Windows, the conformance suite in
-  Python and Java (138 of 138), Error Prone, differential fuzzing, and
+  Python and Java (141 of 141), Error Prone, differential fuzzing, and
   the package build. All pass in CI.
 - **No open questions.** The decisions log has no proposals awaiting
   decision, and every question in spec Appendix B is settled.

@@ -36,7 +36,9 @@ Pick the path that fits you. Each takes about an hour; the spec is
 - **If you work on data formats or standards:** spec Sections 2, 3
   (files and JSON rules), 9 (includes), 10 (extensions), 11 (canonical
   forms and hashing) and 12 (validation and error codes).
-- **If you might implement CLDIF:** the conformance suite
+- **If you might implement CLDIF:** the JSON Schema
+  ([cldif-0.1.schema.json](../src/cldif/schemas/cldif-0.1.schema.json),
+  normative for syntax), the conformance suite
   ([conformance/README.md](../conformance/README.md)) and the result
   protocol, then spec Sections 3, 9, 11 and 12. Running the reference
   validator on a few cases is the quickest start:

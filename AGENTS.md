@@ -23,6 +23,7 @@ in Java.
 | `docs/release-notes-0.1.md` | Draft release notes for v0.1 |
 | `docs/reviewer-guide.md` | What outside reviewers should read and answer, and how to send feedback |
 | `docs/expressiveness-review.md` | What CLDIF 0.1 can and cannot express, tested on example models |
+| `docs/cold-read-review.md`, `docs/cold-reads/` | Four AI cold reads of the draft, and how each finding was handled |
 | `docs/prior-art-review.md` | Existing formats and research, with verification status |
 | `docs/publication-venues.md` | Where the standard could be published |
 | `docs/cld-schema-and-lean.md` | The initial discussion (partly superseded; see D27) |
@@ -164,6 +165,10 @@ commit's `Co-Authored-By` trailer, not here.
 | `docs/release-notes-0.1.md` | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
 | `docs/reviewer-guide.md` | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
 | `docs/expressiveness-review.md` | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
+| `docs/cold-read-review.md` | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
+| `docs/cold-reads/practitioner.md` | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`), as a cold-read subagent | 2.1.353 |
+| `docs/cold-reads/researcher.md`, `docs/cold-reads/standards.md` | 2026-12-19 | Claude Sonnet 5.5 (`claude-sonnet-5-5`), as cold-read subagents | 2.1.353 |
+| `docs/cold-reads/implementer.md` | 2026-12-19 | Claude Haiku 5.5 (`claude-haiku-5-5`), as a cold-read subagent | 2.1.353 |
 | `examples/` (all files) | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
 
 For files created in earlier sessions, the model comes from their

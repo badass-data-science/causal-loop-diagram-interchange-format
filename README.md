@@ -125,6 +125,7 @@ differential fuzzing (see [implementations/](https://github.com/badass-data-scie
 | [conformance-suite-design.md](https://github.com/badass-data-science/cldif/blob/main/docs/conformance-suite-design.md) | How the conformance suite is structured, and the error-code registry |
 | [risk-assessment.md](https://github.com/badass-data-science/cldif/blob/main/docs/risk-assessment.md) | Short-term and adoption risks, and known limitations |
 | [reviewer-guide.md](https://github.com/badass-data-science/cldif/blob/main/docs/reviewer-guide.md) | What to read and which questions matter most, for outside reviewers |
+| [cold-read-review.md](https://github.com/badass-data-science/cldif/blob/main/docs/cold-read-review.md) | Four AI cold reads of the draft (stand-ins for outside review) and how each finding was handled |
 | [expressiveness-review.md](https://github.com/badass-data-science/cldif/blob/main/docs/expressiveness-review.md) | What CLDIF 0.1 can and cannot express, tested on [example models](https://github.com/badass-data-science/cldif/tree/main/examples) |
 | [release-checklist.md](https://github.com/badass-data-science/cldif/blob/main/docs/release-checklist.md) | Readiness review and the steps of a release |
 | [publication-venues.md](https://github.com/badass-data-science/cldif/blob/main/docs/publication-venues.md) | Where a standard like this can be published |

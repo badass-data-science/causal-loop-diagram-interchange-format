@@ -13,7 +13,7 @@ P9 and P10 as D22, D23, D24 and D25. P2 (views) became D21.
 
 **Status update, 2026-12-19, after D47.** The v0.1 draft now exists:
 the prose spec, the JSON Schema, the Python reference validator, a
-second implementation in Java and a conformance suite of 138 cases.
+second implementation in Java and a conformance suite of 141 cases.
 Each item below ends with a *Status:* line saying whether it was
 resolved, by which decision, or what is still open. The original text
 of each item is kept, so the reasoning stays readable.
@@ -93,7 +93,7 @@ of each item is kept, so the reasoning stays readable.
 
    *Status:* the third risk is much reduced. A second implementation
    in Java was written from the prose (`implementations/`). It passes
-   all 138 cases, and differential fuzzing found no disagreement on
+   all 141 cases, and differential fuzzing found no disagreement on
    18,000 random models before D44–D47 and 23,000 after. Writing it
    raised the questions settled as D44–D47. Both implementations were
    written by the same AI model, though, so they may share blind

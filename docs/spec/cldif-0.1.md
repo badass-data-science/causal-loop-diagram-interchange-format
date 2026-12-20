@@ -177,7 +177,8 @@ error codes, even where they look alike (`loop.closed` is the rule;
    counting the file's top-level value as level 1. So `{}` has depth
    1 and `{"a": [{}]}` has depth 3. A validator MUST accept files up
    to that depth, and MUST report a deeper file as `json.too-deep`
-   (D45). Depth can be measured on the text, before or while parsing.
+   (D45). Depth can be measured on the text, before or while parsing;
+   brackets inside strings do not count.
    A file that is too deep and also breaks another rule of this
    section may be reported with either code.
 
@@ -236,7 +237,8 @@ A file is a JSON object. Its members are (D29.10):
 | `loops` | no | object keyed by loop ID | 8 |
 | `extensions` | no; root only | extensions object | 10 |
 
-"Root only" members MUST NOT appear in a fragment (Section 9.7).
+"Root only" members MUST NOT appear in a fragment with a non-empty
+value (Sections 3.9 and 9.7).
 
 A model with no elements is valid. The smallest valid model is
 `{"cldif": "0.1"}` (D32.3).
@@ -339,7 +341,9 @@ is not required to detect it in this version.
 
 An optional core member whose value is an empty array or an empty
 object is treated exactly as if it were absent, by validation and by
-flattening alike (D40). For example, `"dependsOn": []` is allowed
+flattening alike (D40). This applies only when the member takes a
+value of that type: `"nodes": []`, `"description": []` and
+`"delay": {}` are `schema.invalid`, as any value of the wrong type is. For example, `"dependsOn": []` is allowed
 whatever the ambiguity's reason, `"metadata": {}` in a fragment is not
 an error, and `"delayDetail": {}` on a link without a delay is not an
 error. The JSON Schema MUST accept an empty array or object for every
@@ -974,7 +978,8 @@ Document-level members (`uri`, `metadata` and the file-level
 `extensions` object) are taken from the root file and MUST NOT appear
 in a fragment (D13.7, D31). Each one found in a fragment is reported as
 `include.document-member-in-fragment`, in the fragment, with a pointer
-to the member. Element-level `extensions` are allowed in every file.
+to the member. An empty `metadata` or `extensions` object counts as
+absent (Section 3.9, D40), so it is not reported. Element-level `extensions` are allowed in every file.
 
 ### 9.8 Where checks run
 
@@ -1055,9 +1060,13 @@ model:
 - otherwise keeps every element's `extensions` object, with the value
   under each namespace unchanged.
 
-The omission rule means that documents which mean the same thing, such
-as a link with `"delay": false` and one with no `delay` member, flatten
-and hash the same. It applies only to core members: nothing inside the
+The omission rule means that documents which differ only in such
+members, such as a link with `"delay": false` and one with no `delay`
+member, flatten and hash the same. Other differences change the hash
+even where they do not change the meaning: the order of items in
+`roles`, `tags`, `sameAs`, `dependsOn` or `authors`, a loop's
+`"polarity": "unknown"` against no `polarity`, and every change to
+`metadata`, `uri`, provenance and extensions. It applies only to core members: nothing inside the
 value under an extension namespace is ever changed, even an empty
 object or array there.
 
@@ -1149,6 +1158,9 @@ every file passed the earlier stages. A validator MAY stop at the first
 error, or MAY report every error it finds; both are conforming.
 Sections 9.4 and 9.5 say what one that reports every error reports
 where the list would otherwise depend on the implementation (D46).
+Conformance cases tagged `multi-fault` apply only to validators that
+report every error; one that stops at the first error skips them
+(Section 13.4).
 
 ### 12.2 Validity
 
@@ -1335,7 +1347,9 @@ The suite uses synthetic models only (D29.4).
 
 Known limitations deferred beyond these releases include variants and
 overrides, module namespaces, multilingual labels, aligning variables
-across models, interaction effects, levels of abstraction and links to
+across models, interaction effects beyond naming the variable an
+ambiguous link depends on (Section 7.5), levels of abstraction and
+links to
 XMILE models (see [risk-assessment.md](../risk-assessment.md)).
 
 ---
@@ -1400,7 +1414,8 @@ ambiguous and cause the warning `loop.polarity-unverifiable`.
 
 ## Appendix B. Open questions
 
-Questions raised while drafting, and how they were settled.
+Questions raised while drafting, and how they were settled. Q31–Q37
+are open; each has a proposal in the decisions log.
 
 | ID | Section | Question | Status |
 |---|---|---|---|
@@ -1434,6 +1449,13 @@ Questions raised while drafting, and how they were settled.
 | Q28 | 9.4, 9.5, 12.1 | What a validator that reports every error reports after the first | Sections 9.4, 9.5 (D46) |
 | Q29 | 11.2, 13.4 | Whether the conformance suite states model hashes | Yes, for valid cases (D47) |
 | Q30 | 2.5, 12.8 | Whether codes and clause names freeze at 0.1 or at 1.0 | At 1.0; never reused (D48) |
+| Q31 | 7.1–7.3, App. A | Whether polarity is per mechanism or the total effect; asymmetric and reversing links; what a missing link claims | Open: proposal P16 |
+| Q32 | 7.5 | How to name a moderating variable without losing a known sign | Open: proposal P17 |
+| Q33 | 11.1 | Whether the order of items in order-free arrays changes the hash | Open: proposal P18 |
+| Q34 | 3.8 | Which control characters include paths exclude | Open: proposal P19 |
+| Q35 | 5 | How to say what language the labels are in | Open: proposal P20 |
+| Q36 | 9.3, 12.5 | Which code a file that exists but cannot be read gets | Open: proposal P21 |
+| Q37 | 7.4, 8.1, 13.3 | How named loops survive edits; how to record a disputed sign | Open: proposal P22 |
 
 ## Appendix C. Traceability
 

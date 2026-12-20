@@ -11,6 +11,9 @@ are never reused (D48).
 - `index.json`: every case directory, sorted.
 - `error-codes.json`: the registry of error and warning codes.
 - `schemas/case.schema.json`: the shape of `case.json`.
+- The JSON Schema for CLDIF documents themselves is
+  [`src/cldif/schemas/cldif-0.1.schema.json`](../src/cldif/schemas/cldif-0.1.schema.json);
+  it is normative for syntax (spec 2.1).
 - `schemas/result.schema.json`: the shape of an implementation's output.
 - `cases/valid/…` and `cases/invalid/…`: one directory per case, with
   `case.json`, a `files/` directory (the case's closed set of files) and,
@@ -34,6 +37,8 @@ and comparing it with `case.json`:
   reported error must match the expected one (code and file, plus
   pointer where the case gives one). Stopping at the first error passes.
 - `multi-fault` cases: the reported errors must equal the expected set.
+  These cases apply only to validators that report every error; a
+  validator that stops at the first error skips them (spec 12.1).
 - Warnings, for cases expected to be valid: the reported warnings must
   equal `expect.warnings`. A missing `warnings` list means none. For
   invalid cases, warnings are compared only when listed (D43).
@@ -45,7 +50,7 @@ and comparing it with `case.json`:
 
 ## Coverage in v0.1
 
-138 cases: 105 invalid and 33 valid.
+141 cases: 108 invalid and 33 valid.
 
 - **Every v0.1 error code** has at least one invalid case, except
   `include.version-mismatch` (below), and **every warning** has a
