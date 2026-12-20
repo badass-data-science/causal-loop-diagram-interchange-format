@@ -68,9 +68,10 @@ test, with the "unstable" notes still in place.
 - [x] `src/cldif/__init__.py`: `__version__ = "0.1.0rc1"`.
 - [x] `CHANGELOG.md`: a `## [0.1.0rc1] - 2026-12-19` heading above the
       entries so far.
-- [ ] All checks pass on `main` after merging.
-- [ ] Annotated tag `v0.1.0rc1` on `main`, and a GitHub pre-release
+- [x] All checks pass on `main` after merging (2026-12-19, at f484bac).
+- [x] Annotated tag `v0.1.0rc1` on `main`, and a GitHub pre-release
       from it, using [release-notes-0.1.md](release-notes-0.1.md).
+      Done 2026-12-19.
 - [ ] Send the reviewer guide, with the tag, to the reviewers.
 - [ ] PyPI: only with the maintainer's go-ahead. TestPyPI first is a
       cheap rehearsal.
