@@ -2,7 +2,9 @@
 
 Language-neutral test cases for CLDIF 0.1 validators, designed in
 [conformance-suite-design.md](../docs/conformance-suite-design.md).
-**Unstable until v0.1 is released.**
+**Unstable until v0.1 is released.** After that, case IDs and error
+codes may still be renamed before 1.0, with each rename listed, and
+are never reused (D48).
 
 ## Layout
 

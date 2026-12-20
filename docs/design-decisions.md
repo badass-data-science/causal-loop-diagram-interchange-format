@@ -763,7 +763,8 @@ Decided 2026-12-19 (spec question Q24; implements D32.19).
 
 Every normative section of the spec carries a clause name, such as
 `loop.closed`, shown under its heading. Clause names are dotted
-lowercase ASCII, never renamed or reused after v0.1, and kept separate
+lowercase ASCII, never renamed or reused after v0.1 (refined by D48:
+after 1.0), and kept separate
 from error codes. Conformance cases cite them in their `spec` field.
 
 ### D36. Fixes from the first consistency review of the spec
@@ -1034,46 +1035,34 @@ version (D24). Before this decision canonicalization was tested only
 indirectly, through include hash pins (cases tagged
 `canonical-bytes`).
 
-## Proposed (awaiting decision)
+### D48. Codes and clause names freeze at 1.0, not at 0.1
 
-Deferred items are listed in [risk-assessment.md](risk-assessment.md).
-
-### P15. Freeze codes and clause names at 1.0, not at 0.1
-
-Raised 2026-12-19, while preparing v0.1 without outside reviewers.
-Would refine D35 and the stability rule of
-[conformance-suite-design.md](conformance-suite-design.md) (design
-principle 10).
-
-Today an error or warning code is never renamed or reused once it is
-released (spec 12.8), and neither is a clause name (spec 2.5, D35).
-So the names in v0.1 are permanent from the day it is released. The
-format itself is not: before 1.0, a minor version may break
-compatibility (D29.6). The names were chosen by the same people, and
-the same AI model, that wrote everything else, and no one outside the
-project has reviewed them.
-
-*Proposal:*
+Decided 2026-12-19, accepting proposal P15. Refines D35 and the
+stability rule of [conformance-suite-design.md](conformance-suite-design.md)
+(design principle 10).
 
 1. Before 1.0, a release may rename or remove an error code, a
-   warning code or a clause name, as it may change anything else.
+   warning code or a clause name, as it may change anything else
+   (D29.6).
 2. Even before 1.0, a name is never reused with a different meaning,
    so an old report or test case is never misread.
-3. Each rename or removal is listed in the changelog and in a table
-   of renamed names in the spec of the release that makes it (old
-   name, new name or "removed", version).
-4. From 1.0 on, today's rule applies: never renamed and never reused.
+3. Each rename or removal is listed in the changelog and in the spec
+   of the release that makes it, in a table giving the old name, the
+   new name or "removed", and the version.
+4. From 1.0 on, a name is never renamed and never reused.
 5. Conformance case IDs follow the same rules.
 
-Spec 2.5 and 12.8, the suite design, AGENTS.md, the reviewer guide
-and the release checklist would say so, and the "freeze" step of the
-release checklist would move to the 1.0 release.
+*Why:* without outside reviewers, releasing 0.1 would have made its
+unreviewed names permanent, although the format itself may still break
+before 1.0. This makes the cost of releasing 0.1 without review small:
+reviews can come from people who use the release, and a bad name can
+still be fixed. Item 2 keeps what matters most for old reports and
+test results: a name means one thing forever. Tools that read reports
+from several versions can map old names with the table of item 3. The
+cost is that tools written against 0.x may need updating when a name
+changes, which D29.6 already allows for everything else.
 
-*Why:* it makes the cost of releasing 0.1 without outside review
-small. Reviews can then come from people who use the release, and a
-bad name can still be fixed. Item 2 keeps the property that matters
-most for old reports and test results: a name means one thing
-forever. Tools that read reports from several versions can map old
-names with the table of item 3. The cost is that tools written
-against 0.x may need updating when a name changes, which the version
-rule of D29.6 already allows for everything else.
+## Proposed (awaiting decision)
+
+None at present. Deferred items are listed in
+[risk-assessment.md](risk-assessment.md).

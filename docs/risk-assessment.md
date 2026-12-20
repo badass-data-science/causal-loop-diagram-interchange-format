@@ -29,10 +29,10 @@ of each item is kept, so the reasoning stays readable.
    *Mitigation:* mark the suite and error codes as unstable until v0.1.
    *Status:* resolved. The schema, the spec's member tables, the
    validator and the suite were written together (D27–D47), and the
-   suite and codes are still marked unstable. What remains is the
-   moment they freeze: once v0.1 is released, codes can never be
-   renamed (spec 12.8), so outside review should come first (see
-   [reviewer-guide.md](reviewer-guide.md)).
+   suite and codes are still marked unstable. Since D48, codes and
+   clause names freeze at 1.0, not at 0.1, so a release without
+   outside review no longer makes bad names permanent; review is
+   still needed before 1.0 (see [reviewer-guide.md](reviewer-guide.md)).
 
 2. **Named loops written as link IDs (D10) are fragile under the most
    common CLD edit.** Inserting an intermediate variable on a link

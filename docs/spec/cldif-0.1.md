@@ -12,7 +12,7 @@ drafting, and their answers, are listed in
 and conformance suite are licensed under [Apache-2.0](../../LICENSE)
 (D29.1).
 
-**Basis:** decisions D1–D47 in [design-decisions.md](../design-decisions.md).
+**Basis:** decisions D1–D48 in [design-decisions.md](../design-decisions.md).
 [Appendix C](#appendix-c-traceability) maps each section to the
 decisions it comes from.
 
@@ -135,9 +135,11 @@ name, such as `loop.closed`. Conformance cases and other documents cite
 clauses by these names, not by section numbers, which may change (D35).
 
 A clause name is one or more lowercase ASCII segments separated by dots,
-each using letters, digits and `-`. Once v0.1 is released a clause name
-is never renamed or reused for a different rule; a clause that is
-removed keeps its name retired. Clause names are a separate list from
+each using letters, digits and `-`. A clause name is never reused for a
+different rule; a clause that is removed keeps its name retired. Before
+1.0 a release may rename or remove a clause name; from 1.0 on, clause
+names are never renamed (D48). Section 12.8 says how renames are
+listed. Clause names are a separate list from
 error codes, even where they look alike (`loop.closed` is the rule;
 `loop.not-closed` is the error for breaking it).
 
@@ -1255,8 +1257,14 @@ They are tested from the release that introduces their document type
 *Clause:* `validation.code-stability`
 
 Error and warning codes are lowercase, dot-separated segments with
-hyphens. Once released, a code is never renamed or reused for a
-different meaning. Before v0.1 is released the registry is unstable.
+hyphens. A code is never reused for a different meaning, in any
+release. Before 1.0 a release may rename or remove a code, as it may
+change anything else; from 1.0 on, a code is never renamed (D48).
+
+Each rename or removal of a code or clause name is listed in the
+changelog and in the specification of the release that makes it, in a
+table giving the old name, the new name or "removed", and the version.
+This version renames and removes nothing.
 
 ## 13. Conformance
 
@@ -1392,8 +1400,7 @@ ambiguous and cause the warning `loop.polarity-unverifiable`.
 
 ## Appendix B. Open questions
 
-Questions raised while drafting, and how they were settled. Q30 is
-open; it has a proposal in the decisions log.
+Questions raised while drafting, and how they were settled.
 
 | ID | Section | Question | Status |
 |---|---|---|---|
@@ -1426,7 +1433,7 @@ open; it has a proposal in the decisions log.
 | Q27 | 3.1 | Whether nesting depth is limited | 64 levels, `json.too-deep` (D45) |
 | Q28 | 9.4, 9.5, 12.1 | What a validator that reports every error reports after the first | Sections 9.4, 9.5 (D46) |
 | Q29 | 11.2, 13.4 | Whether the conformance suite states model hashes | Yes, for valid cases (D47) |
-| Q30 | 2.5, 12.8 | Whether codes and clause names freeze at 0.1 or at 1.0 | Open: proposal P15 |
+| Q30 | 2.5, 12.8 | Whether codes and clause names freeze at 0.1 or at 1.0 | At 1.0; never reused (D48) |
 
 ## Appendix C. Traceability
 
@@ -1436,7 +1443,7 @@ open; it has a proposal in the decisions log.
 | 1.3 | Risk assessment, community risk 1 |
 | 2.1 | D27, D29.5, D32.1 |
 | 2.4 | D39 |
-| 2.5 | D32.19, D35 |
+| 2.5 | D32.19, D35, D48 |
 | 3.1 | D3, D14, D34, D45 |
 | 3.2, 3.3 | D28, D18.2, D32.2, D40, D41 |
 | 3.4 | D29.10, D31, D32.3 |
@@ -1455,7 +1462,7 @@ open; it has a proposal in the decisions log.
 | 9 | D2, D13, D24.3, D29.6, D31, D32.13, D32.14, D36, D38, D39, D40, D42, D44, D46 |
 | 10 | D1, D18, D23, D28, D30, D31, D32.15–17 |
 | 11 | D13.8, D24, D32.18, D34, D47 |
-| 12 | D13.9, D14, D15, D17, D26, D30, D31, D32.2, D34, D36, D37, D38, D40, D45, D46 |
+| 12 | D13.9, D14, D15, D17, D26, D30, D31, D32.2, D34, D36, D37, D38, D40, D45, D46, D48 |
 | 13 | D12, D15, D27, D29.4, D32.19, D40, D42, D43, D47 |
 | 14 | D21, D25, D26 |
 

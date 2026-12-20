@@ -21,10 +21,13 @@ v0.1.
   checked by `tests/test_examples.py`. Main findings: a moderated
   effect cannot keep its sign, and figure-eight dynamics such as
   Escalation's cannot be named as loops.
-- Proposal P15, awaiting decision: freeze error codes, warning codes,
-  clause names and case IDs at 1.0 rather than at 0.1, so that 0.x
-  releases can still rename them (never reuse them), with each rename
-  listed. Spec Appendix B records it as open question Q30.
+- Decision D48, accepting proposal P15: error codes, warning codes,
+  clause names and conformance case IDs freeze at 1.0 rather than at
+  0.1. Before 1.0 a release may rename or remove them, listing each
+  change in the changelog and the spec; they are never reused. Spec
+  2.5 and 12.8, Appendices B and C, the suite design, AGENTS.md, the
+  reviewer guide, the release notes and the release checklist say so.
+  Outside review no longer has to come before 0.1, only before 1.0.
 - `cldif strip-provenance MODEL`, which removes every `provenance`
   member from the nodes and links of a valid model before it is
   shared, as D23 promised and spec 7.9 recommends. It updates the
