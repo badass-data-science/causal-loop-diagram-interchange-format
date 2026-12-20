@@ -1392,7 +1392,8 @@ ambiguous and cause the warning `loop.polarity-unverifiable`.
 
 ## Appendix B. Open questions
 
-Questions raised while drafting, and how they were settled.
+Questions raised while drafting, and how they were settled. Q30 is
+open; it has a proposal in the decisions log.
 
 | ID | Section | Question | Status |
 |---|---|---|---|
@@ -1425,6 +1426,7 @@ Questions raised while drafting, and how they were settled.
 | Q27 | 3.1 | Whether nesting depth is limited | 64 levels, `json.too-deep` (D45) |
 | Q28 | 9.4, 9.5, 12.1 | What a validator that reports every error reports after the first | Sections 9.4, 9.5 (D46) |
 | Q29 | 11.2, 13.4 | Whether the conformance suite states model hashes | Yes, for valid cases (D47) |
+| Q30 | 2.5, 12.8 | Whether codes and clause names freeze at 0.1 or at 1.0 | Open: proposal P15 |
 
 ## Appendix C. Traceability
 

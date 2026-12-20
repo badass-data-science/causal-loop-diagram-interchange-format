@@ -14,6 +14,10 @@ v0.1.
 
 ### Added
 
+- Proposal P15, awaiting decision: freeze error codes, warning codes,
+  clause names and case IDs at 1.0 rather than at 0.1, so that 0.x
+  releases can still rename them (never reuse them), with each rename
+  listed. Spec Appendix B records it as open question Q30.
 - `cldif strip-provenance MODEL`, which removes every `provenance`
   member from the nodes and links of a valid model before it is
   shared, as D23 promised and spec 7.9 recommends. It updates the
