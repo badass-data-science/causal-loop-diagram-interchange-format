@@ -47,20 +47,19 @@ Gaps found, to settle before the release:
    Table 5-1, from secondary sources. The maintainer chose to drop the
    citation; the spec relies on Sterman (2001), which has been
    checked.
-4. **The README on PyPI.** The README is the package's PyPI page, and
-   17 of its lines use relative links (`docs/…`, `LICENSE`,
-   `pyproject.toml`) that will not resolve there. Before the first
-   upload, make them absolute URLs to the repository, or rewrite them
-   at build time (for example with the `hatch-fancy-pypi-readme`
-   plugin).
+4. ~~**The README on PyPI.**~~ Settled 2026-12-19: the README is the
+   package's PyPI page, and 17 of its lines used relative links that
+   would not resolve there. They are now absolute URLs to the
+   repository's `main` branch, and `tests/test_readme.py` keeps them
+   absolute and checks that each one names a file, folder or heading
+   that exists.
 
 ## Release candidate
 
 A release candidate is a tagged snapshot that reviewers can cite and
 test, with the "unstable" notes still in place.
 
-- [ ] Gap 4 above is settled, or deliberately left for the final
-      release. (Gaps 2 and 3 are settled.)
+- [x] Gaps 2–4 above are settled.
 - [ ] `src/cldif/__init__.py`: `__version__ = "0.1.0rc1"`.
 - [ ] `CHANGELOG.md`: a `## [0.1.0rc1] - YYYY-MM-DD` heading above the
       unreleased entries.
@@ -75,7 +74,7 @@ test, with the "unstable" notes still in place.
 
 - [ ] Reviewers' findings are answered: each becomes a decision (D48,
       …), a fix, or a recorded "won't change", with the reasoning.
-- [ ] Gap 1 (outside review) is closed, and gap 4 is settled.
+- [ ] Gap 1 (outside review) is closed.
 - [ ] The freeze: remove the "unstable" and "working draft" notes.
       They are in the spec's status line, the last sentence of spec
       12.8, `conformance/README.md` and the README's status box.
