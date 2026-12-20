@@ -12,10 +12,11 @@ model documents: the variables, causal links and named feedback loops
 of a CLD, split across files if needed. Views (v0.2) and analysis
 documents (v0.3) come later.
 
-**This is a release candidate.** It is published for review. Every
-part of the spec may still change before v0.1 is final. Error codes
-and clause names may be renamed in any 0.x release, with each rename
-listed, and are never reused; they freeze at 1.0 (D48).
+**Version 0.1.0rc1, 2026-12-19: a release candidate.** It is published
+for review. Every part of the spec may still change before v0.1 is
+final. Error codes and clause names may be renamed in any 0.x release,
+with each rename listed, and are never reused; they freeze at 1.0
+(D48).
 
 ## What a CLDIF model records
 

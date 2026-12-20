@@ -65,9 +65,9 @@ A release candidate is a tagged snapshot that reviewers can cite and
 test, with the "unstable" notes still in place.
 
 - [x] Gaps 2–4 above are settled.
-- [ ] `src/cldif/__init__.py`: `__version__ = "0.1.0rc1"`.
-- [ ] `CHANGELOG.md`: a `## [0.1.0rc1] - YYYY-MM-DD` heading above the
-      unreleased entries.
+- [x] `src/cldif/__init__.py`: `__version__ = "0.1.0rc1"`.
+- [x] `CHANGELOG.md`: a `## [0.1.0rc1] - 2026-12-19` heading above the
+      entries so far.
 - [ ] All checks pass on `main` after merging.
 - [ ] Annotated tag `v0.1.0rc1` on `main`, and a GitHub pre-release
       from it, using [release-notes-0.1.md](release-notes-0.1.md).
