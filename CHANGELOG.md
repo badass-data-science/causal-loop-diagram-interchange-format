@@ -9,8 +9,15 @@ before 1.0, a minor version may break compatibility (D29.6).
 
 ## [Unreleased]
 
-Nothing has been released yet. Everything below is design work toward
-v0.1.
+Nothing yet.
+
+## [0.1.0rc1] - 2026-12-19
+
+The first release candidate of CLDIF 0.1, published for review: the
+draft specification, the JSON Schema, the reference validator, the
+conformance suite (151 cases) and a second implementation in Java.
+Everything below is the design work that led to it. Error codes and
+clause names may still be renamed before 1.0, but never reused (D48).
 
 ### Added
 
@@ -263,3 +270,6 @@ v0.1.
 - `cldif hash`, `cldif flatten`, `cldif fmt`, `cldif validate --json`
   and include hash pins crashed on deeply nested extension data
   (Python's recursion limit). The serializer is now iterative.
+
+[Unreleased]: https://github.com/badass-data-science/cldif/compare/v0.1.0rc1...HEAD
+[0.1.0rc1]: https://github.com/badass-data-science/cldif/releases/tag/v0.1.0rc1
