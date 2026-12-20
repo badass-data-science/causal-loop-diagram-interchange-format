@@ -28,7 +28,7 @@ in Java.
 | `tests/` | pytest suite for the validator, schema and conformance suite |
 | `implementations/` | Second implementation (`java/Cldif.java`, written from the spec) and `differential_fuzz.py`, which compares it with the reference validator |
 | `pyproject.toml` | Package metadata for pip and PyPI; ruff and mypy settings |
-| `.github/workflows/ci.yml` | CI: lint, type check, tests, conformance suite (Python and Java), differential fuzzing, package build |
+| `.github/workflows/ci.yml` | CI: lint, type check, tests, conformance suite (Python and Java), Error Prone on the Java code, differential fuzzing, package build |
 | `CHANGELOG.md` | Notable changes, newest first |
 | `CLAUDE.md` | Imports this file for Claude Code |
 
@@ -100,7 +100,9 @@ When you change one of these, update every place it appears:
   `mypy` (strict, on `src/`), `python -m pytest` and
   `cldif conformance`, all from `.venv/bin/`. If you change the Java
   implementation or the suite, also run
-  `java implementations/java/Cldif.java conformance conformance` and
+  `java implementations/java/Cldif.java conformance conformance`,
+  `sh implementations/java/error-prone.sh` (Error Prone; it downloads
+  two pinned, checksummed jars on first use) and
   `.venv/bin/python implementations/differential_fuzz.py` (Java 21 or
   later). CI (`.github/workflows/ci.yml`) runs all of these, and the
   tests on Python 3.11–3.14, macOS and Windows.

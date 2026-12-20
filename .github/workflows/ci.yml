@@ -96,6 +96,22 @@ jobs:
       - name: Conformance suite
         run: java implementations/java/Cldif.java conformance conformance
 
+  java-lint:
+    name: Java static analysis (Error Prone, Java ${{ matrix.java }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        java: ["21", "25"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+      - name: Compile with Error Prone
+        run: sh implementations/java/error-prone.sh
+
   differential:
     name: Differential fuzzing (Python and Java)
     runs-on: ubuntu-latest

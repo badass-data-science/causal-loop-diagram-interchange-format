@@ -137,17 +137,18 @@ public final class Cldif {
         private Object value() throws LoadError {
             if (i >= s.length()) throw fail("unexpected end of text");
             char c = s.charAt(i);
-            switch (c) {
-                case '{': return object();
-                case '[': return array();
-                case '"': return string();
-                case 't': return literal("true", Boolean.TRUE);
-                case 'f': return literal("false", Boolean.FALSE);
-                case 'n': return literal("null", NULL);
-                default:
-                    if (c == '-' || (c >= '0' && c <= '9')) return number();
+            return switch (c) {
+                case '{' -> object();
+                case '[' -> array();
+                case '"' -> string();
+                case 't' -> literal("true", true);
+                case 'f' -> literal("false", false);
+                case 'n' -> literal("null", NULL);
+                default -> {
+                    if (c == '-' || (c >= '0' && c <= '9')) yield number();
                     throw fail("unexpected character");
-            }
+                }
+            };
         }
 
         private Object literal(String word, Object v) throws LoadError {
@@ -705,7 +706,7 @@ public final class Cldif {
 
         byte[] read(String norm) throws OutsideRoot, NotFound, IOException {
             Path current = root;
-            for (String seg : norm.split("/")) {
+            for (String seg : norm.split("/", -1)) {
                 String[] names = current.toFile().list();
                 // Compare with the stored names, exactly (9.3 item 4).
                 if (names == null || !Arrays.asList(names).contains(seg)) throw new NotFound();
