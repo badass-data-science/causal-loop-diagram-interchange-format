@@ -14,11 +14,11 @@ models only; views and analysis documents come in later releases.
 
 ## Why your review matters now
 
-Version 0.1 is a draft. When it is released, its error codes and
-clause names are frozen: they can never be renamed or reused (spec
-2.5 and 12.8). Changing the meaning of a field also gets much harder
-once tools depend on it. So now is the cheapest time to say that
-something is wrong, missing or badly named.
+Version 0.1 is a draft. Error codes and clause names can still be
+renamed in 0.x releases, but they freeze at 1.0 (spec 2.5 and 12.8,
+D48), and changing the meaning of a field gets much harder once tools
+depend on it. So the earlier something wrong, missing or badly named
+is found, the cheaper it is to fix.
 
 The specification, the two validators and the conformance tests were
 all written with the same AI model, under the maintainer's decisions.
@@ -36,7 +36,9 @@ Pick the path that fits you. Each takes about an hour; the spec is
 - **If you work on data formats or standards:** spec Sections 2, 3
   (files and JSON rules), 9 (includes), 10 (extensions), 11 (canonical
   forms and hashing) and 12 (validation and error codes).
-- **If you might implement CLDIF:** the conformance suite
+- **If you might implement CLDIF:** the JSON Schema
+  ([cldif-0.1.schema.json](../src/cldif/schemas/cldif-0.1.schema.json),
+  normative for syntax), the conformance suite
   ([conformance/README.md](../conformance/README.md)) and the result
   protocol, then spec Sections 3, 9, 11 and 12. Running the reference
   validator on a few cases is the quickest start:
@@ -47,7 +49,7 @@ Pick the path that fits you. Each takes about an hour; the spec is
   ```
 
 The reasons behind every rule are in
-[design-decisions.md](design-decisions.md) (D1–D47); the spec cites
+[design-decisions.md](design-decisions.md) (D1–D48); the spec cites
 them. Known gaps are in [risk-assessment.md](risk-assessment.md).
 
 ## The questions that matter most
@@ -83,8 +85,8 @@ each question is what to cite in your feedback.
 ### For format and standards reviewers
 
 7. **Names.** Are the error codes (12.5–12.7) and clause names clear,
-   and do they say what they mean? This is the last chance to rename
-   them. (`validation.errors`, `validation.warnings`)
+   and do they say what they mean? They can be renamed until 1.0, but
+   every rename costs tools an update. (`validation.errors`, `validation.warnings`)
 8. **Includes.** A model can be split across files, but nothing
    overrides anything, and document metadata lives only in the root
    file. Is that too strict for real use? (`include.merge`,

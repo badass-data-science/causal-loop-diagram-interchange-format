@@ -1,0 +1,32 @@
+{
+  "cldif": "0.1",
+  "links": {
+    "l1": {
+      "mechanism": "crowding raises mortality",
+      "polarity": "-",
+      "source": "population",
+      "target": "population"
+    }
+  },
+  "loops": {
+    "B1": {
+      "label": "Crowding",
+      "links": [
+        "l1"
+      ],
+      "polarity": "balancing"
+    }
+  },
+  "metadata": {
+    "description": "A first-order balancing effect drawn as a self-loop.",
+    "title": "Crowding"
+  },
+  "nodes": {
+    "population": {
+      "label": "Population",
+      "roles": [
+        "stock"
+      ]
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "cldif": "0.1",
+  "links": {
+    "l1": {
+      "polarity": "+",
+      "source": "effort",
+      "target": "demand"
+    },
+    "l2": {
+      "polarity": "+",
+      "source": "demand",
+      "target": "effort"
+    },
+    "l3": {
+      "polarity": "-",
+      "source": "demand",
+      "target": "performance"
+    },
+    "l4": {
+      "polarity": "+",
+      "source": "performance",
+      "target": "demand"
+    },
+    "l5": {
+      "polarity": "-",
+      "source": "performance",
+      "target": "need"
+    },
+    "l6": {
+      "polarity": "+",
+      "source": "standard",
+      "target": "need"
+    },
+    "l7": {
+      "polarity": "+",
+      "source": "need",
+      "target": "investment"
+    },
+    "l8": {
+      "delay": true,
+      "polarity": "+",
+      "source": "investment",
+      "target": "capacity"
+    },
+    "l9": {
+      "polarity": "+",
+      "source": "capacity",
+      "target": "performance"
+    }
+  },
+  "loops": {
+    "B1": {
+      "label": "Limit",
+      "links": [
+        "l3",
+        "l4"
+      ],
+      "polarity": "balancing"
+    },
+    "B2": {
+      "label": "Investment",
+      "links": [
+        "l5",
+        "l7",
+        "l8",
+        "l9"
+      ],
+      "polarity": "balancing"
+    },
+    "R1": {
+      "label": "Growth",
+      "links": [
+        "l1",
+        "l2"
+      ],
+      "polarity": "reinforcing"
+    }
+  },
+  "metadata": {
+    "description": "Generic archetype: demand growth strains capacity; investment that would relieve it depends on performance against a standard and arrives late.",
+    "title": "Growth and underinvestment"
+  },
+  "nodes": {
+    "capacity": {
+      "label": "Capacity",
+      "roles": [
+        "stock"
+      ]
+    },
+    "demand": {
+      "label": "Demand"
+    },
+    "effort": {
+      "label": "Growth effort"
+    },
+    "investment": {
+      "label": "Investment",
+      "roles": [
+        "policy"
+      ]
+    },
+    "need": {
+      "label": "Perceived need to invest"
+    },
+    "performance": {
+      "label": "Performance"
+    },
+    "standard": {
+      "label": "Performance standard",
+      "roles": [
+        "goal"
+      ]
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "cldif": "0.1",
+  "links": {
+    "l1": {
+      "polarity": "+",
+      "source": "resA",
+      "target": "relative"
+    },
+    "l2": {
+      "polarity": "-",
+      "source": "resB",
+      "target": "relative"
+    },
+    "l3": {
+      "polarity": "-",
+      "source": "relative",
+      "target": "actA"
+    },
+    "l4": {
+      "polarity": "+",
+      "source": "actA",
+      "target": "resA"
+    },
+    "l5": {
+      "polarity": "+",
+      "source": "relative",
+      "target": "actB"
+    },
+    "l6": {
+      "polarity": "+",
+      "source": "actB",
+      "target": "resB"
+    }
+  },
+  "loops": {
+    "B1": {
+      "label": "A responds",
+      "links": [
+        "l1",
+        "l3",
+        "l4"
+      ],
+      "polarity": "balancing"
+    },
+    "B2": {
+      "label": "B responds",
+      "links": [
+        "l2",
+        "l5",
+        "l6"
+      ],
+      "polarity": "balancing"
+    }
+  },
+  "metadata": {
+    "description": "Generic archetype: each party responds to the other's position. Two balancing loops share one variable; together they form the figure-eight reinforcing dynamic, which cannot be named as a loop (spec 8.3).",
+    "title": "Escalation"
+  },
+  "nodes": {
+    "actA": {
+      "label": "Activity by A"
+    },
+    "actB": {
+      "label": "Activity by B"
+    },
+    "relative": {
+      "label": "A's results relative to B's"
+    },
+    "resA": {
+      "label": "Results of A"
+    },
+    "resB": {
+      "label": "Results of B"
+    }
+  }
+}

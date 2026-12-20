@@ -1,0 +1,45 @@
+{
+  "cldif": "0.1",
+  "links": {
+    "mgr.l1": {
+      "polarity": "-",
+      "source": "quality",
+      "target": "mgr.complaints"
+    },
+    "mgr.l2": {
+      "delay": true,
+      "polarity": "+",
+      "source": "mgr.complaints",
+      "target": "mgr.hiring"
+    },
+    "mgr.l3": {
+      "polarity": "-",
+      "source": "mgr.hiring",
+      "target": "workload"
+    }
+  },
+  "loops": {
+    "mgr.B1": {
+      "description": "Spans both groups' fragments.",
+      "links": [
+        "staff.l1",
+        "staff.l2",
+        "mgr.l1",
+        "mgr.l2",
+        "mgr.l3"
+      ],
+      "polarity": "balancing"
+    }
+  },
+  "nodes": {
+    "mgr.complaints": {
+      "label": "Complaints"
+    },
+    "mgr.hiring": {
+      "label": "Hiring",
+      "roles": [
+        "policy"
+      ]
+    }
+  }
+}

@@ -763,7 +763,8 @@ Decided 2026-12-19 (spec question Q24; implements D32.19).
 
 Every normative section of the spec carries a clause name, such as
 `loop.closed`, shown under its heading. Clause names are dotted
-lowercase ASCII, never renamed or reused after v0.1, and kept separate
+lowercase ASCII, never renamed or reused after v0.1 (refined by D48:
+after 1.0), and kept separate
 from error codes. Conformance cases cite them in their `spec` field.
 
 ### D36. Fixes from the first consistency review of the spec
@@ -1034,7 +1035,177 @@ version (D24). Before this decision canonicalization was tested only
 indirectly, through include hash pins (cases tagged
 `canonical-bytes`).
 
+### D48. Codes and clause names freeze at 1.0, not at 0.1
+
+Decided 2026-12-19, accepting proposal P15. Refines D35 and the
+stability rule of [conformance-suite-design.md](conformance-suite-design.md)
+(design principle 10).
+
+1. Before 1.0, a release may rename or remove an error code, a
+   warning code or a clause name, as it may change anything else
+   (D29.6).
+2. Even before 1.0, a name is never reused with a different meaning,
+   so an old report or test case is never misread.
+3. Each rename or removal is listed in the changelog and in the spec
+   of the release that makes it, in a table giving the old name, the
+   new name or "removed", and the version.
+4. From 1.0 on, a name is never renamed and never reused.
+5. Conformance case IDs follow the same rules.
+
+*Why:* without outside reviewers, releasing 0.1 would have made its
+unreviewed names permanent, although the format itself may still break
+before 1.0. This makes the cost of releasing 0.1 without review small:
+reviews can come from people who use the release, and a bad name can
+still be fixed. Item 2 keeps what matters most for old reports and
+test results: a name means one thing forever. Tools that read reports
+from several versions can map old names with the table of item 3. The
+cost is that tools written against 0.x may need updating when a name
+changes, which D29.6 already allows for everything else.
+
 ## Proposed (awaiting decision)
 
-None at present. Deferred items are listed in
-[risk-assessment.md](risk-assessment.md).
+P16–P22 come from the cold reads and the expressiveness test of
+2026-12-19 ([cold-read-review.md](cold-read-review.md),
+[expressiveness-review.md](expressiveness-review.md)). Deferred items
+are listed in [risk-assessment.md](risk-assessment.md).
+
+### P16. Polarity is a property of each link's mechanism
+
+*Raised by:* the researcher and practitioner cold reads, both as a
+blocker. *Changes:* spec 7.1–7.3 and Appendix A; no change to the
+schema or to validation.
+
+Spec 7.3 defines polarity by what happens to the target "all else
+equal", but does not say what is held equal or when. Read as the total
+effect of X on Y, it contradicts parallel links of opposite sign,
+which 7.2 allows and 7.5 rule 4 recommends; Appendix A has such a pair
+(`l1`, `"+"`, and `l5`, `"ambiguous"`).
+
+*Proposal:*
+
+1. A link's polarity is the direct effect of the source on the target
+   through that link's mechanism, with the target's other inputs,
+   parallel links included, held fixed. Parallel links of opposite
+   sign do not contradict each other; this specification does not
+   define a net effect of one node on another.
+2. A link whose target responds in one direction only (a ratchet)
+   takes the sign of the response it has; the asymmetry goes in
+   `mechanism` or `description`.
+3. An effect that reverses over time ("worse before better") is
+   recorded as parallel links, each with its own sign and delay.
+4. A missing link claims nothing: the model is not a claim that no
+   other influence exists (open world).
+5. Appendix A is reworked: crowding becomes its own node with its own
+   balancing loop, and the long delay moves to a link where it makes
+   sense.
+
+*Recommendation:* accept. It is how practitioners already read
+parallel links, and it makes 7.2, 7.3 and 7.5 agree.
+
+### P17. Moderators on any link
+
+*Raised by:* the expressiveness test (finding 2) and the practitioner
+and researcher cold reads. *Changes:* spec 7.5, the schema, a new
+error code, the suite and both validators.
+
+To name the variable that moderates an effect, a link must today be
+`"ambiguous"` with reason `interaction`, so a known sign is lost and
+every loop through the link becomes unverifiable. `regime-dependent`
+and `interaction` also overlap.
+
+*Proposal:*
+
+1. A new optional link member, `moderatedBy`: an array of unique node
+   IDs, allowed with any polarity. Every ID must name a node, or
+   `link.moderated-by-unknown-node` is reported.
+2. Reason `interaction` means that the *sign* depends on another
+   variable, named in `dependsOn`.
+3. Reason `regime-dependent` means that the sign depends on the level
+   of the link's own source or target (an inverted U).
+
+*Recommendation:* accept. It is the one finding that changes the core
+for a common case; interaction effects proper stay deferred.
+
+### P18. Order-free arrays hash the same in any order
+
+*Raised by:* the standards cold read (as a blocker). *Changes:* spec
+11.1, both validators and the hashes of affected suite cases.
+
+Spec 11.1 now says plainly that reordering `roles`, `tags`, `sameAs`,
+`dependsOn` or `authors` changes the hash. These arrays hold unique
+items whose order means nothing, except `authors`, whose order is
+credit.
+
+*Proposal:* flattening sorts `roles`, `tags`, `sameAs` and `dependsOn`
+(by UTF-16 code units, as RFC 8785 sorts keys) and omits a loop's
+`"polarity": "unknown"`, which means the same as no polarity
+(spec 8.5). `authors` keeps its order.
+
+*Recommendation:* accept, before tools store hashes. The alternative is
+to keep today's wording, which is honest but makes the identity
+depend on the order of tags.
+
+### P19. No control characters in include paths, as the prose says
+
+*Raised by:* the implementer cold read. *Changes:* the schema's
+include-path pattern, the Java implementation and new suite cases.
+
+Spec 3.8 says include paths contain "no control characters", but the
+pattern rejects only U+0000–U+001F. U+007F and U+0080–U+009F (C1
+controls) pass.
+
+*Proposal:* reject every character of Unicode category Cc
+(U+0000–U+001F and U+007F–U+009F), and say so by range in spec 3.8.
+
+*Recommendation:* accept. The prose already says this (D27: the prose
+wins), and no sensible file name contains these characters.
+
+### P20. The language of the labels
+
+*Raised by:* the practitioner cold read. *Changes:* spec 5, the
+schema, a suite case.
+
+*Proposal:* an optional `metadata.language`, a BCP 47 language tag
+for the model's labels and descriptions. The schema checks only its
+general shape. Labels in several languages stay deferred.
+
+*Recommendation:* accept. It is cheap now and costly to retrofit once
+tools exist.
+
+### P21. A file that exists but cannot be read
+
+*Raised by:* the implementer cold read. *Changes:* spec 9.3 and 12.5,
+the registry, both validators.
+
+Today a file that exists but cannot be read (permissions, an I/O error)
+has no code of its own; `include.not-found` would misreport it.
+
+*Proposal:* a new code, `include.unreadable`. The suite cannot test it
+portably, so, like `include.version-mismatch`, it is listed as not
+covered.
+
+*Recommendation:* accept; a user should not be told that a file they
+can see is missing.
+
+### P22. Keeping named loops through edits, and recording a disputed sign
+
+*Raised by:* the researcher cold read (important) and the practitioner
+cold read (minor). *Changes:* spec 8.1, 13.3 and 7.4, text only.
+
+Inserting a variable on a link, the most common edit to a CLD, breaks
+every named loop through it (`loop.not-closed` or `loop.unknown-link`).
+Separately, workshops often cannot agree on a sign, and the spec does
+not say how to record that.
+
+*Proposal:*
+
+1. Spec 13.3: a tool that splits, merges or re-routes a link SHOULD
+   update every named loop that uses it.
+2. Spec 8.1, informative: how a hand edit breaks a loop, and that the
+   loop's ID survives the repair.
+3. Spec 7.4, informative: a sign disputed between stakeholders is
+   recorded as `"unknown"` with `provenance.status: "disputed"`, or as
+   parallel links marked disputed, until variants exist.
+
+*Recommendation:* accept with SHOULD, not MUST: loops over link IDs
+stay (D10), since node lists break under the same edit.

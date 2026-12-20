@@ -1,7 +1,7 @@
 # Conformance suite design
 
 Status: adopted 2026-12-19 as D15. Builds on D3, D10, D13, D14,
-D16–D25, D29–D47 in [design-decisions.md](design-decisions.md).
+D16–D25, D29–D48 in [design-decisions.md](design-decisions.md).
 The suite and its error codes are unstable until v0.1 is released.
 
 The suite ships with the first draft of the schema, alongside the
@@ -55,7 +55,9 @@ what clause X says".
    files, with their generator and seed kept for reproducibility.
 9. **Traceable.** Every case lists the spec clauses it tests, by their
    clause names (such as `loop.closed`; spec Section 2.5, D35).
-10. **Stable.** Case IDs and error codes are never reused or renamed.
+10. **Stable.** Case IDs and error codes are never reused for a
+    different meaning. Before 1.0 they may be renamed or removed, with
+    each change listed; from 1.0 on, never (D48).
     Cases that stop applying are marked deprecated, not deleted.
 
 ## Layout
@@ -144,7 +146,8 @@ An invalid case:
 
 Fields:
 
-- `id`: equal to the case's path under `cases/`. Never reused.
+- `id`: equal to the case's path under `cases/`. Never reused
+  (renames as in D48).
 - `spec`: the clause names of the spec clauses the case tests.
 - `stage`: one of
   - `parse`: the file is not well-formed JSON, has duplicate keys, is

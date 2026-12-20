@@ -14,6 +14,31 @@ v0.1.
 
 ### Added
 
+- Four AI cold reads of the draft (practitioner, researcher,
+  standards editor, implementer), kept in `docs/cold-reads/`, and
+  their triage in `docs/cold-read-review.md`. They stand in for
+  outside review, weakly.
+- Proposals P16–P22 from the cold reads and the expressiveness test,
+  awaiting decision (spec Appendix B, Q31–Q37): polarity per
+  mechanism, `moderatedBy`, order-free arrays in the hash, control
+  characters in include paths, `metadata.language`, a code for
+  unreadable files, and keeping named loops through edits.
+- Three conformance cases (141 in all) for empty values of the wrong
+  type, such as `"nodes": []`, which are `schema.invalid`.
+- An expressiveness test, `docs/expressiveness-review.md`, with 15
+  made-up example models in `examples/` (eight system archetypes,
+  ambiguous and split links, a moderated effect, a contested link, a
+  self-loop, a three-file workshop model, multilingual labels), all
+  checked by `tests/test_examples.py`. Main findings: a moderated
+  effect cannot keep its sign, and figure-eight dynamics such as
+  Escalation's cannot be named as loops.
+- Decision D48, accepting proposal P15: error codes, warning codes,
+  clause names and conformance case IDs freeze at 1.0 rather than at
+  0.1. Before 1.0 a release may rename or remove them, listing each
+  change in the changelog and the spec; they are never reused. Spec
+  2.5 and 12.8, Appendices B and C, the suite design, AGENTS.md, the
+  reviewer guide, the release notes and the release checklist say so.
+  Outside review no longer has to come before 0.1, only before 1.0.
 - `cldif strip-provenance MODEL`, which removes every `provenance`
   member from the nodes and links of a valid model before it is
   shared, as D23 promised and spec 7.9 recommends. It updates the
@@ -120,6 +145,15 @@ v0.1.
 
 ### Changed
 
+- Editorial fixes from the cold reads, none changing what is valid:
+  spec 3.9 says empty values count as absent only when of the member's
+  own type; 3.4 and 9.7 agree with 3.9 on empty root-only members;
+  11.1 no longer overstates which documents hash the same; 14 no
+  longer defers the `interaction` reason that 7.5 defines; 3.1 says
+  brackets in strings don't count towards depth; 12.1 and the suite
+  README say multi-fault cases are only for validators that report
+  every error; the reviewer guide and suite README name the JSON
+  Schema.
 - README links are now absolute URLs to the repository, so they work
   on PyPI, where the README is the package page (gap 4 of the release
   checklist). A test keeps them absolute and checks that each names a

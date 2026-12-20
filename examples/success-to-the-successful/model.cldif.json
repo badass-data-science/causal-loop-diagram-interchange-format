@@ -1,0 +1,74 @@
+{
+  "cldif": "0.1",
+  "links": {
+    "l1": {
+      "polarity": "+",
+      "source": "share",
+      "target": "resA"
+    },
+    "l2": {
+      "polarity": "+",
+      "source": "resA",
+      "target": "succA"
+    },
+    "l3": {
+      "polarity": "+",
+      "source": "succA",
+      "target": "share"
+    },
+    "l4": {
+      "polarity": "-",
+      "source": "share",
+      "target": "resB"
+    },
+    "l5": {
+      "polarity": "+",
+      "source": "resB",
+      "target": "succB"
+    },
+    "l6": {
+      "polarity": "-",
+      "source": "succB",
+      "target": "share"
+    }
+  },
+  "loops": {
+    "R1": {
+      "links": [
+        "l1",
+        "l2",
+        "l3"
+      ],
+      "polarity": "reinforcing"
+    },
+    "R2": {
+      "links": [
+        "l4",
+        "l5",
+        "l6"
+      ],
+      "polarity": "reinforcing"
+    }
+  },
+  "metadata": {
+    "description": "Generic archetype: two parties compete for one pool of resources, and the one ahead gets more of it.",
+    "title": "Success to the successful"
+  },
+  "nodes": {
+    "resA": {
+      "label": "Resources to A"
+    },
+    "resB": {
+      "label": "Resources to B"
+    },
+    "share": {
+      "label": "Allocation to A instead of B"
+    },
+    "succA": {
+      "label": "Success of A"
+    },
+    "succB": {
+      "label": "Success of B"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "description": "An empty object where a boolean is expected is the wrong type, not an absent member (spec 3.9).",
+  "expect": {
+    "errors": [
+      {
+        "code": "schema.invalid",
+        "file": "model.cldif.json",
+        "pointer": "/links/l1/delay"
+      }
+    ],
+    "valid": false
+  },
+  "features": [],
+  "id": "invalid/schema-empty-object-for-boolean",
+  "root": "model.cldif.json",
+  "spec": [
+    "file.empty-values"
+  ],
+  "stage": "schema"
+}

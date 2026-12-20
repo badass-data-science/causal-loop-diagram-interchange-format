@@ -48,7 +48,7 @@ has no package because it is meant for the Java source launcher.
 
 ### Results
 
-- It passes all 138 conformance cases, and gives the expected hash
+- It passes all 141 conformance cases, and gives the expected hash
   for every valid one.
 - Mutation checks: breaking the key order, the number format, the
   location of a cycle, the precedence of unknown over ambiguous, or

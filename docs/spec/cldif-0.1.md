@@ -12,7 +12,7 @@ drafting, and their answers, are listed in
 and conformance suite are licensed under [Apache-2.0](../../LICENSE)
 (D29.1).
 
-**Basis:** decisions D1–D47 in [design-decisions.md](../design-decisions.md).
+**Basis:** decisions D1–D48 in [design-decisions.md](../design-decisions.md).
 [Appendix C](#appendix-c-traceability) maps each section to the
 decisions it comes from.
 
@@ -135,9 +135,11 @@ name, such as `loop.closed`. Conformance cases and other documents cite
 clauses by these names, not by section numbers, which may change (D35).
 
 A clause name is one or more lowercase ASCII segments separated by dots,
-each using letters, digits and `-`. Once v0.1 is released a clause name
-is never renamed or reused for a different rule; a clause that is
-removed keeps its name retired. Clause names are a separate list from
+each using letters, digits and `-`. A clause name is never reused for a
+different rule; a clause that is removed keeps its name retired. Before
+1.0 a release may rename or remove a clause name; from 1.0 on, clause
+names are never renamed (D48). Section 12.8 says how renames are
+listed. Clause names are a separate list from
 error codes, even where they look alike (`loop.closed` is the rule;
 `loop.not-closed` is the error for breaking it).
 
@@ -175,7 +177,8 @@ error codes, even where they look alike (`loop.closed` is the rule;
    counting the file's top-level value as level 1. So `{}` has depth
    1 and `{"a": [{}]}` has depth 3. A validator MUST accept files up
    to that depth, and MUST report a deeper file as `json.too-deep`
-   (D45). Depth can be measured on the text, before or while parsing.
+   (D45). Depth can be measured on the text, before or while parsing;
+   brackets inside strings do not count.
    A file that is too deep and also breaks another rule of this
    section may be reported with either code.
 
@@ -234,7 +237,8 @@ A file is a JSON object. Its members are (D29.10):
 | `loops` | no | object keyed by loop ID | 8 |
 | `extensions` | no; root only | extensions object | 10 |
 
-"Root only" members MUST NOT appear in a fragment (Section 9.7).
+"Root only" members MUST NOT appear in a fragment with a non-empty
+value (Sections 3.9 and 9.7).
 
 A model with no elements is valid. The smallest valid model is
 `{"cldif": "0.1"}` (D32.3).
@@ -337,7 +341,9 @@ is not required to detect it in this version.
 
 An optional core member whose value is an empty array or an empty
 object is treated exactly as if it were absent, by validation and by
-flattening alike (D40). For example, `"dependsOn": []` is allowed
+flattening alike (D40). This applies only when the member takes a
+value of that type: `"nodes": []`, `"description": []` and
+`"delay": {}` are `schema.invalid`, as any value of the wrong type is. For example, `"dependsOn": []` is allowed
 whatever the ambiguity's reason, `"metadata": {}` in a fragment is not
 an error, and `"delayDetail": {}` on a link without a delay is not an
 error. The JSON Schema MUST accept an empty array or object for every
@@ -972,7 +978,8 @@ Document-level members (`uri`, `metadata` and the file-level
 `extensions` object) are taken from the root file and MUST NOT appear
 in a fragment (D13.7, D31). Each one found in a fragment is reported as
 `include.document-member-in-fragment`, in the fragment, with a pointer
-to the member. Element-level `extensions` are allowed in every file.
+to the member. An empty `metadata` or `extensions` object counts as
+absent (Section 3.9, D40), so it is not reported. Element-level `extensions` are allowed in every file.
 
 ### 9.8 Where checks run
 
@@ -1053,9 +1060,13 @@ model:
 - otherwise keeps every element's `extensions` object, with the value
   under each namespace unchanged.
 
-The omission rule means that documents which mean the same thing, such
-as a link with `"delay": false` and one with no `delay` member, flatten
-and hash the same. It applies only to core members: nothing inside the
+The omission rule means that documents which differ only in such
+members, such as a link with `"delay": false` and one with no `delay`
+member, flatten and hash the same. Other differences change the hash
+even where they do not change the meaning: the order of items in
+`roles`, `tags`, `sameAs`, `dependsOn` or `authors`, a loop's
+`"polarity": "unknown"` against no `polarity`, and every change to
+`metadata`, `uri`, provenance and extensions. It applies only to core members: nothing inside the
 value under an extension namespace is ever changed, even an empty
 object or array there.
 
@@ -1147,6 +1158,9 @@ every file passed the earlier stages. A validator MAY stop at the first
 error, or MAY report every error it finds; both are conforming.
 Sections 9.4 and 9.5 say what one that reports every error reports
 where the list would otherwise depend on the implementation (D46).
+Conformance cases tagged `multi-fault` apply only to validators that
+report every error; one that stops at the first error skips them
+(Section 13.4).
 
 ### 12.2 Validity
 
@@ -1255,8 +1269,14 @@ They are tested from the release that introduces their document type
 *Clause:* `validation.code-stability`
 
 Error and warning codes are lowercase, dot-separated segments with
-hyphens. Once released, a code is never renamed or reused for a
-different meaning. Before v0.1 is released the registry is unstable.
+hyphens. A code is never reused for a different meaning, in any
+release. Before 1.0 a release may rename or remove a code, as it may
+change anything else; from 1.0 on, a code is never renamed (D48).
+
+Each rename or removal of a code or clause name is listed in the
+changelog and in the specification of the release that makes it, in a
+table giving the old name, the new name or "removed", and the version.
+This version renames and removes nothing.
 
 ## 13. Conformance
 
@@ -1327,7 +1347,9 @@ The suite uses synthetic models only (D29.4).
 
 Known limitations deferred beyond these releases include variants and
 overrides, module namespaces, multilingual labels, aligning variables
-across models, interaction effects, levels of abstraction and links to
+across models, interaction effects beyond naming the variable an
+ambiguous link depends on (Section 7.5), levels of abstraction and
+links to
 XMILE models (see [risk-assessment.md](../risk-assessment.md)).
 
 ---
@@ -1392,7 +1414,8 @@ ambiguous and cause the warning `loop.polarity-unverifiable`.
 
 ## Appendix B. Open questions
 
-Questions raised while drafting, and how they were settled.
+Questions raised while drafting, and how they were settled. Q31–Q37
+are open; each has a proposal in the decisions log.
 
 | ID | Section | Question | Status |
 |---|---|---|---|
@@ -1425,6 +1448,14 @@ Questions raised while drafting, and how they were settled.
 | Q27 | 3.1 | Whether nesting depth is limited | 64 levels, `json.too-deep` (D45) |
 | Q28 | 9.4, 9.5, 12.1 | What a validator that reports every error reports after the first | Sections 9.4, 9.5 (D46) |
 | Q29 | 11.2, 13.4 | Whether the conformance suite states model hashes | Yes, for valid cases (D47) |
+| Q30 | 2.5, 12.8 | Whether codes and clause names freeze at 0.1 or at 1.0 | At 1.0; never reused (D48) |
+| Q31 | 7.1–7.3, App. A | Whether polarity is per mechanism or the total effect; asymmetric and reversing links; what a missing link claims | Open: proposal P16 |
+| Q32 | 7.5 | How to name a moderating variable without losing a known sign | Open: proposal P17 |
+| Q33 | 11.1 | Whether the order of items in order-free arrays changes the hash | Open: proposal P18 |
+| Q34 | 3.8 | Which control characters include paths exclude | Open: proposal P19 |
+| Q35 | 5 | How to say what language the labels are in | Open: proposal P20 |
+| Q36 | 9.3, 12.5 | Which code a file that exists but cannot be read gets | Open: proposal P21 |
+| Q37 | 7.4, 8.1, 13.3 | How named loops survive edits; how to record a disputed sign | Open: proposal P22 |
 
 ## Appendix C. Traceability
 
@@ -1434,7 +1465,7 @@ Questions raised while drafting, and how they were settled.
 | 1.3 | Risk assessment, community risk 1 |
 | 2.1 | D27, D29.5, D32.1 |
 | 2.4 | D39 |
-| 2.5 | D32.19, D35 |
+| 2.5 | D32.19, D35, D48 |
 | 3.1 | D3, D14, D34, D45 |
 | 3.2, 3.3 | D28, D18.2, D32.2, D40, D41 |
 | 3.4 | D29.10, D31, D32.3 |
@@ -1453,7 +1484,7 @@ Questions raised while drafting, and how they were settled.
 | 9 | D2, D13, D24.3, D29.6, D31, D32.13, D32.14, D36, D38, D39, D40, D42, D44, D46 |
 | 10 | D1, D18, D23, D28, D30, D31, D32.15–17 |
 | 11 | D13.8, D24, D32.18, D34, D47 |
-| 12 | D13.9, D14, D15, D17, D26, D30, D31, D32.2, D34, D36, D37, D38, D40, D45, D46 |
+| 12 | D13.9, D14, D15, D17, D26, D30, D31, D32.2, D34, D36, D37, D38, D40, D45, D46, D48 |
 | 13 | D12, D15, D27, D29.4, D32.19, D40, D42, D43, D47 |
 | 14 | D21, D25, D26 |
 

@@ -12,9 +12,10 @@ model documents: the variables, causal links and named feedback loops
 of a CLD, split across files if needed. Views (v0.2) and analysis
 documents (v0.3) come later.
 
-**This is a release candidate.** It is published for review. Error
-codes, clause names and every part of the spec may still change
-before v0.1 is final.
+**This is a release candidate.** It is published for review. Every
+part of the spec may still change before v0.1 is final. Error codes
+and clause names may be renamed in any 0.x release, with each rename
+listed, and are never reused; they freeze at 1.0 (D48).
 
 ## What a CLDIF model records
 
@@ -34,12 +35,12 @@ before v0.1 is final.
 
 - **The specification**, [docs/spec/cldif-0.1.md](spec/cldif-0.1.md),
   normative, under CC BY 4.0. Every rule comes from a recorded
-  decision (D1–D47 in [design-decisions.md](design-decisions.md)).
+  decision (D1–D48 in [design-decisions.md](design-decisions.md)).
 - **The JSON Schema** for v0.1 (draft 2020-12).
 - **The reference validator**, the `cldif` Python package (Python
   3.11 or later, one dependency): `cldif validate`, `flatten`, `hash`
   and `fmt`, and `cldif conformance` to run the suite.
-- **The conformance suite**: 138 language-neutral cases (105 invalid,
+- **The conformance suite**: 141 language-neutral cases (108 invalid,
   33 valid), compared by error code, file and JSON Pointer. Every
   valid case gives its expected model hash, and most also give the
   expected flattened model.

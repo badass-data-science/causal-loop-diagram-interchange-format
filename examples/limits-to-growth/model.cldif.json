@@ -1,0 +1,69 @@
+{
+  "cldif": "0.1",
+  "links": {
+    "l1": {
+      "polarity": "+",
+      "source": "effort",
+      "target": "sales"
+    },
+    "l2": {
+      "polarity": "+",
+      "source": "sales",
+      "target": "effort"
+    },
+    "l3": {
+      "polarity": "+",
+      "source": "sales",
+      "target": "saturation"
+    },
+    "l4": {
+      "polarity": "-",
+      "source": "saturation",
+      "target": "sales"
+    },
+    "l5": {
+      "polarity": "-",
+      "source": "market",
+      "target": "saturation"
+    }
+  },
+  "loops": {
+    "B1": {
+      "label": "Limit",
+      "links": [
+        "l3",
+        "l4"
+      ],
+      "polarity": "balancing"
+    },
+    "R1": {
+      "label": "Growth",
+      "links": [
+        "l1",
+        "l2"
+      ],
+      "polarity": "reinforcing"
+    }
+  },
+  "metadata": {
+    "description": "Generic archetype: a reinforcing growth loop meets a balancing loop whose strength rises as a fixed limit is approached.",
+    "title": "Limits to growth"
+  },
+  "nodes": {
+    "effort": {
+      "label": "Sales effort"
+    },
+    "market": {
+      "label": "Market size",
+      "roles": [
+        "exogenous"
+      ]
+    },
+    "sales": {
+      "label": "Sales"
+    },
+    "saturation": {
+      "label": "Market saturation"
+    }
+  }
+}

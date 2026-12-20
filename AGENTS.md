@@ -22,6 +22,8 @@ in Java.
 | `docs/release-checklist.md` | Readiness review and the steps of a release |
 | `docs/release-notes-0.1.md` | Draft release notes for v0.1 |
 | `docs/reviewer-guide.md` | What outside reviewers should read and answer, and how to send feedback |
+| `docs/expressiveness-review.md` | What CLDIF 0.1 can and cannot express, tested on example models |
+| `docs/cold-read-review.md`, `docs/cold-reads/` | Four AI cold reads of the draft, and how each finding was handled |
 | `docs/prior-art-review.md` | Existing formats and research, with verification status |
 | `docs/publication-venues.md` | Where the standard could be published |
 | `docs/cld-schema-and-lean.md` | The initial discussion (partly superseded; see D27) |
@@ -29,6 +31,7 @@ in Java.
 | `src/cldif/schemas/cldif-0.1.schema.json` | JSON Schema for v0.1 |
 | `conformance/` | Language-neutral conformance suite and the code registry (`error-codes.json`) |
 | `tests/` | pytest suite for the validator, schema and conformance suite |
+| `examples/` | Made-up example models (system archetypes and common practices), checked by `tests/test_examples.py` |
 | `implementations/` | Second implementation (`java/Cldif.java`, written from the spec) and `differential_fuzz.py`, which compares it with the reference validator |
 | `pyproject.toml` | Package metadata for pip and PyPI; ruff and mypy settings |
 | `.github/workflows/ci.yml` | CI: lint, type check, tests, conformance suite (Python and Java), Error Prone on the Java code, differential fuzzing, package build |
@@ -42,7 +45,7 @@ in Java.
   (D27, D32.1). A Lean formalization is planned but not normative.
 - **Decisions live in `docs/design-decisions.md`.** Don't change
   behavior in the spec without a decision that says so. A new decision
-  gets the next free number (`D48`, …), a "Decided YYYY-MM-DD" line, and
+  gets the next free number (`D49`, …), a "Decided YYYY-MM-DD" line, and
   a *Why:* paragraph. Decisions are never renumbered; a later decision
   that changes an earlier one says "Refines Dn" or "Supersedes Dn", and
   the earlier one gets a short pointer to it.
@@ -60,13 +63,15 @@ When you change one of these, update every place it appears:
   registry in `docs/conformance-suite-design.md` and
   `conformance/error-codes.json` (`tests/test_registry.py` checks all
   three). Codes are dotted
-  lowercase segments with hyphens (`loop.not-closed`), and once
-  released are never renamed or reused.
+  lowercase segments with hyphens (`loop.not-closed`). A code is never
+  reused for a different meaning. Before 1.0 a release may rename or
+  remove one, listing it in the changelog and the spec's table of
+  renames; from 1.0 on, never (D48).
 - **Clause names** (`loop.closed`, shown as *Clause:* under each spec
   heading): stable identifiers that conformance cases cite. Never
-  rename or reuse one after v0.1 is released; renumbering sections is
-  fine (D35).
-- **Decision ranges** quoted in `README.md` ("D1–D47") and at the top of
+  reuse one; renaming follows the same rules as codes (D35, D48).
+  Renumbering sections is fine.
+- **Decision ranges** quoted in `README.md` ("D1–D48") and at the top of
   `docs/conformance-suite-design.md`.
 - **Traceability:** spec Appendix C maps sections to decisions; spec
   Appendix B records the questions raised while drafting.
@@ -159,6 +164,12 @@ commit's `Co-Authored-By` trailer, not here.
 | `docs/release-checklist.md` | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
 | `docs/release-notes-0.1.md` | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
 | `docs/reviewer-guide.md` | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
+| `docs/expressiveness-review.md` | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
+| `docs/cold-read-review.md` | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
+| `docs/cold-reads/practitioner.md` | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`), as a cold-read subagent | 2.1.353 |
+| `docs/cold-reads/researcher.md`, `docs/cold-reads/standards.md` | 2026-12-19 | Claude Sonnet 5.5 (`claude-sonnet-5-5`), as cold-read subagents | 2.1.353 |
+| `docs/cold-reads/implementer.md` | 2026-12-19 | Claude Haiku 5.5 (`claude-haiku-5-5`), as a cold-read subagent | 2.1.353 |
+| `examples/` (all files) | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
 
 For files created in earlier sessions, the model comes from their
 commits' `Co-Authored-By` trailers; the Claude Code version used for

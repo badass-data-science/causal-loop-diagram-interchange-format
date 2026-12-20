@@ -1,0 +1,37 @@
+{
+  "cldif": "0.1",
+  "links": {
+    "l1": {
+      "mechanism": "revenue per unit",
+      "polarity": "+",
+      "source": "price",
+      "target": "revenue"
+    },
+    "l2": {
+      "mechanism": "demand response",
+      "polarity": "-",
+      "source": "price",
+      "target": "units"
+    },
+    "l3": {
+      "polarity": "+",
+      "source": "units",
+      "target": "revenue"
+    }
+  },
+  "metadata": {
+    "description": "The same belief with one link per mechanism, as spec 7.5 recommends.",
+    "title": "Price and revenue, split by mechanism"
+  },
+  "nodes": {
+    "price": {
+      "label": "Price"
+    },
+    "revenue": {
+      "label": "Revenue"
+    },
+    "units": {
+      "label": "Units sold"
+    }
+  }
+}

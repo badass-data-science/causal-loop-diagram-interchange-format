@@ -1,0 +1,88 @@
+{
+  "cldif": "0.1",
+  "links": {
+    "l1": {
+      "polarity": "+",
+      "source": "symptom",
+      "target": "quickfix"
+    },
+    "l2": {
+      "polarity": "-",
+      "source": "quickfix",
+      "target": "symptom"
+    },
+    "l3": {
+      "polarity": "+",
+      "source": "symptom",
+      "target": "fundamental"
+    },
+    "l4": {
+      "delay": true,
+      "polarity": "-",
+      "source": "fundamental",
+      "target": "symptom"
+    },
+    "l5": {
+      "polarity": "+",
+      "source": "quickfix",
+      "target": "side"
+    },
+    "l6": {
+      "polarity": "-",
+      "source": "side",
+      "target": "fundamental"
+    }
+  },
+  "loops": {
+    "B1": {
+      "label": "Quick fix",
+      "links": [
+        "l1",
+        "l2"
+      ],
+      "polarity": "balancing"
+    },
+    "B2": {
+      "label": "Fundamental solution",
+      "links": [
+        "l3",
+        "l4"
+      ],
+      "polarity": "balancing"
+    },
+    "R1": {
+      "label": "Addiction",
+      "links": [
+        "l5",
+        "l6",
+        "l4",
+        "l1"
+      ],
+      "polarity": "reinforcing"
+    }
+  },
+  "metadata": {
+    "description": "Generic archetype: a quick symptomatic fix weakens the slower fundamental solution through a side effect.",
+    "title": "Shifting the burden"
+  },
+  "nodes": {
+    "fundamental": {
+      "label": "Fundamental solution",
+      "roles": [
+        "policy"
+      ]
+    },
+    "quickfix": {
+      "label": "Symptomatic solution",
+      "roles": [
+        "policy"
+      ]
+    },
+    "side": {
+      "label": "Side effect"
+    },
+    "symptom": {
+      "label": "Problem symptom"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "cldif": "0.1",
+  "nodes": {
+    "quality": {
+      "label": "Service quality"
+    },
+    "workload": {
+      "label": "Workload"
+    }
+  }
+}

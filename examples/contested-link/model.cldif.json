@@ -1,0 +1,54 @@
+{
+  "cldif": "0.1",
+  "links": {
+    "l1": {
+      "polarity": "+",
+      "provenance": {
+        "addedBy": "group 1",
+        "status": "disputed"
+      },
+      "source": "overtime",
+      "tags": [
+        "group-1"
+      ],
+      "target": "output"
+    },
+    "l2": {
+      "polarity": "-",
+      "provenance": {
+        "addedBy": "group 2",
+        "status": "disputed"
+      },
+      "source": "overtime",
+      "tags": [
+        "group-2"
+      ],
+      "target": "output"
+    },
+    "l3": {
+      "polarity": "+",
+      "source": "overtime",
+      "target": "fatigue"
+    },
+    "l4": {
+      "polarity": "-",
+      "source": "fatigue",
+      "target": "output"
+    }
+  },
+  "metadata": {
+    "description": "Two stakeholder groups disagree on the sign of the effect of overtime on output. Both beliefs are recorded as parallel links marked disputed.",
+    "title": "A contested link"
+  },
+  "nodes": {
+    "fatigue": {
+      "label": "Fatigue"
+    },
+    "output": {
+      "label": "Output"
+    },
+    "overtime": {
+      "label": "Overtime"
+    }
+  }
+}

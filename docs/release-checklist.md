@@ -14,13 +14,13 @@ Checked and ready:
 
 - **Checks.** On `main`: ruff, ruff format, mypy (strict), 533 tests on
   Python 3.11–3.14 and on macOS and Windows, the conformance suite in
-  Python and Java (138 of 138), Error Prone, differential fuzzing, and
+  Python and Java (141 of 141), Error Prone, differential fuzzing, and
   the package build. All pass in CI.
 - **No open questions.** The decisions log has no proposals awaiting
   decision, and every question in spec Appendix B is settled.
 - **Consistency.** Error codes agree across spec 12.5–12.7, the suite
   design and `conformance/error-codes.json` (checked by
-  `tests/test_registry.py`). Decision ranges (D1–D47) agree in the
+  `tests/test_registry.py`). Decision ranges (D1–D48) agree in the
   README, the spec and the suite design.
 - **Examples.** The README's example model and spec Appendix A both
   validate. The Appendix A example is a conformance case
@@ -36,8 +36,13 @@ Gaps found, to settle before the release:
 
 1. **Outside review.** The spec, both validators and the tests were
    all written by the same AI model, so they may share blind spots.
-   Error codes and clause names are frozen once v0.1 is released (spec
-   2.5, 12.8). See [reviewer-guide.md](reviewer-guide.md).
+   Since D48 (2026-12-19), error codes and clause names freeze at 1.0,
+   not at 0.1, so this no longer has to happen before 0.1: review is
+   sought through the release itself (see
+   [reviewer-guide.md](reviewer-guide.md)). It still has to happen
+   before 1.0. Meanwhile the
+   [expressiveness review](expressiveness-review.md) and AI cold
+   reads stand in for it, as weaker checks.
 2. ~~**Provenance stripping.**~~ Settled 2026-12-19: D23 said the
    reference tool "can strip provenance before sharing", but `cldif`
    had no command for it. The maintainer chose to add one:
@@ -72,12 +77,15 @@ test, with the "unstable" notes still in place.
 
 ## Final release
 
-- [ ] Reviewers' findings are answered: each becomes a decision (D48,
-      …), a fix, or a recorded "won't change", with the reasoning.
-- [ ] Gap 1 (outside review) is closed.
-- [ ] The freeze: remove the "unstable" and "working draft" notes.
-      They are in the spec's status line, the last sentence of spec
-      12.8, `conformance/README.md` and the README's status box.
+- [ ] Findings so far (expressiveness review, cold reads, any outside
+      review) are answered: each becomes a decision (D49, …), a fix,
+      or a recorded "won't change", with the reasoning.
+- [ ] Replace the "working draft" and "unstable" notes with "0.x:
+      names may be renamed before 1.0 (D48)". They are in the spec's
+      status line, `conformance/README.md`,
+      `docs/conformance-suite-design.md` and the README's status box.
+- [ ] Spec 12.8: list any renames since the previous release, or say
+      there are none.
 - [ ] Spec status line: "Version 0.1, released YYYY-MM-DD".
 - [ ] `pyproject.toml`: classifier `Development Status :: 3 - Alpha`.
 - [ ] `src/cldif/__init__.py`: `__version__ = "0.1.0"`.
@@ -90,6 +98,13 @@ test, with the "unstable" notes still in place.
       Publishing from a GitHub Actions workflow to an API token.
 - [ ] After the release: set `__version__` to `0.2.0.dev0`, and open
       a new "Unreleased" section in the changelog.
+
+## Version 1.0
+
+- [ ] Gap 1 (outside review) is closed.
+- [ ] The freeze (D48): from 1.0 on, codes, clause names and case IDs
+      are never renamed. Spec 2.5 and 12.8 say so without the "before
+      1.0" allowance.
 
 ## Versions
 

@@ -13,7 +13,7 @@ P9 and P10 as D22, D23, D24 and D25. P2 (views) became D21.
 
 **Status update, 2026-12-19, after D47.** The v0.1 draft now exists:
 the prose spec, the JSON Schema, the Python reference validator, a
-second implementation in Java and a conformance suite of 138 cases.
+second implementation in Java and a conformance suite of 141 cases.
 Each item below ends with a *Status:* line saying whether it was
 resolved, by which decision, or what is still open. The original text
 of each item is kept, so the reasoning stays readable.
@@ -29,10 +29,10 @@ of each item is kept, so the reasoning stays readable.
    *Mitigation:* mark the suite and error codes as unstable until v0.1.
    *Status:* resolved. The schema, the spec's member tables, the
    validator and the suite were written together (D27–D47), and the
-   suite and codes are still marked unstable. What remains is the
-   moment they freeze: once v0.1 is released, codes can never be
-   renamed (spec 12.8), so outside review should come first (see
-   [reviewer-guide.md](reviewer-guide.md)).
+   suite and codes are still marked unstable. Since D48, codes and
+   clause names freeze at 1.0, not at 0.1, so a release without
+   outside review no longer makes bad names permanent; review is
+   still needed before 1.0 (see [reviewer-guide.md](reviewer-guide.md)).
 
 2. **Named loops written as link IDs (D10) are fragile under the most
    common CLD edit.** Inserting an intermediate variable on a link
@@ -93,7 +93,7 @@ of each item is kept, so the reasoning stays readable.
 
    *Status:* the third risk is much reduced. A second implementation
    in Java was written from the prose (`implementations/`). It passes
-   all 138 cases, and differential fuzzing found no disagreement on
+   all 141 cases, and differential fuzzing found no disagreement on
    18,000 random models before D44–D47 and 23,000 after. Writing it
    raised the questions settled as D44–D47. Both implementations were
    written by the same AI model, though, so they may share blind

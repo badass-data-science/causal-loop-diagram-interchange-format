@@ -1,0 +1,25 @@
+{
+  "cldif": "0.1",
+  "includes": [
+    {
+      "path": "../shared.cldif.json"
+    }
+  ],
+  "links": {
+    "staff.l1": {
+      "polarity": "+",
+      "source": "workload",
+      "target": "staff.stress"
+    },
+    "staff.l2": {
+      "polarity": "-",
+      "source": "staff.stress",
+      "target": "quality"
+    }
+  },
+  "nodes": {
+    "staff.stress": {
+      "label": "Stress"
+    }
+  }
+}
