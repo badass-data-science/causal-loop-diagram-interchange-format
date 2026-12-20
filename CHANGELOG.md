@@ -171,6 +171,11 @@ v0.1.
 
 ### Changed
 
+- The README is rewritten as the PyPI page: installing with
+  `pip install --pre cldif`, a first model with its real output, a table
+  of commands, the Python API, where to get the conformance suite, and
+  development steps. `tests/test_readme.py` now checks that the example
+  is valid and that the output shown is what the validator prints.
 - Editorial fixes from the cold reads, none changing what is valid:
   spec 3.9 says empty values count as absent only when of the member's
   own type; 3.4 and 9.7 agree with 3.9 on empty root-only members;
