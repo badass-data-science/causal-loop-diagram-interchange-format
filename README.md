@@ -14,7 +14,8 @@ computed on, and exchanged between tools.
 > **Status: design phase, pre-release.** The design decisions are
 > recorded in [`docs/`](docs/). First drafts of the v0.1 schema,
 > reference validator and conformance suite are here. Nothing is
-> stable yet.
+> stable yet. Reviewers: start with the
+> [reviewer guide](docs/reviewer-guide.md).
 
 ## Why a new format
 
@@ -121,6 +122,8 @@ differential fuzzing (see [implementations/](implementations/README.md)).
 | [prior-art-review.md](docs/prior-art-review.md) | Review of existing formats and research, with sources and verification status |
 | [conformance-suite-design.md](docs/conformance-suite-design.md) | How the conformance suite is structured, and the error-code registry |
 | [risk-assessment.md](docs/risk-assessment.md) | Short-term and adoption risks, and known limitations |
+| [reviewer-guide.md](docs/reviewer-guide.md) | What to read and which questions matter most, for outside reviewers |
+| [release-checklist.md](docs/release-checklist.md) | Readiness review and the steps of a release |
 | [publication-venues.md](docs/publication-venues.md) | Where a standard like this can be published |
 | [cld-schema-and-lean.md](docs/cld-schema-and-lean.md) | The initial discussion that started the project (partly superseded) |
 

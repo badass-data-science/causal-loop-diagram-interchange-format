@@ -14,6 +14,16 @@ v0.1.
 
 ### Added
 
+- A reviewer guide, `docs/reviewer-guide.md`: reading paths for CLD
+  practitioners, standards reviewers and implementers, 13 questions
+  that matter most before codes and clause names freeze, and how to
+  send feedback. Linked from the README.
+- A release checklist, `docs/release-checklist.md`, with a readiness
+  review of v0.1. Four gaps to settle before the release: outside
+  review, the provenance stripping D23 promises, the unchecked
+  *Business Dynamics* citation, and relative links in the README,
+  which is also the PyPI page. Draft release notes,
+  `docs/release-notes-0.1.md`.
 - Error Prone static analysis of the Java implementation, in CI (a new
   `java-lint` job) and locally with `implementations/java/error-prone.sh`,
   which downloads pinned, checksummed jars from Maven Central. Its
@@ -103,6 +113,14 @@ v0.1.
 
 ### Changed
 
+- Risk assessment brought up to date: every risk now ends with a
+  status line (resolved, by which decision, or still open). Sources
+  checked for the "To verify before citing" list: the two polarity
+  definitions and Richardson's critique (through Schaffernicht 2007
+  and Sterman 2001; Richardson 1997 itself now needs a login), fuzzy
+  cognitive maps (Osoba and Kosko 2019), and Levins' loop analysis
+  (signed digraphs confirmed; the claim that self-loops are central
+  only partly). *Business Dynamics* Table 5-1 still needs the book.
 - Sixth consistency review, of the spec, schema and reference validator
   against each other. Four questions it raised became proposals P11–P14
   and questions Q26–Q29 in the spec's Appendix B, since accepted as
