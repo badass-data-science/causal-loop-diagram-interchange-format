@@ -3,6 +3,7 @@
 [![CI](https://github.com/badass-data-science/cldif/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/badass-data-science/cldif/actions/workflows/ci.yml)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 [![Checked with mypy](https://www.mypy-lang.org/static/mypy_badge.svg)](https://mypy-lang.org/)
+[![Java: checked with Error Prone](https://img.shields.io/badge/java-checked%20with%20Error%20Prone-blue)](https://errorprone.info/)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)](pyproject.toml)
 [![License: Apache-2.0 and CC BY 4.0](https://img.shields.io/badge/license-Apache--2.0%20%2F%20CC%20BY%204.0-blue)](#license)
 

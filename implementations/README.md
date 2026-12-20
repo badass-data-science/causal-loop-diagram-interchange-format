@@ -30,6 +30,22 @@ java implementations/java/Cldif.java conformance [SUITE]
 prints one result per line. `conformance` runs the suite with its own
 runner, which follows the comparison rules in `conformance/README.md`.
 
+### Static analysis
+
+CI compiles the file with `javac -Xlint:all -Werror` and with
+[Error Prone](https://errorprone.info/), which runs inside `javac` and
+reports likely bugs. Any warning from either fails the build. To run
+Error Prone locally (JDK 21 or later, and curl):
+
+```
+sh implementations/java/error-prone.sh
+```
+
+The script downloads two pinned jars from Maven Central into
+`build/error-prone/` and checks their SHA-256 digests before use. It
+runs Error Prone's default checks, except `DefaultPackage`: the file
+has no package because it is meant for the Java source launcher.
+
 ### Results
 
 - It passes all 138 conformance cases, and gives the expected hash

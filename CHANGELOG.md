@@ -14,6 +14,12 @@ v0.1.
 
 ### Added
 
+- Error Prone static analysis of the Java implementation, in CI (a new
+  `java-lint` job) and locally with `implementations/java/error-prone.sh`,
+  which downloads pinned, checksummed jars from Maven Central. Its
+  first run found no bugs; four style findings were fixed (an
+  arrow-form `switch`, boolean literals, and `split("/", -1)` to match
+  `normalize`). A README badge links to Error Prone.
 - Decisions D44–D47, accepting proposals P11–P14 of the sixth
   consistency review:
   - D44: include paths are normalized before lookup, so segments that
