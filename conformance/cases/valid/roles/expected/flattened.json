@@ -11,17 +11,17 @@
     "a": {
       "label": "A",
       "roles": [
-        "stock",
         "goal",
-        "policy"
+        "policy",
+        "stock"
       ]
     },
     "b": {
       "label": "B",
       "roles": [
+        "cldifx.tools:flag",
         "exogenous",
-        "org.example:Symptom_1",
-        "cldifx.tools:flag"
+        "org.example:Symptom_1"
       ]
     }
   }

@@ -14,13 +14,13 @@ Checked and ready:
 
 - **Checks.** On `main`: ruff, ruff format, mypy (strict), 533 tests on
   Python 3.11–3.14 and on macOS and Windows, the conformance suite in
-  Python and Java (141 of 141), Error Prone, differential fuzzing, and
+  Python and Java (151 of 151), Error Prone, differential fuzzing, and
   the package build. All pass in CI.
 - **No open questions.** The decisions log has no proposals awaiting
   decision, and every question in spec Appendix B is settled.
 - **Consistency.** Error codes agree across spec 12.5–12.7, the suite
   design and `conformance/error-codes.json` (checked by
-  `tests/test_registry.py`). Decision ranges (D1–D48) agree in the
+  `tests/test_registry.py`). Decision ranges (D1–D55) agree in the
   README, the spec and the suite design.
 - **Examples.** The README's example model and spec Appendix A both
   validate. The Appendix A example is a conformance case
@@ -78,7 +78,7 @@ test, with the "unstable" notes still in place.
 ## Final release
 
 - [ ] Findings so far (expressiveness review, cold reads, any outside
-      review) are answered: each becomes a decision (D49, …), a fix,
+      review) are answered: each becomes a decision (D56, …), a fix,
       or a recorded "won't change", with the reasoning.
 - [ ] Replace the "working draft" and "unstable" notes with "0.x:
       names may be renamed before 1.0 (D48)". They are in the spec's

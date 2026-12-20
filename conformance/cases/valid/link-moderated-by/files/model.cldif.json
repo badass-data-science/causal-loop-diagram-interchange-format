@@ -1,0 +1,42 @@
+{
+  "cldif": "0.1",
+  "links": {
+    "l1": {
+      "moderatedBy": [
+        "experience",
+        "budget"
+      ],
+      "polarity": "+",
+      "source": "training",
+      "target": "productivity"
+    },
+    "l2": {
+      "polarity": "+",
+      "source": "productivity",
+      "target": "training"
+    }
+  },
+  "loops": {
+    "R1": {
+      "links": [
+        "l1",
+        "l2"
+      ],
+      "polarity": "reinforcing"
+    }
+  },
+  "nodes": {
+    "budget": {
+      "label": "Budget"
+    },
+    "experience": {
+      "label": "Experience"
+    },
+    "productivity": {
+      "label": "Productivity"
+    },
+    "training": {
+      "label": "Training"
+    }
+  }
+}

@@ -2,14 +2,11 @@
   "cldif": "0.1",
   "links": {
     "l1": {
-      "ambiguity": {
-        "dependsOn": [
-          "experience"
-        ],
-        "note": "Always positive; stronger with more experience.",
-        "reason": "interaction"
-      },
-      "polarity": "ambiguous",
+      "mechanism": "stronger with more experience",
+      "moderatedBy": [
+        "experience"
+      ],
+      "polarity": "+",
       "source": "training",
       "target": "productivity"
     },
@@ -23,10 +20,26 @@
       "polarity": "+",
       "source": "experience",
       "target": "productivity"
+    },
+    "l4": {
+      "mechanism": "results justify more training budget",
+      "polarity": "+",
+      "source": "productivity",
+      "target": "training"
+    }
+  },
+  "loops": {
+    "R1": {
+      "label": "Training pays",
+      "links": [
+        "l1",
+        "l4"
+      ],
+      "polarity": "reinforcing"
     }
   },
   "metadata": {
-    "description": "Training raises productivity, more strongly for experienced staff. The only way to record the dependence on experience is an ambiguous link with reason interaction, which drops the known positive sign.",
+    "description": "Training raises productivity, more strongly for experienced staff. The link keeps its positive sign and names experience in moderatedBy (spec 7.10, D50), so the loop through it is checked.",
     "title": "A moderated effect"
   },
   "nodes": {

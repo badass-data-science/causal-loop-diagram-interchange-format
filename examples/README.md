@@ -11,7 +11,8 @@ them describes a real organization (D29.4).
   `tragedy-of-the-commons`, `growth-and-underinvestment`.
 - **Practices around links:** `ambiguous-price` (a link not yet split,
   which gives the warning `link.opposing-mechanisms`), `split-price`
-  (the same belief, one link per mechanism), `moderated-effect`,
+  (the same belief, one link per mechanism), `moderated-effect` (a
+  link that keeps its sign and names its moderator in `moderatedBy`),
   `contested-link`, `self-loop`.
 - **Models in several files:** `workshop`, two workshop groups' diagrams
   joined through shared variables.

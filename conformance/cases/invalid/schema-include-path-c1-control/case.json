@@ -1,0 +1,21 @@
+{
+  "description": "Include paths contain no control characters; U+0085 (NEXT LINE, a C1 control) is one (D52).",
+  "expect": {
+    "errors": [
+      {
+        "code": "schema.invalid",
+        "file": "model.cldif.json",
+        "pointer": "/includes/0/path"
+      }
+    ],
+    "valid": false
+  },
+  "features": [],
+  "id": "invalid/schema-include-path-c1-control",
+  "root": "model.cldif.json",
+  "spec": [
+    "file.string-patterns",
+    "include.paths"
+  ],
+  "stage": "schema"
+}

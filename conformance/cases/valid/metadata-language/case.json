@@ -1,0 +1,14 @@
+{
+  "description": "metadata.language is a BCP 47 tag; the schema checks only its shape, so a private-use tag is accepted (D53).",
+  "expect": {
+    "hash": "sha256:2a99806a12f7be955f82c27e62db8270f961893df71f611fda3c2323c76b190f",
+    "valid": true
+  },
+  "features": [],
+  "id": "valid/metadata-language",
+  "root": "model.cldif.json",
+  "spec": [
+    "metadata"
+  ],
+  "stage": "schema"
+}

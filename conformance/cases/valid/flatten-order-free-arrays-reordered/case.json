@@ -1,0 +1,17 @@
+{
+  "description": "The same model as valid/flatten-order-free-arrays with every order-free array reordered and no loop polarity: the same hash (D51).",
+  "expect": {
+    "hash": "sha256:1f24857bd243138cb7c03c30a9b268c2ab341ad9dd66587594fe5c100eeed2d3",
+    "valid": true
+  },
+  "features": [
+    "named-loops",
+    "ambiguous-polarity"
+  ],
+  "id": "valid/flatten-order-free-arrays-reordered",
+  "root": "model.cldif.json",
+  "spec": [
+    "flatten"
+  ],
+  "stage": "model"
+}

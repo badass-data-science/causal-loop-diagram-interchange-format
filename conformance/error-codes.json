@@ -85,6 +85,17 @@
     },
     {
       "clauses": [
+        "include.paths"
+      ],
+      "code": "include.unreadable",
+      "kind": "error",
+      "meaning": "An include path names a file that exists but cannot be read",
+      "note": "Depends on file permissions or I/O errors, which a case made of plain files cannot set up portably, so v0.1 has no case for it (D54).",
+      "since": "0.1",
+      "stage": "include"
+    },
+    {
+      "clauses": [
         "include.loading"
       ],
       "code": "include.cycle",
@@ -192,6 +203,16 @@
       "code": "link.delay-detail-without-delay",
       "kind": "error",
       "meaning": "delayDetail on a link whose delay is not true",
+      "since": "0.1",
+      "stage": "model"
+    },
+    {
+      "clauses": [
+        "link.moderated-by"
+      ],
+      "code": "link.moderated-by-unknown-node",
+      "kind": "error",
+      "meaning": "moderatedBy names a node that does not exist",
       "since": "0.1",
       "stage": "model"
     },

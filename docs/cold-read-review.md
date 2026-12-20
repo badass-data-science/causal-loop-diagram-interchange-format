@@ -54,21 +54,22 @@ raised independently are marked with the reviews that raised them.
 | E6 | Spec 12.1 allows stopping at the first error, and the suite README requires the full set for multi-fault cases | implementer | Both say multi-fault cases apply only to validators that report every error |
 | E7 | The normative JSON Schema is not named in the reviewer guide or the suite README | implementer | Both name it |
 
-## Proposed, awaiting the maintainer
+## Proposed, then accepted
 
-Findings that would change meaning or validity are proposals in
-[design-decisions.md](design-decisions.md), each with a
-recommendation, and open questions Q31–Q37 in spec Appendix B.
+Findings that would change meaning or validity became proposals
+P16–P22, each with a recommendation. The maintainer accepted all seven
+on 2026-12-19 as D49–D55 (questions Q31–Q37 in spec Appendix B are
+settled).
 
-| | Proposal | Raised by |
+| | Proposal (decision) | Raised by |
 |---|---|---|
-| P16 | Polarity is the effect through each link's mechanism; parallel links of opposite sign are not a contradiction; ratchets and reversing effects; a missing link claims nothing; rework Appendix A | practitioner (blocker), researcher (blocker) |
-| P17 | `moderatedBy` on any link, so a moderated effect keeps its sign; sharper `interaction` and `regime-dependent` | practitioner, researcher, [expressiveness review](expressiveness-review.md) |
-| P18 | Order-free arrays (`roles`, `tags`, `sameAs`, `dependsOn`) are sorted when flattening, so their order does not change the hash | standards (blocker) |
-| P19 | Include paths reject every Unicode control character, as the prose says; the pattern misses U+007F–U+009F | implementer |
-| P20 | `metadata.language`, a BCP 47 tag for the labels | practitioner |
-| P21 | A code for a file that exists but cannot be read | implementer |
-| P22 | Tools SHOULD update named loops when they split a link; how to record a disputed sign | researcher, practitioner |
+| P16 (D49) | Polarity is the effect through each link's mechanism; parallel links of opposite sign are not a contradiction; ratchets and reversing effects; a missing link claims nothing; rework Appendix A | practitioner (blocker), researcher (blocker) |
+| P17 (D50) | `moderatedBy` on any link, so a moderated effect keeps its sign; sharper `interaction` and `regime-dependent` | practitioner, researcher, [expressiveness review](expressiveness-review.md) |
+| P18 (D51) | Order-free arrays (`roles`, `tags`, `sameAs`, `dependsOn`) are sorted when flattening, so their order does not change the hash | standards (blocker) |
+| P19 (D52) | Include paths reject every Unicode control character, as the prose says; the pattern misses U+007F–U+009F | implementer |
+| P20 (D53) | `metadata.language`, a BCP 47 tag for the labels | practitioner |
+| P21 (D54) | A code for a file that exists but cannot be read | implementer |
+| P22 (D55) | Tools SHOULD update named loops when they split a link; how to record a disputed sign | researcher, practitioner |
 
 ## Not changed now
 

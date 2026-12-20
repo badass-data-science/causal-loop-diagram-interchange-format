@@ -13,7 +13,7 @@ P9 and P10 as D22, D23, D24 and D25. P2 (views) became D21.
 
 **Status update, 2026-12-19, after D47.** The v0.1 draft now exists:
 the prose spec, the JSON Schema, the Python reference validator, a
-second implementation in Java and a conformance suite of 141 cases.
+second implementation in Java and a conformance suite of 151 cases.
 Each item below ends with a *Status:* line saying whether it was
 resolved, by which decision, or what is still open. The original text
 of each item is kept, so the reasoning stays readable.
@@ -93,9 +93,10 @@ of each item is kept, so the reasoning stays readable.
 
    *Status:* the third risk is much reduced. A second implementation
    in Java was written from the prose (`implementations/`). It passes
-   all 141 cases, and differential fuzzing found no disagreement on
-   18,000 random models before D44–D47 and 23,000 after. Writing it
-   raised the questions settled as D44–D47. Both implementations were
+   all 151 cases, and differential fuzzing found no disagreement on
+   18,000 random models before D44–D47, 23,000 after them and 21,000
+   after D49–D55. Writing it raised the questions settled as D44–D47.
+   Both implementations were
    written by the same AI model, though, so they may share blind
    spots; an implementation by other people is still needed. The
    first two risks are open: the prior-art review still has items
@@ -181,7 +182,8 @@ of each item is kept, so the reasoning stays readable.
      give guidance on enumeration limits.
 
    *Status:* all three are open. Multilingual labels are named as a
-   known limitation in spec 14. The spec gives no guidance on loop
+   known limitation in spec 14; since D53, `metadata.language` at
+   least says which language the labels are in. The spec gives no guidance on loop
    enumeration yet; it stores only named loops (D5).
 
 ## 3. Ways of thinking about CLDs the design misses
@@ -207,8 +209,11 @@ of each item is kept, so the reasoning stays readable.
   *Proposed:* part of P6 (an optional reason for ambiguity).
   *Status:* resolved by D19 (spec 7.5): `ambiguity.reason` is
   `regime-dependent`, `opposing-mechanisms` or `interaction`, and an
-  interaction may name the nodes it depends on (`dependsOn`). Real
-  interaction effects between links are still deferred.
+  interaction may name the nodes it depends on (`dependsOn`). Since
+  D50, `interaction` means that the sign depends on another variable,
+  and any link may name the variables that change its size in
+  `moderatedBy`, keeping its sign. Real interaction effects between
+  links are still deferred.
 - **Links carry more than polarity.** Practitioners also record
   confidence that the link exists at all, evidence (SD-JSON's
   `reasoning`), strength (LOOPY, Kumu), and delay *length*, not just

@@ -419,8 +419,9 @@ public final class Cldif {
     static final Pattern URI = Pattern.compile("[A-Za-z][A-Za-z0-9+.-]*:[!-~]*");
     static final Pattern DATE = Pattern.compile("[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])");
     static final Pattern INCLUDE_PATH = Pattern.compile(
-            "(?![A-Za-z][A-Za-z0-9+.-]*:)[^\\x00-\\x1F\\\\/]+(/[^\\x00-\\x1F\\\\/]+)*");
+            "(?![A-Za-z][A-Za-z0-9+.-]*:)[^\\x00-\\x1F\\x7F-\\x9F\\\\/]+(/[^\\x00-\\x1F\\x7F-\\x9F\\\\/]+)*");
     static final Pattern INCLUDE_HASH = Pattern.compile("sha256:[0-9a-f]{64}");
+    static final Pattern LANGUAGE = Pattern.compile("[A-Za-z]{1,8}(-[A-Za-z0-9]{1,8})*");
     static final Pattern NAMESPACE = Pattern.compile("[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*)+");
     static final Pattern EXTENSION_ROLE = Pattern.compile(
             "[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*)+:[A-Za-z][A-Za-z0-9._-]{0,127}");
@@ -546,7 +547,8 @@ public final class Cldif {
         void metadata(Object v) {
             Map<String, Object> m = object(v, "/metadata");
             if (m == null) return;
-            closed(m, "/metadata", "title", "description", "version", "authors", "created", "modified", "license");
+            closed(m, "/metadata", "title", "description", "version", "authors", "created", "modified", "license",
+                    "language");
             if (m.containsKey("title")) nonEmptyString(m.get("title"), "/metadata/title");
             for (String k : List.of("description", "version", "license")) {
                 if (m.containsKey(k)) string(m.get(k), ptr("metadata", k));
@@ -554,6 +556,9 @@ public final class Cldif {
             if (m.containsKey("authors")) array(m.get("authors"), "/metadata/authors", false, this::string);
             for (String k : List.of("created", "modified")) {
                 if (m.containsKey(k)) pattern(m.get(k), DATE, ptr("metadata", k), "a date YYYY-MM-DD");
+            }
+            if (m.containsKey("language")) {
+                pattern(m.get("language"), LANGUAGE, "/metadata/language", "a BCP 47 language tag (5)");
             }
         }
 
@@ -604,7 +609,7 @@ public final class Cldif {
 
         void link(Map<String, Object> l, String at) {
             closed(l, at, "source", "target", "polarity", "ambiguity", "delay", "delayDetail", "mechanism",
-                    "confidence", "strength", "evidence", "provenance", "tags", "extensions");
+                    "confidence", "strength", "evidence", "provenance", "tags", "moderatedBy", "extensions");
             for (String k : List.of("source", "target")) {
                 if (!l.containsKey(k)) bad(at, "a link needs a " + k);
                 else pattern(l.get(k), LOCAL_ID, at + "/" + k, "a node ID");
@@ -651,6 +656,9 @@ public final class Cldif {
             }
             if (l.containsKey("provenance")) provenance(l.get("provenance"), at + "/provenance");
             if (l.containsKey("tags")) tags(l.get("tags"), at + "/tags");
+            if (l.containsKey("moderatedBy")) {
+                array(l.get("moderatedBy"), at + "/moderatedBy", true, (d, p) -> pattern(d, LOCAL_ID, p, "a node ID"));
+            }
             if (l.containsKey("extensions")) extensions(l.get("extensions"), at + "/extensions");
         }
 
@@ -679,6 +687,11 @@ public final class Cldif {
         private static final long serialVersionUID = 1L;
     }
 
+    /** A file, or a directory on its path, that exists but cannot be read (9.3 item 6, D54). */
+    static final class Unreadable extends Exception {
+        private static final long serialVersionUID = 1L;
+    }
+
     /** Normalize an include path against the including file's path (9.3). */
     static String normalize(String including, String raw) throws OutsideRoot {
         List<String> out = new ArrayList<>(Arrays.asList(including.split("/", -1)));
@@ -704,10 +717,11 @@ public final class Cldif {
             this.realRoot = root.toRealPath();
         }
 
-        byte[] read(String norm) throws OutsideRoot, NotFound, IOException {
+        byte[] read(String norm) throws OutsideRoot, NotFound, Unreadable, IOException {
             Path current = root;
             for (String seg : norm.split("/", -1)) {
                 String[] names = current.toFile().list();
+                if (names == null && Files.isDirectory(current)) throw new Unreadable();
                 // Compare with the stored names, exactly (9.3 item 4).
                 if (names == null || !Arrays.asList(names).contains(seg)) throw new NotFound();
                 current = current.resolve(seg);
@@ -717,7 +731,11 @@ public final class Cldif {
             }
             if (!current.toRealPath().startsWith(realRoot)) throw new OutsideRoot();
             if (!Files.isRegularFile(current)) throw new NotFound();
-            return Files.readAllBytes(current);
+            try {
+                return Files.readAllBytes(current);
+            } catch (IOException e) {
+                throw new Unreadable();
+            }
         }
     }
 
@@ -850,6 +868,9 @@ public final class Cldif {
                     } catch (NotFound | IOException e) {
                         error("include.not-found", norm, at, "no file is named exactly " + target);
                         continue;
+                    } catch (Unreadable e) {
+                        error("include.unreadable", norm, at, target + " exists but cannot be read");
+                        continue;
                     }
                     data = load(target, raw);
                     loaded.put(target, data);
@@ -969,6 +990,16 @@ public final class Cldif {
                         warn("link.opposing-mechanisms", d.file(), ptr("links", id), "consider parallel links");
                     }
                 }
+                Object moderators = present(l, "moderatedBy");
+                if (moderators != null) {
+                    List<Object> mods = asArray(moderators);
+                    for (int k = 0; k < mods.size(); k++) {
+                        if (!nodes.containsKey((String) mods.get(k))) {
+                            error("link.moderated-by-unknown-node", d.file(),
+                                    ptr("links", id, "moderatedBy", k), mods.get(k) + " is not a node");
+                        }
+                    }
+                }
                 if (present(l, "delayDetail") != null && !Boolean.TRUE.equals(l.get("delay"))) {
                     error("link.delay-detail-without-delay", d.file(), ptr("links", id), "delayDetail needs delay true");
                 }
@@ -1082,6 +1113,17 @@ public final class Cldif {
         return out;
     }
 
+    /** Arrays whose order means nothing; flattening sorts them (11.1, D51). */
+    static final List<String> ORDER_FREE = List.of("roles", "tags", "sameAs", "moderatedBy");
+
+    /** Sort strings by UTF-16 code units, which is what String.compareTo does. */
+    static List<Object> sortedStrings(List<?> items) {
+        List<String> strings = new ArrayList<>();
+        for (Object o : items) strings.add((String) o);
+        strings.sort(null);
+        return new ArrayList<>(strings);
+    }
+
     static Map<String, Object> flatten(Map<String, Object> root, Map<String, Map<String, Def>> model) {
         Map<String, Object> out = new LinkedHashMap<>();
         out.put("cldif", root.get("cldif"));
@@ -1097,6 +1139,15 @@ public final class Cldif {
             for (Map.Entry<String, Def> e : model.get(c).entrySet()) {
                 Map<String, Object> el = prune(e.getValue().element(), c.equals("loops") ? Set.of("links") : Set.of());
                 if (c.equals("links") && Boolean.FALSE.equals(el.get("delay"))) el.remove("delay"); // the default
+                if (c.equals("loops") && "unknown".equals(el.get("polarity"))) el.remove("polarity"); // D51
+                for (String k : ORDER_FREE) {
+                    if (el.get(k) instanceof List<?> list) el.put(k, sortedStrings(list));
+                }
+                if (el.get("ambiguity") instanceof Map<?, ?> amb && amb.get("dependsOn") instanceof List<?> deps) {
+                    Map<String, Object> a = new LinkedHashMap<>(asObject(amb));
+                    a.put("dependsOn", sortedStrings(deps));
+                    el.put("ambiguity", a);
+                }
                 elements.put(e.getKey(), el);
             }
             if (!elements.isEmpty()) out.put(c, elements);

@@ -84,7 +84,7 @@ class Generator:
             chosen = [self.pick(roles) for _ in range(self.rng.randint(0, 2))]
             n["roles"] = list(dict.fromkeys(chosen))
         if self.maybe(0.2):
-            n["tags"] = self.pick([[], ["t1"], ["t1", "t2"]])
+            n["tags"] = self.pick([[], ["t1"], ["t1", "t2"], ["t2", "T1", "t1"]])
         if self.maybe(0.1):
             n["provenance"] = self.pick([{}, {"status": "draft"}])
         if (ext := self.extensions()) is not None:
@@ -105,6 +105,12 @@ class Generator:
                 if self.clean and reason != "interaction":
                     ambiguity["dependsOn"] = []
             link["ambiguity"] = self.pick([ambiguity, ambiguity, {}])
+        if self.maybe(0.2):  # D50
+            options = pool if self.clean else [*pool, "l1"]
+            chosen = [self.pick(options) for _ in range(self.rng.randint(0, 3))]
+            link["moderatedBy"] = list(dict.fromkeys(chosen))
+            if not self.clean and self.maybe(0.1) and chosen:
+                link["moderatedBy"].append(chosen[0])  # repeated: schema.invalid
         if self.maybe(0.3):
             link["delay"] = self.pick([True, False])
         if self.maybe(0.2):
@@ -170,7 +176,10 @@ class Generator:
                 other.setdefault(key, value)
         root = files[FILES[0]]
         if self.maybe(0.3):
-            root["metadata"] = self.pick([{}, {"title": "T", "authors": []}])
+            root["metadata"] = self.pick(
+                [{}, {"title": "T", "authors": []}, {"language": "pt-BR"}]
+                + ([] if self.clean else [{"language": "en_US"}])
+            )
         if (ext := self.extensions()) is not None:
             root["extensions"] = ext
         for name in names[1:]:

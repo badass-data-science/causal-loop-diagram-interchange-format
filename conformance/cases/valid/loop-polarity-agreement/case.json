@@ -2,7 +2,7 @@
   "description": "Loop polarity assertions that hold, or are not checked: ambiguous over ambiguous, three negatives balancing, a negative self-loop, unknown asserted, and no assertion over an unknown link.",
   "expect": {
     "flattened": "expected/flattened.json",
-    "hash": "sha256:833ba93314b2b933874dd1413c77a33b20449b09b9ed811151267fe2729a3698",
+    "hash": "sha256:730428fa34ee450d81906e69ed1b39ac281b5cfb53643c9aaf307e4e33640735",
     "valid": true
   },
   "features": [

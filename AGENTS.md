@@ -45,7 +45,7 @@ in Java.
   (D27, D32.1). A Lean formalization is planned but not normative.
 - **Decisions live in `docs/design-decisions.md`.** Don't change
   behavior in the spec without a decision that says so. A new decision
-  gets the next free number (`D49`, …), a "Decided YYYY-MM-DD" line, and
+  gets the next free number (`D56`, …), a "Decided YYYY-MM-DD" line, and
   a *Why:* paragraph. Decisions are never renumbered; a later decision
   that changes an earlier one says "Refines Dn" or "Supersedes Dn", and
   the earlier one gets a short pointer to it.
@@ -71,7 +71,7 @@ When you change one of these, update every place it appears:
   heading): stable identifiers that conformance cases cite. Never
   reuse one; renaming follows the same rules as codes (D35, D48).
   Renumbering sections is fine.
-- **Decision ranges** quoted in `README.md` ("D1–D48") and at the top of
+- **Decision ranges** quoted in `README.md` ("D1–D55") and at the top of
   `docs/conformance-suite-design.md`.
 - **Traceability:** spec Appendix C maps sections to decisions; spec
   Appendix B records the questions raised while drafting.

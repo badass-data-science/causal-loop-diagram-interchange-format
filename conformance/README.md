@@ -50,11 +50,12 @@ and comparing it with `case.json`:
 
 ## Coverage in v0.1
 
-141 cases: 108 invalid and 33 valid.
+151 cases: 114 invalid and 37 valid.
 
 - **Every v0.1 error code** has at least one invalid case, except
-  `include.version-mismatch` (below), and **every warning** has a
-  valid case that expects exactly that warning (D43).
+  `include.version-mismatch` and `include.unreadable` (below), and
+  **every warning** has a valid case that expects exactly that warning
+  (D43).
 - **Parse:** byte-order marks, invalid UTF-8, `NaN`, duplicate keys
   (including keys that are equal only after decoding escapes, and keys
   inside extension data or a fragment), unpaired surrogates in values
@@ -95,5 +96,9 @@ Not covered:
   version reports `version.unsupported` first (spec 3.3), so no v0.1
   case can trigger it. The reference validator's own tests cover it
   (D42).
+- `include.unreadable`: a file that exists but cannot be read needs
+  file permissions or I/O errors, which a case made of plain files
+  cannot set up portably. The reference validator's own tests cover it
+  (D54).
 - Symbolic links leading outside the root directory: a case is a closed
   set of plain files, so each implementation tests this itself (D39).

@@ -1,0 +1,20 @@
+{
+  "description": "Every ID in moderatedBy must name a node; the pointer is to the array item (D50).",
+  "expect": {
+    "errors": [
+      {
+        "code": "link.moderated-by-unknown-node",
+        "file": "model.cldif.json",
+        "pointer": "/links/l1/moderatedBy/1"
+      }
+    ],
+    "valid": false
+  },
+  "features": [],
+  "id": "invalid/link-moderated-by-unknown-node",
+  "root": "model.cldif.json",
+  "spec": [
+    "link.moderated-by"
+  ],
+  "stage": "model"
+}

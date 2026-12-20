@@ -21,6 +21,11 @@ class NotFound(Exception):
     """No file has exactly this path (``include.not-found``)."""
 
 
+class Unreadable(Exception):
+    """The file, or a directory on its path, exists but cannot be read
+    (``include.unreadable``, D54)."""
+
+
 def normalize(including: str, raw: str) -> str:
     """Normalize an include path against the including file's path.
 
@@ -59,14 +64,16 @@ class DiskSource:
     def read(self, norm: str) -> bytes:
         """Read the file at a normalized path.
 
-        Raises ``NotFound`` or ``OutsideRoot``.
+        Raises ``NotFound``, ``Unreadable`` or ``OutsideRoot``.
         """
         current = self.root_dir
         for segment in norm.split("/"):
             try:
                 names = os.listdir(current)
-            except (FileNotFoundError, NotADirectoryError, PermissionError):
+            except (FileNotFoundError, NotADirectoryError):
                 raise NotFound(norm) from None
+            except OSError:
+                raise Unreadable(norm) from None
             if segment not in names:  # exact, case-sensitive comparison
                 raise NotFound(norm)
             current = current / segment
@@ -76,4 +83,7 @@ class DiskSource:
             raise OutsideRoot(norm)
         if not current.is_file():
             raise NotFound(norm)
-        return current.read_bytes()
+        try:
+            return current.read_bytes()
+        except OSError:
+            raise Unreadable(norm) from None

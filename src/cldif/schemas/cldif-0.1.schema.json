@@ -70,7 +70,11 @@
         "authors": { "type": "array", "items": { "type": "string" } },
         "created": { "$ref": "#/$defs/date" },
         "modified": { "$ref": "#/$defs/date" },
-        "license": { "type": "string" }
+        "license": { "type": "string" },
+        "language": {
+          "type": "string",
+          "pattern": "^[A-Za-z]{1,8}(-[A-Za-z0-9]{1,8})*$"
+        }
       }
     },
     "include": {
@@ -80,7 +84,7 @@
       "properties": {
         "path": {
           "type": "string",
-          "pattern": "^(?![A-Za-z][A-Za-z0-9+.-]*:)[^\\u0000-\\u001F\\\\/]+(/[^\\u0000-\\u001F\\\\/]+)*$"
+          "pattern": "^(?![A-Za-z][A-Za-z0-9+.-]*:)[^\\u0000-\\u001F\\u007F-\\u009F\\\\/]+(/[^\\u0000-\\u001F\\u007F-\\u009F\\\\/]+)*$"
         },
         "hash": {
           "type": "string",
@@ -186,6 +190,11 @@
         "evidence": { "type": "array", "items": { "$ref": "#/$defs/evidence" } },
         "provenance": { "$ref": "#/$defs/provenance" },
         "tags": { "$ref": "#/$defs/tags" },
+        "moderatedBy": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/localId" }
+        },
         "extensions": { "$ref": "#/$defs/extensions" }
       }
     },

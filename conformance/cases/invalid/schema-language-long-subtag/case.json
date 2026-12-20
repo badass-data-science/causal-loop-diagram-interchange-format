@@ -1,0 +1,20 @@
+{
+  "description": "A BCP 47 subtag has at most eight characters (D53).",
+  "expect": {
+    "errors": [
+      {
+        "code": "schema.invalid",
+        "file": "model.cldif.json",
+        "pointer": "/metadata/language"
+      }
+    ],
+    "valid": false
+  },
+  "features": [],
+  "id": "invalid/schema-language-long-subtag",
+  "root": "model.cldif.json",
+  "spec": [
+    "metadata"
+  ],
+  "stage": "schema"
+}

@@ -1,29 +1,33 @@
 {
   "cldif": "0.1",
-  "metadata": { "title": "Population growth" },
+  "metadata": { "title": "Population growth", "language": "en" },
   "includes": [
     { "path": "shared/population.cldif.json" }
   ],
   "links": {
     "l1": { "source": "population", "target": "births", "polarity": "+" },
-    "l2": {
-      "source": "births",
-      "target": "population",
-      "polarity": "+",
-      "delay": true,
-      "delayDetail": { "magnitude": "long", "timeScale": "about 20 years" }
-    },
+    "l2": { "source": "births", "target": "population", "polarity": "+" },
     "l3": { "source": "population", "target": "deaths", "polarity": "+" },
     "l4": { "source": "deaths", "target": "population", "polarity": "-" },
-    "l5": {
-      "source": "population",
+    "l5": { "source": "population", "target": "crowding", "polarity": "+" },
+    "l6": {
+      "source": "crowding",
       "target": "births",
-      "polarity": "ambiguous",
-      "ambiguity": { "reason": "regime-dependent", "note": "crowding at high density" }
+      "polarity": "-",
+      "delay": true,
+      "delayDetail": { "magnitude": "medium", "timeScale": "a few years" },
+      "mechanism": "crowding lowers fertility"
+    },
+    "l7": {
+      "source": "crowding",
+      "target": "deaths",
+      "polarity": "+",
+      "moderatedBy": ["healthcare"]
     }
   },
   "loops": {
     "R1": { "links": ["l1", "l2"], "label": "Growth", "polarity": "reinforcing" },
-    "B1": { "links": ["l3", "l4"], "label": "Mortality", "polarity": "balancing" }
+    "B1": { "links": ["l3", "l4"], "label": "Mortality", "polarity": "balancing" },
+    "B2": { "links": ["l5", "l6", "l2"], "label": "Crowding", "polarity": "balancing" }
   }
 }

@@ -24,7 +24,7 @@ review, not a substitute for it.
 | Growth and underinvestment | Yes | Goal, policy and stock roles; delayed investment |
 | Price and revenue, not yet split | Yes | Ambiguous link with reason `opposing-mechanisms`; gives the intended warning |
 | Price and revenue, split | Yes | Parallel mechanisms through "units sold", each with a definite sign |
-| A moderated effect | Awkwardly | The known positive sign is lost (finding 2) |
+| A moderated effect | Awkwardly | The known positive sign is lost (finding 2; resolved by D50, see the outcome below) |
 | A contested link | Awkwardly | Parallel links marked `disputed`; the format reads both as true (finding 3) |
 | Crowding (self-loop) | Yes | A one-link balancing loop |
 | Workshop model in three files | Yes | Shared variables in one file; ID prefixes per group (finding 7) |
@@ -119,3 +119,20 @@ IDs.
 - Findings 1 and 5 need only informative text.
 - The others are already deferred and listed in spec 14 and the risk
   assessment.
+
+## Outcome (2026-12-19)
+
+The findings above are kept as written. What was decided since:
+
+- **Finding 2** is resolved by D50: a link names its moderators in
+  `moderatedBy` and keeps its sign. The `moderated-effect` example now
+  does so, and its loop is checked with no warning.
+- **Finding 3** gets an informative note in spec 7.4 on recording a
+  disputed sign (D55). Competing hypotheses stay deferred.
+- **Finding 6** is eased by D53: `metadata.language` says what
+  language the labels are in. Labels in several languages stay
+  deferred.
+- The polarity definition now says that parallel links each give the
+  effect through their own mechanism (D49), which is how
+  `split-price` reads.
+- Findings 1 and 5 still wait for informative text.

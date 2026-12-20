@@ -2,7 +2,7 @@
   "description": "All four core roles, and extension roles, including one whose namespace starts with cldifx (not reserved).",
   "expect": {
     "flattened": "expected/flattened.json",
-    "hash": "sha256:af1a8ecb7d790d31292eba1b6a7b9ca0d74af18d29a79be0da17e5c4c68321b5",
+    "hash": "sha256:17bf9c38ac3557b8472c93c4a23f7d76e993064da7104cf0f864b85b102d1050",
     "valid": true
   },
   "features": [],
