@@ -19,6 +19,8 @@ in Java.
 | `docs/design-decisions.md` | Scope, non-goals and every decision (D1, D2, …) with its reasoning |
 | `docs/conformance-suite-design.md` | Conformance suite design and the error-code registry |
 | `docs/risk-assessment.md` | Risks, deferred items, and claims still to verify |
+| `docs/release-checklist.md` | Readiness review and the steps of a release |
+| `docs/release-notes-0.1.md` | Draft release notes for v0.1 |
 | `docs/prior-art-review.md` | Existing formats and research, with verification status |
 | `docs/publication-venues.md` | Where the standard could be published |
 | `docs/cld-schema-and-lean.md` | The initial discussion (partly superseded; see D27) |
@@ -148,6 +150,8 @@ commit's `Co-Authored-By` trailer, not here.
 | `.github/workflows/ci.yml` | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
 | `.gitattributes` | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
 | `implementations/` (all files) | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
+| `docs/release-checklist.md` | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
+| `docs/release-notes-0.1.md` | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
 
 For files created in earlier sessions, the model comes from their
 commits' `Co-Authored-By` trailers; the Claude Code version used for

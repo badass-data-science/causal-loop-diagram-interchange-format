@@ -14,6 +14,12 @@ v0.1.
 
 ### Added
 
+- A release checklist, `docs/release-checklist.md`, with a readiness
+  review of v0.1. Four gaps to settle before the release: outside
+  review, the provenance stripping D23 promises, the unchecked
+  *Business Dynamics* citation, and relative links in the README,
+  which is also the PyPI page. Draft release notes,
+  `docs/release-notes-0.1.md`.
 - Error Prone static analysis of the Java implementation, in CI (a new
   `java-lint` job) and locally with `implementations/java/error-prone.sh`,
   which downloads pinned, checksummed jars from Maven Central. Its
