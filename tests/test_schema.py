@@ -16,6 +16,11 @@ def test_schema_is_a_valid_2020_12_schema():
     Draft202012Validator.check_schema(schema)
 
 
+def test_schema_id_is_its_published_address():
+    # D59: the schema of spec version X.Y is published at this address.
+    assert load_schema("0.1")["$id"] == "https://w3id.org/cldif/schema/0.1"
+
+
 def test_minimal_document():
     assert errors({"cldif": "0.1"}) == []
 

@@ -35,6 +35,7 @@ in Java.
 | `implementations/` | Second implementation (`java/Cldif.java`, written from the spec) and `differential_fuzz.py`, which compares it with the reference validator |
 | `pyproject.toml` | Package metadata for pip and PyPI; ruff and mypy settings |
 | `.github/workflows/ci.yml` | CI: lint, type check, tests, conformance suite (Python and Java), Error Prone on the Java code, differential fuzzing, package build |
+| `.github/workflows/pages.yml` | Publishes each released version's JSON Schema to GitHub Pages (D59) |
 | `CHANGELOG.md` | Notable changes, newest first |
 | `CLAUDE.md` | Imports this file for Claude Code |
 
@@ -170,6 +171,7 @@ commit's `Co-Authored-By` trailer, not here.
 | `docs/cold-reads/researcher.md`, `docs/cold-reads/standards.md` | 2026-12-19 | Claude Sonnet 5.5 (`claude-sonnet-5-5`), as cold-read subagents | 2.1.353 |
 | `docs/cold-reads/implementer.md` | 2026-12-19 | Claude Haiku 5.5 (`claude-haiku-5-5`), as a cold-read subagent | 2.1.353 |
 | `examples/` (all files) | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
+| `.github/workflows/pages.yml` | 2026-12-21 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
 
 For files created in earlier sessions, the model comes from their
 commits' `Co-Authored-By` trailers; the Claude Code version used for

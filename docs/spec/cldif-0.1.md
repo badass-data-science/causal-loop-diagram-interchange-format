@@ -63,7 +63,9 @@ asked to say so where users will see it (Section 13.3).
 ### 2.1 Normative texts
 
 1. The **JSON Schema** for CLDIF 0.1 defines the syntax of a single
-   file. It uses JSON Schema draft 2020-12 (D29.5).
+   file. It uses JSON Schema draft 2020-12 (D29.5). Its `$id`, and the
+   address it is published at, is
+   `https://w3id.org/cldif/schema/0.1` (D59).
 2. **This prose specification** defines the meaning of documents, and
    every rule checked outside the JSON Schema: rules that relate
    elements to each other or span files, and the single-object rules
@@ -1704,6 +1706,7 @@ Questions raised while drafting, and how they were settled.
 | Q38 | 2.5, 12.8 | Which names to change before 0.1.0, from the standards cold read (N1–N12) | Three renames; prefixes, fixed severity and clause splits defined (D56) |
 | Q39 | 7.6 | What a link's delay is significant compared with | The time horizon of the problem (D57) |
 | Q40 | 2.1, 3.8, 6.3, 7.8, 10.3, 13 | Seven cold-read findings: authority, impossible dates, flattening, "unchanged", fetching, archetype roles, imported loops | Settled together (D58) |
+| Q41 | 2.1 | Where the JSON Schema is published, and what its `$id` is | `https://w3id.org/cldif/schema/0.1`, redirecting to GitHub Pages (D59) |
 
 ## Appendix C. Traceability
 
@@ -1711,7 +1714,7 @@ Questions raised while drafting, and how they were settled.
 |---|---|
 | 1.2 | Scope and non-goals, D6, D26 |
 | 1.3 | Risk assessment, community risk 1 |
-| 2.1 | D27, D29.5, D32.1, D58 |
+| 2.1 | D27, D29.5, D32.1, D58, D59 |
 | 2.4 | D39 |
 | 2.5 | D32.19, D35, D48 |
 | 3.1 | D3, D14, D34, D45 |

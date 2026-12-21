@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:cldif:schema:0.1",
+  "$id": "https://w3id.org/cldif/schema/0.1",
   "title": "CLDIF 0.1 file",
   "description": "Syntax of one CLDIF 0.1 file (spec docs/spec/cldif-0.1.md). Rules with their own error codes are checked by the validator, not here (D30). Patterns are ECMA-262 and must match the whole value (spec 2.4). An empty optional array or object counts as absent (spec 3.9), so optional objects with required members also accept {}.",
   "type": "object",

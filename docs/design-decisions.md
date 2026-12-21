@@ -1302,5 +1302,46 @@ loop polarities from other tools are a common source of mismatches.
 
 ## Proposed (awaiting decision)
 
-None at present. Deferred items are listed in
-[risk-assessment.md](risk-assessment.md).
+### D59 (proposed). The JSON Schema at a stable address
+
+Proposed 2026-12-21; awaiting the maintainer's decision. Refines
+D29.5. Until accepted, the number D59 is held for it.
+
+1. The JSON Schema of spec version `X.Y` has the `$id`
+   `https://w3id.org/cldif/schema/X.Y`, and is published there. The
+   0.1 schema's `$id` changes from `urn:cldif:schema:0.1`, which no
+   tool could fetch.
+2. w3id.org redirects the address (HTTP 302) to a copy on the
+   project's GitHub Pages site,
+   `https://badass-data-science.github.io/cldif/schema/X.Y/cldif.schema.json`.
+   If the hosting moves, only the redirect changes.
+3. A workflow (`.github/workflows/pages.yml`) builds the site from the
+   final release tags only, taking each version's schema from the
+   newest final tag that holds it. Pre-releases are not published.
+4. A version's address always serves the schema of its newest final
+   release. A schema fix within a version (a defect, since the prose
+   wins, D58) replaces it at the same address.
+5. Documents do not name their schema: the core is closed (spec 3.5),
+   so a `"$schema"` member is `schema.invalid`. Editors find the schema
+   by file name instead, through a SchemaStore catalog entry for
+   `*.cldif.json`, submitted after 0.1.0.
+
+*Why:* a URN names the schema but cannot be fetched, so other
+validators and editors must copy it out of the package. A GitHub Pages
+address alone would break if the organization or repository were
+renamed; w3id.org is a free, permanent redirect service run by the W3C
+Permanent Identifier Community Group, and its redirect can be pointed
+elsewhere without changing the address. A domain of the project's own
+would also work but costs a yearly fee and lapses if not renewed.
+Checked 2026-12-21: w3id.org requires the target to be live over HTTPS
+before its pull request and a maintainer contact with a GitHub
+username, and recommends 302 over 301
+(<https://github.com/perma-id/w3id.org>,
+<https://docs.w3id.org/guides/create-an-id>,
+<https://docs.w3id.org/guides/htaccess>). SchemaStore accepts a
+catalog entry pointing to a self-hosted schema, but recommends draft-07
+and says later drafts are "not yet recommended"
+(<https://github.com/SchemaStore/schemastore/blob/master/CONTRIBUTING.md>),
+so editor support for a draft 2020-12 schema may be partial.
+
+Deferred items are listed in [risk-assessment.md](risk-assessment.md).
