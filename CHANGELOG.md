@@ -12,6 +12,10 @@ before 1.0, a minor version may break compatibility (D29.6).
 ### Added
 
 - A PyPI badge in the README, now that 0.1.0rc1 is on PyPI.
+- Two informative notes from the expressiveness review: how to
+  record a figure-eight dynamic such as Escalation's (spec 8.3,
+  finding 1), and where to put numeric link weights until
+  `cldif.fcm` is defined (spec 10.2, finding 5).
 - D56: spec 12.8 says that a code's first segment names what the rule
   is about, not its stage; that a code never changes between error and
   warning; and that a clause split later keeps its name for one part.
