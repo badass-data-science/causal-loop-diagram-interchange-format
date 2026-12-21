@@ -101,9 +101,12 @@ symlinks and exact names (D39, D40).
   UTF-16 code units, ECMAScript number formatting, BOM handling in
   JavaScript decoders, lookahead in Rust's `regex` (implementer).
 
-**Names** (standards N1–N12): since D48, codes and clause names can be
-renamed before 1.0, so these wait until the meaning changes above are
-settled, and are done together if at all. The strongest candidates are
-`model.dangling-reference` (other codes say `unknown-…`), and clause
-names that read like their own error codes (`loop.closed` and
-`loop.not-closed`).
+**Names** (standards N1–N12): settled on 2026-12-21 by D56, before
+0.1.0. Three names were changed: `model.dangling-reference` became
+`link.unknown-endpoint` (N2), `link.opposing-mechanisms` became
+`link.opposing-mechanisms-unsplit` (N5), and the clause
+`validation.order` became `validation.id-order` (N10). Spec 12.8 now
+says what a code's first segment means (N3), that a code never changes
+severity (N7), and how a clause is split (N12). The rest are kept,
+with reasons in D56, including clause names that look like their error
+codes (`loop.closed` and `loop.not-closed`, N11).

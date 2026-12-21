@@ -23,7 +23,7 @@
   "root": "model.cldif.json",
   "spec": [
     "loop.duplicates",
-    "validation.order"
+    "validation.id-order"
   ],
   "stage": "model"
 }

@@ -3,7 +3,7 @@
   "expect": {
     "errors": [
       {
-        "code": "model.dangling-reference",
+        "code": "link.unknown-endpoint",
         "file": "model.cldif.json",
         "pointer": "/links/l1/target"
       }
@@ -11,7 +11,7 @@
     "valid": false
   },
   "features": [],
-  "id": "invalid/model-dangling-reference",
+  "id": "invalid/link-unknown-endpoint",
   "root": "model.cldif.json",
   "spec": [
     "link.endpoints"

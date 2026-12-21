@@ -52,6 +52,9 @@
     "invalid/link-depends-on-unknown-node",
     "invalid/link-depends-on-without-interaction",
     "invalid/link-moderated-by-unknown-node",
+    "invalid/link-unknown-endpoint",
+    "invalid/link-unknown-endpoint-to-loop",
+    "invalid/link-unknown-source-in-fragment",
     "invalid/loop-empty",
     "invalid/loop-not-closed",
     "invalid/loop-not-closed-order",
@@ -63,9 +66,6 @@
     "invalid/loop-repeated-link",
     "invalid/loop-unknown-link",
     "invalid/loop-unknown-link-names-node",
-    "invalid/model-dangling-reference",
-    "invalid/model-dangling-reference-to-loop",
-    "invalid/model-dangling-source-in-fragment",
     "invalid/model-duplicate-id",
     "invalid/model-duplicate-id-across-collections",
     "invalid/model-duplicate-id-later-link-not-checked",
@@ -149,7 +149,7 @@
     "valid/warning-exogenous-has-inputs",
     "valid/warning-exogenous-self-loop",
     "valid/warning-in-fragment",
-    "valid/warning-opposing-mechanisms",
+    "valid/warning-opposing-mechanisms-unsplit",
     "valid/warning-polarity-unverifiable"
   ]
 }

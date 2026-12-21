@@ -28,7 +28,7 @@ def test_validate_invalid(model, capsys):
         {M: {"cldif": "0.1", "links": {"l": {"source": "a", "target": "b", "polarity": "+"}}}}
     )
     assert main(["validate", str(root)]) == 1
-    assert "model.dangling-reference" in capsys.readouterr().out
+    assert "link.unknown-endpoint" in capsys.readouterr().out
 
 
 def test_validate_json_matches_the_result_schema(model, capsys):

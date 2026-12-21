@@ -10,7 +10,7 @@ from .conftest import REPO
 
 EXAMPLES = sorted((REPO / "examples").glob("*/model.cldif.json"))
 # Warnings an example is meant to show; every other example has none.
-EXPECTED_WARNINGS = {"ambiguous-price": ["link.opposing-mechanisms"]}
+EXPECTED_WARNINGS = {"ambiguous-price": ["link.opposing-mechanisms-unsplit"]}
 
 
 def test_there_are_examples():

@@ -5,7 +5,7 @@
     "valid": true,
     "warnings": [
       {
-        "code": "link.opposing-mechanisms",
+        "code": "link.opposing-mechanisms-unsplit",
         "file": "model.cldif.json",
         "pointer": "/links/l1"
       }
@@ -14,7 +14,7 @@
   "features": [
     "ambiguous-polarity"
   ],
-  "id": "valid/warning-opposing-mechanisms",
+  "id": "valid/warning-opposing-mechanisms-unsplit",
   "root": "model.cldif.json",
   "spec": [
     "link.ambiguity"

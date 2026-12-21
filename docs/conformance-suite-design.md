@@ -1,7 +1,7 @@
 # Conformance suite design
 
 Status: adopted 2026-12-19 as D15. Builds on D3, D10, D13, D14,
-D16–D25, D29–D55 in [design-decisions.md](design-decisions.md).
+D16–D25, D29–D56 in [design-decisions.md](design-decisions.md).
 The suite and its error codes are unstable until v0.1 is released.
 
 The suite ships with the first draft of the schema, alongside the
@@ -258,7 +258,7 @@ Initial codes, from the decisions so far:
 | `include.version-mismatch` | include | A file's spec version does not agree with the root (major and minor below 1.0, major from 1.0) | D13, D29 |
 | `include.document-member-in-fragment` | include | A fragment has `uri`, `metadata` or a file-level `extensions` object | D31 |
 | `model.duplicate-id` | model | An ID is defined in more than one place, in any collection | D3, D13, D32 |
-| `model.dangling-reference` | model | A link refers to a node that does not exist | D3 |
+| `link.unknown-endpoint` | model | A link refers to a node that does not exist | D3, D56 |
 | `node.invalid-role` | model | A role is neither a core role nor a permitted extension role | D20, D33, D37 |
 | `loop.empty` | model | A named loop lists no links | D10 |
 | `loop.unknown-link` | model | A named loop lists a link that does not exist | D10 |
@@ -281,7 +281,7 @@ Initial warning codes (reported in `warnings`, never affect validity):
 |---|---|---|---|
 | `loop.duplicate-cycle` | model | A named loop describes the same cycle as a loop with a smaller ID, possibly from a different starting link | D16, D36 |
 | `loop.polarity-unverifiable` | model | A loop asserts reinforcing or balancing but derives unknown or ambiguous, or asserts ambiguous but derives unknown | D17, D32 |
-| `link.opposing-mechanisms` | model | A link is ambiguous because of opposing mechanisms; consider splitting it into parallel links | D19 |
+| `link.opposing-mechanisms-unsplit` | model | A link is ambiguous because of opposing mechanisms; consider splitting it into parallel links | D19, D56 |
 | `node.exogenous-has-inputs` | model | A node with role `exogenous` has incoming links | D20 |
 | `node.duplicate-label` | model | Two nodes share the same label | D29 |
 | `view.unused-position` | model | A view gives a position for a node it doesn't select | D21 |

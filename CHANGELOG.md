@@ -16,6 +16,27 @@ before 1.0, a minor version may break compatibility (D29.6).
   record a figure-eight dynamic such as Escalation's (spec 8.3,
   finding 1), and where to put numeric link weights until
   `cldif.fcm` is defined (spec 10.2, finding 5).
+- D56: spec 12.8 says that a code's first segment names what the rule
+  is about, not its stage; that a code never changes between error and
+  warning; and that a clause split later keeps its name for one part.
+
+### Changed
+
+- D56 renames, settling the naming findings of the standards cold
+  read before 0.1.0. **Reports and test cases that use the old names
+  must be updated.**
+  - Error code `model.dangling-reference` → `link.unknown-endpoint`.
+  - Warning code `link.opposing-mechanisms` →
+    `link.opposing-mechanisms-unsplit`.
+  - Clause name `validation.order` → `validation.id-order`.
+  - Cases `invalid/model-dangling-reference` →
+    `invalid/link-unknown-endpoint`,
+    `invalid/model-dangling-reference-to-loop` →
+    `invalid/link-unknown-endpoint-to-loop`,
+    `invalid/model-dangling-source-in-fragment` →
+    `invalid/link-unknown-source-in-fragment`, and
+    `valid/warning-opposing-mechanisms` →
+    `valid/warning-opposing-mechanisms-unsplit`.
 
 ## [0.1.0rc1] - 2026-12-19
 

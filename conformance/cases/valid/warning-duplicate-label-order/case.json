@@ -16,7 +16,7 @@
   "root": "model.cldif.json",
   "spec": [
     "node.label",
-    "validation.order"
+    "validation.id-order"
   ],
   "stage": "model"
 }

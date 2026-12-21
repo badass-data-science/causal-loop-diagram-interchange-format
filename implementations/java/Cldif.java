@@ -962,7 +962,7 @@ public final class Cldif {
                 Map<String, Object> l = d.element();
                 for (String end : List.of("source", "target")) {
                     if (!nodes.containsKey((String) l.get(end))) {
-                        error("model.dangling-reference", d.file(), ptr("links", id, end), end + " is not a node");
+                        error("link.unknown-endpoint", d.file(), ptr("links", id, end), end + " is not a node");
                     }
                 }
                 Object amb = present(l, "ambiguity");
@@ -987,7 +987,7 @@ public final class Cldif {
                         }
                     }
                     if ("opposing-mechanisms".equals(a.get("reason"))) {
-                        warn("link.opposing-mechanisms", d.file(), ptr("links", id), "consider parallel links");
+                        warn("link.opposing-mechanisms-unsplit", d.file(), ptr("links", id), "consider parallel links");
                     }
                 }
                 Object moderators = present(l, "moderatedBy");
