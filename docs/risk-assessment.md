@@ -284,6 +284,9 @@ of each item is kept, so the reasoning stays readable.
 - Competing hypotheses and stakeholder perspectives.
 - Levels of abstraction and links to XMILE models.
 - Interaction effects between links.
+- Labels that are only whitespace, and duplicate-label warnings that
+  ignore case and spacing (practitioner cold read; deferred past 0.1
+  on 2026-12-21, since a later 0.x release can add them as warnings).
 
 ## To verify before citing
 

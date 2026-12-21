@@ -88,18 +88,29 @@ break under the same edit; P22 softens the cost); an asserted loop
 polarity that does not match is an error (D17); the include rules for
 symlinks and exact names (D39, D40).
 
-**Candidates for a later editorial pass:**
+**Editorial pass** (done 2026-12-21, before 0.1.0):
 
-- Obligations written with a lowercase "may" (standards A10).
+- Obligations written with a lowercase "may" (standards A10): now in
+  capitals, and every warning is stated as something a validator MUST
+  report (spec 3.1, 6.3, 7.5, 8.5, 10.2, 12.3, 13.2).
 - Unclear wording on `goal`, `policy`, `exogenous`, `stock`, delay
-  `magnitude`, `confidence` and `strength` (practitioner, researcher).
+  `magnitude`, `confidence` and `strength` (practitioner, researcher):
+  reworded in spec 6.3 and 7.7, with the provenance `status` values
+  defined in 7.9. Delay and its magnitude are now measured against the
+  problem's time horizon (D57, spec 7.6). The role and `policy`
+  definitions take the practitioner's suggested readings: `goal` is
+  the desired state, and `policy` covers both decision rules and
+  levers.
 - Whitespace-only labels, and duplicate-label checks that ignore case
-  and spacing (practitioner).
-- The ordering rules of 9.4, 9.5 and 12.4, gathered in one place
-  (standards A7).
-- Notes for implementers on known library traps: sorting keys by
-  UTF-16 code units, ECMAScript number formatting, BOM handling in
-  JavaScript decoders, lookahead in Rust's `regex` (implementer).
+  and spacing (practitioner): **deferred past 0.1**. A later 0.x
+  release can add them as warnings without making any valid model
+  invalid. Listed in the risk assessment.
+- The ordering rules of 9.4, 9.5 and 12.4 (standards A7): gathered in
+  spec 12.4, which now lists every finding located by an order. 9.5
+  says that every definition after the first is reported, and 12.1
+  says that validity is the result validators always agree on.
+- Notes for implementers on known library traps (implementer): spec
+  Appendix D.
 
 **Names** (standards N1–N12): settled on 2026-12-21 by D56, before
 0.1.0. Three names were changed: `model.dangling-reference` became

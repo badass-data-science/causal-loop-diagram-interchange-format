@@ -71,7 +71,7 @@ When you change one of these, update every place it appears:
   heading): stable identifiers that conformance cases cite. Never
   reuse one; renaming follows the same rules as codes (D35, D48).
   Renumbering sections is fine.
-- **Decision ranges** quoted in `README.md` ("D1–D56") and at the top of
+- **Decision ranges** quoted in `README.md` ("D1–D57") and at the top of
   `docs/conformance-suite-design.md`.
 - **Traceability:** spec Appendix C maps sections to decisions; spec
   Appendix B records the questions raised while drafting.

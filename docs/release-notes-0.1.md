@@ -38,7 +38,7 @@ with each rename listed, and are never reused; they freeze at 1.0
 
 - **The specification**, [docs/spec/cldif-0.1.md](spec/cldif-0.1.md),
   normative, under CC BY 4.0. Every rule comes from a recorded
-  decision (D1–D56 in [design-decisions.md](design-decisions.md)).
+  decision (D1–D57 in [design-decisions.md](design-decisions.md)).
 - **The JSON Schema** for v0.1 (draft 2020-12).
 - **The reference validator**, the `cldif` Python package (Python
   3.11 or later, one dependency): `cldif validate`, `flatten`, `hash`

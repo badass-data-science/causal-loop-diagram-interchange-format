@@ -1236,6 +1236,25 @@ file. Rewriting the clause names to one grammar would rename most of
 them for consistency alone. `element.provenance` is accurate, because
 provenance applies to both nodes and links.
 
+### D57. Delay is measured against the problem's time horizon
+
+Decided 2026-12-21, answering the practitioner cold read
+([cold-reads/practitioner.md](cold-reads/practitioner.md), finding 13
+under "Unclear text"). Refines D1 and D23.
+
+1. A link's `delay` is `true` when the causal effect takes significant
+   time compared with the time horizon of the problem the model
+   addresses, not compared with the other links in the model (spec
+   7.6).
+2. `delayDetail.magnitude` (`short`, `medium`, `long`) is judged
+   against the same time horizon.
+
+*Why:* system dynamics teaching measures a delay against the time
+horizon of the problem. Measured against the other links, a model in
+which every link is slow would have no delayed links, and the
+magnitudes would have no stated reference. Delay is an annotation that
+never affects validity, so no model changes validity.
+
 ## Proposed (awaiting decision)
 
 None at present. Deferred items are listed in
