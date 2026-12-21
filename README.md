@@ -13,24 +13,23 @@ CLDIF is a proposed open standard for describing **causal loop diagrams
 computed on and exchanged between tools. This package, `cldif`, is its
 reference validator and command-line tool.
 
-> **Status: draft v0.1, pre-release.** The
+> **Status: version 0.1, released 2026-12-21.** The
 > [specification](https://github.com/badass-data-science/cldif/blob/main/docs/spec/cldif-0.1.md),
 > JSON Schema, validator and
 > [conformance suite](https://github.com/badass-data-science/cldif/tree/main/conformance)
-> are complete drafts, and any of them may still change. Before 1.0,
-> error codes may be renamed (each rename is listed) but are never
-> reused. Feedback is welcome: see the
+> are released as 0.1. 0.x: names may be renamed before 1.0 (D48):
+> error codes, clause names and case IDs may be renamed in a 0.x
+> release, each rename listed, but are never reused. Feedback is welcome: see the
 > [reviewer guide](https://github.com/badass-data-science/cldif/blob/main/docs/reviewer-guide.md)
 > or [open an issue](https://github.com/badass-data-science/cldif/issues).
 
 ## Installing
 
 ```
-pip install --pre cldif
+pip install cldif
 ```
 
-`--pre` is needed while only pre-releases are published. The package
-needs Python 3.11 or later, and its only dependency is
+The package needs Python 3.11 or later, and its only dependency is
 [jsonschema](https://pypi.org/project/jsonschema/).
 
 ## A first model

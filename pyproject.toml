@@ -11,9 +11,9 @@ requires-python = ">=3.11"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 authors = [{ name = "badass-data-science" }]
-keywords = ["causal loop diagram", "system dynamics", "systems thinking", "json schema", "validator"]
+keywords = ["causal loop diagram", "system dynamics", "systems thinking", "systems science", "json schema", "validator"]
 classifiers = [
-    "Development Status :: 2 - Pre-Alpha",
+    "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",
     "Intended Audience :: Developers",
     "Operating System :: OS Independent",
