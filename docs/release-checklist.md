@@ -91,17 +91,19 @@ test, with the "unstable" notes still in place.
       [cold-read-review.md](cold-read-review.md); expressiveness
       findings 1 and 5 by the notes in spec 8.3 and 10.2 (pull request
       #16). There was no outside review.
-- [ ] Replace the "working draft" and "unstable" notes with "0.x:
+- [x] Replace the "working draft" and "unstable" notes with "0.x:
       names may be renamed before 1.0 (D48)". They are in the spec's
       status line, `conformance/README.md`,
       `docs/conformance-suite-design.md` and the README's status box.
+      Done 2026-12-21.
 - [x] Spec 12.8: list any renames since the previous release, or say
       there are none. Done 2026-12-21: three renames and four case
       IDs since 0.1.0rc1 (D56).
-- [ ] Spec status line: "Version 0.1, released YYYY-MM-DD".
-- [ ] `pyproject.toml`: classifier `Development Status :: 3 - Alpha`.
-- [ ] `src/cldif/__init__.py`: `__version__ = "0.1.0"`.
-- [ ] `CHANGELOG.md`: `## [0.1.0] - YYYY-MM-DD`, with links comparing
+- [x] Spec status line: "Version 0.1, released YYYY-MM-DD"
+      (2026-12-21).
+- [x] `pyproject.toml`: classifier `Development Status :: 3 - Alpha`.
+- [x] `src/cldif/__init__.py`: `__version__ = "0.1.0"`.
+- [x] `CHANGELOG.md`: `## [0.1.0] - YYYY-MM-DD`, with links comparing
       tags.
 - [ ] All checks pass on `main`.
 - [x] Schema address (D59): GitHub Pages turned on for the

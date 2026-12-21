@@ -2,7 +2,9 @@
 
 Status: adopted 2026-12-19 as D15. Builds on D3, D10, D13, D14,
 D16–D25, D29–D59 in [design-decisions.md](design-decisions.md).
-The suite and its error codes are unstable until v0.1 is released.
+0.x: names may be renamed before 1.0 (D48). Case IDs and error codes
+may be renamed in a 0.x release, with each rename listed, and are
+never reused.
 
 The suite ships with the first draft of the schema, alongside the
 Python reference validator (D14). It is designed so that a later Lean

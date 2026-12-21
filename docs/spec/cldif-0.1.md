@@ -1,9 +1,9 @@
 # CLDIF 0.1: Causal Loop Diagram Interchange Format
 
-**Status:** working draft, 2026-12-19. Not stable. Every part of this
-document may change before v0.1 is released. Questions raised while
-drafting, and their answers, are listed in
-[Appendix B](#appendix-b-open-questions).
+**Status:** Version 0.1, released 2026-12-21. 0.x: names may be renamed
+before 1.0 (D48); each rename is listed in Section 12.8, and a name is
+never reused. Questions raised while drafting, and their answers, are
+listed in [Appendix B](#appendix-b-open-questions).
 
 **Version field:** `"cldif": "0.1"`
 

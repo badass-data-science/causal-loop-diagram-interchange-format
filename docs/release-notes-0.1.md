@@ -1,7 +1,6 @@
-# CLDIF 0.1: release notes (draft)
+# CLDIF 0.1: release notes
 
-Draft text for the GitHub release of v0.1 and its release candidates.
-Adjust the version and dates when the release is cut; see
+Text for the GitHub release of v0.1.0. The release steps are in
 [release-checklist.md](release-checklist.md).
 
 ---
@@ -12,11 +11,11 @@ model documents: the variables, causal links and named feedback loops
 of a CLD, split across files if needed. Views (v0.2) and analysis
 documents (v0.3) come later.
 
-**Version 0.1.0rc1, 2026-12-19: a release candidate.** It is published
-for review. Every part of the spec may still change before v0.1 is
-final. Error codes and clause names may be renamed in any 0.x release,
-with each rename listed, and are never reused; they freeze at 1.0
-(D48).
+**Version 0.1.0, 2026-12-21: the first release.** 0.x: names may be renamed
+before 1.0 (D48). Error codes, clause names and conformance case IDs
+may be renamed in a 0.x release, with each rename listed in spec 12.8,
+and are never reused; they freeze at 1.0. Outside review is still
+needed before 1.0, and this release is how reviewers are invited.
 
 ## What a CLDIF model records
 
@@ -56,6 +55,32 @@ Validation shows that a model is internally consistent, nothing more.
 It does not show that its links exist or that their polarities are
 right.
 
+## Changes since 0.1.0rc1
+
+- **Renames (D56).** `model.dangling-reference` is now
+  `link.unknown-endpoint`, `link.opposing-mechanisms` is now
+  `link.opposing-mechanisms-unsplit`, the clause `validation.order` is
+  now `validation.id-order`, and four conformance cases are renamed
+  with them. Reports and tests that use the old names must be updated.
+- **Delay (D57).** A link's delay, and its magnitude, are measured
+  against the time horizon of the problem, not against the other
+  links.
+- **Seven review findings (D58).** The prose wins over the suite and
+  the suite over the schema; a URI or date that matches its pattern is
+  conforming; flattening and identity are a further conformance class;
+  preserved extensions need only an equal JSON value; only validators
+  are barred from fetching URIs; archetype roles may be extension
+  roles until v0.3; tools that import loops should derive their
+  polarity.
+- **The JSON Schema's address (D59).** Its `$id` is now
+  `https://w3id.org/cldif/schema/0.1`, and it is published to GitHub
+  Pages from this release.
+- **Clearer text, with no change to what is valid:** an editorial pass,
+  an outcome recorded for every finding of the four AI cold reads,
+  notes for implementers (spec Appendix D), and informative notes on
+  figure-eight loops (8.3) and numeric weights (10.2).
+- **Two conformance cases**, 153 in all.
+
 ## Known limitations
 
 Deferred beyond v0.1: variants and overrides, module namespaces, labels
@@ -66,7 +91,7 @@ XMILE models. See [risk-assessment.md](risk-assessment.md).
 The spec, the validators and the tests were written with an AI model,
 under the maintainer's decisions (see the provenance table in
 `AGENTS.md`). Outside review
-is part of this release candidate's purpose.
+is still needed before 1.0.
 
 ## Trying it
 

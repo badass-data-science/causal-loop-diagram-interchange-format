@@ -9,6 +9,13 @@ before 1.0, a minor version may break compatibility (D29.6).
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-21
+
+CLDIF 0.1, the first release. Since 0.1.0rc1: three renames (D56),
+the meaning of delay (D57), the last cold-read findings (D58), a
+published address for the JSON Schema (D59), an outcome for every
+review finding, and two conformance cases (153 in all).
+
 ### Added
 
 - A PyPI badge in the README, now that 0.1.0rc1 is on PyPI.
@@ -333,5 +340,6 @@ clause names may still be renamed before 1.0, but never reused (D48).
   and include hash pins crashed on deeply nested extension data
   (Python's recursion limit). The serializer is now iterative.
 
-[Unreleased]: https://github.com/badass-data-science/cldif/compare/v0.1.0rc1...HEAD
+[Unreleased]: https://github.com/badass-data-science/cldif/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/badass-data-science/cldif/compare/v0.1.0rc1...v0.1.0
 [0.1.0rc1]: https://github.com/badass-data-science/cldif/releases/tag/v0.1.0rc1
