@@ -860,6 +860,18 @@ Two loops through the same nodes over different parallel links are
 different loops, because a loop is identified by its links, not its
 nodes.
 
+*Note (informative):* some archetypes, such as Escalation, are
+explained by a "figure-eight" dynamic: a closed path that passes
+through a shared variable twice, once around each of two loops.
+Naming that path as one loop gives `loop.not-elementary`, because it
+is a closed walk, not a cycle. Name the elementary loops instead, and
+describe the combined dynamic in their `description` or in
+`metadata.description`. Its polarity follows from theirs: it is
+reinforcing when the two loops have the same polarity, and balancing
+when they differ, so Escalation's two balancing loops make a
+reinforcing whole. Composite structures such as this are left to
+analysis documents (Section 14, D25).
+
 ### 8.4 Duplicate named cycles
 
 *Clause:* `loop.duplicates`
@@ -1113,6 +1125,15 @@ one that is used is reported as `extension.invalid-namespace` (D32.16). This
 includes `cldif.fcm`, which is reserved for possible numeric weights for
 fuzzy cognitive maps in a later version; nothing is promised there
 (D23). Until then, such data goes in a namespace of its own.
+
+*Note (informative):* a modeler who needs numeric link weights now,
+for example for a fuzzy cognitive map, can put them in the link's
+`extensions` under a namespace they control, such as
+`{"org.example.fcm": {"weight": 0.7}}`. The core `polarity` still
+gives the sign, and Section 10.3 forbids an extension to carry
+polarity, so record the weight's magnitude, not a signed number. A
+later version that defines `cldif.fcm` is not bound to read such
+private namespaces; tools will have to map them.
 
 ### 10.3 Rules for extensions
 
