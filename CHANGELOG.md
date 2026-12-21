@@ -20,8 +20,22 @@ before 1.0, a minor version may break compatibility (D29.6).
   is about, not its stage; that a code never changes between error and
   warning; and that a clause split later keeps its name for one part.
 
+- Spec Appendix D, notes for implementers on known library traps:
+  decoders, duplicate keys, whole-value patterns, lookahead, the two
+  string orders, number formatting, `__proto__` and file paths.
+- D57: a link's delay, and its `delayDetail.magnitude`, are measured
+  against the time horizon of the problem, not against the other links
+  (spec 7.6).
+
 ### Changed
 
+- Editorial pass from the cold reads (no change to validation):
+  obligations written with a lowercase "may" are now in capitals, and
+  every warning is a MUST for validators; the core roles, `confidence`,
+  `strength` and the provenance `status` values are defined more
+  precisely; spec 12.4 gathers every rule that locates a finding by
+  ordering IDs or paths, and 9.5 says a duplicate ID is reported at
+  every definition after the first.
 - D56 renames, settling the naming findings of the standards cold
   read before 0.1.0. **Reports and test cases that use the old names
   must be updated.**

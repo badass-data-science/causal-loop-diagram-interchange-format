@@ -12,7 +12,7 @@ drafting, and their answers, are listed in
 and conformance suite are licensed under [Apache-2.0](../../LICENSE)
 (D29.1).
 
-**Basis:** decisions D1–D56 in [design-decisions.md](../design-decisions.md).
+**Basis:** decisions D1–D57 in [design-decisions.md](../design-decisions.md).
 [Appendix C](#appendix-c-traceability) maps each section to the
 decisions it comes from.
 
@@ -152,14 +152,14 @@ error codes, even where they look alike (`loop.closed` is the rule;
 1. A file MUST be UTF-8 encoded, without a byte-order mark, and MUST be
    well-formed JSON. Otherwise a validator MUST report
    `json.parse-error`.
-2. No JSON object in a file may contain the same key twice. A validator
+2. A JSON object in a file MUST NOT contain the same key twice. A validator
    MUST detect duplicate keys while parsing, and report
    `json.duplicate-key`, even where the JSON parser it uses would
    otherwise keep one of the values silently (D3, D14).
 3. A file MUST be I-JSON (RFC 7493), so that every model can be
    canonicalized and hashed with RFC 8785 (Section 11.2), which requires
    it (D34). In particular:
-   - no string may contain an unpaired surrogate, written as an escape
+   - a string MUST NOT contain an unpaired surrogate, written as an escape
      such as `"\ud800"`;
    - every number, rounded to the nearest IEEE 754 double-precision
      value, MUST give a finite value. So `0.1` is allowed (it rounds
@@ -180,7 +180,7 @@ error codes, even where they look alike (`loop.closed` is the rule;
    (D45). Depth can be measured on the text, before or while parsing;
    brackets inside strings do not count.
    A file that is too deep and also breaks another rule of this
-   section may be reported with either code.
+   section MAY be reported with either code.
 
 *Note (informative):* the core needs at most 5 levels (file, `links`,
 a link, `ambiguity`, `dependsOn`); the rest of the limit is for
@@ -470,8 +470,8 @@ objects (D3). A node object has these members:
 Every node MUST have a `label` (D29.7), which MUST be a non-empty
 string (D32.8). Labels may contain any Unicode text. Labels are not
 identifiers: two nodes MAY have the same label, but a validator MUST
-then report the warning `node.duplicate-label` for each node after the
-first (in order of node ID, Section 12.4) that repeats a label.
+then report the warning `node.duplicate-label` for every node whose
+label equals the label of a node with a smaller ID (Section 12.4).
 Labels are compared exactly (Section 2.4).
 
 ### 6.2 Description
@@ -489,10 +489,10 @@ have several roles (D20). Core roles:
 
 | Role | Meaning |
 |---|---|
-| `stock` | The variable accumulates. It would become an XMILE stock if the CLD were turned into a simulation model. |
-| `exogenous` | The variable is deliberately outside the model's boundary: the modelers chose not to model its causes. |
-| `goal` | A desired state that drives corrective action. |
-| `policy` | A decision variable or lever that someone controls. |
+| `stock` | The variable is an accumulation: it changes only through what flows into and out of it. Whether to mark less visible accumulations, such as perceptions, is the modeler's choice. |
+| `exogenous` | The model gives the variable no causes: it is in the diagram, but the modelers chose not to model what drives it. |
+| `goal` | The variable that holds a desired state, such as "desired inventory", toward which corrective action steers another variable. Not the steered variable, and not the gap between the two. |
+| `policy` | A quantity that a decision-maker sets or can set. It may be endogenous (a decision rule) or exogenous (a lever); a lever set from outside the model also takes `exogenous`. |
 
 Further roles come from extension namespaces and are written as a
 namespace (Section 10.2), a colon, and a name, such as
@@ -515,10 +515,11 @@ role such as `"exogenus"` or a reserved one such as
 pointer to the array item (for example `/nodes/price/roles/0`). A
 repeated role in one array is a schema failure (`schema.invalid`).
 
-Roles are **descriptive**. A valid role MUST NOT change the polarity
-of any link (Section 7.3), and adding or removing one never makes a
-model valid or invalid (D20.4); only a role name that is not valid is
-an error. Roles may cause warnings:
+Roles are **descriptive**. Tools MUST NOT infer or change the
+polarity of any link from roles (Section 7.3). Adding or removing a
+valid role never makes a model valid or invalid (D20.4); only a role
+name that is not valid is an error. One role causes a warning, which a
+validator MUST report:
 
 - `node.exogenous-has-inputs`: a node with the role `exogenous` is the
   target of at least one link, including a self-loop (D32.7). Declaring
@@ -692,8 +693,8 @@ Rules:
 3. Every ID in `dependsOn` MUST name a node in the resolved model;
    otherwise `link.depends-on-unknown-node` is reported, with a pointer
    to the offending array item.
-4. A link with reason `opposing-mechanisms` causes the warning
-   `link.opposing-mechanisms-unsplit`. Such a link usually has not yet been
+4. For a link with reason `opposing-mechanisms`, a validator MUST
+   report the warning `link.opposing-mechanisms-unsplit`. Such a link usually has not yet been
    broken apart: it is RECOMMENDED to replace it with parallel links
    (Section 7.2), one per mechanism, each with a definite sign.
 
@@ -702,8 +703,8 @@ Rules:
 *Clause:* `link.delay`
 
 `delay` states whether the causal effect takes significant time
-compared with the other links in the model. It is optional and
-defaults to `false` (D29.8). Like polarity, delay is part of the model
+compared with the time horizon of the problem the model addresses
+(D57). It is optional and defaults to `false` (D29.8). Like polarity, delay is part of the model
 (D1).
 
 A link MAY carry `delayDetail`, an object with:
@@ -712,6 +713,8 @@ A link MAY carry `delayDetail`, an object with:
 |---|---|---|
 | `magnitude` | yes | `"short"`, `"medium"` or `"long"` |
 | `timeScale` | no | free text, such as `"2–5 years"` |
+
+`magnitude` is judged against the same time horizon (D57).
 
 A link that has `delayDetail` but whose `delay` is not `true`
 (including when `delay` is absent) is reported as
@@ -722,10 +725,11 @@ A link that has `delayDetail` but whose `delay` is not `true`
 *Clause:* `link.annotations`
 
 - `mechanism`: free text explaining why the source affects the target.
-- `confidence`: how confident the authors are that the link exists at
-  all.
-- `strength`: the magnitude of the effect only; its sign is always given
-  by `polarity`.
+- `confidence`: how confident whoever recorded the link is that it
+  exists at all: the person in `provenance.addedBy` if given, otherwise
+  the model's authors. It is not confidence in the sign.
+- `strength`: the size of the effect compared with the other links in
+  the model, not its sign, which is always given by `polarity`.
 
 These fields use ordinal scales, not numbers (D23). They never affect
 validity or loop polarity.
@@ -756,6 +760,11 @@ Nodes and links MAY carry `provenance`, an object with:
 | `addedOn` | no | date, as an RFC 3339 `full-date` (`YYYY-MM-DD`) |
 | `reviewedBy` | no | string: a person, role or pseudonym |
 | `status` | no | `"draft"`, `"reviewed"` or `"disputed"` |
+
+`"draft"` means recorded but not yet checked; `"reviewed"` means
+checked by someone, named in `reviewedBy` if given; `"disputed"` means
+that some of the people involved reject the element, or, for a link,
+its sign (Section 7.4). The description or evidence can say which.
 
 Provenance may contain personal data. `addedBy` MAY be a role or a
 pseudonym rather than a name. Tools that publish models SHOULD offer to
@@ -896,7 +905,8 @@ The derived polarity does not depend on which link the list starts
 from.
 
 A named loop MAY **assert** a polarity in its `polarity` member. A
-validator compares it with the derived polarity:
+validator MUST compare it with the derived polarity and report the
+result in this table:
 
 | Asserted | Derived | Result |
 |---|---|---|
@@ -1020,7 +1030,7 @@ pointer to the include entry (for example `/includes/0`).
 Locations (D36):
 
 - `include.cycle` is reported in the file of the cycle whose
-  normalized path sorts first by code point, with a pointer to its
+  normalized path sorts first by code point (Section 12.4), with a pointer to its
   include entry that leads to the next file in the cycle (for example
   `/includes/1`).
 - `include.hash-mismatch` is reported in the including file, with a
@@ -1037,10 +1047,11 @@ those members across all its files (D13.3).
 - Each ID MUST be defined once, in one collection of one file
   (Section 4.1). A second definition is reported as
   `model.duplicate-id`, and its message SHOULD name both files. So
-  that reports are deterministic, the error is located at the
-  definition that comes later in this order: first by the normalized
-  path of its file, then by the name of its collection (`links`,
-  `loops`, `nodes`), comparing code points (D32.14). Within each
+  that reports are deterministic, definitions are ordered first by
+  the normalized path of their file, then by the name of their
+  collection (`links`, `loops`, `nodes`), comparing code points
+  (Section 12.4, D32.14). The error is reported at every definition
+  after the first in this order. Within each
   collection, the other model-stage checks use only the first
   definition of an ID in that order; later definitions get only
   `model.duplicate-id` (D46).
@@ -1109,8 +1120,8 @@ a valid or permitted namespace is reported as
 The namespace `cldif` and every namespace starting `cldif.` are
 reserved for this specification (D18.6, D28). A document MUST NOT use a
 reserved namespace that this specification does not define. Version
-0.1 defines none, so no `cldif.*` namespace may be used; one that is
-used is reported as `extension.invalid-namespace` (D32.16). This
+0.1 defines none, so a document MUST NOT use any `cldif.*` namespace;
+one that is used is reported as `extension.invalid-namespace` (D32.16). This
 includes `cldif.fcm`, which is reserved for possible numeric weights for
 fuzzy cognitive maps in a later version; nothing is promised there
 (D23). Until then, such data goes in a namespace of its own.
@@ -1262,6 +1273,9 @@ Each file reached by includes is parsed and checked against the schema
 before its own includes are followed. Model-stage checks run only if
 every file passed the earlier stages. A validator MAY stop at the first
 error, or MAY report every error it finds; both are conforming.
+Validity (Section 12.2) is the result conforming validators always
+agree on; the list of findings can differ only where Sections 3.1,
+9.4 and this section allow it.
 Sections 9.4 and 9.5 say what one that reports every error reports
 where the list would otherwise depend on the implementation (D46).
 Conformance cases tagged `multi-fault` apply only to validators that
@@ -1286,7 +1300,7 @@ Every error and warning MUST report:
   relative to the root directory, using `/`, with no `.` or `..`
   segments (D38). The root file is reported by its file name;
 - for `include` and `model` findings, a JSON Pointer within that file
-  (D13.9). For `schema` findings a pointer SHOULD be given but may
+  (D13.9). For `schema` findings a pointer SHOULD be given but MAY
   differ between validators, except for the checks of Section 3.3,
   whose pointers are fixed there.
 
@@ -1301,13 +1315,25 @@ A model-stage finding about an element is located in the file that
 defines the element. Messages are for people; conformance never depends
 on their wording.
 
-### 12.4 Deterministic reports
+### 12.4 Order of IDs and paths
 
 *Clause:* `validation.id-order`
 
-Where this specification says a finding is reported on one of several
-elements (Sections 6.1 and 8.4), "order of ID" means ordering by the
-code points of the IDs, which for ASCII IDs is byte order.
+Where a finding could be located at one of several places, this
+specification fixes the place by ordering IDs or paths. Each order
+compares strings by their Unicode code points, which for ASCII is
+byte order. The rules that use it are:
+
+| Section | Finding | Located at |
+|---|---|---|
+| 6.1 | `node.duplicate-label` | every node whose label equals that of a node with a smaller ID |
+| 8.4 | `loop.duplicate-cycle` | every loop after the first, by loop ID, that describes the same cycle |
+| 9.4 | `include.cycle` | the file of the cycle whose normalized path comes first |
+| 9.5 | `model.duplicate-id` | every definition after the first, by normalized path, then by collection name |
+
+Canonical forms (Section 11.2) sort member names by UTF-16 code
+units instead, as RFC 8785 requires. The two orders agree for ASCII
+but not for all of Unicode (Appendix D).
 
 ### 12.5 Error codes in 0.1
 
@@ -1384,8 +1410,9 @@ whole (`model`). It does not name the stage, which the tables in
 Sections 12.5 and 12.6 give separately (D56). A code is never reused
 for a different meaning, in any release. A code never changes between
 error and warning: a rule whose severity changes gets a new code, and
-the old one is removed (D56). Before 1.0 a release may rename or remove a code, as it may
-change anything else; from 1.0 on, a code is never renamed (D48).
+the old one is removed (D56). Before 1.0 a release may rename or
+remove a code, as it may change anything else; from 1.0 on, a code is
+never renamed (D48).
 
 Each rename or removal of a code or clause name is listed in the
 changelog and in the specification of the release that makes it, in a
@@ -1427,7 +1454,8 @@ A **conforming file** passes the `parse` and `schema` stages. A
 A conforming validator:
 
 1. implements the checks of Sections 3–10 and reports the codes of
-   Sections 12.5 and 12.6 with the locations of Section 12.3;
+   Sections 12.5 and 12.6, warnings as well as errors, whenever their
+   conditions hold, with the locations of Section 12.3;
 2. decides validity as in Section 12.2;
 3. resolves includes only within the model's root directory, and never
    reads from the network or from files outside the root directory;
@@ -1602,6 +1630,7 @@ Questions raised while drafting, and how they were settled.
 | Q36 | 9.3, 12.5 | Which code a file that exists but cannot be read gets | `include.unreadable` (D54) |
 | Q37 | 7.4, 8.1, 13.3 | How named loops survive edits; how to record a disputed sign | Tools SHOULD update loops; a note on disputed signs (D55) |
 | Q38 | 2.5, 12.8 | Which names to change before 0.1.0, from the standards cold read (N1–N12) | Three renames; prefixes, fixed severity and clause splits defined (D56) |
+| Q39 | 7.6 | What a link's delay is significant compared with | The time horizon of the problem (D57) |
 
 ## Appendix C. Traceability
 
@@ -1624,7 +1653,7 @@ Questions raised while drafting, and how they were settled.
 | 6 | D3, D20, D22.3, D23, D29.7, D32.7, D32.8, D33, D37 |
 | 7.1, 7.2 | D3, D8, D13.5, D49, D56 |
 | 7.3–7.5 | D1, D7, D19, D29.2, D32.9, D49, D50, D55, D56 |
-| 7.6 | D1, D23, D29.8 |
+| 7.6 | D1, D23, D29.8, D57 |
 | 7.7–7.9 | D23, D32.10 |
 | 7.10 | D50 |
 | 8 | D5, D9, D10, D16, D17, D29.9, D32.11, D32.12, D36, D55 |
@@ -1634,6 +1663,55 @@ Questions raised while drafting, and how they were settled.
 | 12 | D13.9, D14, D15, D17, D26, D30, D31, D32.2, D34, D36, D37, D38, D40, D45, D46, D48, D50, D54, D56 |
 | 13 | D12, D15, D27, D29.4, D32.19, D40, D42, D43, D47, D55 |
 | 14 | D21, D25, D26 |
+
+## Appendix D. Notes for implementers (informative)
+
+Known traps in common languages and libraries, each of which leads to
+a wrong result on a conformance case. The rules themselves are in the
+sections named; this appendix only points out where a library's
+default behavior differs from them.
+
+- **Decoding (3.1).** Many decoders silently replace invalid UTF-8
+  with U+FFFD or drop a byte-order mark, so a file that must be
+  rejected is accepted. In JavaScript, `new TextDecoder("utf-8")` does
+  both by default; pass `{ fatal: true, ignoreBOM: true }` and reject a
+  leading U+FEFF yourself. Node's `fs.readFileSync(path, "utf8")`
+  replaces invalid bytes. Python's `json.loads` rejects a leading
+  U+FEFF if the bytes are decoded as `"utf-8"`, not `"utf-8-sig"`.
+- **Duplicate keys (3.1).** Python's `json`, JavaScript's
+  `JSON.parse` and many other parsers keep the last value of a
+  repeated key without an error. Detect duplicates while parsing, for
+  example with Python's `object_pairs_hook`.
+- **Whole-value patterns (2.4).** JSON Schema patterns are not
+  anchored, and Python's `$` also matches before a final newline. Use
+  a whole-string match, such as `re.fullmatch` or `\Z`.
+- **No lookahead (3.8).** The include-path pattern uses a negative
+  lookahead. Engines without lookaround, such as Rust's `regex` crate
+  and other RE2-style engines, cannot run it as written; check the
+  scheme and drive-letter rule from the prose of Section 3.8 in code.
+- **Two string orders (11.2, 12.4).** IDs and paths are ordered by
+  code point (Section 12.4), but canonical forms sort member names by
+  UTF-16 code units (RFC 8785). JavaScript's `<` and `Array.prototype.sort`
+  compare UTF-16 code units, so they need a code-point comparator for
+  Section 12.4. Python's `str` comparison and Rust's `String` and
+  `BTreeMap` order by code point, so they need a UTF-16 comparator for
+  canonical forms. The orders differ for characters above U+FFFF
+  against U+E000–U+FFFF: U+1F600 sorts after U+FB33 by code point but
+  before it by UTF-16 code units.
+- **Number formatting (11.2).** Canonical forms write numbers as
+  ECMAScript does. Other languages' defaults differ: Python's `repr`
+  writes `1e+16` and `1e-07` and Java's `Double.toString` writes
+  `1.0E16` and `1.0E-7`, where ECMAScript writes `10000000000000000`
+  and `1e-7`.
+- **`__proto__` in extension data (10.3).** Extension contents may
+  use any member name and must be preserved. In JavaScript, assigning
+  `obj["__proto__"] = value` on a plain object sets its prototype
+  instead of adding a member; build copies with `Object.create(null)`,
+  `Object.defineProperty` or a `Map`.
+- **File paths (9.3).** Normalize include paths as text, as Section
+  9.3 says, before using the file system. Functions such as Node's
+  `path.resolve` use the working directory, and file system calls
+  follow symbolic links.
 
 ## References
 

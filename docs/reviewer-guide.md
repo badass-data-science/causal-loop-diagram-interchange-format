@@ -49,7 +49,7 @@ Pick the path that fits you. Each takes about an hour; the spec is
   ```
 
 The reasons behind every rule are in
-[design-decisions.md](design-decisions.md) (D1–D56); the spec cites
+[design-decisions.md](design-decisions.md) (D1–D57); the spec cites
 them. Known gaps are in [risk-assessment.md](risk-assessment.md).
 
 ## The questions that matter most
