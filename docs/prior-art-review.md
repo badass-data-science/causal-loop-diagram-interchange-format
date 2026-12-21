@@ -485,6 +485,16 @@ internally only, the format solves the versioning and tracking problem.
       (https://dmccreary.github.io/learning-sciences/sims/cld-viewer/,
       https://dmccreary.github.io/systems-thinking/prompts/cld). Review
       it as prior art: polarity, delay, loops and identity.
+- [ ] CausalJSON, the "Open Causal Graph Format" (found 2026-12-21
+      while preparing the SchemaStore entry, D59): SchemaStore's catalog
+      lists it for `*.causal.json`, with versions 0.1 and 0.2, and
+      describes it as "causal graphs (DAGs, ADMGs, MAGs, PAGs, causal
+      loop diagrams) with citation metadata"
+      (https://opencausal.org/causaljson/,
+      https://github.com/SchemaStore/schemastore/blob/master/src/api/json/catalog.json).
+      Only that catalog entry has been read. Review the format itself as
+      prior art: polarity, delay, loops and identity, and how it differs
+      from CLDIF.
 - [ ] Wider search still not done: CoModel, Vensim's XMILE export,
       PySD, Powersim, and diagramming tools with CLD templates.
 
