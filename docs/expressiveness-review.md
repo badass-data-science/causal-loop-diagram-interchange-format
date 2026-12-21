@@ -135,4 +135,10 @@ The findings above are kept as written. What was decided since:
 - The polarity definition now says that parallel links each give the
   effect through their own mechanism (D49), which is how
   `split-price` reads.
-- Findings 1 and 5 still wait for informative text.
+- **Finding 1** gets an informative note in spec 8.3 (2026-12-21):
+  name the elementary loops, describe the figure-eight dynamic in
+  their descriptions, and leave composite structures to analysis
+  documents (D25).
+- **Finding 5** gets an informative note in spec 10.2 (2026-12-21):
+  until `cldif.fcm` is defined, weights go under the user's own
+  namespace, as magnitudes, since the core `polarity` gives the sign.
