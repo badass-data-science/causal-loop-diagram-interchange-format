@@ -42,7 +42,9 @@ and comparing it with `case.json`:
 - Warnings, for cases expected to be valid: the reported warnings must
   equal `expect.warnings`. A missing `warnings` list means none. For
   invalid cases, warnings are compared only when listed (D43).
-- `expect.flattened`: the output must equal that file as a JSON value.
+- `expect.flattened`: a path relative to the case directory; the
+  output must equal that file as a JSON value. An invalid model has no
+  flattened output.
 - `expect.hash`: the model's identity (spec 11.2). Every valid case
   gives it. It is compared when the output gives `hash` too, so an
   implementation that does not compute identities is unaffected (D47).
@@ -50,7 +52,7 @@ and comparing it with `case.json`:
 
 ## Coverage in v0.1
 
-151 cases: 114 invalid and 37 valid.
+153 cases: 115 invalid and 38 valid.
 
 - **Every v0.1 error code** has at least one invalid case, except
   `include.version-mismatch` and `include.unreadable` (below), and

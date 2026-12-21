@@ -16,6 +16,8 @@ before 1.0, a minor version may break compatibility (D29.6).
   is about, not its stage; that a code never changes between error and
   warning; and that a clause split later keeps its name for one part.
 
+- Two conformance cases (153 in all): `invalid/json-empty-file` and
+  `valid/empty-collections`.
 - Spec Appendix D, notes for implementers on known library traps:
   decoders, duplicate keys, whole-value patterns, lookahead, the two
   string orders, number formatting, `__proto__` and file paths.
@@ -25,6 +27,12 @@ before 1.0, a minor version may break compatibility (D29.6).
 
 ### Changed
 
+- Every finding of the four cold reads now has a recorded outcome in
+  `docs/cold-read-review.md`. The wording fixes among them clarify the
+  spec without changing validation: one name for document members,
+  the loop checks that are skipped after a failure, which files are
+  followed after an error, the pin hash against identity, terms
+  defined in 2.3, and informative notes in 3.1, 6.1, 7.5 and 8.5.
 - Editorial pass from the cold reads (no change to validation):
   obligations written with a lowercase "may" are now in capitals, and
   every warning is a MUST for validators; the core roles, `confidence`,

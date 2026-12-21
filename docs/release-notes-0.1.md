@@ -43,8 +43,8 @@ with each rename listed, and are never reused; they freeze at 1.0
 - **The reference validator**, the `cldif` Python package (Python
   3.11 or later, one dependency): `cldif validate`, `flatten`, `hash`
   and `fmt`, and `cldif conformance` to run the suite.
-- **The conformance suite**: 151 language-neutral cases (114 invalid,
-  37 valid), compared by error code, file and JSON Pointer. Every
+- **The conformance suite**: 153 language-neutral cases (115 invalid,
+  38 valid), compared by error code, file and JSON Pointer. Every
   valid case gives its expected model hash, and most also give the
   expected flattened model.
 - **A second implementation** in Java, written from the spec, which

@@ -93,7 +93,7 @@ of each item is kept, so the reasoning stays readable.
 
    *Status:* the third risk is much reduced. A second implementation
    in Java was written from the prose (`implementations/`). It passes
-   all 151 cases, and differential fuzzing found no disagreement on
+   all 153 cases, and differential fuzzing found no disagreement on
    18,000 random models before D44–D47, 23,000 after them and 21,000
    after D49–D55. Writing it raised the questions settled as D44–D47.
    Both implementations were
@@ -287,6 +287,13 @@ of each item is kept, so the reasoning stays readable.
 - Labels that are only whitespace, and duplicate-label warnings that
   ignore case and spacing (practitioner cold read; deferred past 0.1
   on 2026-12-21, since a later 0.x release can add them as warnings).
+- From the cold-read inventory of 2026-12-21 (details in
+  [cold-read-review.md](cold-read-review.md)): includes from outside
+  the root directory, metadata in fragments, namespace labels starting
+  with a digit, link descriptions and loop tags, a warning for a bare
+  `"ambiguous"`, sign confidence, kinds of evidence, latent variables,
+  boundary and purpose statements, information versus material links,
+  and a mapping from Levins' loop analysis.
 
 ## To verify before citing
 
