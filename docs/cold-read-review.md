@@ -243,20 +243,25 @@ also listed in [risk-assessment.md](risk-assessment.md).
 - **`sameAs` identity criteria** (researcher U19): `sameAs` has no
   meaning in 0.1 (4.3); aligning models is deferred.
 
-### Awaiting decision
+### Decided (D58)
 
-These change meaning or the order of authority, so they wait for the
-maintainer:
+These changed meaning or the order of authority, so they waited for
+the maintainer, who accepted the recommendation on each on
+2026-12-21:
 
-1. Which document wins when the prose, schema and suite disagree
-   (standards A4).
-2. Whether a date such as `2026-02-30` is conforming (A3).
-3. Whether flattening and hashing are a separate conformance class
-   (A18).
-4. What "unchanged" means for preserved extensions (A12).
-5. Whether tools, as well as validators, must not fetch `sameAs` URIs
-   (A16).
-6. Extension roles for archetypes until analysis documents exist
-   (practitioner Q3.4).
-7. Whether tools that import a loop SHOULD compute its polarity
-   (researcher Q5).
+1. Authority (standards A4): prose, then the suite where the prose is
+   unclear, then the schema; a case against clear prose is a suite
+   defect.
+2. A date such as `2026-02-30` is valid and conforming in 0.1: the
+   pattern is the whole rule (A3).
+3. Flattening and hashing are a further conformance class (A18).
+4. "Unchanged" extensions means an equal JSON value (A12).
+5. Validators must not fetch `sameAs` URIs or evidence references;
+   other tools may open one when their user asks (A16).
+6. Archetype roles can be extension roles until analysis documents
+   exist (practitioner Q3.4).
+7. Tools that import a loop SHOULD derive its polarity (researcher
+   Q5).
+
+With these, every finding of the four cold reads has a recorded
+outcome.

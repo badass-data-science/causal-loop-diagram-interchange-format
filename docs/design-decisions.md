@@ -464,7 +464,7 @@ Decided 2026-12-19 (formerly P7).
 | `confidence` | links | `low`, `medium`, `high` (that the link exists at all) |
 | `strength` | links | `weak`, `moderate`, `strong` (magnitude only; the sign stays in `polarity`) |
 | `delayDetail` | links | `magnitude` (`short`, `medium`, `long`) and optional free-text `timeScale`; only when `delay` is true |
-| `evidence` | links | list of `{type, ref, note}`; `type` is `citation`, `data`, `expert`, `interview` or `other`; references are never fetched |
+| `evidence` | links | list of `{type, ref, note}`; `type` is `citation`, `data`, `expert`, `interview` or `other`; references are never fetched (by validators, since D58) |
 | `provenance` | links, nodes | `addedBy`, `addedOn`, `reviewedBy`, `status` (`draft`, `reviewed`, `disputed`) |
 | `tags` | links, nodes | list of short strings, used by views (D21) |
 
@@ -1254,6 +1254,51 @@ horizon of the problem. Measured against the other links, a model in
 which every link is slow would have no delayed links, and the
 magnitudes would have no stated reference. Delay is an annotation that
 never affects validity, so no model changes validity.
+
+### D58. Seven cold-read findings settled before 0.1.0
+
+Decided 2026-12-21, answering the last findings of the cold reads that
+were awaiting decision ([cold-read-review.md](cold-read-review.md)).
+Refines D18.3, D23, D27, D32.1, D32.5 and D47.
+
+1. **Authority** (standards A4). The order is: the prose; then, where
+   the prose is unclear, the conformance suite, until the prose is
+   fixed; then the JSON Schema. A case that contradicts clear prose is
+   a defect in the suite (spec 2.1, 13.4).
+2. **Patterns are the whole rule** (A3). In 0.1, a URI or date that
+   matches its pattern is valid and conforming, so `2026-02-30` is
+   both. A later version may add stricter checks under new codes
+   (spec 3.8, 4.2).
+3. **Flattening and identity are a further conformance class**
+   (A18). A conforming validator checks validity; one that also
+   flattens and hashes every valid model can claim the class
+   "flattening and identity", which the suite's expected flattened
+   models and hashes test (spec 13.2, 13.4).
+4. **"Unchanged" extensions** (A12) means an equal JSON value: the same
+   members and array order, numbers compared as doubles. Whitespace,
+   number formatting and member order may change (spec 10.3).
+5. **Fetching** (A16). Validators must not fetch `sameAs` URIs or
+   evidence references; other tools may open one when their user asks
+   (spec 4.3, 7.8). This relaxes D23's "never fetched" for tools.
+6. **Archetype roles** (practitioner Q3.4). Until analysis documents
+   exist, they can be written as extension roles; a later version will
+   say how to move them (informative note in spec 6.3).
+7. **Imported loops** (researcher Q5). A tool that imports a named loop
+   SHOULD derive its polarity from its links, and keep an imported
+   polarity only if it agrees or the user confirms it (spec 13.3).
+
+*Why:* each removes a contradiction or a gap the reviewers found,
+choosing the reading the validators and suite already follow where
+there is one. The authority order makes the suite a stopgap, not a
+second source of rules. Calling `2026-02-30` "not conforming" while no
+validator could report it made validity and conformance disagree.
+Both implementations flatten and hash, but a validator that only
+checks validity, such as an early Lean one, is still useful.
+Byte-for-byte preservation is beyond most JSON libraries. A validator must not
+reach the network (13.2), but an editor that cannot open a cited
+source on request would be worse for users and no safer. Archetype
+roles are already written as extension roles in practice. Hand-typed
+loop polarities from other tools are a common source of mismatches.
 
 ## Proposed (awaiting decision)
 
