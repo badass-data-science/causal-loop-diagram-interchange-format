@@ -176,7 +176,7 @@ and is compared with this one by differential fuzzing (see
 | [spec/cldif-0.1.md](https://github.com/badass-data-science/cldif/blob/main/docs/spec/cldif-0.1.md) | Draft of the normative v0.1 prose specification |
 | [conformance/](https://github.com/badass-data-science/cldif/blob/main/conformance/README.md) | The conformance suite and the registry of error codes |
 | [implementations/](https://github.com/badass-data-science/cldif/blob/main/implementations/README.md) | A second implementation in Java, and a differential fuzzer |
-| [design-decisions.md](https://github.com/badass-data-science/cldif/blob/main/docs/design-decisions.md) | Scope and every design decision (D1–D55), with reasoning |
+| [design-decisions.md](https://github.com/badass-data-science/cldif/blob/main/docs/design-decisions.md) | Scope and every design decision (D1–D56), with reasoning |
 | [prior-art-review.md](https://github.com/badass-data-science/cldif/blob/main/docs/prior-art-review.md) | Review of existing formats and research, with sources and verification status |
 | [conformance-suite-design.md](https://github.com/badass-data-science/cldif/blob/main/docs/conformance-suite-design.md) | How the conformance suite is structured, and the error-code registry |
 | [risk-assessment.md](https://github.com/badass-data-science/cldif/blob/main/docs/risk-assessment.md) | Short-term and adoption risks, and known limitations |

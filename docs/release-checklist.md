@@ -91,8 +91,9 @@ test, with the "unstable" notes still in place.
       names may be renamed before 1.0 (D48)". They are in the spec's
       status line, `conformance/README.md`,
       `docs/conformance-suite-design.md` and the README's status box.
-- [ ] Spec 12.8: list any renames since the previous release, or say
-      there are none.
+- [x] Spec 12.8: list any renames since the previous release, or say
+      there are none. Done 2026-12-21: three renames and four case
+      IDs since 0.1.0rc1 (D56).
 - [ ] Spec status line: "Version 0.1, released YYYY-MM-DD".
 - [ ] `pyproject.toml`: classifier `Development Status :: 3 - Alpha`.
 - [ ] `src/cldif/__init__.py`: `__version__ = "0.1.0"`.

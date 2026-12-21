@@ -10,7 +10,7 @@ them describes a real organization (D29.4).
   `drifting-goals`, `escalation`, `success-to-the-successful`,
   `tragedy-of-the-commons`, `growth-and-underinvestment`.
 - **Practices around links:** `ambiguous-price` (a link not yet split,
-  which gives the warning `link.opposing-mechanisms`), `split-price`
+  which gives the warning `link.opposing-mechanisms-unsplit`), `split-price`
   (the same belief, one link per mechanism), `moderated-effect` (a
   link that keeps its sign and names its moderator in `moderatedBy`),
   `contested-link`, `self-loop`.

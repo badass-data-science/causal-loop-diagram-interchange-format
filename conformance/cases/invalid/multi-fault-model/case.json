@@ -8,7 +8,7 @@
         "pointer": "/nodes/a/roles/0"
       },
       {
-        "code": "model.dangling-reference",
+        "code": "link.unknown-endpoint",
         "file": "model.cldif.json",
         "pointer": "/links/l/target"
       },

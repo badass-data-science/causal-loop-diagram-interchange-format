@@ -351,7 +351,7 @@ class _Run:
             for end in ("source", "target"):
                 if link[end] not in nodes:
                     self.error(
-                        "model.dangling-reference",
+                        "link.unknown-endpoint",
                         norm,
                         pointer("links", link_id, end),
                         f"{end} {link[end]!r} is not a node",
@@ -384,7 +384,7 @@ class _Run:
                             )
                 if ambiguity["reason"] == "opposing-mechanisms":
                     self.warn(
-                        "link.opposing-mechanisms",
+                        "link.opposing-mechanisms-unsplit",
                         norm,
                         at,
                         "consider splitting this link into one link per mechanism",

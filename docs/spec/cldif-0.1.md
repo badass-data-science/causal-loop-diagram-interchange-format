@@ -12,7 +12,7 @@ drafting, and their answers, are listed in
 and conformance suite are licensed under [Apache-2.0](../../LICENSE)
 (D29.1).
 
-**Basis:** decisions D1–D55 in [design-decisions.md](../design-decisions.md).
+**Basis:** decisions D1–D56 in [design-decisions.md](../design-decisions.md).
 [Appendix C](#appendix-c-traceability) maps each section to the
 decisions it comes from.
 
@@ -571,7 +571,7 @@ A link is a direct causal influence of its `source` node on its
 model's own nodes: inserting a node between them replaces the link
 with two. Both MUST be IDs of nodes in the resolved model, which
 may be defined in a different file from the link (D13.5). A reference
-that does not resolve is reported as `model.dangling-reference`, with a
+that does not resolve is reported as `link.unknown-endpoint`, with a
 pointer to the `source` or `target` member.
 
 ### 7.2 Self-loops and parallel links
@@ -693,7 +693,7 @@ Rules:
    otherwise `link.depends-on-unknown-node` is reported, with a pointer
    to the offending array item.
 4. A link with reason `opposing-mechanisms` causes the warning
-   `link.opposing-mechanisms`. Such a link usually has not yet been
+   `link.opposing-mechanisms-unsplit`. Such a link usually has not yet been
    broken apart: it is RECOMMENDED to replace it with parallel links
    (Section 7.2), one per mechanism, each with a definite sign.
 
@@ -1282,7 +1282,7 @@ on their wording.
 
 ### 12.4 Deterministic reports
 
-*Clause:* `validation.order`
+*Clause:* `validation.id-order`
 
 Where this specification says a finding is reported on one of several
 elements (Sections 6.1 and 8.4), "order of ID" means ordering by the
@@ -1308,7 +1308,7 @@ code points of the IDs, which for ASCII IDs is byte order.
 | `include.version-mismatch` | include | A file's spec version does not agree with the root | 9.6 |
 | `include.document-member-in-fragment` | include | A fragment has `uri`, `metadata` or a file-level `extensions` object | 9.7 |
 | `model.duplicate-id` | model | An ID is defined more than once | 4.1, 9.5 |
-| `model.dangling-reference` | model | A link's source or target is not a node | 7.1 |
+| `link.unknown-endpoint` | model | A link's source or target is not a node | 7.1 |
 | `node.invalid-role` | model | A role is neither a core role nor a permitted extension role | 6.3 |
 | `link.ambiguity-without-ambiguous` | model | `ambiguity` on a link whose polarity is not `"ambiguous"` | 7.5 |
 | `link.depends-on-without-interaction` | model | `dependsOn` on an ambiguity whose reason is not `"interaction"` | 7.5 |
@@ -1335,7 +1335,7 @@ every implementation reports the same code with a pointer (D30).
 |---|---|---|
 | `node.duplicate-label` | Two nodes share a label | 6.1 |
 | `node.exogenous-has-inputs` | A node with role `exogenous` is the target of a link | 6.3 |
-| `link.opposing-mechanisms` | A link is ambiguous because of opposing mechanisms; consider splitting it | 7.5 |
+| `link.opposing-mechanisms-unsplit` | A link is ambiguous because of opposing mechanisms; consider splitting it | 7.5 |
 | `loop.duplicate-cycle` | A named loop describes the same cycle as a loop with a smaller ID | 8.4 |
 | `loop.polarity-unverifiable` | A loop asserts reinforcing or balancing but derives unknown or ambiguous, or asserts ambiguous but derives unknown | 8.5 |
 
@@ -1356,14 +1356,38 @@ They are tested from the release that introduces their document type
 *Clause:* `validation.code-stability`
 
 Error and warning codes are lowercase, dot-separated segments with
-hyphens. A code is never reused for a different meaning, in any
-release. Before 1.0 a release may rename or remove a code, as it may
+hyphens. The first segment names what the rule is about: the JSON text
+(`json`), the schema (`schema`), the `cldif` version (`version`),
+includes, nodes, links, loops, extensions, or the resolved model as a
+whole (`model`). It does not name the stage, which the tables in
+Sections 12.5 and 12.6 give separately (D56). A code is never reused
+for a different meaning, in any release. A code never changes between
+error and warning: a rule whose severity changes gets a new code, and
+the old one is removed (D56). Before 1.0 a release may rename or remove a code, as it may
 change anything else; from 1.0 on, a code is never renamed (D48).
 
 Each rename or removal of a code or clause name is listed in the
 changelog and in the specification of the release that makes it, in a
 table giving the old name, the new name or "removed", and the version.
-This version renames and removes nothing.
+
+A clause that later needs splitting keeps its name for one of the
+rules it held, and the others get new names. A split is therefore not
+a rename, and a case that cites the old name still cites a rule it
+tests (D56).
+
+This version makes these renames since 0.1.0rc1 (D56). Conformance
+case IDs follow the same rules (D48) and are listed with them. It
+removes nothing.
+
+| Kind | Old name | New name | Version |
+|---|---|---|---|
+| Error code | `model.dangling-reference` | `link.unknown-endpoint` | 0.1 |
+| Warning code | `link.opposing-mechanisms` | `link.opposing-mechanisms-unsplit` | 0.1 |
+| Clause name | `validation.order` | `validation.id-order` | 0.1 |
+| Case ID | `invalid/model-dangling-reference` | `invalid/link-unknown-endpoint` | 0.1 |
+| Case ID | `invalid/model-dangling-reference-to-loop` | `invalid/link-unknown-endpoint-to-loop` | 0.1 |
+| Case ID | `invalid/model-dangling-source-in-fragment` | `invalid/link-unknown-source-in-fragment` | 0.1 |
+| Case ID | `valid/warning-opposing-mechanisms` | `valid/warning-opposing-mechanisms-unsplit` | 0.1 |
 
 ## 13. Conformance
 
@@ -1556,6 +1580,7 @@ Questions raised while drafting, and how they were settled.
 | Q35 | 5 | How to say what language the labels are in | `metadata.language` (D53) |
 | Q36 | 9.3, 12.5 | Which code a file that exists but cannot be read gets | `include.unreadable` (D54) |
 | Q37 | 7.4, 8.1, 13.3 | How named loops survive edits; how to record a disputed sign | Tools SHOULD update loops; a note on disputed signs (D55) |
+| Q38 | 2.5, 12.8 | Which names to change before 0.1.0, from the standards cold read (N1–N12) | Three renames; prefixes, fixed severity and clause splits defined (D56) |
 
 ## Appendix C. Traceability
 
@@ -1576,8 +1601,8 @@ Questions raised while drafting, and how they were settled.
 | 4 | D13.4, D22, D32.4, D32.5 |
 | 5 | D11, D13.7, D31, D32.6, D53 |
 | 6 | D3, D20, D22.3, D23, D29.7, D32.7, D32.8, D33, D37 |
-| 7.1, 7.2 | D3, D8, D13.5, D49 |
-| 7.3–7.5 | D1, D7, D19, D29.2, D32.9, D49, D50, D55 |
+| 7.1, 7.2 | D3, D8, D13.5, D49, D56 |
+| 7.3–7.5 | D1, D7, D19, D29.2, D32.9, D49, D50, D55, D56 |
 | 7.6 | D1, D23, D29.8 |
 | 7.7–7.9 | D23, D32.10 |
 | 7.10 | D50 |
@@ -1585,7 +1610,7 @@ Questions raised while drafting, and how they were settled.
 | 9 | D2, D13, D24.3, D29.6, D31, D32.13, D32.14, D36, D38, D39, D40, D42, D44, D46, D54 |
 | 10 | D1, D18, D23, D28, D30, D31, D32.15–17 |
 | 11 | D13.8, D24, D32.18, D34, D47, D51 |
-| 12 | D13.9, D14, D15, D17, D26, D30, D31, D32.2, D34, D36, D37, D38, D40, D45, D46, D48, D50, D54 |
+| 12 | D13.9, D14, D15, D17, D26, D30, D31, D32.2, D34, D36, D37, D38, D40, D45, D46, D48, D50, D54, D56 |
 | 13 | D12, D15, D27, D29.4, D32.19, D40, D42, D43, D47, D55 |
 | 14 | D21, D25, D26 |
 

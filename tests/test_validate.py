@@ -261,8 +261,8 @@ def test_three_definitions_give_two_errors(model):
 def test_dangling_source_and_target(model):
     root = model({M: doc(links={"l": link("p", "q")})})
     assert codes(validate(root).errors) == [
-        ("model.dangling-reference", M, "/links/l/source"),
-        ("model.dangling-reference", M, "/links/l/target"),
+        ("link.unknown-endpoint", M, "/links/l/source"),
+        ("link.unknown-endpoint", M, "/links/l/target"),
     ]
 
 

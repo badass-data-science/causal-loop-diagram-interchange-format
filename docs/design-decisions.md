@@ -372,7 +372,8 @@ each with a definite sign.
 Codes: errors `link.ambiguity-without-ambiguous` (an `ambiguity` object
 on a link whose polarity isn't `"ambiguous"`) and
 `link.depends-on-unknown-node`; warning `link.opposing-mechanisms`
-(suggests splitting the link).
+(suggests splitting the link; renamed
+`link.opposing-mechanisms-unsplit` by D56).
 
 ### D20. Optional node roles: small, descriptive, never change validity
 
@@ -1195,6 +1196,45 @@ practitioner cold reads). Refines D10.
 loops listed by node IDs would break under it too (D10), so the fix
 belongs in tools. SHOULD rather than MUST, because a tool that does not
 offer such edits has nothing to do.
+
+### D56. Names settled before 0.1.0
+
+Decided 2026-12-21, answering the naming findings N1–N12 of the
+standards cold read ([cold-reads/standards.md](cold-reads/standards.md)).
+Refines D19, D35 and D48.
+
+1. The error code `model.dangling-reference` is renamed
+   `link.unknown-endpoint`, like the other codes for a reference that
+   does not resolve (`loop.unknown-link`,
+   `link.depends-on-unknown-node`). Its three cases are renamed with it
+   (N2).
+2. The warning code `link.opposing-mechanisms` is renamed
+   `link.opposing-mechanisms-unsplit`, so it names the condition
+   warned about, not only the `reason` value (N5).
+3. The clause name `validation.order` is renamed `validation.id-order`:
+   the clause defines how IDs are ordered, not the order of a report
+   (N10).
+4. A code's first segment names what the rule is about, not its stage,
+   which the code tables give separately (N3, spec 12.8).
+5. A code never changes between error and warning; a change of
+   severity takes a new code (N7, spec 12.8).
+6. A clause that later needs splitting keeps its name for one of its
+   rules, and the others get new names, so a split is not a rename
+   (N12, spec 12.8).
+7. Not changed: `schema.invalid` stays one code (N1);
+   `link.ambiguity-without-ambiguous` and `json.not-i-json` stay (N4);
+   the reserved `view.*` and `analysis.*` codes stay (N6, D26); clause
+   names keep their present grammar (N8, N11); `element.provenance`
+   stays (N9).
+
+*Why:* renames are cheapest now. From 0.1.0 on, each one costs early
+adopters something, and from 1.0 on they are not allowed (D48). Only
+the names that mislead were changed. `schema.invalid` stays one code
+because JSON Schema libraries disagree on which failure to report
+first, so finer codes would make implementations differ on the same
+file. Rewriting the clause names to one grammar would rename most of
+them for consistency alone. `element.provenance` is accurate, because
+provenance applies to both nodes and links.
 
 ## Proposed (awaiting decision)
 
