@@ -16,6 +16,10 @@ before 1.0, a minor version may break compatibility (D29.6).
   runs the conformance suite from the wheel and uploads it through
   the protected `pypi` environment, with no stored API token.
 
+### Changed
+
+- `main` now carries version `0.2.0.dev0`.
+
 ## [0.1.0] - 2026-12-21
 
 CLDIF 0.1, the first release. Since 0.1.0rc1: three renames (D56),

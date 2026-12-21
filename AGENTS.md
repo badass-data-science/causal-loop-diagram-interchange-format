@@ -5,22 +5,22 @@ Guidance for AI coding agents (and people) working in this repository.
 ## What this repository is
 
 CLDIF, the Causal Loop Diagram Interchange Format: a proposed open
-standard for causal loop diagrams in JSON. It is in the design phase.
-The repository holds design documents, the draft v0.1 prose
-specification, and first drafts of the v0.1 JSON Schema, the Python
-reference validator, the conformance suite and a second implementation
-in Java.
+standard for causal loop diagrams in JSON. Version 0.1 was released
+on 2026-12-21; names may still be renamed before 1.0 (D48). The
+repository holds the design documents, the v0.1 prose specification,
+the v0.1 JSON Schema, the Python reference validator, the conformance
+suite and a second implementation in Java.
 
 ## Layout
 
 | Path | Contents |
 |---|---|
-| `docs/spec/cldif-0.1.md` | Draft normative prose specification for v0.1 |
+| `docs/spec/cldif-0.1.md` | Normative prose specification for v0.1 |
 | `docs/design-decisions.md` | Scope, non-goals and every decision (D1, D2, …) with its reasoning |
 | `docs/conformance-suite-design.md` | Conformance suite design and the error-code registry |
 | `docs/risk-assessment.md` | Risks, deferred items, and claims still to verify |
 | `docs/release-checklist.md` | Readiness review and the steps of a release |
-| `docs/release-notes-0.1.md` | Draft release notes for v0.1 |
+| `docs/release-notes-0.1.md` | Release notes for v0.1 |
 | `docs/reviewer-guide.md` | What outside reviewers should read and answer, and how to send feedback |
 | `docs/expressiveness-review.md` | What CLDIF 0.1 can and cannot express, tested on example models |
 | `docs/cold-read-review.md`, `docs/cold-reads/` | Four AI cold reads of the draft, and how each finding was handled |
@@ -43,8 +43,10 @@ in Java.
 ## Sources of truth
 
 - The **prose specification** defines meaning; the **JSON Schema**
-  (once written) defines syntax. If they disagree, the prose wins
-  (D27, D32.1). A Lean formalization is planned but not normative.
+  defines syntax. The order of authority is the prose; then, where the
+  prose is unclear, the conformance suite, until the prose is fixed;
+  then the schema (D27, D32.1, D58). A Lean formalization is planned
+  but not normative.
 - **Decisions live in `docs/design-decisions.md`.** Don't change
   behavior in the spec without a decision that says so. A new decision
   gets the next free number (`D56`, …), a "Decided YYYY-MM-DD" line, and
@@ -121,7 +123,11 @@ When you change one of these, update every place it appears:
   `.venv/bin/python implementations/differential_fuzz.py` (Java 21 or
   later). CI (`.github/workflows/ci.yml`) runs all of these, and the
   tests on Python 3.11–3.14, macOS and Windows.
-- Don't publish to PyPI without the maintainer's go-ahead.
+- Don't publish to PyPI without the maintainer's go-ahead. Publishing
+  a GitHub release starts `.github/workflows/publish.yml`, which
+  uploads by Trusted Publishing only after the maintainer approves the
+  `pypi` environment's deployment; never approve it yourself or work
+  around it.
 
 ## Git
 
