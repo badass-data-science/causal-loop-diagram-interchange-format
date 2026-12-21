@@ -9,6 +9,13 @@ before 1.0, a minor version may break compatibility (D29.6).
 
 ## [Unreleased]
 
+### Added
+
+- Trusted Publishing to PyPI: `.github/workflows/publish.yml` builds
+  the package from a release tag, checks the tag matches the version,
+  runs the conformance suite from the wheel and uploads it through
+  the protected `pypi` environment, with no stored API token.
+
 ## [0.1.0] - 2026-12-21
 
 CLDIF 0.1, the first release. Since 0.1.0rc1: three renames (D56),
