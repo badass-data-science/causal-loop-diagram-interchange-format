@@ -105,21 +105,29 @@ test, with the "unstable" notes still in place.
 - [x] `src/cldif/__init__.py`: `__version__ = "0.1.0"`.
 - [x] `CHANGELOG.md`: `## [0.1.0] - YYYY-MM-DD`, with links comparing
       tags.
-- [ ] All checks pass on `main`.
+- [x] All checks pass on `main` (64d27da, 2026-12-21).
 - [x] Schema address (D59): GitHub Pages turned on for the
       repository, with "GitHub Actions" as its source, and the
       `github-pages` environment allowing tags matching `v*` as well as
       `main`, so the tag can deploy. Done 2026-12-21.
-- [ ] Annotated tag `v0.1.0`, and a GitHub release with the release
-      notes.
-- [ ] PyPI upload, with the maintainer's go-ahead. Prefer PyPI Trusted
-      Publishing from a GitHub Actions workflow to an API token.
+- [x] Annotated tag `v0.1.0`, and a GitHub release with the release
+      notes. Done 2026-12-21.
+- [ ] PyPI upload, with the maintainer's go-ahead, by Trusted
+      Publishing from `.github/workflows/publish.yml`. Once, before the
+      first upload: add a trusted publisher on PyPI for `cldif` (owner
+      `badass-data-science`, repository `cldif`, workflow
+      `publish.yml`, environment `pypi`), and protect the `pypi`
+      environment on GitHub with a required reviewer. Then publishing
+      a GitHub release uploads it; for 0.1.0, whose release came
+      first, run the workflow by hand with the tag `v0.1.0`.
 - [ ] After the release: set `__version__` to `0.2.0.dev0`, and open
       a new "Unreleased" section in the changelog.
-- [ ] After the release (D59): check that the "Publish schemas"
+- [x] After the release (D59): check that the "Publish schemas"
       workflow put the schema at
       `https://badass-data-science.github.io/cldif/schema/0.1/cldif.schema.json`.
-      Then, with the maintainer's go-ahead, open the w3id.org pull
+      Done 2026-12-21: served as JSON, byte-for-byte the repository's
+      schema.
+- [ ] Then, with the maintainer's go-ahead, open the w3id.org pull
       request for `https://w3id.org/cldif/` and, once that redirect
       works, the SchemaStore catalog entry for `*.cldif.json`.
 
