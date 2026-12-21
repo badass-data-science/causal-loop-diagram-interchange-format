@@ -1300,12 +1300,10 @@ source on request would be worse for users and no safer. Archetype
 roles are already written as extension roles in practice. Hand-typed
 loop polarities from other tools are a common source of mismatches.
 
-## Proposed (awaiting decision)
+### D59. The JSON Schema at a stable address
 
-### D59 (proposed). The JSON Schema at a stable address
-
-Proposed 2026-12-21; awaiting the maintainer's decision. Refines
-D29.5. Until accepted, the number D59 is held for it.
+Decided 2026-12-21, accepting the proposal in pull request #21.
+Refines D29.5.
 
 1. The JSON Schema of spec version `X.Y` has the `$id`
    `https://w3id.org/cldif/schema/X.Y`, and is published there. The
@@ -1344,4 +1342,7 @@ and says later drafts are "not yet recommended"
 (<https://github.com/SchemaStore/schemastore/blob/master/CONTRIBUTING.md>),
 so editor support for a draft 2020-12 schema may be partial.
 
-Deferred items are listed in [risk-assessment.md](risk-assessment.md).
+## Proposed (awaiting decision)
+
+None at present. Deferred items are listed in
+[risk-assessment.md](risk-assessment.md).
