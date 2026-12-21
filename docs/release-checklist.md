@@ -104,9 +104,10 @@ test, with the "unstable" notes still in place.
 - [ ] `CHANGELOG.md`: `## [0.1.0] - YYYY-MM-DD`, with links comparing
       tags.
 - [ ] All checks pass on `main`.
-- [ ] Schema address (D59, if accepted): GitHub Pages turned on for
-      the repository, with "GitHub Actions" as its source (a setting
-      only the maintainer can change).
+- [x] Schema address (D59): GitHub Pages turned on for the
+      repository, with "GitHub Actions" as its source, and the
+      `github-pages` environment allowing tags matching `v*` as well as
+      `main`, so the tag can deploy. Done 2026-12-21.
 - [ ] Annotated tag `v0.1.0`, and a GitHub release with the release
       notes.
 - [ ] PyPI upload, with the maintainer's go-ahead. Prefer PyPI Trusted

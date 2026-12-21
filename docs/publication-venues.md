@@ -8,8 +8,8 @@ relying on it or citing it in the paper.
 
 1. **Self-published open specification (the usual starting point)**
    - A versioned spec document and JSON Schema in a public GitHub repo,
-     with the schema served at a stable `$id` URL (proposed as
-     `https://w3id.org/cldif/schema/0.1`, D59). JSON Graph Format
+     with the schema served at a stable `$id` URL (`https://w3id.org/cldif/schema/0.1`,
+     D59). JSON Graph Format
      works this way (see [prior-art-review.md](prior-art-review.md)).
    - Each release archived on Zenodo for a citable DOI.
    - The schema listed on SchemaStore.org, so editors such as VS Code

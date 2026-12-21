@@ -20,7 +20,7 @@ before 1.0, a minor version may break compatibility (D29.6).
   is about, not its stage; that a code never changes between error and
   warning; and that a clause split later keeps its name for one part.
 
-- Proposed D59: the JSON Schema's `$id` becomes
+- D59: the JSON Schema's `$id` becomes
   `https://w3id.org/cldif/schema/0.1`, its published address, which
   redirects to a copy on GitHub Pages. A new workflow,
   `.github/workflows/pages.yml`, publishes each released version's
