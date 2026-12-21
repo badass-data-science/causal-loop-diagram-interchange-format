@@ -112,16 +112,22 @@ test, with the "unstable" notes still in place.
       `main`, so the tag can deploy. Done 2026-12-21.
 - [x] Annotated tag `v0.1.0`, and a GitHub release with the release
       notes. Done 2026-12-21.
-- [ ] PyPI upload, with the maintainer's go-ahead, by Trusted
-      Publishing from `.github/workflows/publish.yml`. Once, before the
+- [x] PyPI upload, with the maintainer's go-ahead, by Trusted
+      Publishing from `.github/workflows/publish.yml`. Done 2026-12-21:
+      https://pypi.org/project/cldif/0.1.0/, uploaded by
+      [run 50906535771](https://github.com/badass-data-science/cldif/actions/runs/50906535771)
+      after the maintainer approved it. The files on PyPI match a
+      local build from the tag (wheel sha256 `8d191565…`, sdist
+      `0e4d6f1c…`), PyPI holds attestations for them, and a clean
+      install on Python 3.11 passes the suite. Once, before the
       first upload: add a trusted publisher on PyPI for `cldif` (owner
       `badass-data-science`, repository `cldif`, workflow
       `publish.yml`, environment `pypi`), and protect the `pypi`
       environment on GitHub with a required reviewer. Then publishing
       a GitHub release uploads it; for 0.1.0, whose release came
       first, run the workflow by hand with the tag `v0.1.0`.
-- [ ] After the release: set `__version__` to `0.2.0.dev0`, and open
-      a new "Unreleased" section in the changelog.
+- [x] After the release: set `__version__` to `0.2.0.dev0`, and open
+      a new "Unreleased" section in the changelog. Done 2026-12-21.
 - [x] After the release (D59): check that the "Publish schemas"
       workflow put the schema at
       `https://badass-data-science.github.io/cldif/schema/0.1/cldif.schema.json`.
@@ -143,4 +149,14 @@ test, with the "unstable" notes still in place.
 The package version follows the spec version it implements: `cldif`
 0.1.x implements spec 0.1, with PEP 440 pre-release suffixes
 (`0.1.0rc1`) and patch releases for fixes that do not change the spec.
-Git tags add a `v` (`v0.1.0`).
+Git tags add a `v` (`v0.1.0`). Between releases, `main` carries the
+next version with a `.dev0` suffix (`0.2.0.dev0`).
+
+## Publishing a later release
+
+From 0.1.0 on, publishing the GitHub release for a tag starts
+`.github/workflows/publish.yml`. It checks the tag against
+`__version__`, builds, runs the suite from the wheel and waits for the
+maintainer to approve the `pypi` environment before it uploads. The
+tag itself starts "Publish schemas" (`pages.yml`). After the upload,
+check that the files on PyPI match a local build from the tag.

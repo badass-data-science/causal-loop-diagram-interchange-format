@@ -10,7 +10,7 @@ The specification is in docs/spec/cldif-0.1.md of the source repository.
 from .findings import Finding
 from .validate import Result, derive_polarity, flatten, model_hash, validate
 
-__version__ = "0.1.0"
+__version__ = "0.2.0.dev0"
 
 __all__ = [
     "Finding",
