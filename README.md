@@ -1,6 +1,6 @@
 # CLDIF: Causal Loop Diagram Interchange Format
 
-[![PyPI](https://img.shields.io/pypi/v/cldif?include_prereleases)](https://pypi.org/project/cldif/)
+[![PyPI](https://img.shields.io/pypi/v/cldif)](https://pypi.org/project/cldif/)
 [![CI](https://github.com/badass-data-science/cldif/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/badass-data-science/cldif/actions/workflows/ci.yml)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 [![Checked with mypy](https://www.mypy-lang.org/static/mypy_badge.svg)](https://mypy-lang.org/)
@@ -19,7 +19,8 @@ reference validator and command-line tool.
 > [conformance suite](https://github.com/badass-data-science/cldif/tree/main/conformance)
 > are released as 0.1. 0.x: names may be renamed before 1.0 (D48):
 > error codes, clause names and case IDs may be renamed in a 0.x
-> release, each rename listed, but are never reused. Feedback is welcome: see the
+> release, each rename listed, but are never reused. Outside review is
+> still needed before 1.0, and feedback is welcome: see the
 > [reviewer guide](https://github.com/badass-data-science/cldif/blob/main/docs/reviewer-guide.md)
 > or [open an issue](https://github.com/badass-data-science/cldif/issues).
 
@@ -147,13 +148,19 @@ The full scope and non-goals are in
 
 The JSON Schema defines the syntax and the
 [prose specification](https://github.com/badass-data-science/cldif/blob/main/docs/spec/cldif-0.1.md)
-defines the meaning; where they disagree, the prose wins. The schema
-is bundled with this package. A Lean formalization is planned as a
-verified companion to the prose, not a replacement for it.
+defines the meaning. Where they disagree, the prose wins; where the
+prose is unclear, the conformance suite settles it until the prose is
+fixed. The schema is bundled with this package and published at
+`https://badass-data-science.github.io/cldif/schema/0.1/cldif.schema.json`;
+its `$id` is `https://w3id.org/cldif/schema/0.1`. A Lean formalization
+is planned as a verified companion to the prose, not a replacement for
+it.
 
 The [conformance suite](https://github.com/badass-data-science/cldif/blob/main/conformance/README.md)
-is language-neutral JSON, so other implementations can run the same
-cases. It is not part of the installed package: get it from the
+is language-neutral JSON, 153 cases compared by error code, file and
+JSON Pointer, so other implementations can run the same cases.
+Flattening and hashing are a further, optional conformance class. The
+suite is not part of the installed package: get it from the
 repository (or the source distribution) and run
 `cldif conformance path/to/conformance`. A second implementation, in
 Java and written from the specification alone, passes the same suite
@@ -164,7 +171,7 @@ and is compared with this one by differential fuzzing (see
 
 | Release | Contents |
 |---|---|
-| v0.1 | Model documents with includes; reference validator; conformance suite |
+| v0.1 (released 2026-12-21) | Model documents with includes; reference validator; conformance suite |
 | v0.2 | View documents (selecting subsets of a model for rendering) |
 | v0.3 | Analysis documents (archetype instances) |
 
@@ -172,7 +179,7 @@ and is compared with this one by differential fuzzing (see
 
 | Document | Contents |
 |---|---|
-| [spec/cldif-0.1.md](https://github.com/badass-data-science/cldif/blob/main/docs/spec/cldif-0.1.md) | Draft of the normative v0.1 prose specification |
+| [spec/cldif-0.1.md](https://github.com/badass-data-science/cldif/blob/main/docs/spec/cldif-0.1.md) | The normative v0.1 prose specification |
 | [conformance/](https://github.com/badass-data-science/cldif/blob/main/conformance/README.md) | The conformance suite and the registry of error codes |
 | [implementations/](https://github.com/badass-data-science/cldif/blob/main/implementations/README.md) | A second implementation in Java, and a differential fuzzer |
 | [design-decisions.md](https://github.com/badass-data-science/cldif/blob/main/docs/design-decisions.md) | Scope and every design decision (D1–D59), with reasoning |
@@ -182,6 +189,7 @@ and is compared with this one by differential fuzzing (see
 | [reviewer-guide.md](https://github.com/badass-data-science/cldif/blob/main/docs/reviewer-guide.md) | What to read and which questions matter most, for outside reviewers |
 | [cold-read-review.md](https://github.com/badass-data-science/cldif/blob/main/docs/cold-read-review.md) | Four AI cold reads of the draft (stand-ins for outside review) and how each finding was handled |
 | [expressiveness-review.md](https://github.com/badass-data-science/cldif/blob/main/docs/expressiveness-review.md) | What CLDIF 0.1 can and cannot express, tested on [example models](https://github.com/badass-data-science/cldif/tree/main/examples) |
+| [release-notes-0.1.md](https://github.com/badass-data-science/cldif/blob/main/docs/release-notes-0.1.md) | Release notes for 0.1.0, including the changes since 0.1.0rc1 |
 | [release-checklist.md](https://github.com/badass-data-science/cldif/blob/main/docs/release-checklist.md) | Readiness review and the steps of a release |
 | [publication-venues.md](https://github.com/badass-data-science/cldif/blob/main/docs/publication-venues.md) | Where a standard like this can be published |
 | [cld-schema-and-lean.md](https://github.com/badass-data-science/cldif/blob/main/docs/cld-schema-and-lean.md) | The initial discussion that started the project (partly superseded) |
