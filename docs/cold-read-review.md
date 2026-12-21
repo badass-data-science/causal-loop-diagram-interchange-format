@@ -121,3 +121,142 @@ says what a code's first segment means (N3), that a code never changes
 severity (N7), and how a clause is split (N12). The rest are kept,
 with reasons in D56, including clause names that look like their error
 codes (`loop.closed` and `loop.not-closed`, N11).
+
+## Findings not covered above (inventory of 2026-12-21)
+
+Before 0.1.0 every finding in the four reviews was checked against
+this page. These had no recorded outcome. Each now has one. Standards
+findings are cited by their own numbers (A1–A19, N1–N12) or question
+(Q7–Q10); implementer findings by theirs (P1, S1, I1, …);
+practitioner and researcher findings by question number or by their
+number under "Unclear text" (U1, U2, …).
+
+### Fixed in the text (no change to what is valid)
+
+| Finding | Raised by | Fix |
+|---|---|---|
+| "The one such checks" in 12.1 (A14) | standards | "The only such checks" |
+| Three names for root-only members: "Root only", "Document-level members", `document-member` (Q7) | standards | 3.4 and 9.7 both say **document members**; the code and clause keep their names (D56) |
+| `include.not-found` also covers a case mismatch and a directory (Q7) | standards | Said in 12.5 |
+| A node ID in a loop's `links` (A11) | standards | 8.1 says it is `loop.unknown-link`, as the case `loop-unknown-link-names-node` already showed |
+| Whether a loop that fails 8.1–8.3 gets later checks, and whether each bad item is reported (A5) | standards | Section 8: no later checks; every bad item reported. Both validators already did this |
+| Whether a file that failed the schema, or has an include-stage error, is followed (A6, I7) | standards, implementer | 12.1: a file that fails `parse` or `schema` is not followed; one with an include-stage finding is. Both validators already did this |
+| The pin hash and identity share a format with different inputs (Q10) | standards | 9.2 says the inputs differ |
+| "Permitted" namespace undefined; `cldif` alone is redundant; extension roles and extension keys (Q9) | standards | 10.2 and 6.3 |
+| Normative text without a keyword in 11.2 item 4 (A9, part) | standards | MUST added |
+| Terms used without definition: collection, definite sign, stage (A13) | standards | Defined in 2.3 |
+| A fragment with a document member is a "conforming file" (A15) | standards | 13.1 says this is a property of the model, checked in the `include` stage |
+| Requirements on meaning rather than on documents (A17) | standards | 6.3 rewritten in the editorial pass; 7.3 and 7.6 are definitions |
+| The byte-order mark rule differs from RFC 8259 | implementer | Note in 3.1 |
+| Empty file not covered (P3) | implementer | New case `invalid/json-empty-file` |
+| No case drops empty `nodes`, `links` and `loops` when flattening (F1) | implementer | New case `valid/empty-collections` |
+| `{}` for `ambiguity` on a definite link, and `interaction` without `dependsOn` (S7, S8) | implementer | Note in 7.5 |
+| Exact-name matching needs a method; Windows drops trailing dots (I2) | implementer | Appendix D |
+| `expect.flattened` is a path; output for an invalid model (R2, F2) | implementer | `conformance/README.md` |
+| 1.3 "real elementary cycles" (U18; researcher U17) | practitioner, researcher | "elementary cycles of the model's links" |
+| A label should name a quantity (Q1.3) | practitioner | Note in 6.1 |
+| The inflow sentence in 7.3 is an illustration (Q1.4; researcher U20) | practitioner, researcher | Marked informative |
+| "Usually" in 7.5 rule 4; no split possible when mechanisms are unknown (U7) | researcher | "Where the mechanisms are known" |
+| Whether a rotation counts as reordering (Q4, U14) | researcher | 8.1: it does (D16) |
+| What an asserted polarity means over an ambiguous link; why `"unknown"` is not checked (Q5, U15, U16) | researcher | Note in 8.5 |
+
+### Deferred past 0.1
+
+Each can be added in a later 0.x release. Those that are new here are
+also listed in [risk-assessment.md](risk-assessment.md).
+
+- **Including files from outside the root directory** (standards Q8).
+  The root directory is a validator's sandbox (D39); allowing other
+  places needs an explicit, configured list, which is a design of its
+  own.
+- **Metadata or a license in fragments** (standards Q8). Shared
+  fragments under their own license need a design for how fragment
+  metadata combines with the root's.
+- **Refining an imported element** (standards Q8): part of variants
+  and overrides, already deferred.
+- **Namespace labels starting with a digit** (standards Q9), such as
+  `com.3m`. Loosening the grammar later is compatible.
+- **A description on links and tags on loops** (standards Q9).
+  Adding optional members is compatible.
+- **A warning for a bare `"ambiguous"` with no reason** (researcher Q2).
+- **Sign confidence**, separate from `confidence` in the link's
+  existence (researcher Q6).
+- **Kinds of evidence:** experimental, observational, correlational
+  (researcher, causal inference).
+- **Latent or unmeasured variables, and shared unmodelled causes**
+  (researcher): extension roles meanwhile, as for `flow`.
+- **Boundary, purpose and time horizon statements, and qualitative
+  reference modes** (researcher Q6): `metadata.description`
+  meanwhile. Reference modes were already deferred.
+- **Information versus material links** (practitioner Q6, researcher
+  Q6): an extension meanwhile.
+- **Which group proposed or supports a link** (practitioner Q6):
+  `provenance.addedBy` or tags meanwhile.
+- **Loop storytelling order** (practitioner Q6), with presentation
+  order, already deferred.
+- **A mapping from Levins' loop analysis**, whose signs act on rates
+  of change (researcher). Importers need a documented mapping; it
+  belongs with the reserved `cldif.fcm` and other neighbouring
+  formats.
+- **Converting parallel links to fuzzy cognitive maps, and scales of
+  more than three levels** (researcher). A signed weight in an
+  extension is answered by the note in spec 10.2 (expressiveness
+  finding 5).
+
+### Not changed, with reasons
+
+- **Unused definitions** (standards Q8): an element no loop uses is
+  normal, so it is not a finding.
+- **Who owns a namespace** (standards Q9): nothing ties a namespace
+  to an owner, as with Java packages. Reverse-domain form is a
+  convention, not a registry.
+- **The hash covers `metadata`, `uri`, provenance and extensions;
+  rotating a loop changes it** (standards Q10). Identity is identity
+  of content (D24); 11.1 says what changes the hash (E3), and D51
+  sorts the order-free arrays. A loop's start is content (D16).
+- **SHOULDs with no warning code** (standards A9): storage form and
+  integer range are advice to authors and tools, not checks.
+- **Code-level findings:** `json.too-deep` against `json.parse-error`
+  order (P4) is left open on purpose (3.1 item 5); I3, I8, M2–M4, F3,
+  H3, H4, S-C, S-D need nothing.
+- **The root directory and symbolic links** (I4): part of the symlink
+  rule, decided in D39.
+- **A lint for loop IDs `R`/`B` that disagree with the polarity**
+  (practitioner Q5): IDs carry no meaning (D32.11); tools may lint.
+- **A reason `asymmetric` or `delay-dependent`** (practitioner Q2):
+  D49 records asymmetry in `mechanism` and reversals as parallel
+  links.
+- **"A small, sustained increase"; intervention versus observation**
+  (researcher Q1): D49 settled the definition as the effect through
+  the link's own mechanism; a formal causal reading is left to the
+  planned Lean work.
+- **A population whose subgroups respond differently** (researcher
+  Q2): recorded as `opposing-mechanisms`, or as parallel links once
+  the subgroups are nodes.
+- **Why only `opposing-mechanisms` warns** (researcher Q2): it is the
+  one reason that points to a fixable modelling step, splitting the
+  link.
+- **A "draft" validation mode** (researcher Q5): validity is one
+  answer; tools may offer softer modes.
+- **`dependsOn` naming the link's own source or target** (researcher
+  U8): allowed. Under D50 such a link is `regime-dependent`.
+- **`sameAs` identity criteria** (researcher U19): `sameAs` has no
+  meaning in 0.1 (4.3); aligning models is deferred.
+
+### Awaiting decision
+
+These change meaning or the order of authority, so they wait for the
+maintainer:
+
+1. Which document wins when the prose, schema and suite disagree
+   (standards A4).
+2. Whether a date such as `2026-02-30` is conforming (A3).
+3. Whether flattening and hashing are a separate conformance class
+   (A18).
+4. What "unchanged" means for preserved extensions (A12).
+5. Whether tools, as well as validators, must not fetch `sameAs` URIs
+   (A16).
+6. Extension roles for archetypes until analysis documents exist
+   (practitioner Q3.4).
+7. Whether tools that import a loop SHOULD compute its polarity
+   (researcher Q5).

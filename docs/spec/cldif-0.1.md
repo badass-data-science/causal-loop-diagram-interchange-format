@@ -49,8 +49,8 @@ The following are out of scope for CLDIF as a whole, not only for 0.1:
 ### 1.3 What validation means, and what it does not
 
 A model that passes validation is **internally consistent**: its files
-are well formed, its references resolve, and its named loops are real
-elementary cycles whose asserted polarity matches the polarity of their
+are well formed, its references resolve, and its named loops are
+elementary cycles of the model's links whose asserted polarity matches the polarity of their
 links.
 
 Validation says **nothing** about whether a link exists in the real
@@ -103,7 +103,14 @@ requirements. Examples are informative.
 - **Flattened model:** the resolved model written as a single file
   (Section 11.1).
 - **Element:** a node, link or named loop.
-- **Error:** a finding that makes a model invalid.
+- **Collection:** one of the members `nodes`, `links` and `loops`,
+  which hold the elements of a file.
+- **Definite sign:** a link polarity of `"+"` or `"-"`. A definite
+  loop polarity is reinforcing or balancing.
+- **Stage:** one of the four steps of validation, `parse`, `schema`,
+  `include` and `model` (Section 12.1).
+- **Finding:** an error or a warning reported by a validator.
+- **Error:** a finding that makes a model invalid (Section 12.2).
 - **Warning:** a finding that is reported but never affects validity.
 - **Validator:** software that checks files and models against this
   specification and reports errors and warnings.
@@ -182,6 +189,10 @@ error codes, even where they look alike (`loop.closed` is the rule;
    A file that is too deep and also breaks another rule of this
    section MAY be reported with either code.
 
+*Note (informative):* RFC 8259 lets a parser ignore a byte-order
+mark. CLDIF does not, so that every file has one byte form to hash and
+compare (item 1).
+
 *Note (informative):* the core needs at most 5 levels (file, `links`,
 a link, `ambiguity`, `dependsOn`); the rest of the limit is for
 extension data. Without a limit, parsers disagree: some stop at a few
@@ -237,8 +248,8 @@ A file is a JSON object. Its members are (D29.10):
 | `loops` | no | object keyed by loop ID | 8 |
 | `extensions` | no; root only | extensions object | 10 |
 
-"Root only" members MUST NOT appear in a fragment with a non-empty
-value (Sections 3.9 and 9.7).
+These root-only members, called **document members**, MUST NOT
+appear in a fragment with a non-empty value (Sections 3.9 and 9.7).
 
 A model with no elements is valid. The smallest valid model is
 `{"cldif": "0.1"}` (D32.3).
@@ -474,6 +485,11 @@ then report the warning `node.duplicate-label` for every node whose
 label equals the label of a node with a smaller ID (Section 12.4).
 Labels are compared exactly (Section 2.4).
 
+*Note (informative):* polarity (Section 7.3) speaks of an increase in
+a variable, so a label works best when it names a quantity that can
+go up or down, such as "Trust in the clinic" rather than "Trusting
+the clinic". Labels may span several lines.
+
 ### 6.2 Description
 
 *Clause:* `node.description`
@@ -505,7 +521,9 @@ version defines no such roles (D33). So an extension role matches
 ^[a-z][a-z0-9-]*(\.[a-z][a-z0-9-]*)+:[A-Za-z][A-Za-z0-9._-]{0,127}$
 ```
 
-and does not start with `cldif.`.
+and does not start with `cldif.`. The namespace of an extension role
+need not appear as a key of any `extensions` object; the two are
+unrelated.
 
 The JSON Schema accepts any string as a role; the validator checks
 role names in the model stage (D30, D37). A value that is neither a
@@ -622,9 +640,10 @@ So:
    contains; it does not state that no others exist.
 
 This one definition applies to every link, including links into
-accumulating variables: an increase in an inflow raises a stock above
-the path it would otherwise have followed, even while the stock is
-falling. Polarity therefore never depends on node roles (D19).
+accumulating variables, and polarity therefore never depends on node
+roles (D19). For example (informative), an increase in an inflow
+raises a stock above the path it would otherwise have followed, even
+while the stock is falling.
 
 *Source (informative):* this definition is written for CLDIF; it is not
 a quotation. Its counterfactual reading follows Sterman (2001,
@@ -694,9 +713,15 @@ Rules:
    otherwise `link.depends-on-unknown-node` is reported, with a pointer
    to the offending array item.
 4. For a link with reason `opposing-mechanisms`, a validator MUST
-   report the warning `link.opposing-mechanisms-unsplit`. Such a link usually has not yet been
-   broken apart: it is RECOMMENDED to replace it with parallel links
-   (Section 7.2), one per mechanism, each with a definite sign.
+   report the warning `link.opposing-mechanisms-unsplit`. Where the
+   mechanisms are known, it is RECOMMENDED to replace the link with
+   parallel links (Section 7.2), one per mechanism, each with a
+   definite sign.
+
+*Note (informative):* an empty `ambiguity` object counts as absent
+(Section 3.9), so `"ambiguity": {}` on a link with a definite sign is
+not reported. A reason of `interaction` does not require `dependsOn`:
+the variable can be unnamed.
 
 ### 7.6 Delay
 
@@ -810,8 +835,10 @@ objects with these members:
 Loop IDs such as `R1` and `B2` are conventional; `label` gives the
 loop's name in words (D32.11). Neither affects validation.
 
-The checks in Sections 8.1 to 8.3 are applied in that order, and each
-assumes the previous ones passed. They run on the resolved model, so a
+The checks in Sections 8.1 to 8.3 are applied in that order. A loop
+that fails one of them is not checked further: it gets no later check
+of Sections 8.1 to 8.5. Within Section 8.1 item 2, every link ID that
+does not name a link is reported, each at its own array item. They run on the resolved model, so a
 loop may use links defined in several files (D13.5).
 
 ### 8.1 A loop lists links
@@ -823,11 +850,13 @@ l₁, l₂, …, lₙ.
 
 1. If n = 0, report `loop.empty`.
 2. Every lᵢ MUST be the ID of a link in the resolved model; otherwise
-   report `loop.unknown-link`, with a pointer to the array item.
+   report `loop.unknown-link`, with a pointer to the array item. This
+   includes the ID of a node or a loop, since IDs share one space
+   (Section 4.1).
 
 The order in which the links are written is kept as written. Where a
 loop starts can matter for how it is explained, so tools MUST NOT
-reorder it (D16).
+reorder it, which includes starting it from another link (D16).
 
 *Note (informative):* inserting a node on a link of a named loop, the
 most common edit to a causal loop diagram, breaks the loop until its
@@ -923,6 +952,11 @@ A loop's links fully determine its derived polarity, so asserting
 `"ambiguous"` for a loop whose links all have definite signs is a
 contradiction inside the model (D32.12).
 
+*Note (informative):* a loop through an ambiguous link often has the
+asserted polarity of the regime its authors describe. The warning,
+rather than an error, leaves room for that reading. An asserted
+`"unknown"` is not checked because it claims nothing to check.
+
 ## 9. Includes and the resolved model
 
 A model can be split across several files (D2). This section defines
@@ -950,9 +984,11 @@ with these members (D32.13):
 
 For example:
 `{ "path": "shared/nodes.cldif.json", "hash": "sha256:3a7b…" }`.
-The `hash` format is the same as for model identity (Section 11.2),
-with the algorithm named in the value so that later versions can add
-others.
+The `hash` is written in the same format as model identity (Section
+11.2), with the algorithm named in the value so that later versions
+can add others. The inputs differ: a pin hashes one file's canonical
+form (Section 9.4), and identity hashes the flattened model, so the
+two values differ even for a model made of one file.
 
 ### 9.3 Paths
 
@@ -1074,12 +1110,13 @@ major version. A file that does not agree with the root is reported as
 
 *Clause:* `include.root-members`
 
-Document-level members (`uri`, `metadata` and the file-level
-`extensions` object) are taken from the root file and MUST NOT appear
+Document members (`uri`, `metadata` and the file-level `extensions`
+object, Section 3.4) are taken from the root file and MUST NOT appear
 in a fragment (D13.7, D31). Each one found in a fragment is reported as
 `include.document-member-in-fragment`, in the fragment, with a pointer
 to the member. An empty `metadata` or `extensions` object counts as
-absent (Section 3.9, D40), so it is not reported. Element-level `extensions` are allowed in every file.
+absent (Section 3.9, D40), so it is not reported. Element-level
+`extensions` are allowed in every file.
 
 ### 9.8 Where checks run
 
@@ -1114,11 +1151,12 @@ letters, digits or `-` (D32.15). That is, it matches
 
 The JSON Schema accepts any key in an `extensions` object; the
 validator checks namespaces in the model stage (D30). A key that is not
-a valid or permitted namespace is reported as
+a valid or permitted namespace (one that is not reserved) is
+reported as
 `extension.invalid-namespace`, with a pointer to the key's member.
 
-The namespace `cldif` and every namespace starting `cldif.` are
-reserved for this specification (D18.6, D28). A document MUST NOT use a
+Every namespace starting `cldif.` is reserved for this specification
+(D18.6, D28); `cldif` alone cannot match the grammar. A document MUST NOT use a
 reserved namespace that this specification does not define. Version
 0.1 defines none, so a document MUST NOT use any `cldif.*` namespace;
 one that is used is reported as `extension.invalid-namespace` (D32.16). This
@@ -1226,8 +1264,8 @@ the result as UTF-8. Notes on how this applies to CLDIF (D34):
    this affects only numbers inside `extensions` (D24.2).
 3. RFC 8785 requires I-JSON input, which Section 3.1 already requires
    of every file.
-4. The hash is computed over the exact UTF-8 bytes RFC 8785 produces,
-   with no byte-order mark and no trailing newline.
+4. The hash MUST be computed over the exact UTF-8 bytes RFC 8785
+   produces, with no byte-order mark and no trailing newline.
 
 RFC 8785 is an Informational RFC, not a Standards Track one. CLDIF
 cites it as a fixed, published algorithm.
@@ -1263,14 +1301,18 @@ exactly one stage (D14, D15):
 
 Failures found by applying the JSON Schema are reported only as
 `schema.invalid`. Every more specific code comes from a check the
-validator makes itself, outside the JSON Schema (D30). The one such
+validator makes itself, outside the JSON Schema (D30). The only such
 checks in the schema stage are made before the schema is chosen
 (Section 3.3): the check that a file is an object with a well-formed
 `cldif` member, which reports `schema.invalid`, and
 `version.unsupported`.
 
 Each file reached by includes is parsed and checked against the schema
-before its own includes are followed. Model-stage checks run only if
+before its own includes are followed. A file that fails the `parse` or
+`schema` stage, including one whose version is unsupported, is not
+followed further: its includes are not followed and its own pin is not
+checked (Section 9.4). A file with an `include`-stage finding of its
+own, such as a document member in a fragment, is still followed. Model-stage checks run only if
 every file passed the earlier stages. A validator MAY stop at the first
 error, or MAY report every error it finds; both are conforming.
 Validity (Section 12.2) is the result conforming validators always
@@ -1347,7 +1389,7 @@ but not for all of Unicode (Appendix D).
 | `json.too-deep` | parse | A file nests arrays and objects more than 64 levels deep | 3.1 |
 | `version.unsupported` | schema | A file declares a spec version the validator does not support | 3.3 |
 | `schema.invalid` | schema | A file fails the JSON Schema (including invalid IDs, unknown members, invalid values and invalid paths) | 3–11 |
-| `include.not-found` | include | An include path names no file | 9.3 |
+| `include.not-found` | include | An include path names no file, including a name that differs only in case and a directory | 9.3 |
 | `include.outside-root` | include | An include path resolves outside the root directory | 9.3 |
 | `include.unreadable` | include | An include path names a file that exists but cannot be read | 9.3 |
 | `include.cycle` | include | Includes form a cycle | 9.4 |
@@ -1363,7 +1405,7 @@ but not for all of Unicode (Appendix D).
 | `link.delay-detail-without-delay` | model | `delayDetail` on a link whose `delay` is not `true` | 7.6 |
 | `link.moderated-by-unknown-node` | model | `moderatedBy` names a node that does not exist | 7.10 |
 | `loop.empty` | model | A named loop lists no links | 8.1 |
-| `loop.unknown-link` | model | A named loop lists a link that does not exist | 8.1 |
+| `loop.unknown-link` | model | A named loop lists an ID that is not a link | 8.1 |
 | `loop.not-closed` | model | A named loop's links do not join into a closed cycle | 8.2 |
 | `loop.not-elementary` | model | A named loop visits a node more than once | 8.3 |
 | `loop.polarity-mismatch` | model | An asserted loop polarity contradicts its definite derived polarity | 8.5 |
@@ -1443,7 +1485,10 @@ removes nothing.
 
 *Clause:* `conformance.documents`
 
-A **conforming file** passes the `parse` and `schema` stages. A
+A **conforming file** passes the `parse` and `schema` stages. Whether
+a fragment is used correctly, such as having no document members, is
+checked in the `include` stage and is a property of the model, not of
+the file. A
 **conforming model** is a root file whose resolved model is valid
 (Section 12.2).
 
@@ -1712,6 +1757,12 @@ default behavior differs from them.
   9.3 says, before using the file system. Functions such as Node's
   `path.resolve` use the working directory, and file system calls
   follow symbolic links.
+- **Exact names (9.3).** On a file system that ignores case, opening
+  `Nodes.cldif.json` succeeds when the file is `nodes.cldif.json`, and
+  existence checks such as Rust's `Path::exists` or Node's
+  `fs.existsSync` agree. Windows also drops a trailing dot or space
+  when opening a file. To compare names exactly, list each directory
+  on the path and compare its entries with the path's segments.
 
 ## References
 

@@ -1,0 +1,17 @@
+{
+  "description": "Empty includes, nodes, links and loops count as absent, so the flattened model keeps only the version.",
+  "expect": {
+    "flattened": "expected/flattened.json",
+    "hash": "sha256:66a76dcb14b60c53702fe7ff74b55901f5ba148cdbded2e77f2a3f36b659c14f",
+    "valid": true
+  },
+  "features": [],
+  "id": "valid/empty-collections",
+  "root": "model.cldif.json",
+  "spec": [
+    "file.empty-values",
+    "flatten",
+    "hash"
+  ],
+  "stage": "model"
+}
