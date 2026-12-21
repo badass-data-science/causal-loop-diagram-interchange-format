@@ -12,7 +12,7 @@ drafting, and their answers, are listed in
 and conformance suite are licensed under [Apache-2.0](../../LICENSE)
 (D29.1).
 
-**Basis:** decisions D1–D57 in [design-decisions.md](../design-decisions.md).
+**Basis:** decisions D1–D58 in [design-decisions.md](../design-decisions.md).
 [Appendix C](#appendix-c-traceability) maps each section to the
 decisions it comes from.
 
@@ -81,6 +81,10 @@ asked to say so where users will see it (Section 13.3).
    precedence. The disagreement is a defect in the schema, and the
    conformance suite settles what implementations must do until it is
    fixed (D32.1).
+5. The order of authority is therefore: this prose; then, where the
+   prose is unclear, the conformance suite, until the prose is fixed;
+   then the JSON Schema. A conformance case that contradicts clear
+   prose is a defect in the suite, not a rule (D58).
 
 ### 2.2 Requirement keywords
 
@@ -342,9 +346,10 @@ A value that does not match its pattern is reported as
 `schema.invalid`.
 
 The URI and date patterns check the shape of a value, not every rule
-of RFC 3986 or RFC 3339. A value that matches but breaks those rules,
-such as the date `2026-02-30`, is still not conforming, but a validator
-is not required to detect it in this version.
+of RFC 3986 or RFC 3339. In this version the pattern is the whole
+rule: a value that matches it, such as the date `2026-02-30`, is valid
+and conforming (D58). A later version may add stricter checks, under
+codes of their own.
 
 ### 3.9 Empty values
 
@@ -398,8 +403,9 @@ collection of one file is a repeated JSON key, reported earlier as
 *Clause:* `id.model-uri`
 
 The root file MAY declare a `uri` naming the model. Its value MUST be an
-absolute URI with no fragment, matching the `absolute-URI` production of
-RFC 3986 (D32.5); the schema checks its shape as in Section 3.8. When
+absolute URI with no fragment, in the shape of the `absolute-URI`
+production of RFC 3986 (D32.5); in this version that shape is the
+pattern of Section 3.8, which is the whole rule (D58). When
 the model declares one, the global identity of an element is the model
 URI, then `#`, then the element's local ID (D22.2). A fragment MUST NOT
 declare a `uri` (Section 9.7).
@@ -411,7 +417,8 @@ declare a `uri` (Section 9.7).
 A node MAY carry `sameAs`, an array of unique absolute URIs that name
 the same variable elsewhere, such as in another model or a knowledge
 base (D22.3); the schema checks their shape as in Section 3.8.
-Validators MUST NOT fetch these URIs. This specification gives `sameAs`
+Validators MUST NOT fetch these URIs; other tools MAY open one when
+their user asks (D58). This specification gives `sameAs`
 no further meaning in this version.
 
 ### 4.4 ID prefixes (informative)
@@ -547,6 +554,11 @@ validator MUST report:
 Roles that a node plays within a particular archetype (such as
 "symptomatic fix") are not node roles; they belong in analysis
 documents (D20.5, D25).
+
+*Note (informative):* analysis documents come in a later version
+(Section 14). Until then, archetype roles can be written as extension
+roles, such as `org.example.archetype:symptomatic-fix`; a later
+version will say how to move them into analysis documents (D58).
 
 ### 6.4 Tags
 
@@ -771,7 +783,8 @@ validity or loop polarity.
 | `ref` | no | string: a citation, identifier or URL |
 | `note` | no | string |
 
-Validators and tools MUST NOT fetch evidence references (D23).
+Validators MUST NOT fetch evidence references (D23); other tools MAY
+open one when their user asks (D58).
 
 ### 7.9 Provenance
 
@@ -1161,6 +1174,10 @@ fuzzy cognitive maps in a later version; nothing is promised there
    precedence over anything in an extension (D18.4, D1).
 2. Tools that read and write CLDIF documents MUST preserve extensions
    they do not understand, unchanged, on read and on write (D18.3).
+   "Unchanged" means an equal JSON value: the same members with equal
+   values and arrays in the same order, with numbers compared after
+   rounding to doubles (Section 3.1). Whitespace, number formatting
+   and the order of members may change (D58).
 
 Associating a namespace with a JSON Schema for its content (D18.5) is
 deferred beyond version 0.1 (D32.17). A later minor version can add it
@@ -1482,8 +1499,13 @@ A conforming validator:
    conditions hold, with the locations of Section 12.3;
 2. decides validity as in Section 12.2;
 3. resolves includes only within the model's root directory, and never
-   reads from the network or from files outside the root directory;
-4. produces the flattened model of Section 11.1 for a valid model.
+   reads from the network or from files outside the root directory.
+
+A conforming validator that also produces the flattened model
+(Section 11.1) and the identity (Section 11.2) of every valid model
+conforms to the further class **flattening and identity**. The suite's
+expected flattened models and hashes test that class; a validator
+that does not claim it skips them (D47, D58).
 
 A validator MAY claim conformance for a subset of stages (for example,
 `model` only, as a Lean implementation may at first). Such a claim
@@ -1502,6 +1524,10 @@ A tool that splits, merges or re-routes a link SHOULD update every
 named loop that lists the link, so that the loop stays closed and
 keeps its ID (D55).
 
+A tool that imports a named loop from another format SHOULD derive its
+polarity from its links (Section 8.5), and keep an imported polarity
+only if it agrees or the user confirms it (D58).
+
 A tool that reports validation results SHOULD say, where its users
 will see it, that a valid model is internally consistent and nothing
 more: validation does not show that links exist or that their
@@ -1516,9 +1542,10 @@ The conformance suite, designed in
 of language-neutral JSON test cases. Each case names the clauses of
 this specification it tests (Section 2.5). Where this text is unclear,
 the suite settles what implementations must do until the text is fixed
-(D27). Every valid case also gives the model's identity (Section
-11.2); a validator that computes it can check it against the case
-(D47).
+(D27). A case that contradicts clear text is a defect in the suite
+(Section 2.1, D58). Every valid case also gives the model's identity
+(Section 11.2), and most give the flattened model, for validators of
+the class flattening and identity (Section 13.2, D47).
 The suite uses synthetic models only (D29.4).
 
 ## 14. Later releases (informative)
@@ -1655,6 +1682,7 @@ Questions raised while drafting, and how they were settled.
 | Q37 | 7.4, 8.1, 13.3 | How named loops survive edits; how to record a disputed sign | Tools SHOULD update loops; a note on disputed signs (D55) |
 | Q38 | 2.5, 12.8 | Which names to change before 0.1.0, from the standards cold read (N1–N12) | Three renames; prefixes, fixed severity and clause splits defined (D56) |
 | Q39 | 7.6 | What a link's delay is significant compared with | The time horizon of the problem (D57) |
+| Q40 | 2.1, 3.8, 6.3, 7.8, 10.3, 13 | Seven cold-read findings: authority, impossible dates, flattening, "unchanged", fetching, archetype roles, imported loops | Settled together (D58) |
 
 ## Appendix C. Traceability
 
@@ -1662,7 +1690,7 @@ Questions raised while drafting, and how they were settled.
 |---|---|
 | 1.2 | Scope and non-goals, D6, D26 |
 | 1.3 | Risk assessment, community risk 1 |
-| 2.1 | D27, D29.5, D32.1 |
+| 2.1 | D27, D29.5, D32.1, D58 |
 | 2.4 | D39 |
 | 2.5 | D32.19, D35, D48 |
 | 3.1 | D3, D14, D34, D45 |
@@ -1670,22 +1698,22 @@ Questions raised while drafting, and how they were settled.
 | 3.4 | D29.10, D31, D32.3 |
 | 3.5 | D18.2 |
 | 3.6, 3.7 | D23, D24.2, D32.8 |
-| 3.8 | D29.5, D29.11, D32.5, D32.6, D32.10, D38, D39, D40, D41, D52 |
+| 3.8 | D29.5, D29.11, D32.5, D32.6, D32.10, D38, D39, D40, D41, D52, D58 |
 | 3.9 | D32.18, D40 |
-| 4 | D13.4, D22, D32.4, D32.5 |
+| 4 | D13.4, D22, D32.4, D32.5, D58 |
 | 5 | D11, D13.7, D31, D32.6, D53 |
-| 6 | D3, D20, D22.3, D23, D29.7, D32.7, D32.8, D33, D37 |
+| 6 | D3, D20, D22.3, D23, D29.7, D32.7, D32.8, D33, D37, D58 |
 | 7.1, 7.2 | D3, D8, D13.5, D49, D56 |
 | 7.3–7.5 | D1, D7, D19, D29.2, D32.9, D49, D50, D55, D56 |
 | 7.6 | D1, D23, D29.8, D57 |
-| 7.7–7.9 | D23, D32.10 |
+| 7.7–7.9 | D23, D32.10, D58 |
 | 7.10 | D50 |
 | 8 | D5, D9, D10, D16, D17, D29.9, D32.11, D32.12, D36, D55 |
 | 9 | D2, D13, D24.3, D29.6, D31, D32.13, D32.14, D36, D38, D39, D40, D42, D44, D46, D54 |
-| 10 | D1, D18, D23, D28, D30, D31, D32.15–17 |
+| 10 | D1, D18, D23, D28, D30, D31, D32.15–17, D58 |
 | 11 | D13.8, D24, D32.18, D34, D47, D51 |
 | 12 | D13.9, D14, D15, D17, D26, D30, D31, D32.2, D34, D36, D37, D38, D40, D45, D46, D48, D50, D54, D56 |
-| 13 | D12, D15, D27, D29.4, D32.19, D40, D42, D43, D47, D55 |
+| 13 | D12, D15, D27, D29.4, D32.19, D40, D42, D43, D47, D55, D58 |
 | 14 | D21, D25, D26 |
 
 ## Appendix D. Notes for implementers (informative)

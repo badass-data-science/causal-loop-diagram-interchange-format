@@ -48,6 +48,9 @@ and comparing it with `case.json`:
 - `expect.hash`: the model's identity (spec 11.2). Every valid case
   gives it. It is compared when the output gives `hash` too, so an
   implementation that does not compute identities is unaffected (D47).
+- `expect.flattened` and `expect.hash` test the further conformance
+  class "flattening and identity" (spec 13.2, D58). An implementation
+  that does not claim it skips them.
 - Messages are never compared.
 
 ## Coverage in v0.1

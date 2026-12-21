@@ -84,9 +84,13 @@ test, with the "unstable" notes still in place.
 
 ## Final release
 
-- [ ] Findings so far (expressiveness review, cold reads, any outside
+- [x] Findings so far (expressiveness review, cold reads, any outside
       review) are answered: each becomes a decision (D56, …), a fix,
-      or a recorded "won't change", with the reasoning.
+      or a recorded "won't change", with the reasoning. Done
+      2026-12-21: D56–D58 and the inventory in
+      [cold-read-review.md](cold-read-review.md); expressiveness
+      findings 1 and 5 by the notes in spec 8.3 and 10.2 (pull request
+      #16). There was no outside review.
 - [ ] Replace the "working draft" and "unstable" notes with "0.x:
       names may be renamed before 1.0 (D48)". They are in the spec's
       status line, `conformance/README.md`,
