@@ -1,0 +1,97 @@
+# Publishes the JSON Schema of every released spec version to GitHub
+# Pages (D59). A deploy replaces the whole site, so each run rebuilds
+# every version from the release tags, not only the one just tagged.
+# Pre-release tags (such as v0.1.0rc1) are not published.
+#
+# Site layout: schema/<MAJOR.MINOR>/cldif.schema.json, taken from the
+# newest final tag that holds src/cldif/schemas/cldif-<MAJOR.MINOR>.schema.json.
+# https://w3id.org/cldif/schema/<MAJOR.MINOR> redirects there.
+
+name: Publish schemas
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build the schema site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Collect each version's schema from the release tags
+        run: |
+          set -eu
+          mkdir -p _site/schema
+          # Oldest first, so a later patch release of a version wins.
+          # Only final tags such as v0.1.0, never pre-releases such as v0.1.0rc1.
+          for tag in $(git tag -l 'v*' --sort=version:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$'); do
+            git ls-tree --name-only "$tag" src/cldif/schemas/ |
+              grep -E '/cldif-[0-9]+\.[0-9]+\.schema\.json$' |
+              while read -r file; do
+                version=$(basename "$file" | sed -E 's/^cldif-([0-9]+\.[0-9]+)\.schema\.json$/\1/')
+                mkdir -p "_site/schema/$version"
+                git show "$tag:$file" > "_site/schema/$version/cldif.schema.json"
+                echo "$tag: schema $version"
+              done
+          done
+          if [ -z "$(ls _site/schema)" ]; then
+            echo "No final release tag holds a schema yet; nothing to publish." >&2
+            exit 1
+          fi
+      - name: Check that each schema's $id names its published version
+        run: |
+          set -eu
+          for dir in _site/schema/*/; do
+            version=$(basename "$dir")
+            python3 - "$dir/cldif.schema.json" "$version" <<'EOF'
+          import json, sys
+          path, version = sys.argv[1], sys.argv[2]
+          schema_id = json.load(open(path, encoding="utf-8")).get("$id")
+          expected = f"https://w3id.org/cldif/schema/{version}"
+          if schema_id != expected:
+              sys.exit(f"schema {version} has $id {schema_id!r}, expected {expected!r}")
+          EOF
+          done
+      - name: Write an index page
+        run: |
+          set -eu
+          {
+            echo '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
+            echo '<title>CLDIF JSON Schemas</title></head><body>'
+            echo '<h1>CLDIF JSON Schemas</h1><ul>'
+            for dir in _site/schema/*/; do
+              version=$(basename "$dir")
+              echo "<li><a href=\"schema/$version/cldif.schema.json\">CLDIF $version</a></li>"
+            done
+            echo '</ul><p><a href="https://github.com/badass-data-science/cldif">Specification and source</a></p>'
+            echo '</body></html>'
+          } > _site/index.html
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

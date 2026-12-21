@@ -104,12 +104,21 @@ test, with the "unstable" notes still in place.
 - [ ] `CHANGELOG.md`: `## [0.1.0] - YYYY-MM-DD`, with links comparing
       tags.
 - [ ] All checks pass on `main`.
+- [ ] Schema address (D59, if accepted): GitHub Pages turned on for
+      the repository, with "GitHub Actions" as its source (a setting
+      only the maintainer can change).
 - [ ] Annotated tag `v0.1.0`, and a GitHub release with the release
       notes.
 - [ ] PyPI upload, with the maintainer's go-ahead. Prefer PyPI Trusted
       Publishing from a GitHub Actions workflow to an API token.
 - [ ] After the release: set `__version__` to `0.2.0.dev0`, and open
       a new "Unreleased" section in the changelog.
+- [ ] After the release (D59): check that the "Publish schemas"
+      workflow put the schema at
+      `https://badass-data-science.github.io/cldif/schema/0.1/cldif.schema.json`.
+      Then, with the maintainer's go-ahead, open the w3id.org pull
+      request for `https://w3id.org/cldif/` and, once that redirect
+      works, the SchemaStore catalog entry for `*.cldif.json`.
 
 ## Version 1.0
 
