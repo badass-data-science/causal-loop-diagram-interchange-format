@@ -15,9 +15,10 @@ before 1.0, a minor version may break compatibility (D29.6).
   the package from a release tag, checks the tag matches the version,
   runs the conformance suite from the wheel and uploads it through
   the protected `pypi` environment, with no stored API token.
-- CausalJSON, which SchemaStore lists as covering causal loop
-  diagrams, is now an open item in the prior-art review, to be
-  reviewed before it is cited.
+- The prior-art review covers CausalJSON 0.2 (Open Causal), the
+  closest existing format: a new section, a column in the comparison,
+  and a note in the conclusion. It has model-level sign and delay and a
+  published schema, but no named loops, includes or edge IDs.
 
 ### Changed
 
