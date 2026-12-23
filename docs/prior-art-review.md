@@ -222,6 +222,84 @@ The closest existing JSON precedent.
 - **An API wire format, not a standard.** [D] No versioned schema. It is
   consumed by Stella and CoModel.
 
+## Causal-inference graph formats
+
+### CausalJSON 0.2 (Open Causal, hosted by Utrecht University)
+
+The closest existing format to CLDIF, from the causal-inference side
+rather than system dynamics. Reviewed 2026-12-22 from the "Open Causal
+Graph Data Standard" page and the 0.1 and 0.2 schemas, read in full.
+
+- **One format for several kinds of causal graph.** [V] Version 0.2
+  (August 2026, superseding 0.1 of December 2025) covers DAGs, ADMGs,
+  MAGs, PAGs, partially directed graphs, Bayesian belief networks and
+  CLDs. `graph.type` is `dag`, `admg`, `mag`, `pag`, `pdag`, `cld` or
+  `other`, and "decides how the edges are read, and which edge types
+  are legal". CLDs were added in 0.2: 0.1's graph types were `dag`,
+  `cyclic`, `undirected` and `mixed`.
+- **Sign and delay are model data.** [V] An edge's `sign` is
+  `positive`, `negative` or `ambiguous` ("the sign depends on
+  context"); an absent `sign` "means it has not been stated". 0.1 had
+  `unknown` instead of `ambiguous`, and 0.2 replaced it with the absent
+  field. `delayed` is a boolean, "the hash marks on a causal loop
+  diagram arrow", with the length in free text. The schema describes
+  `sign` as the "sign of the effect in the direction of the arrow",
+  with no counterfactual definition like CLDIF's (spec 7.3).
+- **A CLD profile, stated but not enforced by the schema.** [V] The
+  page's table says a `cld` allows only `directed` edges, expects
+  cycles, and requires a sign on every edge. The schema has no
+  conditional rules (its only combining keyword is an `anyOf` in the
+  author object), so it accepts a `cld` with unsigned or bidirected
+  edges. The page lists the rules "checked separately", outside the
+  schema: unique node IDs, declared endpoints, no pair both excluded
+  and asserted, no edge backwards in time, and acyclicity of a `dag`.
+  The CLD profile is not among them. The schema cites a `SPEC.md` for
+  "the normative prose"; it was not found on the site or by a GitHub
+  search, so whether a validator checks the profile is [U].
+- **No named loops.** [V] Neither schema has a loop object, and the
+  page does not mention loops beyond cycles being "expected" in a CLD.
+  So loop membership, loop polarity and archetypes have nowhere to go.
+- **Identity.** [V] Node IDs are stable and separate from labels,
+  matching `^[A-Za-z0-9_]{1,64}$` "so that it survives DOT, R and
+  Python without quoting". `nodes` and `edges` are arrays, not maps
+  keyed by ID, and edges have no ID, so nothing can refer to an edge
+  and two parallel edges are told apart only by position.
+- **Reasoning per edge.** [V] `justification` (free text) and
+  `references` (CURIEs or URLs) on each edge; `strength` is a number on
+  the author's own scale, "state the scale in justification", where
+  CLDIF's `strength` is `weak`, `moderate` or `strong` (spec 7.7).
+- **Considered absences.** [V] `excluded_edges` records pairs "thought
+  about and deliberately left out, with the reasoning", asserting that
+  no direct relationship exists in either direction. CLDIF has no
+  equivalent: a missing link in CLDIF says nothing.
+- **Scholarly metadata.** [V] Required `title`, `description`,
+  `type`, `created`, `authors` and `license`; authors with ORCID and
+  ROR affiliations, SPDX licences, a DOI, DataCite relation types, so a
+  record "maps onto DataCite mechanically". Much richer than CLDIF's
+  metadata (spec 5).
+- **Layout in the same document.** [V] Node `position` and edge
+  `curvature` sit beside the model, in a frame named by `graph.layout`.
+  There is no separate view document.
+- **Closed, single-file, no extensions.** [V] Unknown fields make a
+  document invalid, "rather than quietly carrying data the next tool
+  will drop", and "version 0.2 has no extension mechanism". There are
+  no includes. `$schema` is required and names the version, the
+  reverse of CLDIF, where a `$schema` member is invalid (spec 3.5, D59).
+- **Published and versioned.** [V] JSON Schema draft 2020-12 at
+  `https://opencausal.org/causaljson/0.2/causaljson.schema.json`
+  (served as `application/schema+json`), with files named
+  `*.causal.json` and listed on SchemaStore. Pre-1.0, "may still change
+  in ways that break earlier files". A stricter publication profile
+  adds what the platform requires before minting a DOI.
+
+For CLDIF, the lessons are `excluded_edges` (a considered absence is a
+claim worth recording) and the citation metadata, both candidates for
+a later version, not 0.1. Converting a CausalJSON `cld` into CLDIF
+looks mechanical: link IDs would have to be generated, an absent sign
+becomes `unknown`, and `justification` has no exact CLDIF counterpart.
+The reverse loses named loops, typed ambiguity, includes and
+extensions. Neither mapping has been written or tested.
+
 ## Generic graph formats
 
 None of these has a sign field or a CLD notion; they matter as
@@ -346,20 +424,20 @@ Mabry, Nathaniel D. Osgood. arXiv v1, 22 Sep 2025; venue not stated
 
 ## Comparison
 
-| Concern | XMILE | Stella | Vensim | Insight Maker | Kumu | LOOPY | SD-JSON | JGF/GraphML/GEXF |
-|---|---|---|---|---|---|---|---|---|
-| Polarity is model semantics | No (view attr) | Unclear | No (display char) | No polarity | No (decoration) | Yes (±1) | Yes | No sign field |
-| Unknown/ambiguous polarity | `none` (view) | "Unknown" loop type | — | — | — | — | `""` / `?` | — |
-| Delay is model semantics | No (view attr) | Delay converter only | No (sketch) | — | No (decoration) | No (arrow length) | Yes (as a mark) | — |
-| Named loops stored with members | No | Yes (loop labels) | Undocumented | No | Hand-curated | No | Analysis input only | — |
-| Loop polarity computed | — | Yes | — | Loops found | Not found | — | Supplied by caller | — |
-| Model/view separation | Good | Unclear | Same file | Undocumented | Good | None | No view | GEXF/Cytoscape good |
-| Stable IDs separate from labels | No (names) | Unclear | Partial | Undocumented | Optional | Yes (ints) | No (names) | Yes |
-| Collections keyed by ID | No | — | No | — | No | No | No | JGF v2 nodes only |
-| Rationale/evidence per link | No | Docs field | No | No | Free fields | No | Yes | Metadata only |
-| Includes / multi-file | Yes | Unclear | No | No | No | No | No | No |
-| Published, versioned schema | Yes (XML) | Via XMILE | Partial | No | No | No | No | Yes (community) |
-| Designed for git diffs | No | No | Partially | No | No | No | No | No |
+| Concern | XMILE | Stella | Vensim | Insight Maker | Kumu | LOOPY | SD-JSON | CausalJSON | JGF/GraphML/GEXF |
+|---|---|---|---|---|---|---|---|---|---|
+| Polarity is model semantics | No (view attr) | Unclear | No (display char) | No polarity | No (decoration) | Yes (±1) | Yes | Yes (`sign`) | No sign field |
+| Unknown/ambiguous polarity | `none` (view) | "Unknown" loop type | — | — | — | — | `""` / `?` | `ambiguous`; unknown is an absent sign | — |
+| Delay is model semantics | No (view attr) | Delay converter only | No (sketch) | — | No (decoration) | No (arrow length) | Yes (as a mark) | Yes (as a mark) | — |
+| Named loops stored with members | No | Yes (loop labels) | Undocumented | No | Hand-curated | No | Analysis input only | No | — |
+| Loop polarity computed | — | Yes | — | Loops found | Not found | — | Supplied by caller | — | — |
+| Model/view separation | Good | Unclear | Same file | Undocumented | Good | None | No view | Same file | GEXF/Cytoscape good |
+| Stable IDs separate from labels | No (names) | Unclear | Partial | Undocumented | Optional | Yes (ints) | No (names) | Nodes only | Yes |
+| Collections keyed by ID | No | — | No | — | No | No | No | No (arrays) | JGF v2 nodes only |
+| Rationale/evidence per link | No | Docs field | No | No | Free fields | No | Yes | Yes | Metadata only |
+| Includes / multi-file | Yes | Unclear | No | No | No | No | No | No | No |
+| Published, versioned schema | Yes (XML) | Via XMILE | Partial | No | No | No | No | Yes (JSON Schema) | Yes (community) |
+| Designed for git diffs | No | No | Partially | No | No | No | No | Not stated | No |
 
 ## Gaps a new standard can fill
 
@@ -436,6 +514,13 @@ megabytes of JSON at most. The real problems are these:
   IDs, checkable named loops, multi-file models and a published schema.
   Each requirement is met somewhere, but never together, and never in an
   open JSON format.
+- The closest is CausalJSON 0.2 (reviewed 2026-12-22): an open JSON
+  format with a published schema, model-level sign and delay, stable
+  node IDs and reasoning per edge. It has no named loops, no includes,
+  no edge IDs and no extension mechanism, and its CLD rules are not in
+  its schema. It shows the need is real, from the causal-inference
+  side; it does not yet meet the requirements that make CLDIF a CLD
+  format rather than a causal graph format.
 - The two most recent papers independently identify the gap from both
   ends: CaLMo, from the practitioner side, notes that CLD tools "treat
   diagrams as drawings" and offers no interoperability itself; Li et
@@ -485,22 +570,19 @@ internally only, the format solves the versioning and tracking problem.
       (https://dmccreary.github.io/learning-sciences/sims/cld-viewer/,
       https://dmccreary.github.io/systems-thinking/prompts/cld). Review
       it as prior art: polarity, delay, loops and identity.
-- [ ] CausalJSON, the "Open Causal Graph Format" (found 2026-12-21
-      while preparing the SchemaStore entry, D59): SchemaStore's catalog
-      lists it for `*.causal.json`, with versions 0.1 and 0.2, and
-      describes it as "causal graphs (DAGs, ADMGs, MAGs, PAGs, causal
-      loop diagrams) with citation metadata"
-      (https://opencausal.org/causaljson/,
-      https://github.com/SchemaStore/schemastore/blob/master/src/api/json/catalog.json).
-      Only that catalog entry has been read. Review the format itself as
-      prior art: polarity, delay, loops and identity, and how it differs
-      from CLDIF.
+- [x] CausalJSON, the "Open Causal Graph Format" (found 2026-12-21
+      in SchemaStore's catalog while preparing the SchemaStore entry,
+      D59). Reviewed 2026-12-22: see "Causal-inference graph formats"
+      above. The address first recorded here,
+      https://opencausal.org/causaljson/, returns 404; the standard is
+      at https://opencausal.org/data-standard/. Still open: its
+      `SPEC.md`, which was not found.
 - [ ] Wider search still not done: CoModel, Vensim's XMILE export,
       PySD, Powersim, and diagramming tools with CLD templates.
 
 ## Sources and provenance
 
-All retrieved 2026-12-19.
+All retrieved 2026-12-19, except where a row says otherwise.
 
 | Source | Location | Notes |
 |---|---|---|
@@ -527,4 +609,7 @@ All retrieved 2026-12-19.
 | GEXF | https://gexf.net/, /viz.html, /history.html | summarizing fetch |
 | Cytoscape.js elements JSON | https://js.cytoscape.org/#notation/elements-json | summarizing fetch, partial |
 | CaLMo paper | https://arxiv.org/abs/2612.01884 (v1); HTML https://arxiv.org/html/2612.01884v1 | abstract page SHA-256 `2809f4ec…fdb2`; body via summarizing fetch |
+| CausalJSON standard page | https://opencausal.org/data-standard/ | retrieved 2026-12-22; SHA-256 `31c269f5…77ab`; read in full |
+| CausalJSON 0.2 schema | https://opencausal.org/causaljson/0.2/causaljson.schema.json | retrieved 2026-12-22; SHA-256 `12367e7c…75ab`; read in full |
+| CausalJSON 0.1 schema | https://opencausal.org/causaljson/0.1/causaljson.schema.json | retrieved 2026-12-22; SHA-256 `8901ed9f…a1fc`; read in full |
 | Li et al. paper | https://arxiv.org/abs/2509.18475 (v1); HTML https://arxiv.org/html/2509.18475v1 | abstract page SHA-256 `863ce7ad…132e`; body via summarizing fetch |
