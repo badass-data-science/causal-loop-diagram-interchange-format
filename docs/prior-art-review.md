@@ -222,6 +222,78 @@ The closest existing JSON precedent.
 - **An API wire format, not a standard.** [D] No versioned schema. It is
   consumed by Stella and CoModel.
 
+### CLD JSON (Dan McCreary's systems-thinking materials)
+
+An informal JSON format used across two open educational sites,
+*Systems Thinking* and *Learning Sciences*, each with a vis-network
+viewer. Reviewed 2026-12-24 from the GitHub repositories
+`dmccreary/systems-thinking` and `dmccreary/learning-sciences` at
+pinned commits: both viewers' code, the viewer pages, and all 66
+`*-cld.json` files, which hold 35 distinct models once copies are
+removed. Every count below comes from a script run over those files.
+
+- **No schema or specification.** [V] The viewer page says each file
+  has "`metadata`, `nodes`, `edges`, and `loops` sections", and its
+  link "CLD JSON schema reference" leads to an example file, not a
+  schema. No file has a `$schema` member. The format is defined by its
+  examples and by what the viewers read.
+- **Polarity is model data, with two values.** [V] `polarity` is
+  `positive` or `negative` on 589 of 590 edges. The other has `none`
+  and joins a node of `type` `pullup`, an empty-labeled helper whose
+  description is "pullup edge to create balancing loop layout", so a
+  drawing aid sits among the model's variables. The viewers in both
+  repositories draw a sign with `edge.polarity === 'positive' ? '+' :
+  '-'`, so a missing or unknown polarity is shown as negative. There is
+  no unknown or ambiguous value.
+- **Delay is model data.** [V] `delay` is an object with `present`
+  (boolean), `duration` (free text, such as "weeks to months") and
+  `description`; 133 of 590 edges have one.
+- **Named loops, stated but not checked.** [V] Each loop has an `id`,
+  a `type` (`reinforcing` or `balancing`), a `label` and a `path`: a
+  list of node IDs, not link IDs. The viewers display the path and
+  draw an R or B marker; neither checks it. Across the 35 distinct
+  models there are 92 loops. 69 can be checked: their path is closed
+  (first node equals last) and each step matches exactly one edge. In
+  9 of those 69, the declared `type` disagrees with the link signs by
+  the even-or-odd rule. In *Accidental Adversaries*, for example, the
+  `undercutting_loop` has two negative links but is declared
+  `balancing`. Of the other 23 loops, 9 have open paths, 12 have a
+  step with no edge (or more than one), and 2 have no path. This is
+  the failure that CLDIF's `loop.closed` and `loop.polarity` checks
+  (spec 8) exist to catch.
+- **Identity.** [V] Node and edge IDs are strings separate from
+  labels, and every edge has one (none duplicated within a file).
+  `nodes`, `edges` and `loops` are arrays, not maps keyed by ID.
+  Because loop paths list nodes, a path cannot say which of two
+  parallel edges it uses; one model has parallel edges.
+- **Layout in the model.** [V] Every node and loop has a `position`,
+  and edges carry a vis-network `curve`; some files explain the layout
+  in prose (`metadata.layout_strategy`). The viewer's "Save Positions"
+  downloads a copy of the file with the new layout written in. There
+  is no separate view.
+- **Analysis and teaching content in the same file.** [V] Beside the
+  model, most files hold `leverage_points` (59 of 66), `scenarios`
+  (55) and `educational_content` (59). Leverage points and scenarios
+  refer to nodes and edges by `target_type` and `target_id`. Metadata
+  includes an `archetype` name, `version`, dates, `author` and `tags`.
+  CLDIF puts such claims in planned analysis documents (version 0.3),
+  apart from the model.
+- **No includes and no versioning of the format.** [V] Each file is
+  one model; `metadata.version` versions the model, not the format.
+- **License.** [V] Both sites are CC BY-NC-SA 4.0, by each
+  repository's `docs/license.md`, which would limit commercial reuse of
+  the examples.
+
+For CLDIF, this format is the strongest evidence for named loops as
+claims that a program checks: a loop list without a checker drifts
+from its links. Its per-edge prose (`description`, `strength`, delay
+`duration`) and its archetype labels are worth keeping in a converter.
+Converting it into CLDIF looks mechanical: loop paths become link IDs
+where each step matches one edge, `none` and the helper node need a
+decision, and layout and teaching content would go to extensions or
+later view and analysis documents. Neither direction has been written
+or tested.
+
 ## Causal-inference graph formats
 
 ### CausalJSON 0.2 (Open Causal, hosted by Utrecht University)
@@ -424,20 +496,20 @@ Mabry, Nathaniel D. Osgood. arXiv v1, 22 Sep 2025; venue not stated
 
 ## Comparison
 
-| Concern | XMILE | Stella | Vensim | Insight Maker | Kumu | LOOPY | SD-JSON | CausalJSON | JGF/GraphML/GEXF |
-|---|---|---|---|---|---|---|---|---|---|
-| Polarity is model semantics | No (view attr) | Unclear | No (display char) | No polarity | No (decoration) | Yes (±1) | Yes | Yes (`sign`) | No sign field |
-| Unknown/ambiguous polarity | `none` (view) | "Unknown" loop type | — | — | — | — | `""` / `?` | `ambiguous`; unknown is an absent sign | — |
-| Delay is model semantics | No (view attr) | Delay converter only | No (sketch) | — | No (decoration) | No (arrow length) | Yes (as a mark) | Yes (as a mark) | — |
-| Named loops stored with members | No | Yes (loop labels) | Undocumented | No | Hand-curated | No | Analysis input only | No | — |
-| Loop polarity computed | — | Yes | — | Loops found | Not found | — | Supplied by caller | — | — |
-| Model/view separation | Good | Unclear | Same file | Undocumented | Good | None | No view | Same file | GEXF/Cytoscape good |
-| Stable IDs separate from labels | No (names) | Unclear | Partial | Undocumented | Optional | Yes (ints) | No (names) | Nodes only | Yes |
-| Collections keyed by ID | No | — | No | — | No | No | No | No (arrays) | JGF v2 nodes only |
-| Rationale/evidence per link | No | Docs field | No | No | Free fields | No | Yes | Yes | Metadata only |
-| Includes / multi-file | Yes | Unclear | No | No | No | No | No | No | No |
-| Published, versioned schema | Yes (XML) | Via XMILE | Partial | No | No | No | No | Yes (JSON Schema) | Yes (community) |
-| Designed for git diffs | No | No | Partially | No | No | No | No | Not stated | No |
+| Concern | XMILE | Stella | Vensim | Insight Maker | Kumu | LOOPY | SD-JSON | CLD JSON | CausalJSON | JGF/GraphML/GEXF |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Polarity is model semantics | No (view attr) | Unclear | No (display char) | No polarity | No (decoration) | Yes (±1) | Yes | Yes (`positive`/`negative`) | Yes (`sign`) | No sign field |
+| Unknown/ambiguous polarity | `none` (view) | "Unknown" loop type | — | — | — | — | `""` / `?` | — (drawn as −) | `ambiguous`; unknown is an absent sign | — |
+| Delay is model semantics | No (view attr) | Delay converter only | No (sketch) | — | No (decoration) | No (arrow length) | Yes (as a mark) | Yes (free-text duration) | Yes (as a mark) | — |
+| Named loops stored with members | No | Yes (loop labels) | Undocumented | No | Hand-curated | No | Analysis input only | Yes (node paths) | No | — |
+| Loop polarity computed | — | Yes | — | Loops found | Not found | — | Supplied by caller | No (9 of 69 disagree) | — | — |
+| Model/view separation | Good | Unclear | Same file | Undocumented | Good | None | No view | Same file | Same file | GEXF/Cytoscape good |
+| Stable IDs separate from labels | No (names) | Unclear | Partial | Undocumented | Optional | Yes (ints) | No (names) | Yes | Nodes only | Yes |
+| Collections keyed by ID | No | — | No | — | No | No | No | No (arrays) | No (arrays) | JGF v2 nodes only |
+| Rationale/evidence per link | No | Docs field | No | No | Free fields | No | Yes | Free text | Yes | Metadata only |
+| Includes / multi-file | Yes | Unclear | No | No | No | No | No | No | No | No |
+| Published, versioned schema | Yes (XML) | Via XMILE | Partial | No | No | No | No | No | Yes (JSON Schema) | Yes (community) |
+| Designed for git diffs | No | No | Partially | No | No | No | No | No | Not stated | No |
 
 ## Gaps a new standard can fill
 
@@ -455,11 +527,14 @@ Mabry, Nathaniel D. Osgood. arXiv v1, 22 Sep 2025; venue not stated
    IDs for nodes **and links** are essential for versioning; link IDs
    are also needed for parallel links, for attaching provenance, and
    for naming loops unambiguously.
-3. **Loops as checkable claims.** Stella's loop labels are the only
-   precedent for named loops stored with their members, and they sit
-   inside a proprietary tool. A standard can store named loops in the
-   model and require validators to check that every member exists and
-   forms a cycle.
+3. **Loops as checkable claims.** Stella's loop labels and the
+   informal CLD JSON format are the only precedents for named loops
+   stored with their members. Stella's sit inside a proprietary tool;
+   CLD JSON's are never checked, and 9 of the 69 that can be checked
+   declare a polarity their links contradict. A standard can store
+   named loops in the model and require validators to check that every
+   member exists, that they form a cycle, and that the declared
+   polarity holds.
 4. **Provenance and evidence per element.** For an organization, "who
    added this link, when, and on what evidence" matters as much as the
    link. Only SD-JSON's `reasoning` fields point in this direction.
@@ -521,6 +596,11 @@ megabytes of JSON at most. The real problems are these:
   its schema. It shows the need is real, from the causal-inference
   side; it does not yet meet the requirements that make CLDIF a CLD
   format rather than a causal graph format.
+- The informal CLD JSON format (reviewed 2026-12-24) stores sign,
+  delay and named loops as data, but has no schema, no unknown sign,
+  and loops that nothing checks: in its own examples, 9 of 69
+  checkable loops declare the wrong polarity for their links. It shows
+  the demand for loops in the data, and the need for a checker.
 - The two most recent papers independently identify the gap from both
   ends: CaLMo, from the practitioner side, notes that CLD tools "treat
   diagrams as drawings" and offers no interoperability itself; Li et
@@ -564,12 +644,15 @@ internally only, the format solves the versioning and tracking problem.
       signed category, double-categorical structure) before the Lean
       work; check whether Catlab offers a JSON serialization of
       attributed C-sets.
-- [ ] dmccreary's "CLD JSON" format (found 2026-12-19 while checking
-      names): a JSON format with metadata, nodes, edges and loops, and a
-      schema reference, from a systems-thinking learning site
+- [x] dmccreary's "CLD JSON" format (found 2026-12-19 while checking
+      names): a JSON format with metadata, nodes, edges and loops, from
+      a systems-thinking learning site
       (https://dmccreary.github.io/learning-sciences/sims/cld-viewer/,
-      https://dmccreary.github.io/systems-thinking/prompts/cld). Review
-      it as prior art: polarity, delay, loops and identity.
+      https://dmccreary.github.io/systems-thinking/prompts/cld).
+      Reviewed 2026-12-24 from the source repositories: see "CLD JSON
+      (Dan McCreary's systems-thinking materials)" above. The "schema
+      reference" first noted here is an example file; there is no
+      schema.
 - [x] CausalJSON, the "Open Causal Graph Format" (found 2026-12-21
       in SchemaStore's catalog while preparing the SchemaStore entry,
       D59). Reviewed 2026-12-22: see "Causal-inference graph formats"
@@ -612,4 +695,6 @@ All retrieved 2026-12-19, except where a row says otherwise.
 | CausalJSON standard page | https://opencausal.org/data-standard/ | retrieved 2026-12-22; SHA-256 `31c269f5…77ab`; read in full |
 | CausalJSON 0.2 schema | https://opencausal.org/causaljson/0.2/causaljson.schema.json | retrieved 2026-12-22; SHA-256 `12367e7c…75ab`; read in full |
 | CausalJSON 0.1 schema | https://opencausal.org/causaljson/0.1/causaljson.schema.json | retrieved 2026-12-22; SHA-256 `8901ed9f…a1fc`; read in full |
+| CLD JSON: *Systems Thinking* repository | https://github.com/dmccreary/systems-thinking, commit `ec08c020` | retrieved 2026-12-24; all 62 `*-cld.json` files surveyed by script, two read in full; `docs/sims/cld-viewer/cld-viewer.js` (SHA-256 `ea89e6e2…56b8`) read in full; license in `docs/license.md` |
+| CLD JSON: *Learning Sciences* repository | https://github.com/dmccreary/learning-sciences, commit `39f2273e` | retrieved 2026-12-24; all 4 `*-cld.json` files surveyed by script; `docs/sims/cld-viewer/index.md` (SHA-256 `3d6653f5…f34e`) and `cld-viewer.js` (SHA-256 `7365937f…3ec6`) read in full |
 | Li et al. paper | https://arxiv.org/abs/2509.18475 (v1); HTML https://arxiv.org/html/2509.18475v1 | abstract page SHA-256 `863ce7ad…132e`; body via summarizing fetch |
