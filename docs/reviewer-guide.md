@@ -118,8 +118,8 @@ each question is what to cite in your feedback.
   `link.polarity-meaning`) or the decision number (for example D19).
 - Short answers are welcome: "question 3: we also mark variables as
   *auxiliary*, and would want that role" is useful.
-- If you would rather not comment in public, ask the maintainer for
-  another route.
+- If you would rather not comment in public, email the maintainer,
+  Emily Marie Williams, at <emw314159@gmail.com>.
 - Please use made-up examples only, not models of real
   organizations: the project uses synthetic models throughout (D29.4).
 
