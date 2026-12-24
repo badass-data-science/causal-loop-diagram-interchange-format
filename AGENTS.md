@@ -26,6 +26,7 @@ suite and a second implementation in Java.
 | `docs/cold-read-review.md`, `docs/cold-reads/` | Four AI cold reads of the draft, and how each finding was handled |
 | `docs/prior-art-review.md` | Existing formats and research, with verification status |
 | `docs/publication-venues.md` | Where the standard could be published |
+| `docs/views-design.md` | Open design questions for view documents (v0.2), awaiting decision |
 | `docs/cld-schema-and-lean.md` | The initial discussion (partly superseded; see D27) |
 | `src/cldif/` | Python reference validator and `cldif` command |
 | `src/cldif/schemas/cldif-0.1.schema.json` | JSON Schema for v0.1 |
@@ -180,6 +181,7 @@ commit's `Co-Authored-By` trailer, not here.
 | `examples/` (all files) | 2026-12-19 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
 | `.github/workflows/pages.yml` | 2026-12-21 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
 | `.github/workflows/publish.yml` | 2026-12-21 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.354 |
+| `docs/views-design.md` | 2026-12-24 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.358 |
 
 For files created in earlier sessions, the model comes from their
 commits' `Co-Authored-By` trailers; the Claude Code version used for

@@ -1344,5 +1344,8 @@ so editor support for a draft 2020-12 schema may be partial.
 
 ## Proposed (awaiting decision)
 
-None at present. Deferred items are listed in
-[risk-assessment.md](risk-assessment.md).
+- **Views for 0.2:** thirteen open questions (V1–V13), each with a
+  recommendation, in [views-design.md](views-design.md). Accepted
+  answers become decisions from D60 on.
+
+Deferred items are listed in [risk-assessment.md](risk-assessment.md).

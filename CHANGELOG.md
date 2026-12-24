@@ -25,6 +25,10 @@ before 1.0, a minor version may break compatibility (D29.6).
   delay and named loops as data, but has no schema, and nothing checks
   its loops: in its own examples, 9 of 69 checkable loops declare a
   polarity their links contradict.
+- A design note for view documents (v0.2),
+  [docs/views-design.md](docs/views-design.md): what D21 already
+  settles, and thirteen open questions with recommendations, awaiting
+  the maintainer's decisions.
 
 ### Changed
 
