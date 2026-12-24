@@ -19,6 +19,12 @@ before 1.0, a minor version may break compatibility (D29.6).
   closest existing format: a new section, a column in the comparison,
   and a note in the conclusion. It has model-level sign and delay and a
   published schema, but no named loops, includes or edge IDs.
+- The prior-art review covers the informal CLD JSON format from Dan
+  McCreary's systems-thinking materials: a new section, a column in the
+  comparison, and notes in the gaps and the conclusion. It stores sign,
+  delay and named loops as data, but has no schema, and nothing checks
+  its loops: in its own examples, 9 of 69 checkable loops declare a
+  polarity their links contradict.
 
 ### Changed
 
