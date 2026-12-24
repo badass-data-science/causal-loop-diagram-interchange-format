@@ -14,8 +14,8 @@ models only; views and analysis documents come in later releases.
 
 ## Why your review matters now
 
-Version 0.1 is a draft. Error codes and clause names can still be
-renamed in 0.x releases, but they freeze at 1.0 (spec 2.5 and 12.8,
+Version 0.1 was released on 2026-12-21, but it is not final. Error
+codes and clause names can still be renamed in 0.x releases, but they freeze at 1.0 (spec 2.5 and 12.8,
 D48), and changing the meaning of a field gets much harder once tools
 depend on it. So the earlier something wrong, missing or badly named
 is found, the cheaper it is to fix.
