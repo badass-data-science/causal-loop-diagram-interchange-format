@@ -29,7 +29,8 @@ before 1.0, a minor version may break compatibility (D29.6).
 ### Changed
 
 - `main` now carries version `0.2.0.dev0`.
-- The reviewer guide no longer calls 0.1 a draft.
+- The reviewer guide no longer calls 0.1 a draft, and gives the
+  maintainer's email address for feedback not meant for the public.
 - CI runs its macOS jobs on GitHub's Intel runner (`macos-26-intel`)
   instead of `macos-latest`, whose arm64 runners were short of
   capacity: about 40% of macOS jobs never started and were dropped.
