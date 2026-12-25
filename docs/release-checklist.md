@@ -133,9 +133,15 @@ test, with the "unstable" notes still in place.
       `https://badass-data-science.github.io/cldif/schema/0.1/cldif.schema.json`.
       Done 2026-12-21: served as JSON, byte-for-byte the repository's
       schema.
-- [ ] Then, with the maintainer's go-ahead, open the w3id.org pull
+- [x] Then, with the maintainer's go-ahead, open the w3id.org pull
       request for `https://w3id.org/cldif/` and, once that redirect
-      works, the SchemaStore catalog entry for `*.cldif.json`.
+      works, the SchemaStore catalog entry for `*.cldif.json`. Done:
+      w3id.org pull request perma-id/w3id.org#7635, merged
+      2026-12-24; `https://w3id.org/cldif/schema/0.1` redirects (302)
+      to the Pages copy, which is byte-for-byte the repository's
+      schema. SchemaStore pull request SchemaStore/schemastore#7026,
+      merged 2026-12-25; the entry is in the live catalog at
+      `https://www.schemastore.org/api/json/catalog.json`.
 
 ## Version 1.0
 
