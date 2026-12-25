@@ -8,12 +8,14 @@ relying on it or citing it in the paper.
 
 1. **Self-published open specification (the usual starting point)**
    - A versioned spec document and JSON Schema in a public GitHub repo,
-     with the schema served at a stable `$id` URL (`https://w3id.org/cldif/schema/0.1`,
-     D59). JSON Graph Format
-     works this way (see [prior-art-review.md](prior-art-review.md)).
+     with the schema served at a stable `$id` URL
+     (`https://w3id.org/cldif/schema/0.1`, D59; live since 2026-12-24,
+     perma-id/w3id.org#7635). JSON Graph Format works this way (see
+     [prior-art-review.md](prior-art-review.md)).
    - Each release archived on Zenodo for a citable DOI.
    - The schema listed on SchemaStore.org, so editors such as VS Code
-     validate files automatically.
+     validate files automatically. Done for `*.cldif.json` on
+     2026-12-25 (SchemaStore/schemastore#7026).
 2. **A media type registered with IANA**, such as
    `application/vnd.<name>+json` (for this standard,
    `application/vnd.cldif+json`; D28). Registrations in IANA's vendor

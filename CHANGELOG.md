@@ -34,6 +34,11 @@ before 1.0, a minor version may break compatibility (D29.6).
   [docs/views-design.md](docs/views-design.md).
 - Two warning codes reserved for 0.2: `view.model-changed` and
   `view.empty` (D60).
+- The schema's permanent address, `https://w3id.org/cldif/schema/0.1`,
+  works (perma-id/w3id.org#7635), and SchemaStore lists `*.cldif.json`
+  (SchemaStore/schemastore#7026), so editors that use it check CLDIF
+  files against the schema. Recorded in the release checklist and the
+  publication notes.
 
 ### Changed
 
