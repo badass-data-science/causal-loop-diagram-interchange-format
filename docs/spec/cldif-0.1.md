@@ -1456,7 +1456,8 @@ All warnings are in the `model` stage.
 These codes are registered now and are not reported by 0.1 validators.
 They are tested from the release that introduces their document type
 (D26): `view.unknown-reference`, `view.unused-position`,
-`view.partial-loop` (v0.2); `analysis.unknown-reference`,
+`view.partial-loop`, `view.model-changed`, `view.empty` (v0.2, D21,
+D60); `analysis.unknown-reference`,
 `analysis.unknown-archetype-role` (v0.3).
 
 ### 12.8 Stability of codes
@@ -1577,7 +1578,8 @@ The suite uses synthetic models only (D29.4).
   model's root file, may pin the model's hash, selects a subset of the
   model with set-based selectors (`ids`, `loops`, `roles`, `tags`,
   `idPrefix`), and styles it with a small, fixed set of properties. A
-  view never changes what the model means (D21).
+  view never changes what the model means (D21). D60 settles the
+  details.
 - **v0.3, analysis.** Analysis documents hold interpretations, such as
   archetype instances with role bindings to model IDs and a status of
   `candidate`, `confirmed` or `rejected`. Named loops stay in the model.

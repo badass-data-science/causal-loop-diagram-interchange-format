@@ -1,9 +1,9 @@
 # Views for CLDIF 0.2: design questions
 
-Status: proposal, awaiting the maintainer's decisions. Nothing here is
-decided until it is recorded in
-[design-decisions.md](design-decisions.md) with a decision number
-(D60 onward). Written 2026-12-24.
+Status: decided. The maintainer accepted every recommendation below on
+2026-12-25; they are recorded as D60 in
+[design-decisions.md](design-decisions.md), which is the authority.
+This note keeps the options and the reasoning. Written 2026-12-24.
 
 Version 0.2 adds view documents (D26). A view picks part of a model
 and says how to draw it, so a large model can still give readable
@@ -222,8 +222,7 @@ later without change.
 
 ## After the decisions
 
-Each accepted answer becomes part of a decision, D60 onward. The work
-then follows the order of 0.1:
+The work follows the order of 0.1:
 
 1. the prose (a new spec section on view documents);
 2. the JSON Schema for views, at `https://w3id.org/cldif/schema/0.2`;

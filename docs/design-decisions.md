@@ -189,7 +189,8 @@ Proposed and adopted 2026-12-19 (formerly P1).
 9. **Errors point to their source.** Every validation error reports the
    file and a JSON Pointer to the offending element.
 10. **Views are separate documents** that reference a model root. Their
-    include rules are decided with view design (P2).
+    include rules are decided with view design (P2); D60 settles them
+    for 0.2: no includes.
 
 ### D14. Python for the initial reference validator and conformance suite
 
@@ -404,7 +405,8 @@ distinguish from an unfinished model.
 
 ### D21. Views select subsets with set-based selectors
 
-Decided 2026-12-19 (formerly P2).
+Decided 2026-12-19 (formerly P2). Refined by D60 (view documents for
+0.2).
 
 A view is a separate document that points to a model's root file and
 may pin the model's hash.
@@ -1342,10 +1344,72 @@ and says later drafts are "not yet recommended"
 (<https://github.com/SchemaStore/schemastore/blob/master/CONTRIBUTING.md>),
 so editor support for a draft 2020-12 schema may be partial.
 
+### D60. View documents for 0.2
+
+Decided 2026-12-25, accepting every recommendation in
+[views-design.md](views-design.md) (questions V1–V13). Refines D13.10
+and D21.
+
+1. **Kind** (V1). A view has a top-level `"kind": "view"`. A file
+   without `kind` is a model, so every 0.1 model stays valid. View
+   files SHOULD be named `*.cldif-view.json`, so that editors matching
+   `*.cldif.json` do not check them against the model schema. Analysis
+   documents (0.3) will use `"kind": "analysis"`.
+2. **Model reference** (V2). `"model": {"path": …, "hash": …}`. The
+   path follows the include-path rules (spec 9.3), with the view's
+   directory as the root directory. The optional `hash` pins the
+   model's identity (spec 11.2); if it no longer matches, a validator
+   reports the warning `view.model-changed`. URIs are not allowed.
+3. **One view per file** (V3). A set of views is a directory.
+4. **No includes** in 0.2 views (V4). This settles D13.10 for 0.2.
+5. **No `include` selects the whole model** (V5); `exclude` subtracts
+   from it.
+6. **Style properties** (V6), the fixed set of D21.4:
+
+   | Applies to | Property | Values |
+   |---|---|---|
+   | nodes | `shape` | `plain`, `box`, `ellipse` |
+   | nodes, links | `color` | `#rrggbb` |
+   | nodes, links | `emphasis` | `normal`, `strong`, `muted` |
+   | links | `curvature` | number from −1 to 1; 0 is straight |
+   | nodes | `label` | a display label for this view (item 7) |
+
+   No property hides polarity, delay or a loop icon. Tools may add
+   more through extensions (spec 10).
+7. **Display labels** (V7). A view may give a node a shorter label,
+   for display only. Tools should make the model's label available,
+   for example on hover or in a legend.
+8. **Marks are always shown** (V8). Every link a view draws shows its
+   polarity and delay. This applies D1 to views.
+9. **Positions** (V9). `positions` is keyed by node ID, each
+   `{"x": …, "y": …}` in abstract units with `y` increasing downward;
+   `loopPositions` is keyed by loop ID. Numbers are finite and may be
+   fractional. Items without a position are placed by the tool. Ghost
+   nodes are positioned by their node ID. There are no link waypoints.
+10. **New codes** (V10): the warnings `view.model-changed` (item 2)
+    and `view.empty` (the view selects nothing). No code for a style
+    rule that matches nothing.
+11. **Conformance** (V11). The suite tests view validation by code, as
+    for models, and gives each valid view case its expected selection:
+    the node and link IDs, the ghost nodes, and the loops whose icons
+    are drawn. It does not test drawing.
+12. **Versions** (V12). Views require `"cldif": "0.2"`. A 0.2 view may
+    point to a model whose files say `"0.1"` or `"0.2"`, and a 0.2
+    validator accepts both. Model documents do not change in 0.2.
+13. **Reveal steps stay deferred** (V13, D21.7).
+
+*Why:* each choice keeps 0.2 small and keeps views from changing what
+a model means. A `kind` member is something a validator can trust, and
+the separate file extension keeps editors from applying the wrong
+schema. A changed model usually leaves a view useful, so it warns
+rather than fails. One view per file, without includes, gives each
+view its own identity and history at no cost in complexity. Hiding
+signs would let a picture make a different claim from its model, which
+is the problem CLDIF exists to solve. Testing selection rather than
+pictures makes D21's set rules exactly testable across
+implementations without standardizing a renderer.
+
 ## Proposed (awaiting decision)
 
-- **Views for 0.2:** thirteen open questions (V1–V13), each with a
-  recommendation, in [views-design.md](views-design.md). Accepted
-  answers become decisions from D60 on.
-
-Deferred items are listed in [risk-assessment.md](risk-assessment.md).
+None at present. Deferred items are listed in
+[risk-assessment.md](risk-assessment.md).

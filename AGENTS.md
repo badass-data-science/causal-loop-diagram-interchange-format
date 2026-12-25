@@ -26,7 +26,7 @@ suite and a second implementation in Java.
 | `docs/cold-read-review.md`, `docs/cold-reads/` | Four AI cold reads of the draft, and how each finding was handled |
 | `docs/prior-art-review.md` | Existing formats and research, with verification status |
 | `docs/publication-venues.md` | Where the standard could be published |
-| `docs/views-design.md` | Open design questions for view documents (v0.2), awaiting decision |
+| `docs/views-design.md` | Design questions for view documents (v0.2), with the options and reasoning behind D60 |
 | `docs/cld-schema-and-lean.md` | The initial discussion (partly superseded; see D27) |
 | `src/cldif/` | Python reference validator and `cldif` command |
 | `src/cldif/schemas/cldif-0.1.schema.json` | JSON Schema for v0.1 |
@@ -76,7 +76,7 @@ When you change one of these, update every place it appears:
   heading): stable identifiers that conformance cases cite. Never
   reuse one; renaming follows the same rules as codes (D35, D48).
   Renumbering sections is fine.
-- **Decision ranges** quoted in `README.md` ("D1–D59") and at the top of
+- **Decision ranges** quoted in `README.md` ("D1–D60") and at the top of
   `docs/conformance-suite-design.md`.
 - **Traceability:** spec Appendix C maps sections to decisions; spec
   Appendix B records the questions raised while drafting.
