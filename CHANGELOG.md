@@ -25,6 +25,15 @@ before 1.0, a minor version may break compatibility (D29.6).
   delay and named loops as data, but has no schema, and nothing checks
   its loops: in its own examples, 9 of 69 checkable loops declare a
   polarity their links contradict.
+- D60 decides the view documents of 0.2: a `kind` member and the
+  `.cldif-view.json` extension, one view per file pointing to its
+  model by path with an optional identity pin, no includes, five style
+  properties, display labels, polarity and delay always shown, node
+  and loop-icon positions, and conformance cases that test the
+  selection rather than drawings. The options and reasoning are in
+  [docs/views-design.md](docs/views-design.md).
+- Two warning codes reserved for 0.2: `view.model-changed` and
+  `view.empty` (D60).
 
 ### Changed
 

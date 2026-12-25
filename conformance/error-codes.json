@@ -352,6 +352,22 @@
     },
     {
       "clauses": [],
+      "code": "view.model-changed",
+      "kind": "warning",
+      "meaning": "A view pins a model identity that no longer matches its model",
+      "since": "0.2",
+      "stage": "model"
+    },
+    {
+      "clauses": [],
+      "code": "view.empty",
+      "kind": "warning",
+      "meaning": "A view selects nothing",
+      "since": "0.2",
+      "stage": "model"
+    },
+    {
+      "clauses": [],
       "code": "analysis.unknown-reference",
       "kind": "error",
       "meaning": "An analysis document names an ID that doesn't exist in its model",
