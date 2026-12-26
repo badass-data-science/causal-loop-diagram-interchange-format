@@ -1,0 +1,49 @@
+{
+  "boundaryLinks": "ghost",
+  "cldif": "0.2",
+  "elementStyles": {
+    "quality": {
+      "emphasis": "strong"
+    },
+    "workload": {
+      "emphasis": "strong"
+    }
+  },
+  "include": [
+    {
+      "idPrefix": [
+        "staff."
+      ]
+    }
+  ],
+  "kind": "view",
+  "metadata": {
+    "description": "Only the staff group's links and the variables they join; the managers' variables next to them are drawn as ghosts.",
+    "title": "The staff group's diagram"
+  },
+  "model": {
+    "path": "model.cldif.json"
+  },
+  "positions": {
+    "mgr.complaints": {
+      "x": 320,
+      "y": 140
+    },
+    "mgr.hiring": {
+      "x": 0,
+      "y": 140
+    },
+    "quality": {
+      "x": 320,
+      "y": 0
+    },
+    "staff.stress": {
+      "x": 160,
+      "y": 0
+    },
+    "workload": {
+      "x": 0,
+      "y": 0
+    }
+  }
+}

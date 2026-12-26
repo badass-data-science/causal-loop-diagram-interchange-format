@@ -150,13 +150,27 @@ def test_invalid_cases_have_one_fault_unless_tagged():
             assert len(case["expect"]["errors"]) == 1, case["id"]
 
 
-def test_spec_example_case_matches_appendix_a():
-    blocks = re.findall(r"```json\n(.*?)```", SPEC.read_text("utf-8"), re.S)
-    files = SUITE / "cases" / "valid" / "spec-example" / "files"
-    assert loads(blocks[0].encode()) == loads((files / "model.cldif.json").read_bytes())
-    assert loads(blocks[1].encode()) == loads(
-        (files / "shared" / "population.cldif.json").read_bytes()
-    )
+def appendix_a(spec):
+    """The JSON examples of a spec's Appendix A, parsed, in order."""
+    text = spec.read_text("utf-8")
+    appendix = text[text.index("## Appendix A.") : text.index("## Appendix B.")]
+    return [loads(block.encode()) for block in re.findall(r"```json\n(.*?)```", appendix, re.S)]
+
+
+@pytest.mark.parametrize("spec", [SPEC, SPEC_02], ids=["0.1", "0.2"])
+def test_spec_example_case_matches_appendix_a(spec):
+    # Both specs give the same model; the 0.2 draft adds a view of it.
+    blocks = appendix_a(spec)
+    for case in ("spec-example", "view-spec-example"):
+        files = SUITE / "cases" / "valid" / case / "files"
+        assert blocks[0] == loads((files / "model.cldif.json").read_bytes())
+        assert blocks[1] == loads((files / "shared" / "population.cldif.json").read_bytes())
+    assert len(blocks) == (2 if spec == SPEC else 3)
+
+
+def test_spec_view_example_case_matches_appendix_a():
+    files = SUITE / "cases" / "valid" / "view-spec-example" / "files"
+    assert appendix_a(SPEC_02)[2] == loads((files / "crowding.cldif-view.json").read_bytes())
 
 
 def test_scale_case_matches_its_generator():

@@ -1,0 +1,78 @@
+{
+  "cldif": "0.2",
+  "elementStyles": {
+    "mgr.hiring": {
+      "label": "Hiring of new staff"
+    },
+    "mgr.l2": {
+      "curvature": 0.3
+    },
+    "quality": {
+      "emphasis": "strong",
+      "shape": "ellipse"
+    },
+    "workload": {
+      "emphasis": "strong",
+      "shape": "ellipse"
+    }
+  },
+  "kind": "view",
+  "loopPositions": {
+    "mgr.B1": {
+      "x": 160,
+      "y": 140
+    }
+  },
+  "metadata": {
+    "description": "The whole model as one ring, with the shared variables emphasized.",
+    "title": "Workshop overview"
+  },
+  "model": {
+    "hash": "sha256:b0467f0909396e39aed0a932f9bb89a78718c6aecdfced71fa6ca486e39f24fb",
+    "path": "model.cldif.json"
+  },
+  "positions": {
+    "mgr.complaints": {
+      "x": 240,
+      "y": 280
+    },
+    "mgr.hiring": {
+      "x": 80,
+      "y": 280
+    },
+    "quality": {
+      "x": 320,
+      "y": 120
+    },
+    "staff.stress": {
+      "x": 160,
+      "y": 0
+    },
+    "workload": {
+      "x": 0,
+      "y": 120
+    }
+  },
+  "styles": [
+    {
+      "match": {
+        "idPrefix": [
+          "mgr."
+        ]
+      },
+      "style": {
+        "color": "#1f5f8b"
+      }
+    },
+    {
+      "match": {
+        "idPrefix": [
+          "staff."
+        ]
+      },
+      "style": {
+        "color": "#8b4a1f"
+      }
+    }
+  ]
+}
