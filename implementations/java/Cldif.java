@@ -713,11 +713,12 @@ public final class Cldif {
                 array(v.get("styles"), "/styles", false, (r, at) -> {
                     Map<String, Object> rule = object(r, at);
                     if (rule == null) return;
-                    closed(rule, at, "match", "style");
+                    closed(rule, at, "match", "style", "description");
                     if (!rule.containsKey("match")) bad(at, "a style rule needs match");
                     else selector(rule.get("match"), at + "/match");
                     if (!rule.containsKey("style")) bad(at, "a style rule needs style");
                     else style(rule.get("style"), at + "/style");
+                    if (rule.containsKey("description")) string(rule.get("description"), at + "/description");
                 });
             }
             keyed(v, "elementStyles", this::style);
@@ -752,6 +753,7 @@ public final class Cldif {
                 boolean ids = kind.equals("ids") || kind.equals("loops") || kind.equals("tags");
                 List<Object> items = array(sel.get(kind), a, false, (x, p) -> {
                     if (ids) pattern(x, LOCAL_ID, p, "an ID or tag (local ID grammar)");
+                    else if (kind.equals("idPrefix")) string(x, p); // "" matches everything (14.4, D63.3)
                     else nonEmptyString(x, p);
                 });
                 if (items != null && items.isEmpty()) bad(a, "needs at least one string (14.4)");
@@ -865,7 +867,7 @@ public final class Cldif {
 
         /** A valid model's identity (11.2) or a valid view's (14.12); null if invalid. */
         String hash() {
-            if (view != null) return valid() ? sha256Id(view) : null;
+            if (view != null) return valid() ? sha256Id(normalizeView(view)) : null;
             return flattened == null ? null : sha256Id(flattened);
         }
 
@@ -1347,6 +1349,36 @@ public final class Cldif {
             m.put("loops", sorted(loops));
             return m;
         }
+    }
+
+    /**
+     * 14.12, D63.1: a view without its empty optional arrays and objects (at
+     * any depth, never inside a namespace's value; a rule's style is
+     * required) and without the default "boundaryLinks": "hide". Nothing is sorted.
+     */
+    static Map<String, Object> normalizeView(Map<String, Object> view) {
+        Map<String, Object> out = asObject(normalized(view, ""));
+        if ("hide".equals(out.get("boundaryLinks"))) out.remove("boundaryLinks");
+        return out;
+    }
+
+    static Object normalized(Object v, String key) {
+        if (isObject(v)) {
+            if (key.equals("extensions")) return new LinkedHashMap<>(asObject(v));
+            Map<String, Object> out = new LinkedHashMap<>();
+            for (Map.Entry<String, Object> e : asObject(v).entrySet()) {
+                Object n = normalized(e.getValue(), e.getKey());
+                if (isEmpty(n) && !e.getKey().equals("style")) continue;
+                out.put(e.getKey(), n);
+            }
+            return out;
+        }
+        if (isArray(v)) {
+            List<Object> out = new ArrayList<>();
+            for (Object item : asArray(v)) out.add(normalized(item, ""));
+            return out;
+        }
+        return v;
     }
 
     /** 14.3: validate the model the view names, then the view against it. */

@@ -1,7 +1,7 @@
 {
   "description": "An empty include counts as absent, so the whole model is drawn (spec 3.9, 14.4).",
   "expect": {
-    "hash": "sha256:3faa985ad702f85b0bbd4bb02537949d20c6fc0e62632948968828a833ddbe22",
+    "hash": "sha256:3848e6babc697221066ca245ab08c08d273d8d4609a675becae3c044724740a3",
     "selection": {
       "boundaryLinks": [],
       "ghosts": [],

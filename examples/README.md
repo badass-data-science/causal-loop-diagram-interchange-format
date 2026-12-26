@@ -19,8 +19,9 @@ them describes a real organization (D29.4).
 - **Extensions:** `multilingual-labels`.
 - **Views (0.2 working draft):** `workshop` has two views of its
   model. `staff.cldif-view.json` draws only the staff group's links,
-  with the managers' variables as ghost nodes; the loop that spans
-  both groups has no icon there. `overview.cldif-view.json` draws the
+  with the managers' variables as ghost nodes. The managers' own link
+  between two ghosts is not drawn, so the loop that spans both groups
+  has no icon there. `overview.cldif-view.json` draws the
   whole model as a ring, with positions, colors by group, a display
   label and a pin on the model's identity. Views follow
   [Section 14 of the 0.2 draft](../docs/spec/cldif-0.2.md).

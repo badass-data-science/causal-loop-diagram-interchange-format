@@ -565,16 +565,17 @@
           }
         },
         "idPrefix": {
+          "description": "An empty string matches every node and link (spec 14.4, D63.3).",
           "type": "array",
           "minItems": 1,
           "items": {
-            "$ref": "#/$defs/nonEmptyString"
+            "type": "string"
           }
         }
       }
     },
     "styleRule": {
-      "description": "A selector and the style it sets (spec 14.7).",
+      "description": "A selector, the style it sets, and what it shows, for a legend (spec 14.7, D63.6).",
       "type": "object",
       "required": [
         "match",
@@ -587,6 +588,9 @@
         },
         "style": {
           "$ref": "#/$defs/style"
+        },
+        "description": {
+          "type": "string"
         }
       }
     },

@@ -1,0 +1,30 @@
+{
+  "description": "Excluding a loop excludes its nodes, so including R1 and excluding B2, which shares R1's nodes, selects nothing (spec 14.4).",
+  "expect": {
+    "hash": "sha256:0454469a91235b5284d3840d6f8258bed656a1dd49193ea5d9c448d2936d1e8f",
+    "selection": {
+      "boundaryLinks": [],
+      "ghosts": [],
+      "links": [],
+      "loops": [],
+      "nodes": []
+    },
+    "valid": true,
+    "warnings": [
+      {
+        "code": "view.empty",
+        "file": "view.cldif-view.json",
+        "pointer": ""
+      }
+    ]
+  },
+  "features": [
+    "views"
+  ],
+  "id": "valid/warning-view-empty-by-excluded-loop",
+  "root": "view.cldif-view.json",
+  "spec": [
+    "view.selection"
+  ],
+  "stage": "model"
+}

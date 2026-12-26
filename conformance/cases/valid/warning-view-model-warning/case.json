@@ -1,0 +1,49 @@
+{
+  "description": "The model's own warnings are reported for a view, in the model's files (spec 14.3).",
+  "expect": {
+    "hash": "sha256:3848e6babc697221066ca245ab08c08d273d8d4609a675becae3c044724740a3",
+    "selection": {
+      "boundaryLinks": [],
+      "ghosts": [],
+      "links": [
+        "l1",
+        "l2",
+        "l3",
+        "l4",
+        "l5",
+        "l6",
+        "l7"
+      ],
+      "loops": [
+        "B1",
+        "B2",
+        "R1"
+      ],
+      "nodes": [
+        "births",
+        "crowding",
+        "deaths",
+        "healthcare",
+        "population"
+      ]
+    },
+    "valid": true,
+    "warnings": [
+      {
+        "code": "node.duplicate-label",
+        "file": "model.cldif.json",
+        "pointer": "/nodes/healthcare"
+      }
+    ]
+  },
+  "features": [
+    "views"
+  ],
+  "id": "valid/warning-view-model-warning",
+  "root": "view.cldif-view.json",
+  "spec": [
+    "view.model",
+    "node.label"
+  ],
+  "stage": "model"
+}

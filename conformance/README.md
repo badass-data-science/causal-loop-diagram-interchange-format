@@ -40,7 +40,8 @@ and comparing it with `case.json`:
   These cases apply only to validators that report every error; a
   validator that stops at the first error skips them (spec 12.1).
 - Warnings, for cases expected to be valid: the reported warnings must
-  equal `expect.warnings`. A missing `warnings` list means none. For
+  equal `expect.warnings`, in any order. A missing `warnings` list
+  means none. For
   invalid cases, warnings are compared only when listed (D43).
 - `expect.flattened`: a path relative to the case directory; the
   output must equal that file as a JSON value. An invalid model has no
@@ -115,25 +116,33 @@ Not covered:
 
 ## Coverage for 0.2 (working draft)
 
-32 cases, tagged `views` or `version-0.2`, from the 0.2 working draft
-([docs/spec/cldif-0.2.md](../docs/spec/cldif-0.2.md), Section 14; D60,
-D61, D62). Both the Python reference validator and the Java
+45 cases, tagged `views` or `version-0.2`, from the 0.2 working draft
+([docs/spec/cldif-0.2.md](../docs/spec/cldif-0.2.md), Section 14; D60
+to D63). Both the Python reference validator and the Java
 implementation run them.
 
-- **Valid views (9):** the whole model, an empty `include`, excluding
-  a link, links between selected nodes, the `roles`, `tags` and
-  `idPrefix` selectors, no ghost for an excluded node, styles,
-  positions and display labels, a model whose file says `"0.2"`, and
-  the view of spec Appendix A. Each gives its expected selection and
-  the view's identity.
-- **Warnings (6):** every view warning, including an unused loop-icon
-  position and a partial loop through a ghost.
-- **Invalid (17):** `view.unknown-reference` in each of the seven
-  places a view names IDs; an invalid namespace in a style object; a model path that names no file, leaves
-  the root directory or names another view (D62); an invalid model; four schema-stage faults (two
-  selector members, a style that would hide marks, a view declaring
-  `"0.1"`, `kind` on a model); and `include.version-mismatch`, which a
-  validator that supports both 0.1 and 0.2 can reach.
+- **Valid views (13):** the whole model, an empty `include`, excluding
+  a link, a link both included and excluded, links between selected
+  nodes, the `roles`, `tags` and `idPrefix` selectors, the prefix `""`
+  that matches everything, no ghost for an excluded node, no link
+  between two ghosts, styles (with legend descriptions), positions and
+  display labels, a model whose file says `"0.2"`, the normalized
+  identity of a view, and the view of spec Appendix A. Each gives its
+  expected selection and the view's identity.
+- **Warnings (9):** every view warning, including an unused loop-icon
+  position, a partial loop through a ghost and one named twice, an
+  empty selection by excluding a loop, and a model's own warning
+  reported for a view.
+- **Invalid (23):** `view.unknown-reference` in each of the seven
+  places a view names IDs; an invalid namespace in a style object; a
+  model path that names no file, leaves the root directory or names
+  another view (D62); a named file with no version; an invalid model;
+  nine schema-stage faults (two selector members, an empty selector
+  array, a style that would hide marks, an empty display label, a bad
+  color, a curvature out of range, a position without `y`, a view
+  declaring `"0.1"`, `kind` on a model); and
+  `include.version-mismatch`, which a validator that supports both 0.1
+  and 0.2 can reach.
 
 Every expected selection was written by hand and checked against one
 computed from the rules of spec 14.4–14.6.

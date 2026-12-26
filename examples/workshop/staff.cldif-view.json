@@ -18,7 +18,7 @@
   ],
   "kind": "view",
   "metadata": {
-    "description": "Only the staff group's links and the variables they join; the managers' variables next to them are drawn as ghosts.",
+    "description": "Only the staff group's links and the variables they join; the managers' variables next to them are drawn as ghosts. The managers' link from complaints to hiring joins two ghosts, so it is not drawn, and the loop through both groups has no icon here.",
     "title": "The staff group's diagram"
   },
   "model": {

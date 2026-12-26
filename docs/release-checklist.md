@@ -1,14 +1,91 @@
-# Release checklist for v0.1
+# Release checklist
 
-What has to happen before CLDIF 0.1 is released, and the steps of the
-release itself. The readiness review below was done on 2026-12-19,
-after decision D47. Tick items as they are done, and keep this file
-for later releases.
+What has to happen before each CLDIF release, and the steps of the
+release itself: first for 0.2, then the record for 0.1. Tick items as
+they are done, and keep this file for later releases.
 
 Nothing here is published without the maintainer's go-ahead: no tag,
 no GitHub release and no upload to PyPI.
 
-## Readiness review, 2026-12-19
+## Readiness review for 0.2, 2026-12-26
+
+Done on `main` at 0cbd4cb, after D62, and with the fixes below on the
+branch `readiness-0.2`.
+
+Checked and ready:
+
+- **Checks.** CI passes on `main`: ruff, ruff format, mypy, the tests
+  on Python 3.11–3.14, macOS and Windows, the conformance suite in
+  Python and Java, Error Prone, differential fuzzing (now with views)
+  and the package build. After the fixes: 747 tests, and 198 of 198
+  cases in both implementations.
+- **No open questions.** The decisions log has no proposals awaiting
+  decision, and every question in the 0.2 spec's Appendix B has an
+  answer, Q42–Q62 included.
+- **Consistency.** Codes agree across both specs, the suite design and
+  `conformance/error-codes.json`, and `tests/test_registry.py` now
+  checks the 0.2 spec too. Decision ranges (D1–D63) agree.
+- **Examples.** The 0.2 spec's Appendix A model and view match their
+  cases (`valid/spec-example`, `valid/view-spec-example`), and the
+  two `workshop` views validate in both implementations with the
+  expected selections.
+- **Links.** Every relative link and heading anchor in the Markdown
+  files resolves.
+- **Package.** `uv build` gives a wheel and an sdist that pass
+  `twine check`; the wheel holds both schemas.
+- **Schema address.** `https://w3id.org/cldif/schema/0.2` already
+  redirects (302) to the Pages address, which will serve the schema
+  once v0.2.0 is tagged (`pages.yml` publishes only released versions).
+
+Found and fixed:
+
+1. **Cold reads of views.** Two AI cold reads of Section 14
+   ([cold-read-review-0.2.md](cold-read-review-0.2.md)): six choices
+   decided as D63, the rest fixed or deferred with reasons.
+2. **An unchecked product claim.** Spec 14.5 compared ghost nodes to
+   "Vensim and Stella shadow variables" without a checked source, and
+   Stella's term is "ghost". Corrected, with both vendors' pages cited.
+3. **Tests from the sdist.** They could not run from the source
+   package, already the case for 0.1.0, because it left out the spec,
+   the suite design and the examples. The sdist now includes them, with
+   `LICENSE-docs`; the one test that needs the whole repository skips
+   outside a checkout.
+
+Still to do before 0.2.0:
+
+- [ ] The reviewer guide still describes 0.1 and has no questions on
+      views. Update it, and invite review of views on issue #31.
+- [ ] Release notes, `docs/release-notes-0.2.md`.
+- [ ] Optionally, a release candidate (`0.2.0rc1`) for reviewers.
+
+### Final release of 0.2
+
+- [ ] Replace "working draft" with the released status: the spec's
+      status line and 2.1, the 0.2 schema's description, the README,
+      `AGENTS.md`, `conformance/README.md`, `examples/README.md`,
+      `implementations/README.md`, the docstrings of
+      `src/cldif/validate.py`, `tests/test_schema_02.py` and
+      `Cldif.java` (`grep -rn "working draft"` finds them).
+- [ ] Spec 0.2, 12.8: renames since 0.1 (none so far).
+- [ ] `src/cldif/__init__.py`: `__version__ = "0.2.0"`;
+      `CHANGELOG.md`: `## [0.2.0] - YYYY-MM-DD`, with links comparing
+      tags.
+- [ ] Decide whether the tests and `conftest.py` should treat 0.2 as
+      the current spec.
+- [ ] All checks pass on `main`.
+- [ ] Annotated tag `v0.2.0` and a GitHub release with the release
+      notes; PyPI upload with the maintainer's go-ahead, by Trusted
+      Publishing.
+- [ ] After the release: check that "Publish schemas" put the 0.2
+      schema at its address, and that `https://w3id.org/cldif/schema/0.2`
+      serves it.
+- [ ] Then, with the maintainer's go-ahead, a SchemaStore pull request:
+      `*.cldif-view.json` with the 0.2 schema, and `*.cldif.json`
+      moved to the 0.2 schema, which accepts 0.1 and 0.2 models.
+- [ ] After the release: `__version__ = "0.3.0.dev0"`, and a new
+      "Unreleased" section in the changelog.
+
+## Readiness review for 0.1, 2026-12-19
 
 Checked and ready:
 
@@ -59,7 +136,7 @@ Gaps found, to settle before the release:
    absolute and checks that each one names a file, folder or heading
    that exists.
 
-## Release candidate
+## Release candidate for 0.1
 
 A release candidate is a tagged snapshot that reviewers can cite and
 test, with the "unstable" notes still in place.
@@ -82,7 +159,7 @@ test, with the "unstable" notes still in place.
       the tag, and a clean install passes the suite). TestPyPI was not
       used.
 
-## Final release
+## Final release of 0.1
 
 - [x] Findings so far (expressiveness review, cold reads, any outside
       review) are answered: each becomes a decision (D56, …), a fix,

@@ -1,0 +1,21 @@
+{
+  "description": "A display label must not be empty (spec 14.10).",
+  "expect": {
+    "errors": [
+      {
+        "code": "schema.invalid",
+        "file": "view.cldif-view.json"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "views"
+  ],
+  "id": "invalid/view-schema-empty-label",
+  "root": "view.cldif-view.json",
+  "spec": [
+    "view.members"
+  ],
+  "stage": "schema"
+}

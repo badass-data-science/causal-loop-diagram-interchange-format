@@ -1,0 +1,21 @@
+{
+  "description": "A position has both x and y (spec 14.9).",
+  "expect": {
+    "errors": [
+      {
+        "code": "schema.invalid",
+        "file": "view.cldif-view.json"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "views"
+  ],
+  "id": "invalid/view-schema-position-without-y",
+  "root": "view.cldif-view.json",
+  "spec": [
+    "view.members"
+  ],
+  "stage": "schema"
+}

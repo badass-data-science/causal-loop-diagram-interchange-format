@@ -1,0 +1,110 @@
+{
+  "cldif": "0.1",
+  "links": {
+    "l1": {
+      "polarity": "+",
+      "source": "population",
+      "target": "births"
+    },
+    "l2": {
+      "polarity": "+",
+      "source": "births",
+      "target": "population"
+    },
+    "l3": {
+      "polarity": "+",
+      "source": "population",
+      "target": "deaths"
+    },
+    "l4": {
+      "polarity": "-",
+      "source": "deaths",
+      "target": "population"
+    },
+    "l5": {
+      "polarity": "+",
+      "source": "population",
+      "target": "crowding"
+    },
+    "l6": {
+      "delay": true,
+      "polarity": "-",
+      "source": "crowding",
+      "tags": [
+        "draft"
+      ],
+      "target": "births"
+    },
+    "l7": {
+      "moderatedBy": [
+        "healthcare"
+      ],
+      "polarity": "+",
+      "source": "crowding",
+      "target": "deaths"
+    }
+  },
+  "loops": {
+    "B1": {
+      "label": "Mortality",
+      "links": [
+        "l3",
+        "l4"
+      ],
+      "polarity": "balancing"
+    },
+    "B2": {
+      "label": "Crowding",
+      "links": [
+        "l5",
+        "l6",
+        "l2"
+      ],
+      "polarity": "balancing"
+    },
+    "R1": {
+      "label": "Growth",
+      "links": [
+        "l1",
+        "l2"
+      ],
+      "polarity": "reinforcing"
+    }
+  },
+  "metadata": {
+    "language": "en",
+    "title": "Population growth"
+  },
+  "nodes": {
+    "births": {
+      "label": "Births",
+      "tags": [
+        "demography"
+      ]
+    },
+    "crowding": {
+      "label": "Crowding"
+    },
+    "deaths": {
+      "label": "Deaths",
+      "tags": [
+        "demography"
+      ]
+    },
+    "healthcare": {
+      "label": "Births",
+      "roles": [
+        "exogenous"
+      ]
+    },
+    "population": {
+      "label": "Population",
+      "roles": [
+        "stock"
+      ],
+      "tags": [
+        "demography"
+      ]
+    }
+  }
+}

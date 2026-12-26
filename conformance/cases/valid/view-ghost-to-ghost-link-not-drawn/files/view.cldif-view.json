@@ -1,0 +1,16 @@
+{
+  "boundaryLinks": "ghost",
+  "cldif": "0.2",
+  "include": [
+    {
+      "ids": [
+        "births",
+        "crowding"
+      ]
+    }
+  ],
+  "kind": "view",
+  "model": {
+    "path": "model.cldif.json"
+  }
+}

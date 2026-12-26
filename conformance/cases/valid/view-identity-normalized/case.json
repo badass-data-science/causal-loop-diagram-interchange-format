@@ -1,0 +1,42 @@
+{
+  "description": "A view's identity drops empty optional arrays and objects, at any depth outside extension values, and \"boundaryLinks\": \"hide\"; a rule's style is kept even when empty (spec 14.12, D63.1).",
+  "expect": {
+    "hash": "sha256:3e7378c52644a977b69e0fac7135b4c9892a51d6a342850714762b2999eb12ff",
+    "selection": {
+      "boundaryLinks": [],
+      "ghosts": [],
+      "links": [
+        "l1",
+        "l2",
+        "l3",
+        "l4",
+        "l5",
+        "l6",
+        "l7"
+      ],
+      "loops": [
+        "B1",
+        "B2",
+        "R1"
+      ],
+      "nodes": [
+        "births",
+        "crowding",
+        "deaths",
+        "healthcare",
+        "population"
+      ]
+    },
+    "valid": true
+  },
+  "features": [
+    "views"
+  ],
+  "id": "valid/view-identity-normalized",
+  "root": "view.cldif-view.json",
+  "spec": [
+    "view.hash",
+    "file.empty-values"
+  ],
+  "stage": "model"
+}

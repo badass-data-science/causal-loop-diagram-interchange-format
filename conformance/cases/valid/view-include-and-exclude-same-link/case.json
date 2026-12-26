@@ -1,0 +1,28 @@
+{
+  "description": "A link both included and excluded still brings its nodes; exclusion removes only the link, and the links between those nodes are drawn (spec 14.4).",
+  "expect": {
+    "hash": "sha256:c83ae514f9abfd28e28df7d2820ba559ed714defee55f2826878c48c519e3aab",
+    "selection": {
+      "boundaryLinks": [],
+      "ghosts": [],
+      "links": [
+        "l2"
+      ],
+      "loops": [],
+      "nodes": [
+        "births",
+        "population"
+      ]
+    },
+    "valid": true
+  },
+  "features": [
+    "views"
+  ],
+  "id": "valid/view-include-and-exclude-same-link",
+  "root": "view.cldif-view.json",
+  "spec": [
+    "view.selection"
+  ],
+  "stage": "model"
+}

@@ -1,0 +1,42 @@
+{
+  "description": "The prefix \"\" matches every node and link, in include and in a style rule; style rules may describe what they show, for a legend (spec 14.4, 14.7, D63.3, D63.6).",
+  "expect": {
+    "hash": "sha256:7ce479556318a927e4fb2f0d56eb1fa37ab11e481744ea203d9a30371d441d97",
+    "selection": {
+      "boundaryLinks": [],
+      "ghosts": [],
+      "links": [
+        "l1",
+        "l2",
+        "l3",
+        "l4",
+        "l5",
+        "l6",
+        "l7"
+      ],
+      "loops": [
+        "B1",
+        "B2",
+        "R1"
+      ],
+      "nodes": [
+        "births",
+        "crowding",
+        "deaths",
+        "healthcare",
+        "population"
+      ]
+    },
+    "valid": true
+  },
+  "features": [
+    "views"
+  ],
+  "id": "valid/view-id-prefix-empty-matches-all",
+  "root": "view.cldif-view.json",
+  "spec": [
+    "view.selection",
+    "view.styles"
+  ],
+  "stage": "model"
+}

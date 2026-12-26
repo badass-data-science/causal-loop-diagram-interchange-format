@@ -1348,7 +1348,7 @@ so editor support for a draft 2020-12 schema may be partial.
 
 Decided 2026-12-25, accepting every recommendation in
 [views-design.md](views-design.md) (questions V1–V13). Refines D13.10
-and D21. Refined by D61 (details settled while drafting).
+and D21. Refined by D61 (details settled while drafting) and D63 (details settled after the cold reads).
 
 1. **Kind** (V1). A view has a top-level `"kind": "view"`. A file
    without `kind` is a model, so every 0.1 model stays valid. View
@@ -1413,7 +1413,7 @@ implementations without standardizing a renderer.
 
 Decided 2026-12-25, accepting the readings the working draft
 [spec/cldif-0.2.md](spec/cldif-0.2.md) proposed for questions Q43–Q52
-of its Appendix B. Refines D21 and D60.
+of its Appendix B. Refines D21 and D60. Refined by D63.
 
 1. **Models have no `kind`** (Q43). A 0.2 model file is a 0.1 model
    file with a different version string; `kind` is for views and,
@@ -1473,6 +1473,51 @@ member is checked (spec 3.3), before any schema is applied to it.
 against whichever schema its `kind` selects, and pass or fail for
 reasons unrelated to the fault. One code for the one fault, located
 where the mistake is made, tells the author what to fix.
+
+### D63. Views: details settled after the 0.2 cold reads
+
+Decided 2026-12-26, choosing among options from the cold reads of the
+0.2 draft ([cold-read-review-0.2.md](cold-read-review-0.2.md)).
+Refines D60 and D61.
+
+1. A view's identity is computed from its normalized form: empty
+   optional arrays and objects are removed at any depth (never inside
+   an extension namespace's value), and so is `"boundaryLinks":
+   "hide"`, the default. A style rule's `style` is kept even when
+   empty. Nothing is sorted, since style rules are ordered (spec
+   14.12).
+2. A link whose two ends are both outside the selected nodes is never
+   drawn, even when both ends are ghosts. A view shows its selection
+   and one step beyond it (spec 14.5).
+3. An `idPrefix` string may be empty; `""` matches every node and
+   link. The 0.2 schema, which required non-empty strings, follows the
+   prose (spec 14.4).
+4. The view's directory stays the root directory, so a view lives in
+   its model's directory or above it. A view in a sibling directory
+   such as `views/` cannot name its model; this may be revisited if
+   users need it (spec 14.3).
+5. A display label SHOULD name the same variable as the model's
+   label, typically in a shorter form (spec 14.10). A validator cannot
+   check this, so there is no code.
+6. A style rule may have an optional `description`, free text saying
+   what the rule shows, so that tools can build a legend (spec 14.7).
+
+*Why:* (1) spec 3.9 says an empty value means the same as no value,
+and model identity already follows that (D51); a view's identity
+should too, or two views that mean the same would differ. Style rules
+are ordered, so sorting would change meaning. (2) Drawing links among
+ghosts would pull in structure the view did not select, and repeat at
+every step out; saying so in the spec and the example is enough to
+stop a reader taking the gap for a missing link. (3) A selector that
+matches everything makes "mute all, then emphasize one loop" possible
+without a new member; the prose already allowed `""`. (4) Confining a
+view's model to the view's directory keeps the safety rule for
+includes (D39) without a second notion of root; projects that keep
+views apart have not been seen yet. (5) A display label that names a
+different variable makes the drawing claim something the model does
+not, the harm D60.8 forbids for polarity marks. (6) A legend needs to
+say what a color means, and a free-text field costs nothing; leaving
+it to extensions would let each tool invent its own.
 
 ## Proposed (awaiting decision)
 

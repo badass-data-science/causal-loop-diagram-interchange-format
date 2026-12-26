@@ -60,6 +60,30 @@ before 1.0, a minor version may break compatibility (D29.6).
   (spec 14.1). All conformance cases now run in Python.
 - Two 0.1 cases used `"0.2"` as an unsupported version; they now use
   `"0.99"`, with the same IDs and meaning.
+- D63, after two AI cold reads of the 0.2 views
+  ([docs/cold-read-review-0.2.md](docs/cold-read-review-0.2.md)): a
+  view's identity is computed from a normalized form (empty values and
+  `"boundaryLinks": "hide"` dropped); links between two ghost nodes are
+  not drawn; `idPrefix: [""]` matches every node and link (the 0.2
+  schema allowed only non-empty strings); views stay beside or above
+  their model; a display label SHOULD name the same variable; style
+  rules may carry a `description` for legends. Both validators and the
+  schema follow.
+- Clarifications in spec 0.2 from the same reviews: numbers in view
+  fields (3.6, 11.2); partial loops (14.6); a model's own findings in a
+  view run, the order of checks and the model identity needed for
+  `view.model-changed` (14.3); the only `kind` is `"view"`; a formula
+  for curvature (14.8); what is left to tools. The registry lists the
+  view codes' clauses, and the result schema types `selection`.
+- Thirteen new conformance cases for views, 198 in all (45 for 0.2).
+  Warnings are compared in any order, as both runners already did.
+- Spec 0.2, 14.5: the comparison of ghost nodes with Vensim's shadow
+  variables and Stella's ghosts is checked against both vendors'
+  documentation and cited; Stella's term is "ghost".
+- The sdist includes the spec, the suite design, the examples and
+  `LICENSE-docs`, so the tests run from it.
+- The release checklist has a readiness review for 0.2 and the steps
+  still to do.
 - The "Publish schemas" workflow publishes, from a tag `vA.B.C`, only
   the schemas of spec versions up to `A.B` (D59). A 0.1 patch release
   from `main`, which holds the draft 0.2 schema, no longer publishes

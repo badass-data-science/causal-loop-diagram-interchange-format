@@ -55,9 +55,14 @@ include = [
     "src/cldif",
     "tests",
     "conformance",
+    # Read by the tests, so that they run from the sdist.
+    "docs/spec",
+    "docs/conformance-suite-design.md",
+    "examples",
     "README.md",
     "CHANGELOG.md",
     "LICENSE",
+    "LICENSE-docs",
     "pyproject.toml",
 ]
 

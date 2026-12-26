@@ -327,15 +327,21 @@
       "stage": "model"
     },
     {
-      "clauses": [],
+      "clauses": [
+        "view.selection",
+        "view.styles",
+        "view.positions"
+      ],
       "code": "view.unknown-reference",
       "kind": "error",
-      "meaning": "A view names an ID that doesn't exist in its model",
+      "meaning": "A view names an ID that is not, in its model, an element of the kind that place accepts",
       "since": "0.2",
       "stage": "model"
     },
     {
-      "clauses": [],
+      "clauses": [
+        "view.model"
+      ],
       "code": "view.model-not-a-model",
       "kind": "error",
       "meaning": "A view's model path names a file with a kind member",
@@ -343,7 +349,9 @@
       "stage": "include"
     },
     {
-      "clauses": [],
+      "clauses": [
+        "view.positions"
+      ],
       "code": "view.unused-position",
       "kind": "warning",
       "meaning": "A view gives a position for a node or loop icon it doesn't draw",
@@ -351,7 +359,9 @@
       "stage": "model"
     },
     {
-      "clauses": [],
+      "clauses": [
+        "view.loops"
+      ],
       "code": "view.partial-loop",
       "kind": "warning",
       "meaning": "A loop the view names is only partly in the view, so its icon is omitted",
@@ -359,7 +369,9 @@
       "stage": "model"
     },
     {
-      "clauses": [],
+      "clauses": [
+        "view.model"
+      ],
       "code": "view.model-changed",
       "kind": "warning",
       "meaning": "A view pins a model identity that no longer matches its model",
@@ -367,7 +379,9 @@
       "stage": "model"
     },
     {
-      "clauses": [],
+      "clauses": [
+        "view.selection"
+      ],
       "code": "view.empty",
       "kind": "warning",
       "meaning": "A view selects nothing",

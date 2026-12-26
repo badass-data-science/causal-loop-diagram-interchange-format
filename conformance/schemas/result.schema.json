@@ -8,18 +8,34 @@
     "valid": { "type": "boolean" },
     "errors": { "type": "array", "items": { "$ref": "#/$defs/finding" } },
     "warnings": { "type": "array", "items": { "$ref": "#/$defs/finding" } },
-    "flattened": { "type": ["object", "null"] },
+    "flattened": {
+      "description": "The flattened model of a valid model (spec 11.1); null for an invalid model and for any view, which has no flattened form.",
+      "type": ["object", "null"]
+    },
     "hash": {
-      "description": "Optional: the identity of a valid model (spec 11.2), or null (D47).",
+      "description": "Optional: the identity of a valid model (spec 11.2) or of a valid view (spec 14.12), or null (D47).",
       "type": ["string", "null"],
       "pattern": "^sha256:[0-9a-f]{64}$"
     },
     "selection": {
-      "description": "Optional: for a valid view, what it draws (spec 13.4): nodes, links, boundaryLinks, ghosts and loops, each an array of IDs sorted by code point.",
-      "type": ["object", "null"]
+      "description": "Optional: for a valid view, what it draws (spec 13.4, 14.4-14.6), each an array of IDs sorted by code point; null for an invalid view.",
+      "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/selection" }]
     }
   },
   "$defs": {
+    "selection": {
+      "type": "object",
+      "required": ["nodes", "links", "boundaryLinks", "ghosts", "loops"],
+      "additionalProperties": false,
+      "properties": {
+        "nodes": { "$ref": "#/$defs/ids" },
+        "links": { "$ref": "#/$defs/ids" },
+        "boundaryLinks": { "$ref": "#/$defs/ids" },
+        "ghosts": { "$ref": "#/$defs/ids" },
+        "loops": { "$ref": "#/$defs/ids" }
+      }
+    },
+    "ids": { "type": "array", "uniqueItems": true, "items": { "type": "string" } },
     "finding": {
       "type": "object",
       "required": ["code", "file"],

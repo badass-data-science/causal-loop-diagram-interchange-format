@@ -1,0 +1,12 @@
+{
+  "cldif": "0.2",
+  "elementStyles": {
+    "population": {
+      "color": "#12345"
+    }
+  },
+  "kind": "view",
+  "model": {
+    "path": "model.cldif.json"
+  }
+}

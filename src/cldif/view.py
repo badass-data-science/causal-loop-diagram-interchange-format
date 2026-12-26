@@ -40,6 +40,34 @@ class Selection:
         }
 
 
+def _normalize(value: object, key: str = "") -> object:
+    if isinstance(value, dict):
+        if key == "extensions":
+            return dict(value)  # namespace values are kept as they are
+        out = {}
+        for k, v in value.items():
+            n = _normalize(v, k)
+            if n in ({}, []) and k != "style":  # a style rule's style is required
+                continue
+            out[k] = n
+        return out
+    if isinstance(value, list):
+        return [_normalize(item) for item in value]
+    return value
+
+
+def normalized(view: JSONObject) -> JSONObject:
+    """The form a view's identity is computed from (spec 14.12, D63.1):
+    empty optional arrays and objects removed at any depth outside
+    extension values, and the default ``"boundaryLinks": "hide"``
+    removed. Nothing is sorted."""
+    out = _normalize(view)
+    assert isinstance(out, dict)
+    if out.get("boundaryLinks") == "hide":
+        del out["boundaryLinks"]
+    return out
+
+
 def _selectors(view: JSONObject) -> Iterator[tuple[tuple[str | int, ...], JSONObject]]:
     """Every selector in the view, with the pointer parts of its location."""
     for member in ("include", "exclude"):

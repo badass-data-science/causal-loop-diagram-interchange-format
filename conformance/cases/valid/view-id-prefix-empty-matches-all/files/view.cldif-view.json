@@ -1,0 +1,38 @@
+{
+  "cldif": "0.2",
+  "include": [
+    {
+      "idPrefix": [
+        ""
+      ]
+    }
+  ],
+  "kind": "view",
+  "model": {
+    "path": "model.cldif.json"
+  },
+  "styles": [
+    {
+      "description": "Everything else",
+      "match": {
+        "idPrefix": [
+          ""
+        ]
+      },
+      "style": {
+        "emphasis": "muted"
+      }
+    },
+    {
+      "description": "The growth loop",
+      "match": {
+        "loops": [
+          "R1"
+        ]
+      },
+      "style": {
+        "emphasis": "strong"
+      }
+    }
+  ]
+}

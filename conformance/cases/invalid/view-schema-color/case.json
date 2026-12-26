@@ -1,0 +1,21 @@
+{
+  "description": "A color is # and six hexadecimal digits (spec 14.7).",
+  "expect": {
+    "errors": [
+      {
+        "code": "schema.invalid",
+        "file": "view.cldif-view.json"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "views"
+  ],
+  "id": "invalid/view-schema-color",
+  "root": "view.cldif-view.json",
+  "spec": [
+    "view.members"
+  ],
+  "stage": "schema"
+}
