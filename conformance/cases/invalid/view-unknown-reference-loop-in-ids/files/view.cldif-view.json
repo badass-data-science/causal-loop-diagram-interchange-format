@@ -1,0 +1,14 @@
+{
+  "cldif": "0.2",
+  "include": [
+    {
+      "ids": [
+        "R1"
+      ]
+    }
+  ],
+  "kind": "view",
+  "model": {
+    "path": "model.cldif.json"
+  }
+}

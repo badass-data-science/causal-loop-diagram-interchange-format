@@ -1,0 +1,48 @@
+{
+  "description": "The view pins a model identity that no longer matches; the view is still checked and drawn (spec 14.3).",
+  "expect": {
+    "hash": "sha256:a9e6fefdd59893c6f71d2a31e9eb405312987338a2a79a512ee715815894ee36",
+    "selection": {
+      "boundaryLinks": [],
+      "ghosts": [],
+      "links": [
+        "l1",
+        "l2",
+        "l3",
+        "l4",
+        "l5",
+        "l6",
+        "l7"
+      ],
+      "loops": [
+        "B1",
+        "B2",
+        "R1"
+      ],
+      "nodes": [
+        "births",
+        "crowding",
+        "deaths",
+        "healthcare",
+        "population"
+      ]
+    },
+    "valid": true,
+    "warnings": [
+      {
+        "code": "view.model-changed",
+        "file": "view.cldif-view.json",
+        "pointer": "/model/hash"
+      }
+    ]
+  },
+  "features": [
+    "views"
+  ],
+  "id": "valid/warning-view-model-changed",
+  "root": "view.cldif-view.json",
+  "spec": [
+    "view.model"
+  ],
+  "stage": "model"
+}

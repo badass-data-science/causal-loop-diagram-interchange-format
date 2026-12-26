@@ -46,6 +46,14 @@ before 1.0, a minor version may break compatibility (D29.6).
   model, with the model part copied unchanged from the 0.1 schema, which
   a test keeps identical. The validator does not use it yet: 0.2 files
   are still `version.unsupported`.
+- Conformance cases for 0.2: 31 cases tagged `views` or `version-0.2`,
+  with expected selections for valid views (D60.11). The case format
+  gains those features and `expect.selection`, the result protocol may
+  give a `selection`, and both runners skip cases with features their
+  implementation does not support, reporting how many.
+- D62: a view whose model path names another view, or any file with a
+  `kind` member, gets the new include-stage error
+  `view.model-not-a-model`.
 - The schema's permanent address, `https://w3id.org/cldif/schema/0.1`,
   works (perma-id/w3id.org#7635), and SchemaStore lists `*.cldif.json`
   (SchemaStore/schemastore#7026), so editors that use it check CLDIF

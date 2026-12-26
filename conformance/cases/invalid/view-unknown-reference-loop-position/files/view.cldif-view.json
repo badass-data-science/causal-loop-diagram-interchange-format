@@ -1,0 +1,13 @@
+{
+  "cldif": "0.2",
+  "kind": "view",
+  "loopPositions": {
+    "l1": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  "model": {
+    "path": "model.cldif.json"
+  }
+}

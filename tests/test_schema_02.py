@@ -181,3 +181,23 @@ def test_boundary_links():
 
 def test_kind_must_be_view():
     assert errors(view(kind="analysis"))
+
+
+def test_view_cases_agree_with_the_schema():
+    """Until the validator checks views, the 0.2 cases are checked here:
+    every file of a view case passes the schema of its declared version,
+    except in schema-stage cases, whose root fails it."""
+    from .conftest import SUITE
+
+    for case_path in sorted((SUITE / "cases").glob("*/*/case.json")):
+        case = json.loads(case_path.read_text("utf-8"))
+        if not {"views", "version-0.2"} & set(case["features"]):
+            continue
+        for path in sorted((case_path.parent / "files").rglob("*.json")):
+            doc = json.loads(path.read_text("utf-8"))
+            found = list(validator_for(doc["cldif"]).iter_errors(doc))
+            is_root = path.name == case["root"]
+            if case["stage"] == "schema" and is_root:
+                assert found, case["id"]
+            else:
+                assert not found, (case["id"], path.name, [e.message for e in found])

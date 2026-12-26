@@ -1,0 +1,14 @@
+{
+  "cldif": "0.2",
+  "exclude": [
+    {
+      "ids": [
+        "l6"
+      ]
+    }
+  ],
+  "kind": "view",
+  "model": {
+    "path": "model.cldif.json"
+  }
+}

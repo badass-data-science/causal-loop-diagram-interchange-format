@@ -1,0 +1,22 @@
+{
+  "description": "The model path names another view, not a model (spec 14.3, D62).",
+  "expect": {
+    "errors": [
+      {
+        "code": "view.model-not-a-model",
+        "file": "view.cldif-view.json",
+        "pointer": "/model/path"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "views"
+  ],
+  "id": "invalid/view-model-is-a-view",
+  "root": "view.cldif-view.json",
+  "spec": [
+    "view.model"
+  ],
+  "stage": "include"
+}

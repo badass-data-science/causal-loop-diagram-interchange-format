@@ -1,0 +1,22 @@
+{
+  "boundaryLinks": "ghost",
+  "cldif": "0.2",
+  "exclude": [
+    {
+      "ids": [
+        "deaths"
+      ]
+    }
+  ],
+  "include": [
+    {
+      "loops": [
+        "B2"
+      ]
+    }
+  ],
+  "kind": "view",
+  "model": {
+    "path": "model.cldif.json"
+  }
+}

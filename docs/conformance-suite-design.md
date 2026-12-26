@@ -1,7 +1,7 @@
 # Conformance suite design
 
 Status: adopted 2026-12-19 as D15. Builds on D3, D10, D13, D14,
-D16–D25, D29–D61 in [design-decisions.md](design-decisions.md).
+D16–D25, D29–D62 in [design-decisions.md](design-decisions.md).
 0.x: names may be renamed before 1.0 (D48). Case IDs and error codes
 may be renamed in a 0.x release, with each rename listed, and are
 never reused.
@@ -166,7 +166,10 @@ Fields:
   what they don't support. Initial list: `includes`, `named-loops`,
   `self-loops`, `parallel-links`, `unknown-polarity`,
   `ambiguous-polarity`, `duplicate-keys`, `canonical-bytes`, `scale`,
-  `multi-fault`.
+  `multi-fault`. Added for 0.2 (D60.11): `version-0.2`, for cases that
+  need a validator supporting CLDIF 0.2, and `views`, for cases about
+  view documents. A runner skips cases tagged with a feature its
+  implementation does not support, and says how many it skipped.
 - `expect.errors`: for invalid cases, exactly one entry unless the case
   is tagged `multi-fault`. `pointer` is required for `include` and
   `model` errors and optional for `schema` errors, because different
@@ -176,8 +179,15 @@ Fields:
   that is not an object): cases for them give the pointer, and it is
   compared.
 - `expect.hash`: optional, and only for cases expected to be valid:
-  the model's identity (spec 11.2), as `sha256:` and 64 lowercase hex
-  digits. Every valid case in the suite gives it (D47).
+  the identity of the root, as `sha256:` and 64 lowercase hex digits:
+  the model's (spec 11.2), or the view's when the root is a view (0.2
+  spec 14.12). Every valid case in the suite gives it (D47).
+- `expect.selection`: for valid view cases, what the view draws (0.2
+  spec 13.4, 14.4–14.6): `nodes` (selected), `links` (drawn between
+  selected nodes), `boundaryLinks` (drawn to ghosts), `ghosts` and
+  `loops` (drawn icons), each an array of IDs sorted by code point.
+  Every valid view case gives it (D60.11). The suite never compares
+  drawings.
 - `multi-fault` cases contain at most one include cycle, because which
   of several cycles a validator reports is not specified (D46).
 - `expect.warnings`: optional, same shape as errors. Compared separately,
@@ -205,9 +215,10 @@ object:
 }
 ```
 
-`hash` is optional: the identity of a valid model (spec 11.2), or
-`null`. An implementation that does not compute identities leaves it
-out (D47).
+`hash` is optional: the identity of a valid model (spec 11.2) or view
+(0.2 spec 14.12), or `null`. An implementation that does not compute
+identities leaves it out (D47). `selection` is optional too: for a
+valid view, the object `expect.selection` describes.
 
 A runner, written once in any language, compares this against
 `case.json`:
@@ -227,6 +238,10 @@ A runner, written once in any language, compares this against
   equal it as a JSON value.
 - When the case gives `expect.hash` and the output gives `hash`, they
   must be equal (D47).
+- When the case gives `expect.selection` and the output gives
+  `selection`, they must be equal.
+- Cases tagged with a feature the implementation does not support are
+  skipped and counted separately.
 - Expected flattened models and hashes test the further conformance
   class "flattening and identity" (spec 13.2, D58); an implementation
   that does not claim it skips them.
@@ -277,6 +292,7 @@ Initial codes, from the decisions so far:
 | `link.delay-detail-without-delay` | model | A link has `delayDetail` but `delay` isn't true | D23 |
 | `link.moderated-by-unknown-node` | model | A link's `moderatedBy` names a node that does not exist | D50 |
 | `view.unknown-reference` | model | A view names an ID that doesn't exist in its model | D21 |
+| `view.model-not-a-model` | include | A view's model path names a file with a `kind` member | D62 |
 | `analysis.unknown-reference` | model | An analysis document names an ID that doesn't exist in its model | D25 |
 | `analysis.unknown-archetype-role` | model | An archetype binding uses a role the archetype doesn't have | D25 |
 

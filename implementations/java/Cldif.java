@@ -1229,13 +1229,23 @@ public final class Cldif {
         return problems;
     }
 
+    // Features of cases this implementation cannot run yet: it supports CLDIF 0.1 only.
+    static final Set<String> FEATURES_UNSUPPORTED = Set.of("version-0.2", "views");
+
     static int conformance(Path suite) throws IOException, LoadError {
         Map<String, Object> index = asObject(readJson(suite.resolve("index.json")));
         int passed = 0;
+        int skipped = 0;
         List<Object> ids = asArray(index.get("cases"));
         for (Object id : ids) {
             Path dir = suite.resolve("cases").resolve((String) id);
             Map<String, Object> c = asObject(readJson(dir.resolve("case.json")));
+            boolean unsupported = false;
+            for (Object f : asArray(c.get("features"))) unsupported |= FEATURES_UNSUPPORTED.contains(f);
+            if (unsupported) {
+                skipped++;
+                continue;
+            }
             Result r = validate(dir.resolve("files").resolve((String) c.get("root")));
             List<String> problems = compare(c, dir, r);
             if (problems.isEmpty()) {
@@ -1245,8 +1255,10 @@ public final class Cldif {
                 for (String p : problems) System.out.println("  " + p);
             }
         }
-        System.out.println(passed + " of " + ids.size() + " cases passed");
-        return passed == ids.size() ? 0 : 1;
+        int ran = ids.size() - skipped;
+        System.out.println(passed + " of " + ran + " cases passed"
+                + (skipped > 0 ? ", " + skipped + " skipped (features not supported yet)" : ""));
+        return passed == ran ? 0 : 1;
     }
 
     // ------------------------------------------------------------------

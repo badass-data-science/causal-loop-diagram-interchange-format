@@ -1458,6 +1458,22 @@ those nodes. Warning only about loops the view names keeps a view of
 part of a large model from reporting every loop it cuts. A defined
 curvature lets two tools draw the same view alike.
 
+### D62. A view's model path must name a model file
+
+Decided 2026-12-25.
+
+If the file a view's `model.path` names has a `kind` member, so that it
+is a view or another kind of document and not a model, a validator
+reports the include-stage error `view.model-not-a-model`, in the view
+file, with the pointer `/model/path`, and checks nothing further. It is
+checked after the named file passes the `parse` stage and its `cldif`
+member is checked (spec 3.3), before any schema is applied to it.
+
+*Why:* without a rule, a view naming another view would be checked
+against whichever schema its `kind` selects, and pass or fail for
+reasons unrelated to the fault. One code for the one fault, located
+where the mistake is made, tells the author what to fix.
+
 ## Proposed (awaiting decision)
 
 None at present. Deferred items are listed in

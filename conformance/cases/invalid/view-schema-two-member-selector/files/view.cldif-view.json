@@ -1,0 +1,17 @@
+{
+  "cldif": "0.2",
+  "include": [
+    {
+      "roles": [
+        "stock"
+      ],
+      "tags": [
+        "demography"
+      ]
+    }
+  ],
+  "kind": "view",
+  "model": {
+    "path": "model.cldif.json"
+  }
+}

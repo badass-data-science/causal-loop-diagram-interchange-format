@@ -1,0 +1,40 @@
+{
+  "description": "Excluding a link keeps its nodes; a loop that loses the link has no icon, and is not reported because the view does not name it (spec 14.4, 14.6).",
+  "expect": {
+    "hash": "sha256:5dc0bd26d895457c2ca7834c0ce51d02508e653430f06a1ced13505e20ad6e78",
+    "selection": {
+      "boundaryLinks": [],
+      "ghosts": [],
+      "links": [
+        "l1",
+        "l2",
+        "l3",
+        "l4",
+        "l5",
+        "l7"
+      ],
+      "loops": [
+        "B1",
+        "R1"
+      ],
+      "nodes": [
+        "births",
+        "crowding",
+        "deaths",
+        "healthcare",
+        "population"
+      ]
+    },
+    "valid": true
+  },
+  "features": [
+    "views"
+  ],
+  "id": "valid/view-exclude-link",
+  "root": "view.cldif-view.json",
+  "spec": [
+    "view.selection",
+    "view.loops"
+  ],
+  "stage": "model"
+}

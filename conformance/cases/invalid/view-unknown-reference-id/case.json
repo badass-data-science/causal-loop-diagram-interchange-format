@@ -1,0 +1,24 @@
+{
+  "description": "An ids selector names an ID that is not a node or link (spec 14.4).",
+  "expect": {
+    "errors": [
+      {
+        "code": "view.unknown-reference",
+        "file": "view.cldif-view.json",
+        "pointer": "/include/0/ids/1"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "views"
+  ],
+  "id": "invalid/view-unknown-reference-id",
+  "root": "view.cldif-view.json",
+  "spec": [
+    "view.selection",
+    "view.styles",
+    "view.positions"
+  ],
+  "stage": "model"
+}

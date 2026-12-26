@@ -1,0 +1,14 @@
+{
+  "cldif": "0.2",
+  "exclude": [
+    {
+      "loops": [
+        "R9"
+      ]
+    }
+  ],
+  "kind": "view",
+  "model": {
+    "path": "model.cldif.json"
+  }
+}

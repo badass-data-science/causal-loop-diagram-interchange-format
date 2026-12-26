@@ -10,7 +10,11 @@ Results are compared by code, file and pointer, never by message:
 - warnings, when the model is expected to be valid: the reported
   warnings must equal ``expect.warnings`` (an absent list means none);
 - an expected ``flattened`` file must equal the output as a JSON value;
-- an expected ``hash`` must equal the output's (D47).
+- an expected ``hash`` must equal the output's (D47);
+- an expected ``selection`` must equal the output's, when it gives one.
+
+Cases tagged with a feature this implementation does not support are
+skipped (``FEATURES_UNSUPPORTED``): for now, cases that need CLDIF 0.2.
 """
 
 from __future__ import annotations
@@ -20,7 +24,13 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from .findings import JSONObject
+from .schema import SUPPORTED_VERSIONS
 from .validate import Result, validate
+
+# Features of cases this implementation cannot run yet (case.schema.json).
+FEATURES_UNSUPPORTED: frozenset[str] = (
+    frozenset() if "0.2" in SUPPORTED_VERSIONS else frozenset({"version-0.2", "views"})
+)
 
 
 @dataclass
@@ -28,6 +38,7 @@ class CaseOutcome:
     case_id: str
     passed: bool
     problems: list[str] = field(default_factory=list)
+    skipped: bool = False
 
 
 def _matches(reported: JSONObject, expected: JSONObject) -> bool:
@@ -68,11 +79,16 @@ def compare(case: JSONObject, case_dir: Path, result: Result) -> list[str]:
             problems.append("flattened model differs from " + expect["flattened"])
     if "hash" in expect and out.get("hash") is not None and out["hash"] != expect["hash"]:
         problems.append(f"hash {out['hash']} differs from {expect['hash']}")
+    selection = out.get("selection")
+    if "selection" in expect and selection is not None and selection != expect["selection"]:
+        problems.append(f"selection {selection} differs from {expect['selection']}")
     return problems
 
 
 def run_case(case_dir: Path) -> CaseOutcome:
     case = json.loads((case_dir / "case.json").read_text("utf-8"))
+    if FEATURES_UNSUPPORTED & set(case.get("features", [])):
+        return CaseOutcome(case["id"], True, skipped=True)
     result = validate(case_dir / "files" / case["root"])
     problems = compare(case, case_dir, result)
     return CaseOutcome(case["id"], not problems, problems)

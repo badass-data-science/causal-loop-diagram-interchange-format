@@ -1,0 +1,38 @@
+{
+  "description": "A position for a node that is neither selected nor a ghost (spec 14.9).",
+  "expect": {
+    "hash": "sha256:14ed50385ab46f2c56544337d876776fda616a0f05aabb0a445f7231d96d5987",
+    "selection": {
+      "boundaryLinks": [],
+      "ghosts": [],
+      "links": [
+        "l1",
+        "l2"
+      ],
+      "loops": [
+        "R1"
+      ],
+      "nodes": [
+        "births",
+        "population"
+      ]
+    },
+    "valid": true,
+    "warnings": [
+      {
+        "code": "view.unused-position",
+        "file": "view.cldif-view.json",
+        "pointer": "/positions/deaths"
+      }
+    ]
+  },
+  "features": [
+    "views"
+  ],
+  "id": "valid/warning-view-unused-position",
+  "root": "view.cldif-view.json",
+  "spec": [
+    "view.positions"
+  ],
+  "stage": "model"
+}

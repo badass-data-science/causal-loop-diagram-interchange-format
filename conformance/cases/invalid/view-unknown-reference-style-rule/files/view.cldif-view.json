@@ -1,0 +1,19 @@
+{
+  "cldif": "0.2",
+  "kind": "view",
+  "model": {
+    "path": "model.cldif.json"
+  },
+  "styles": [
+    {
+      "match": {
+        "ids": [
+          "nobody"
+        ]
+      },
+      "style": {
+        "shape": "box"
+      }
+    }
+  ]
+}

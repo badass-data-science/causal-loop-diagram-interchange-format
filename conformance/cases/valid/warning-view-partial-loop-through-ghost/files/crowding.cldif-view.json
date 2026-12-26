@@ -1,0 +1,66 @@
+{
+  "boundaryLinks": "ghost",
+  "cldif": "0.2",
+  "elementStyles": {
+    "l1": {
+      "curvature": 0.3
+    },
+    "l2": {
+      "curvature": 0.3
+    }
+  },
+  "include": [
+    {
+      "loops": [
+        "B2"
+      ]
+    }
+  ],
+  "kind": "view",
+  "loopPositions": {
+    "B1": {
+      "x": -100,
+      "y": 60
+    },
+    "B2": {
+      "x": 100,
+      "y": 60
+    }
+  },
+  "metadata": {
+    "title": "The crowding loop"
+  },
+  "model": {
+    "path": "model.cldif.json"
+  },
+  "positions": {
+    "births": {
+      "x": 200,
+      "y": 0
+    },
+    "crowding": {
+      "x": 100,
+      "y": 150
+    },
+    "deaths": {
+      "x": -200,
+      "y": 0
+    },
+    "population": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  "styles": [
+    {
+      "match": {
+        "loops": [
+          "B2"
+        ]
+      },
+      "style": {
+        "emphasis": "strong"
+      }
+    }
+  ]
+}

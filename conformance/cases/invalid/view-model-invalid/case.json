@@ -1,0 +1,23 @@
+{
+  "description": "The model has an error; it is reported in the model's file, and the view is not checked further (spec 14.3).",
+  "expect": {
+    "errors": [
+      {
+        "code": "link.unknown-endpoint",
+        "file": "model.cldif.json",
+        "pointer": "/links/l1/target"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "views"
+  ],
+  "id": "invalid/view-model-invalid",
+  "root": "view.cldif-view.json",
+  "spec": [
+    "view.model",
+    "link.endpoints"
+  ],
+  "stage": "model"
+}

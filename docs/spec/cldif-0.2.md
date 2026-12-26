@@ -14,7 +14,7 @@ listed in [Appendix B](#appendix-b-open-questions).
 and conformance suite are licensed under [Apache-2.0](../../LICENSE)
 (D29.1).
 
-**Basis:** decisions D1–D61 in [design-decisions.md](../design-decisions.md).
+**Basis:** decisions D1–D62 in [design-decisions.md](../design-decisions.md).
 [Appendix C](#appendix-c-traceability) maps each section to the
 decisions it comes from.
 
@@ -1448,6 +1448,7 @@ but not for all of Unicode (Appendix D).
 | `loop.not-elementary` | model | A named loop visits a node more than once | 8.3 |
 | `loop.polarity-mismatch` | model | An asserted loop polarity contradicts its definite derived polarity | 8.5 |
 | `extension.invalid-namespace` | model | An `extensions` key is not a valid or permitted namespace | 10.2 |
+| `view.model-not-a-model` | include | A view's model path names a file with a `kind` member | 14.3 |
 | `view.unknown-reference` | model | A view names an ID that doesn't exist in its model | 14.4, 14.7, 14.9 |
 
 Some model-stage errors, such as `link.delay-detail-without-delay`
@@ -1599,7 +1600,9 @@ the suite settles what implementations must do until the text is fixed
 (Section 11.2), and most give the flattened model, for validators of
 the class flattening and identity (Section 13.2, D47). Every valid view
 case gives the view's selection: its selected nodes, drawn links,
-ghost nodes and drawn loop icons (Sections 14.4–14.6, D60.11). The
+boundary links that are drawn, ghost nodes and drawn loop icons
+(Sections 14.4–14.6, D60.11), and the view's identity (Section 14.12)
+as its hash. The
 suite never compares drawings.
 The suite uses synthetic models only (D29.4).
 
@@ -1664,7 +1667,12 @@ related to a model's `includes` member, which combines files
    file, leaves the root directory or names a file that cannot be read
    is reported as `include.not-found`, `include.outside-root` or
    `include.unreadable`, in the view file, with the pointer
-   `/model/path`.
+   `/model/path`. If the named file has a `kind` member, it is not a
+   model: a validator reports `view.model-not-a-model`, in the view
+   file, with the pointer `/model/path`, and checks nothing further
+   (D62). This is checked once the named file has passed the `parse`
+   stage and the checks of Section 3.3, before any schema is applied
+   to it.
 3. The model is validated as in Sections 3–12, from its root file. Its
    own includes are resolved against the directories of the files that
    contain them, as usual. Its files MAY declare `"0.1"` or `"0.2"`,
@@ -2041,6 +2049,7 @@ Questions raised while drafting, and how they were settled.
 | Q50 | 14.7 | How style rules combine | In array order, later wins, then `elementStyles`; inapplicable properties are ignored (D61) |
 | Q51 | 14.8 | What a curvature value means geometrically | The curve's midpoint offset, as a fraction of half the link's length, to the left for positive values (D61) |
 | Q52 | 14.9 | Whether `view.unused-position` covers loop icons, and which keys are `view.unknown-reference` | Yes, and every ID in a selector, `elementStyles`, `positions` or `loopPositions` (D61) |
+| Q53 | 14.3 | What is reported when a view's model path names a view | `view.model-not-a-model` (D62) |
 
 ## Appendix C. Traceability
 
@@ -2072,7 +2081,7 @@ Questions raised while drafting, and how they were settled.
 | 11 | D13.8, D24, D32.18, D34, D47, D51 |
 | 12 | D13.9, D14, D15, D17, D26, D30, D31, D32.2, D34, D36, D37, D38, D40, D45, D46, D48, D50, D54, D56, D60 |
 | 13 | D12, D15, D27, D29.4, D32.19, D40, D42, D43, D47, D55, D58, D60 |
-| 14 | D1, D4, D13.10, D21, D24.1, D60, D61 |
+| 14 | D1, D4, D13.10, D21, D24.1, D60, D61, D62 |
 | 15 | D21.7, D25, D26, D60 |
 
 ## Appendix D. Notes for implementers (informative)

@@ -1,0 +1,44 @@
+{
+  "description": "Style rules, element styles, display labels and positions change nothing in the selection, and give no findings (spec 14.7-14.10).",
+  "expect": {
+    "hash": "sha256:7c4680b329b697367ef074bf59637216a6e4462ec555537ab0240afed806d1b5",
+    "selection": {
+      "boundaryLinks": [],
+      "ghosts": [],
+      "links": [
+        "l1",
+        "l2",
+        "l3",
+        "l4",
+        "l5",
+        "l6",
+        "l7"
+      ],
+      "loops": [
+        "B1",
+        "B2",
+        "R1"
+      ],
+      "nodes": [
+        "births",
+        "crowding",
+        "deaths",
+        "healthcare",
+        "population"
+      ]
+    },
+    "valid": true
+  },
+  "features": [
+    "views"
+  ],
+  "id": "valid/view-styles-positions-labels",
+  "root": "view.cldif-view.json",
+  "spec": [
+    "view.styles",
+    "view.curvature",
+    "view.positions",
+    "view.labels"
+  ],
+  "stage": "model"
+}

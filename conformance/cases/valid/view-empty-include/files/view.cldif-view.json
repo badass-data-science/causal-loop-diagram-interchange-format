@@ -1,0 +1,11 @@
+{
+  "cldif": "0.2",
+  "exclude": [],
+  "include": [],
+  "kind": "view",
+  "model": {
+    "path": "model.cldif.json"
+  },
+  "positions": {},
+  "styles": []
+}

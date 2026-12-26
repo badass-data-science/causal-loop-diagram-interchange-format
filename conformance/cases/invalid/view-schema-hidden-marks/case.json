@@ -1,0 +1,22 @@
+{
+  "description": "No style property hides polarity or delay (spec 14.11, D60.8).",
+  "expect": {
+    "errors": [
+      {
+        "code": "schema.invalid",
+        "file": "view.cldif-view.json"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "views"
+  ],
+  "id": "invalid/view-schema-hidden-marks",
+  "root": "view.cldif-view.json",
+  "spec": [
+    "view.marks",
+    "view.styles"
+  ],
+  "stage": "schema"
+}

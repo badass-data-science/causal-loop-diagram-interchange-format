@@ -1,0 +1,7 @@
+{
+  "cldif": "0.1",
+  "kind": "view",
+  "model": {
+    "path": "model.cldif.json"
+  }
+}

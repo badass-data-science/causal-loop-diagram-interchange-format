@@ -1,0 +1,8 @@
+{
+  "cldif": "0.2",
+  "includes": [
+    {
+      "path": "a.cldif.json"
+    }
+  ]
+}

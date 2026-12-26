@@ -1,0 +1,22 @@
+{
+  "description": "The model path leaves the view's directory, the root directory (spec 14.3, D61.3).",
+  "expect": {
+    "errors": [
+      {
+        "code": "include.outside-root",
+        "file": "view.cldif-view.json",
+        "pointer": "/model/path"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "views"
+  ],
+  "id": "invalid/view-model-outside-root",
+  "root": "view.cldif-view.json",
+  "spec": [
+    "view.model"
+  ],
+  "stage": "include"
+}

@@ -1,0 +1,21 @@
+{
+  "description": "A selector has exactly one member (spec 14.4, D61.4).",
+  "expect": {
+    "errors": [
+      {
+        "code": "schema.invalid",
+        "file": "view.cldif-view.json"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "views"
+  ],
+  "id": "invalid/view-schema-two-member-selector",
+  "root": "view.cldif-view.json",
+  "spec": [
+    "view.selection"
+  ],
+  "stage": "schema"
+}

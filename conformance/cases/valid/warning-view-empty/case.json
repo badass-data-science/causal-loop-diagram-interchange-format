@@ -1,0 +1,30 @@
+{
+  "description": "A selector that matches nothing is not an error, but a view that selects no node is reported (spec 14.4).",
+  "expect": {
+    "hash": "sha256:bc1dff2ca747a378b4f25e886b4f296246c7168999b05fefcb6e3fa17de108e5",
+    "selection": {
+      "boundaryLinks": [],
+      "ghosts": [],
+      "links": [],
+      "loops": [],
+      "nodes": []
+    },
+    "valid": true,
+    "warnings": [
+      {
+        "code": "view.empty",
+        "file": "view.cldif-view.json",
+        "pointer": ""
+      }
+    ]
+  },
+  "features": [
+    "views"
+  ],
+  "id": "valid/warning-view-empty",
+  "root": "view.cldif-view.json",
+  "spec": [
+    "view.selection"
+  ],
+  "stage": "model"
+}
