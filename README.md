@@ -23,6 +23,12 @@ reference validator and command-line tool.
 > still needed before 1.0, and feedback is welcome: see the
 > [reviewer guide](https://github.com/badass-data-science/cldif/blob/main/docs/reviewer-guide.md)
 > or [open an issue](https://github.com/badass-data-science/cldif/issues).
+>
+> **Release candidate 0.2.0rc1, 2026-12-26,** adds view documents from
+> the [0.2 working draft](https://github.com/badass-data-science/cldif/blob/main/docs/spec/cldif-0.2.md),
+> for review: files that pick part of a model and say how to draw it.
+> Install it with `pip install cldif==0.2.0rc1`. Views may still
+> change before 0.2.0; model documents are unchanged.
 
 ## Installing
 
@@ -178,7 +184,7 @@ and is compared with this one by differential fuzzing (see
 | Release | Contents |
 |---|---|
 | v0.1 (released 2026-12-21) | Model documents with includes; reference validator; conformance suite |
-| v0.2 | View documents (selecting subsets of a model for rendering) |
+| v0.2 (release candidate 0.2.0rc1, 2026-12-26) | View documents (selecting subsets of a model for rendering) |
 | v0.3 | Analysis documents (archetype instances) |
 
 ## Documents
@@ -186,6 +192,7 @@ and is compared with this one by differential fuzzing (see
 | Document | Contents |
 |---|---|
 | [spec/cldif-0.1.md](https://github.com/badass-data-science/cldif/blob/main/docs/spec/cldif-0.1.md) | The normative v0.1 prose specification |
+| [spec/cldif-0.2.md](https://github.com/badass-data-science/cldif/blob/main/docs/spec/cldif-0.2.md) | The v0.2 working draft: 0.1 plus view documents (Section 14) |
 | [conformance/](https://github.com/badass-data-science/cldif/blob/main/conformance/README.md) | The conformance suite and the registry of error codes |
 | [implementations/](https://github.com/badass-data-science/cldif/blob/main/implementations/README.md) | A second implementation in Java, and a differential fuzzer |
 | [design-decisions.md](https://github.com/badass-data-science/cldif/blob/main/docs/design-decisions.md) | Scope and every design decision (D1–D63), with reasoning |
@@ -194,8 +201,10 @@ and is compared with this one by differential fuzzing (see
 | [risk-assessment.md](https://github.com/badass-data-science/cldif/blob/main/docs/risk-assessment.md) | Short-term and adoption risks, and known limitations |
 | [reviewer-guide.md](https://github.com/badass-data-science/cldif/blob/main/docs/reviewer-guide.md) | What to read and which questions matter most, for outside reviewers |
 | [cold-read-review.md](https://github.com/badass-data-science/cldif/blob/main/docs/cold-read-review.md) | Four AI cold reads of the draft (stand-ins for outside review) and how each finding was handled |
+| [cold-read-review-0.2.md](https://github.com/badass-data-science/cldif/blob/main/docs/cold-read-review-0.2.md) | Two AI cold reads of the 0.2 views and how each finding was handled |
 | [expressiveness-review.md](https://github.com/badass-data-science/cldif/blob/main/docs/expressiveness-review.md) | What CLDIF 0.1 can and cannot express, tested on [example models](https://github.com/badass-data-science/cldif/tree/main/examples) |
 | [release-notes-0.1.md](https://github.com/badass-data-science/cldif/blob/main/docs/release-notes-0.1.md) | Release notes for 0.1.0, including the changes since 0.1.0rc1 |
+| [release-notes-0.2.md](https://github.com/badass-data-science/cldif/blob/main/docs/release-notes-0.2.md) | Draft release notes for 0.2.0 |
 | [release-checklist.md](https://github.com/badass-data-science/cldif/blob/main/docs/release-checklist.md) | Readiness review and the steps of a release |
 | [publication-venues.md](https://github.com/badass-data-science/cldif/blob/main/docs/publication-venues.md) | Where a standard like this can be published |
 | [cld-schema-and-lean.md](https://github.com/badass-data-science/cldif/blob/main/docs/cld-schema-and-lean.md) | The initial discussion that started the project (partly superseded) |

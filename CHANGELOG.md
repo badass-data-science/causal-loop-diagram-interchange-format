@@ -9,6 +9,14 @@ before 1.0, a minor version may break compatibility (D29.6).
 
 ## [Unreleased]
 
+## [0.2.0rc1] - 2026-12-26
+
+The first release candidate of CLDIF 0.2, published for review of
+view documents: the 0.2 working draft with Section 14 on views (D60
+to D63), the 0.2 JSON Schema, both validators for 0.2 and views, and
+198 conformance cases (45 for 0.2). Model documents are unchanged.
+Views may still change before 0.2.0.
+
 ### Added
 
 - Trusted Publishing to PyPI: `.github/workflows/publish.yml` builds
@@ -461,6 +469,7 @@ clause names may still be renamed before 1.0, but never reused (D48).
   and include hash pins crashed on deeply nested extension data
   (Python's recursion limit). The serializer is now iterative.
 
-[Unreleased]: https://github.com/badass-data-science/cldif/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/badass-data-science/cldif/compare/v0.2.0rc1...HEAD
+[0.2.0rc1]: https://github.com/badass-data-science/cldif/compare/v0.1.0...v0.2.0rc1
 [0.1.0]: https://github.com/badass-data-science/cldif/compare/v0.1.0rc1...v0.1.0
 [0.1.0rc1]: https://github.com/badass-data-science/cldif/releases/tag/v0.1.0rc1
