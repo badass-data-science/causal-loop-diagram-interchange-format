@@ -406,7 +406,7 @@ distinguish from an unfinished model.
 ### D21. Views select subsets with set-based selectors
 
 Decided 2026-12-19 (formerly P2). Refined by D60 (view documents for
-0.2).
+0.2) and D61 (their details).
 
 A view is a separate document that points to a model's root file and
 may pin the model's hash.
@@ -1348,7 +1348,7 @@ so editor support for a draft 2020-12 schema may be partial.
 
 Decided 2026-12-25, accepting every recommendation in
 [views-design.md](views-design.md) (questions V1–V13). Refines D13.10
-and D21.
+and D21. Refined by D61 (details settled while drafting).
 
 1. **Kind** (V1). A view has a top-level `"kind": "view"`. A file
    without `kind` is a model, so every 0.1 model stays valid. View
@@ -1408,6 +1408,55 @@ signs would let a picture make a different claim from its model, which
 is the problem CLDIF exists to solve. Testing selection rather than
 pictures makes D21's set rules exactly testable across
 implementations without standardizing a renderer.
+
+### D61. Details of view documents, settled while drafting 0.2
+
+Decided 2026-12-25, accepting the readings the working draft
+[spec/cldif-0.2.md](spec/cldif-0.2.md) proposed for questions Q43–Q52
+of its Appendix B. Refines D21 and D60.
+
+1. **Models have no `kind`** (Q43). A 0.2 model file is a 0.1 model
+   file with a different version string; `kind` is for views and,
+   later, analysis documents (spec 3.3, 14.1).
+2. **View metadata** (Q44): an optional `metadata` object with optional
+   `title` and `description` (spec 14.2).
+3. **A bad model path** (Q45) is reported with the include codes,
+   `include.not-found`, `include.outside-root` and
+   `include.unreadable`, in the view file at `/model/path` (spec 14.3).
+4. **One member per selector** (Q46). Combinations come from `include`
+   minus `exclude` (spec 14.4).
+5. **Links between selected nodes are drawn** (Q47), whether or not
+   the view included them, unless an `exclude` selector matches them
+   (spec 14.4).
+6. **No ghost of an excluded node** (Q48). Its boundary links are not
+   drawn (spec 14.5).
+7. **Partial loops and icons** (Q49). `view.partial-loop` is reported
+   only for loops the view names, in a `loops` selector or in
+   `loopPositions`. A loop through a ghost node gets no icon (spec
+   14.6).
+8. **Style rules** (Q50) apply in array order, a later value
+   replacing an earlier one; `elementStyles` applies last; a property
+   set on an element type it does not apply to is ignored (spec 14.7).
+9. **Curvature** (Q51). The curve's midpoint lies `|curvature|` times
+   half the link's length off the straight line, to the left of the
+   direction from source to target (with `y` increasing downward) when
+   positive. The curve's shape is up to the tool (spec 14.8).
+10. **References and unused positions** (Q52). Every ID a view names,
+    in a selector, `elementStyles`, `positions` or `loopPositions`,
+    that does not exist is `view.unknown-reference`.
+    `view.unused-position` also covers loop icons that are not drawn
+    (spec 14.9).
+
+*Why:* each reading is the smallest one that makes the draft's rules
+complete and testable. Keeping `kind` off models keeps 0.1 and 0.2
+model files interchangeable. Reusing the include codes keeps one code
+per fault, wherever the path appears. Single-member selectors and
+ordered rules can be extended later without breaking 0.2 views, while
+specificity or combined selectors could not be taken back. Drawing the
+links between selected nodes is what a reader expects of a diagram of
+those nodes. Warning only about loops the view names keeps a view of
+part of a large model from reporting every loop it cuts. A defined
+curvature lets two tools draw the same view alike.
 
 ## Proposed (awaiting decision)
 

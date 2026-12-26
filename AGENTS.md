@@ -16,6 +16,7 @@ suite and a second implementation in Java.
 | Path | Contents |
 |---|---|
 | `docs/spec/cldif-0.1.md` | Normative prose specification for v0.1 |
+| `docs/spec/cldif-0.2.md` | Working draft of the v0.2 specification: 0.1 plus view documents (Section 14) |
 | `docs/design-decisions.md` | Scope, non-goals and every decision (D1, D2, …) with its reasoning |
 | `docs/conformance-suite-design.md` | Conformance suite design and the error-code registry |
 | `docs/risk-assessment.md` | Risks, deferred items, and claims still to verify |
@@ -76,7 +77,7 @@ When you change one of these, update every place it appears:
   heading): stable identifiers that conformance cases cite. Never
   reuse one; renaming follows the same rules as codes (D35, D48).
   Renumbering sections is fine.
-- **Decision ranges** quoted in `README.md` ("D1–D60") and at the top of
+- **Decision ranges** quoted in `README.md` ("D1–D61") and at the top of
   `docs/conformance-suite-design.md`.
 - **Traceability:** spec Appendix C maps sections to decisions; spec
   Appendix B records the questions raised while drafting.
@@ -182,6 +183,7 @@ commit's `Co-Authored-By` trailer, not here.
 | `.github/workflows/pages.yml` | 2026-12-21 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.353 |
 | `.github/workflows/publish.yml` | 2026-12-21 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.354 |
 | `docs/views-design.md` | 2026-12-24 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.358 |
+| `docs/spec/cldif-0.2.md` | 2026-12-25 | Claude Opus 5.5 (`claude-opus-5-5`), copied from `cldif-0.1.md` and extended | 2.1.358 |
 
 For files created in earlier sessions, the model comes from their
 commits' `Co-Authored-By` trailers; the Claude Code version used for
