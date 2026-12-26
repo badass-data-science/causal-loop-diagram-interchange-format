@@ -14,7 +14,7 @@ listed in [Appendix B](#appendix-b-open-questions).
 and conformance suite are licensed under [Apache-2.0](../../LICENSE)
 (D29.1).
 
-**Basis:** decisions D1–D60 in [design-decisions.md](../design-decisions.md).
+**Basis:** decisions D1–D61 in [design-decisions.md](../design-decisions.md).
 [Appendix C](#appendix-c-traceability) maps each section to the
 decisions it comes from.
 
@@ -2030,16 +2030,16 @@ Questions raised while drafting, and how they were settled.
 | Q40 | 2.1, 3.8, 6.3, 7.8, 10.3, 13 | Seven cold-read findings: authority, impossible dates, flattening, "unchanged", fetching, archetype roles, imported loops | Settled together (D58) |
 | Q41 | 2.1 | Where the JSON Schema is published, and what its `$id` is | `https://w3id.org/cldif/schema/0.1`, redirecting to GitHub Pages (D59) |
 | Q42 | 14 | The design of view documents | Thirteen questions settled together (D60) |
-| Q43 | 3.3, 3.4, 14.1 | Whether a 0.2 model file differs from a 0.1 one, and whether a model file may say `"kind": "model"` | Proposed: only the version string differs, and model files have no `kind` (from D60.1 and D60.12). Awaiting decision |
-| Q44 | 14.2 | What metadata a view has | Proposed: optional `title` and `description`. Awaiting decision |
-| Q45 | 14.3 | Which codes report a bad model path | Proposed: the include codes, in the view file, at `/model/path`. Awaiting decision |
-| Q46 | 14.4 | Whether one selector can combine members (for example a role and a tag, both required) | Proposed: no; a selector has exactly one member. Awaiting decision |
-| Q47 | 14.4 | Whether links between selected nodes are drawn when the view did not include them | Proposed: yes, unless excluded. Awaiting decision |
-| Q48 | 14.5 | Whether an excluded node can appear as a ghost | Proposed: no; its boundary links are not drawn. Awaiting decision |
-| Q49 | 14.6 | Which partial loops get `view.partial-loop`, and whether a loop through a ghost gets an icon | Proposed: only loops the view names; no icon through a ghost. Awaiting decision |
-| Q50 | 14.7 | How style rules combine | Proposed: in array order, later wins, then `elementStyles`; inapplicable properties are ignored. Awaiting decision |
-| Q51 | 14.8 | What a curvature value means geometrically | Proposed: the curve's midpoint offset, as a fraction of half the link's length, to the left for positive values. Awaiting decision |
-| Q52 | 14.9 | Whether `view.unused-position` covers loop icons, and which keys are `view.unknown-reference` | Proposed: yes, and every ID in a selector, `elementStyles`, `positions` or `loopPositions`. Awaiting decision |
+| Q43 | 3.3, 3.4, 14.1 | Whether a 0.2 model file differs from a 0.1 one, and whether a model file may say `"kind": "model"` | Only the version string differs, and model files have no `kind` (from D60.1 and D60.12) (D61) |
+| Q44 | 14.2 | What metadata a view has | Optional `title` and `description` (D61) |
+| Q45 | 14.3 | Which codes report a bad model path | The include codes, in the view file, at `/model/path` (D61) |
+| Q46 | 14.4 | Whether one selector can combine members (for example a role and a tag, both required) | No; a selector has exactly one member (D61) |
+| Q47 | 14.4 | Whether links between selected nodes are drawn when the view did not include them | Yes, unless excluded (D61) |
+| Q48 | 14.5 | Whether an excluded node can appear as a ghost | No; its boundary links are not drawn (D61) |
+| Q49 | 14.6 | Which partial loops get `view.partial-loop`, and whether a loop through a ghost gets an icon | Only loops the view names; no icon through a ghost (D61) |
+| Q50 | 14.7 | How style rules combine | In array order, later wins, then `elementStyles`; inapplicable properties are ignored (D61) |
+| Q51 | 14.8 | What a curvature value means geometrically | The curve's midpoint offset, as a fraction of half the link's length, to the left for positive values (D61) |
+| Q52 | 14.9 | Whether `view.unused-position` covers loop icons, and which keys are `view.unknown-reference` | Yes, and every ID in a selector, `elementStyles`, `positions` or `loopPositions` (D61) |
 
 ## Appendix C. Traceability
 
@@ -2051,7 +2051,7 @@ Questions raised while drafting, and how they were settled.
 | 2.4 | D39 |
 | 2.5 | D32.19, D35, D48 |
 | 3.1 | D3, D14, D34, D45 |
-| 3.2, 3.3 | D28, D18.2, D32.2, D40, D41, D60 |
+| 3.2, 3.3 | D28, D18.2, D32.2, D40, D41, D60, D61 |
 | 3.4 | D29.10, D31, D32.3 |
 | 3.5 | D18.2 |
 | 3.6, 3.7 | D23, D24.2, D32.8 |
@@ -2071,7 +2071,7 @@ Questions raised while drafting, and how they were settled.
 | 11 | D13.8, D24, D32.18, D34, D47, D51 |
 | 12 | D13.9, D14, D15, D17, D26, D30, D31, D32.2, D34, D36, D37, D38, D40, D45, D46, D48, D50, D54, D56, D60 |
 | 13 | D12, D15, D27, D29.4, D32.19, D40, D42, D43, D47, D55, D58, D60 |
-| 14 | D1, D4, D13.10, D21, D24.1, D60 |
+| 14 | D1, D4, D13.10, D21, D24.1, D60, D61 |
 | 15 | D21.7, D25, D26, D60 |
 
 ## Appendix D. Notes for implementers (informative)

@@ -39,7 +39,7 @@ before 1.0, a minor version may break compatibility (D29.6).
   a new Section 14 on view documents (files, the model reference,
   selection, ghost nodes, loop icons, styles, curvature, positions,
   display labels, marks and identity), an example view in Appendix A,
-  and ten drafting questions awaiting decision (Q43–Q52). The 0.1
+  and ten drafting questions (Q43–Q52), settled as D61. The 0.1
   specification stays the released, normative text.
 - The schema's permanent address, `https://w3id.org/cldif/schema/0.1`,
   works (perma-id/w3id.org#7635), and SchemaStore lists `*.cldif.json`

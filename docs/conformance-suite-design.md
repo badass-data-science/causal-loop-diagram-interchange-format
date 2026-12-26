@@ -1,7 +1,7 @@
 # Conformance suite design
 
 Status: adopted 2026-12-19 as D15. Builds on D3, D10, D13, D14,
-D16–D25, D29–D60 in [design-decisions.md](design-decisions.md).
+D16–D25, D29–D61 in [design-decisions.md](design-decisions.md).
 0.x: names may be renamed before 1.0 (D48). Case IDs and error codes
 may be renamed in a 0.x release, with each rename listed, and are
 never reused.
@@ -289,8 +289,8 @@ Initial warning codes (reported in `warnings`, never affect validity):
 | `link.opposing-mechanisms-unsplit` | model | A link is ambiguous because of opposing mechanisms; consider splitting it into parallel links | D19, D56 |
 | `node.exogenous-has-inputs` | model | A node with role `exogenous` has incoming links | D20 |
 | `node.duplicate-label` | model | Two nodes share the same label | D29 |
-| `view.unused-position` | model | A view gives a position for a node or loop icon it doesn't draw | D21, D60 |
-| `view.partial-loop` | model | A loop the view names is only partly in the view, so its icon is omitted | D21, D60 |
+| `view.unused-position` | model | A view gives a position for a node or loop icon it doesn't draw | D21, D61 |
+| `view.partial-loop` | model | A loop the view names is only partly in the view, so its icon is omitted | D21, D61 |
 | `view.model-changed` | model | A view pins a model identity that no longer matches its model | D60 |
 | `view.empty` | model | A view selects nothing | D60 |
 
