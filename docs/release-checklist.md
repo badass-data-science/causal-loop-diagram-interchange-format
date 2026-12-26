@@ -57,7 +57,17 @@ Still to do before 0.2.0:
       #31 invites review of them (2026-12-26).
 - [x] Release notes: drafted in [release-notes-0.2.md](release-notes-0.2.md)
       (2026-12-26); fill in the date and counts at release.
-- [ ] Optionally, a release candidate (`0.2.0rc1`) for reviewers.
+- [ ] A release candidate for reviewers, chosen by the maintainer on
+      2026-12-26:
+  - [x] `__version__ = "0.2.0rc1"`, a `## [0.2.0rc1]` changelog
+        heading, and the README's status box and tables.
+  - [ ] All checks pass on `main` after merging.
+  - [ ] Annotated tag `v0.2.0rc1` and a GitHub pre-release, with the
+        maintainer's go-ahead. A pre-release tag publishes no schema
+        (`pages.yml`), so the 0.2 address stays empty until 0.2.0.
+  - [ ] PyPI, by Trusted Publishing, after the maintainer approves the
+        `pypi` environment; then check the files against a local build
+        and run the suite from a clean install.
 
 ### Final release of 0.2
 
