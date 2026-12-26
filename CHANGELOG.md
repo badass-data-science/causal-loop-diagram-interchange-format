@@ -60,6 +60,10 @@ before 1.0, a minor version may break compatibility (D29.6).
   (spec 14.1). All conformance cases now run in Python.
 - Two 0.1 cases used `"0.2"` as an unsupported version; they now use
   `"0.99"`, with the same IDs and meaning.
+- The "Publish schemas" workflow publishes, from a tag `vA.B.C`, only
+  the schemas of spec versions up to `A.B` (D59). A 0.1 patch release
+  from `main`, which holds the draft 0.2 schema, no longer publishes
+  that draft; v0.2.0 will publish both.
 - Two example views of the `workshop` model: the staff group's
   diagram, with the managers' variables as ghost nodes, and an
   overview with positions, styles, a display label and a model pin.

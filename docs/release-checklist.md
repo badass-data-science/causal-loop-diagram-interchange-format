@@ -164,5 +164,9 @@ From 0.1.0 on, publishing the GitHub release for a tag starts
 `.github/workflows/publish.yml`. It checks the tag against
 `__version__`, builds, runs the suite from the wheel and waits for the
 maintainer to approve the `pypi` environment before it uploads. The
-tag itself starts "Publish schemas" (`pages.yml`). After the upload,
-check that the files on PyPI match a local build from the tag.
+tag itself starts "Publish schemas" (`pages.yml`). A tag `vA.B.C`
+publishes the schemas of spec versions up to `A.B` only, so a patch
+release of 0.1 from a branch that holds the 0.2 draft schema does not
+publish that draft; check the workflow's log, which lists each schema
+it published or skipped. After the upload, check that the files on
+PyPI match a local build from the tag.
