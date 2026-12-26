@@ -51,7 +51,7 @@ class Result:
         """The root's identity if it is valid, or None: a model's (spec 11.2)
         or a view's (spec 14.12)."""
         if self.view is not None:
-            return jcs.sha256_id(self.view) if self.valid else None
+            return jcs.sha256_id(views.normalized(self.view)) if self.valid else None
         return None if self.flattened is None else jcs.sha256_id(self.flattened)
 
     def to_json(self) -> JSONObject:

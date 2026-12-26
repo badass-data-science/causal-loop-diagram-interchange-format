@@ -1,0 +1,12 @@
+{
+  "cldif": "0.2",
+  "kind": "view",
+  "model": {
+    "path": "model.cldif.json"
+  },
+  "positions": {
+    "population": {
+      "x": 0
+    }
+  }
+}

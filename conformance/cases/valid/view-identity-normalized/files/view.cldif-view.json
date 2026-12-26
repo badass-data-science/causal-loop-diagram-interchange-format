@@ -1,0 +1,30 @@
+{
+  "boundaryLinks": "hide",
+  "cldif": "0.2",
+  "elementStyles": {
+    "population": {}
+  },
+  "exclude": [],
+  "extensions": {
+    "org.example.tool": {}
+  },
+  "include": [],
+  "kind": "view",
+  "metadata": {},
+  "model": {
+    "path": "model.cldif.json"
+  },
+  "positions": {},
+  "styles": [
+    {
+      "match": {
+        "ids": [
+          "l1"
+        ]
+      },
+      "style": {
+        "extensions": {}
+      }
+    }
+  ]
+}

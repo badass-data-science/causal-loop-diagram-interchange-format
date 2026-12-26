@@ -1,0 +1,21 @@
+{
+  "description": "A selector's array has at least one string (spec 14.4).",
+  "expect": {
+    "errors": [
+      {
+        "code": "schema.invalid",
+        "file": "view.cldif-view.json"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "views"
+  ],
+  "id": "invalid/view-schema-empty-ids",
+  "root": "view.cldif-view.json",
+  "spec": [
+    "view.members"
+  ],
+  "stage": "schema"
+}

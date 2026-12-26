@@ -1,0 +1,21 @@
+{
+  "cldif": "0.2",
+  "exclude": [
+    {
+      "loops": [
+        "B2"
+      ]
+    }
+  ],
+  "include": [
+    {
+      "loops": [
+        "R1"
+      ]
+    }
+  ],
+  "kind": "view",
+  "model": {
+    "path": "model.cldif.json"
+  }
+}

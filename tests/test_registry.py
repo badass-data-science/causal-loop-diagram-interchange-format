@@ -9,7 +9,12 @@ from .conftest import REPO, SPEC, SUITE
 
 REGISTRY = json.loads((SUITE / "error-codes.json").read_text("utf-8"))["codes"]
 TEXT = SPEC.read_text("utf-8")
-CLAUSES = set(re.findall(r"^\*Clause:\* `([^`]+)`", TEXT, re.M))
+# Clause names of 0.1 and of the 0.2 working draft, which adds the view clauses.
+CLAUSES = {
+    name
+    for spec in (SPEC, SPEC.with_name("cldif-0.2.md"))
+    for name in re.findall(r"^\*Clause:\* `([^`]+)`", spec.read_text("utf-8"), re.M)
+}
 # Each spec, with the versions whose codes it reports: 0.1, and the 0.2
 # working draft, where the view codes are no longer reserved.
 SPECS = [

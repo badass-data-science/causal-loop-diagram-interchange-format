@@ -1,0 +1,45 @@
+{
+  "description": "A partial loop gets one warning for each place that names it, here in include and in a style rule (spec 14.6).",
+  "expect": {
+    "hash": "sha256:9c9caeaaa214616f0d339ed86061b0dba5f1050de9745222df18e87e6f756fa4",
+    "selection": {
+      "boundaryLinks": [],
+      "ghosts": [],
+      "links": [
+        "l1",
+        "l2",
+        "l5"
+      ],
+      "loops": [
+        "R1"
+      ],
+      "nodes": [
+        "births",
+        "crowding",
+        "population"
+      ]
+    },
+    "valid": true,
+    "warnings": [
+      {
+        "code": "view.partial-loop",
+        "file": "view.cldif-view.json",
+        "pointer": "/include/0/loops/0"
+      },
+      {
+        "code": "view.partial-loop",
+        "file": "view.cldif-view.json",
+        "pointer": "/styles/0/match/loops/0"
+      }
+    ]
+  },
+  "features": [
+    "views"
+  ],
+  "id": "valid/warning-view-partial-loop-named-twice",
+  "root": "view.cldif-view.json",
+  "spec": [
+    "view.loops"
+  ],
+  "stage": "model"
+}

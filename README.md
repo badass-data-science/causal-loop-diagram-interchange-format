@@ -163,7 +163,7 @@ is planned as a verified companion to the prose, not a replacement for
 it.
 
 The [conformance suite](https://github.com/badass-data-science/cldif/blob/main/conformance/README.md)
-is language-neutral JSON, 185 cases (32 of them for the 0.2 working
+is language-neutral JSON, 198 cases (45 of them for the 0.2 working
 draft) compared by error code, file and JSON Pointer, so other implementations can run the same cases.
 Flattening and hashing are a further, optional conformance class. The
 suite is not part of the installed package: get it from the
@@ -188,7 +188,7 @@ and is compared with this one by differential fuzzing (see
 | [spec/cldif-0.1.md](https://github.com/badass-data-science/cldif/blob/main/docs/spec/cldif-0.1.md) | The normative v0.1 prose specification |
 | [conformance/](https://github.com/badass-data-science/cldif/blob/main/conformance/README.md) | The conformance suite and the registry of error codes |
 | [implementations/](https://github.com/badass-data-science/cldif/blob/main/implementations/README.md) | A second implementation in Java, and a differential fuzzer |
-| [design-decisions.md](https://github.com/badass-data-science/cldif/blob/main/docs/design-decisions.md) | Scope and every design decision (D1–D62), with reasoning |
+| [design-decisions.md](https://github.com/badass-data-science/cldif/blob/main/docs/design-decisions.md) | Scope and every design decision (D1–D63), with reasoning |
 | [prior-art-review.md](https://github.com/badass-data-science/cldif/blob/main/docs/prior-art-review.md) | Review of existing formats and research, with sources and verification status |
 | [conformance-suite-design.md](https://github.com/badass-data-science/cldif/blob/main/docs/conformance-suite-design.md) | How the conformance suite is structured, and the error-code registry |
 | [risk-assessment.md](https://github.com/badass-data-science/cldif/blob/main/docs/risk-assessment.md) | Short-term and adoption risks, and known limitations |

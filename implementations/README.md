@@ -49,7 +49,7 @@ has no package because it is meant for the Java source launcher.
 
 ### Results
 
-- It passes all 185 conformance cases, and gives the expected hash
+- It passes all 198 conformance cases, and gives the expected hash
   for every valid one and the expected selection for every valid
   view.
 - Mutation checks: breaking the key order, the number format, the

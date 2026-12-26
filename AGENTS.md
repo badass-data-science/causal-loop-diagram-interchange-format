@@ -24,7 +24,8 @@ suite and a second implementation in Java.
 | `docs/release-notes-0.1.md` | Release notes for v0.1 |
 | `docs/reviewer-guide.md` | What outside reviewers should read and answer, and how to send feedback |
 | `docs/expressiveness-review.md` | What CLDIF 0.1 can and cannot express, tested on example models |
-| `docs/cold-read-review.md`, `docs/cold-reads/` | Four AI cold reads of the draft, and how each finding was handled |
+| `docs/cold-read-review.md`, `docs/cold-reads/` | Four AI cold reads of the 0.1 draft, and how each finding was handled |
+| `docs/cold-read-review-0.2.md` | Two AI cold reads of the 0.2 views (in `docs/cold-reads/0.2-*.md`), and how each finding was handled |
 | `docs/prior-art-review.md` | Existing formats and research, with verification status |
 | `docs/publication-venues.md` | Where the standard could be published |
 | `docs/views-design.md` | Design questions for view documents (v0.2), with the options and reasoning behind D60 |
@@ -78,7 +79,7 @@ When you change one of these, update every place it appears:
   heading): stable identifiers that conformance cases cite. Never
   reuse one; renaming follows the same rules as codes (D35, D48).
   Renumbering sections is fine.
-- **Decision ranges** quoted in `README.md` ("D1–D62") and at the top of
+- **Decision ranges** quoted in `README.md` ("D1–D63") and at the top of
   `docs/conformance-suite-design.md`.
 - **Traceability:** spec Appendix C maps sections to decisions; spec
   Appendix B records the questions raised while drafting.
@@ -187,6 +188,9 @@ commit's `Co-Authored-By` trailer, not here.
 | `docs/spec/cldif-0.2.md` | 2026-12-25 | Claude Opus 5.5 (`claude-opus-5-5`), copied from `cldif-0.1.md` and extended | 2.1.358 |
 | `src/cldif/view.py`, `tests/test_views.py` | 2026-12-25 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.358 |
 | `examples/workshop/staff.cldif-view.json`, `examples/workshop/overview.cldif-view.json` | 2026-12-25 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.358 |
+| `docs/cold-read-review-0.2.md` | 2026-12-26 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.358 |
+| `docs/cold-reads/0.2-implementer.md` | 2026-12-26 | Claude Sonnet 5.5 (`claude-sonnet-5-5`), as a cold-read subagent | 2.1.358 |
+| `docs/cold-reads/0.2-practitioner.md` | 2026-12-26 | Claude Opus 5.5 (`claude-opus-5-5`), as a cold-read subagent | 2.1.358 |
 | `src/cldif/schemas/cldif-0.2.schema.json`, `tests/test_schema_02.py` | 2026-12-25 | Claude Opus 5.5 (`claude-opus-5-5`); the schema's model part is copied from the 0.1 schema | 2.1.358 |
 
 For files created in earlier sessions, the model comes from their

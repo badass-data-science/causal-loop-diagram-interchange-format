@@ -184,20 +184,29 @@ def test_kind_must_be_view():
 
 
 def test_view_cases_agree_with_the_schema():
-    """Until the validator checks views, the 0.2 cases are checked here:
-    every file of a view case passes the schema of its declared version,
-    except in schema-stage cases, whose root fails it."""
+    """The schema agrees with the 0.2 cases: in a schema-stage case, the
+    file the expected error names fails the schema of its declared
+    version (or has no version to choose one by, spec 3.3); every other
+    file of a view case passes it."""
     from .conftest import SUITE
 
     for case_path in sorted((SUITE / "cases").glob("*/*/case.json")):
         case = json.loads(case_path.read_text("utf-8"))
         if not {"views", "version-0.2"} & set(case["features"]):
             continue
-        for path in sorted((case_path.parent / "files").rglob("*.json")):
+        failing = (
+            {e["file"] for e in case["expect"]["errors"]} if case["stage"] == "schema" else set()
+        )
+        files = case_path.parent / "files"
+        for path in sorted(files.rglob("*.json")):
             doc = json.loads(path.read_text("utf-8"))
-            found = list(validator_for(doc["cldif"]).iter_errors(doc))
-            is_root = path.name == case["root"]
-            if case["stage"] == "schema" and is_root:
+            name = path.relative_to(files).as_posix()
+            found = (
+                ["no cldif member"]
+                if "cldif" not in doc
+                else [e.message for e in validator_for(doc["cldif"]).iter_errors(doc)]
+            )
+            if name in failing:
                 assert found, case["id"]
             else:
-                assert not found, (case["id"], path.name, [e.message for e in found])
+                assert not found, (case["id"], name, found)

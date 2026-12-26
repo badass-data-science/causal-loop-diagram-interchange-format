@@ -1,0 +1,23 @@
+{
+  "description": "The file the model path names has kind but no cldif member: the checks of spec 3.3 come before the check for kind (spec 14.3, D62).",
+  "expect": {
+    "errors": [
+      {
+        "code": "schema.invalid",
+        "file": "model.cldif.json",
+        "pointer": "/cldif"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "views"
+  ],
+  "id": "invalid/view-model-without-version",
+  "root": "view.cldif-view.json",
+  "spec": [
+    "view.model",
+    "file.version"
+  ],
+  "stage": "schema"
+}

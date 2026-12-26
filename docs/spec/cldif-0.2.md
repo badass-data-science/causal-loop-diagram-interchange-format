@@ -14,7 +14,7 @@ listed in [Appendix B](#appendix-b-open-questions).
 and conformance suite are licensed under [Apache-2.0](../../LICENSE)
 (D29.1).
 
-**Basis:** decisions D1–D62 in [design-decisions.md](../design-decisions.md).
+**Basis:** decisions D1–D63 in [design-decisions.md](../design-decisions.md).
 [Appendix C](#appendix-c-traceability) maps each section to the
 decisions it comes from.
 
@@ -290,8 +290,11 @@ reported as `schema.invalid` (D18.2).
 
 *Clause:* `file.numbers`
 
-No core field in this version holds a number. Non-integer numbers can
-appear only inside `extensions` (D23, D24.2).
+No core field of a model file holds a number. A view file has three
+kinds: a style's `curvature` (Section 14.8) and a position's `x` and
+`y` (Section 14.9), each an integer or a fraction; Section 3.1 makes
+every number finite. Elsewhere, numbers appear only inside
+`extensions` (D23, D24.2).
 
 ### 3.7 Free text
 
@@ -1297,8 +1300,10 @@ the result as UTF-8. Notes on how this applies to CLDIF (D34):
 2. Numbers are serialized by the ECMAScript number-to-string algorithm
    that RFC 8785 cites: `1.50` becomes `1.5`, `1E3` becomes `1000`,
    `-0` becomes `0`, and integers are exact only up to 2⁵³ − 1
-   (Section 3.1). Because core fields hold no numbers (Section 3.6),
-   this affects only numbers inside `extensions` (D24.2).
+   (Section 3.1). Because model files hold no numbers in core fields
+   (Section 3.6), this affects a model's identity only through numbers
+   inside `extensions` (D24.2); a view's identity (Section 14.12) also
+   depends on its `curvature` and positions.
 3. RFC 8785 requires I-JSON input, which Section 3.1 already requires
    of every file.
 4. The hash MUST be computed over the exact UTF-8 bytes RFC 8785
@@ -1333,7 +1338,7 @@ exactly one stage (D14, D15):
 |---|---|
 | `parse` | each file is well-formed UTF-8 JSON, without duplicate keys, I-JSON, and no deeper than 64 levels (Section 3.1) |
 | `schema` | each file conforms to the JSON Schema for its declared version |
-| `include` | includes resolve: paths, cycles, hash pins, version agreement, root-only members (Section 9) |
+| `include` | includes resolve: paths, cycles, hash pins, version agreement, root-only members (Section 9); a view's model path (Section 14.3) |
 | `model` | the resolved model satisfies the rules checked outside the schema (Sections 4.1, 6, 7, 8, 10.2); then, for a view, the view satisfies Section 14 |
 
 Failures found by applying the JSON Schema are reported only as
@@ -1450,7 +1455,7 @@ but not for all of Unicode (Appendix D).
 | `loop.polarity-mismatch` | model | An asserted loop polarity contradicts its definite derived polarity | 8.5 |
 | `extension.invalid-namespace` | model | An `extensions` key is not a valid or permitted namespace | 10.2 |
 | `view.model-not-a-model` | include | A view's model path names a file with a `kind` member | 14.3 |
-| `view.unknown-reference` | model | A view names an ID that doesn't exist in its model | 14.4, 14.7, 14.9 |
+| `view.unknown-reference` | model | A view names an ID that is not, in its model, an element of the kind that place accepts | 14.4, 14.7, 14.9 |
 
 Some model-stage errors, such as `link.delay-detail-without-delay`
 and `node.invalid-role`, depend on a single object and could be
@@ -1612,7 +1617,9 @@ The suite uses synthetic models only (D29.4).
 A view picks part of a model and says how to draw it, so that a large
 model can still give readable diagrams (D4). A view never changes what
 the model means (D1, D21.5): a tool that ignores every view still has
-the complete model. This section defines view documents (D21, D60).
+the complete model. This section defines view documents (D21, D60,
+D61, D62, D63). Appendix A ends with an example view and what it
+draws; `examples/workshop/` in the repository has two more.
 
 ### 14.1 View files
 
@@ -1620,7 +1627,9 @@ the complete model. This section defines view documents (D21, D60).
 
 1. A view is one file, a JSON object with a top-level member
    `"kind": "view"` (D60.1). A file without `kind` is a model file
-   (Section 3.4). Model files have no `kind` member in 0.2.
+   (Section 3.4). Model files have no `kind` member in 0.2, and
+   `"view"` is the only `kind`: a 0.2 file with any other `kind` is
+   checked as a view and is `schema.invalid`.
 2. A view file MUST declare `"cldif": "0.2"` (Section 3.3, D60.12).
 3. A view is one view (D60.3), and has no includes (D60.4). Several
    views of one model are several files.
@@ -1670,9 +1679,14 @@ related to a model's `includes` member, which combines files
    the rules of Section 9.3, resolved against the directory of the
    view file. That directory is the **root directory** for the whole
    validation: the model's files must lie within it, and every finding
-   names its file relative to it (Section 12.3). A path that names no
-   file, leaves the root directory or names a file that cannot be read
-   is reported as `include.not-found`, `include.outside-root` or
+   names its file relative to it (Section 12.3). So a view file lives
+   in its model's directory or in a directory above it, not in a
+   sibling directory such as `views/` (D63.4).
+3. For validators: a view file that fails the `parse` or `schema`
+   stage is not checked further, and its model is not read (Section
+   12.1). Otherwise, a path that names no file, leaves the root
+   directory or names a file that cannot be read is reported as
+   `include.not-found`, `include.outside-root` or
    `include.unreadable`, in the view file, with the pointer
    `/model/path`. If the named file has a `kind` member, it is not a
    model: a validator reports `view.model-not-a-model`, in the view
@@ -1680,18 +1694,23 @@ related to a model's `includes` member, which combines files
    (D62). This is checked once the named file has passed the `parse`
    stage and the checks of Section 3.3, before any schema is applied
    to it.
-3. The model is validated as in Sections 3–12, from its root file. Its
+4. The model is validated as in Sections 3–12, from its root file. Its
    own includes are resolved against the directories of the files that
    contain them, as usual. Its files MAY declare `"0.1"` or `"0.2"`,
    and MUST agree with each other (Section 9.6); a 0.2 model file is a
-   0.1 model file with a different version string (D60.12). The view
-   is checked further only if the model is valid.
-4. `hash`, if present, is a model identity (Section 11.2): `sha256:`
+   0.1 model file with a different version string (D60.12). The
+   model's errors and warnings are reported in its own files, as for
+   any model, together with the view's. The view is checked further
+   only if the model is valid.
+5. `hash`, if present, is a model identity (Section 11.2): `sha256:`
    followed by 64 lowercase hexadecimal digits. If it differs from the
    identity of the model the path names, a validator reports the
-   warning `view.model-changed`, with the pointer `/model/hash`. The
-   view is still checked: a view over a changed model is usually still
-   useful, and the other codes of this section report what broke.
+   warning `view.model-changed`, with the pointer `/model/hash`. A
+   validator that implements this section computes the model's
+   identity for this check, whether or not it claims the class
+   "flattening and identity" (Section 13.2). The view is still
+   checked: a view over a changed model is usually still useful, and
+   the other codes of this section report what broke.
 
 ### 14.4 Selectors and the selection
 
@@ -1724,7 +1743,23 @@ The **selection** is computed from the resolved model in this order
    between them.
 5. **Boundary links and ghosts** follow Section 14.5.
 
-The order of selectors, and of the strings in each, never matters.
+A link that is both included and excluded still brings its nodes in
+step 1; step 2 then removes the link, not its nodes. The order of
+selectors, and of the strings in each, never matters. An `idPrefix`
+string may be empty: `""` matches every node and link, so
+`{"idPrefix": [""]}` selects the whole model, for example in a style
+rule that mutes everything before a later rule emphasizes one loop
+(D63.3).
+
+*Note (informative):* tags are model data (Section 6.4). Adding a tag
+only to select or style elements in a view changes the model's
+identity (Section 11.2), so views that pin it get
+`view.model-changed`; `ids` and `idPrefix` selectors avoid this.
+
+*Note (informative):* because of step 4, a view that includes a loop
+also draws every other link between that loop's nodes, and the icons
+of other loops that lie wholly among them (Section 14.6). To draw one
+loop alone, exclude the other links.
 
 An ID in an `ids` selector that is not a node or link, or an ID in a
 `loops` selector that is not a named loop, is reported as the error
@@ -1740,18 +1775,25 @@ with the pointer `""` (D60.10).
 *Clause:* `view.boundary`
 
 A **boundary link** is a link of the model that is not excluded and
-has exactly one end among the selected nodes. `boundaryLinks` says
-what happens to boundary links (D21.3):
+has exactly one end among the selected nodes; its other end is its
+**outside end**. `boundaryLinks` says what happens to boundary links
+(D21.3):
 
 - `"hide"` (the default): boundary links are not drawn.
 - `"ghost"`: boundary links are drawn, and each outside end that is
   not itself excluded is added as a **ghost node**. A ghost node is
-  drawn so that it can be told apart from a selected node, as Vensim
-  and Stella draw shadow variables. A boundary link whose outside end
-  is excluded is not drawn.
+  drawn so that it can be told apart from a selected node. The idea is
+  close to Vensim's shadow variables, "defined elsewhere" and drawn in
+  angle brackets and, by default, in gray, and to Stella's ghosts
+  (variable aliases), images of a variable placed elsewhere in a
+  diagram (see References). A boundary link whose outside end is
+  excluded is not drawn.
 
 A self-loop (Section 7.2) on a selected node is drawn like any other
-link; it is never a boundary link.
+link; it is never a boundary link. A link with neither end among the
+selected nodes is never drawn, even when both its ends are ghosts: a
+view shows its selection and one step beyond it, not the links among
+the nodes beyond (D63.2).
 
 ### 14.6 Loop icons
 
@@ -1760,14 +1802,22 @@ link; it is never a boundary link.
 A named loop's icon (its R or B marker and label) is drawn if and only
 if every link of the loop is drawn and every node of the loop is a
 selected node, not a ghost (D21.6). A loop whose icon is not drawn
-but at least one of whose links is drawn, as a drawn link or as a
-boundary link, is **partial**.
+but at least one of whose links is drawn, either between selected
+nodes or, with `"ghost"`, as a boundary link, is **partial**.
 
-A view that names a partial loop, in a `loops` selector or as a key of
+A view that names a partial loop, in a `loops` selector (in
+`include`, in `exclude` or in a style rule's `match`) or as a key of
 `loopPositions`, gets the warning `view.partial-loop`, with a pointer
-to that string or member. Loops the view does not name are not
-reported, so a view of part of a large model does not warn about
-every loop it cuts.
+to that string or member: one warning for each place that names it. A
+key of `loopPositions` for a partial loop also gets
+`view.unused-position` (Section 14.9), since its icon is not drawn.
+Loops the view does not name are not reported, so a view of part of a
+large model does not warn about every loop it cuts; excluding a node
+or link silently removes the icons of such loops through it.
+
+How an icon shows a loop whose polarity is `unknown` or `ambiguous`
+(Section 8.5) is up to the tool. Styles apply to nodes and links, not
+to loop icons (Section 14.7).
 
 ### 14.7 Styles
 
@@ -1788,7 +1838,10 @@ have an `extensions` member (Section 10) for properties that tools add
 A property set on an element type it does not apply to is ignored.
 
 `styles` is an array of **style rules**, each an object with a
-selector, `match`, and a style object, `style`. A rule applies to
+selector, `match`, a style object, `style`, and an optional
+`description`: free text (Section 3.7) saying what the rule shows,
+such as "the managers' group", so that a tool can build a legend
+(D63.6). A rule applies to
 every drawn element its selector matches, including ghost nodes. Rules
 are applied in array order, and a later rule's value for a property
 replaces an earlier one's. Then `elementStyles` applies, keyed by
@@ -1800,8 +1853,10 @@ reported as `view.unknown-reference`, with a pointer to that string or
 member. A rule that matches
 nothing is not reported (D60.10).
 
-How `"strong"` and `"muted"` look, and how a tool draws an element
-with no style, is up to the tool. No style property hides a link's
+How `"strong"` and `"muted"` look, where a `color` is applied (a
+node's text, outline or fill; a link's line, arrowhead and marks), and
+how a tool draws an element with no style, are up to the tool. Styles
+do not apply to loop icons. No style property hides a link's
 polarity, its delay or a loop icon (Section 14.11).
 
 ### 14.8 Curvature
@@ -1813,8 +1868,12 @@ Otherwise the midpoint of the curve lies off the straight line from
 source to target by `|curvature|` times half the line's length, to
 the left of the direction from source to target, as seen on a display
 where `y` increases downward, when `curvature` is positive, and to the
-right when it is negative. So two links in opposite directions between
-the same nodes, both with positive curvature, bend apart. The shape of
+right when it is negative. In coordinates, for a link from a source at
+(x₁, y₁) to a target at (x₂, y₂), the curve's midpoint is the line's
+midpoint plus (curvature ÷ 2) × (y₂ − y₁, x₁ − x₂): a link drawn from
+left to right with positive curvature bows upward on the display. So
+two links in opposite directions between the same nodes, both with
+positive curvature, bend apart. The shape of
 the curve through that point is up to the tool. A self-loop ignores
 `curvature`.
 
@@ -1846,7 +1905,10 @@ warning `view.unused-position`, with a pointer to the member (D21.6).
 *Clause:* `view.labels`
 
 A style object's `label` replaces a node's label in this view only
-(D60.7). It is free text (Section 3.7) and MUST NOT be empty. It never
+(D60.7). It is free text (Section 3.7) and MUST NOT be empty. It
+SHOULD name the same variable as the model's label, typically in a
+shorter form: a display label that names a different variable makes
+the drawing claim something the model does not (D63.5). It never
 changes the model: identity does not depend on labels (Section 4), and
 a view never changes the model's meaning. A tool that shows a display
 label SHOULD also make the model's label available, for example on
@@ -1860,16 +1922,26 @@ Every link a view draws MUST be drawn with its polarity, including
 `"unknown"` and `"ambiguous"` (Section 7.4), and with its delay mark
 if its `delay` is `true` (Section 7.6) (D1, D60.8). A view may change
 how they look, through `color` and `emphasis`, but not whether they
-are shown. A tool MAY export a picture without them, but such a picture
+are shown: marks on a `"muted"` link stay legible. How a view shows a
+link's moderators (Section 7.10), if at all, is up to the tool. A tool MAY export a picture without them, but such a picture
 is not a drawing of the view.
 
 ### 14.12 View identity
 
 *Clause:* `view.hash`
 
-A view's identity is computed as in Section 11.2 from the view file's
-parsed JSON value, which is already its flattened form since views
-have no includes. It is separate from the model's identity (D24.1):
+A view's identity is computed as in Section 11.2 from its
+**normalized form**: the view file's parsed JSON value with every
+optional member whose value is an empty object or an empty array
+removed, at any depth but never inside the value under an extension
+namespace (Section 3.9), and with `"boundaryLinks": "hide"`, the
+default, removed (D63.1). A style rule's `style` is required, so it
+is kept even when empty. Nothing is sorted: the order of style rules
+matters, and other orders are kept as written. Views have no
+includes, so nothing else is resolved. Two view files that differ
+only in such members have the same identity.
+
+A view's identity is separate from the model's identity (D24.1):
 changing a view never changes the model's identity, and the reverse.
 
 ## 15. Later releases (informative)
@@ -2058,6 +2130,14 @@ Questions raised while drafting, and how they were settled.
 | Q52 | 14.9 | Whether `view.unused-position` covers loop icons, and which keys are `view.unknown-reference` | Yes, and every ID in a selector, `elementStyles`, `positions` or `loopPositions` (D61) |
 | Q53 | 14.3 | What is reported when a view's model path names a view | `view.model-not-a-model` (D62) |
 | Q54 | 14.1 | Are the namespaces in a view's extensions checked | Yes: 14.2 and 14.7 apply Section 10, so they are; 14.1 says so (no new decision) |
+| Q55 | 3.6, 11.2 | Do views put numbers in core fields | Yes: `curvature`, `x` and `y`; 3.6 and 11.2 now say so (no new decision) |
+| Q56 | 14.12 | Is a view's identity taken from the file as written or normalized | Normalized: empty values and `"boundaryLinks": "hide"` removed, nothing sorted (D63) |
+| Q57 | 14.5 | Is a link between two ghost nodes drawn | No (D63) |
+| Q58 | 14.4 | May an `idPrefix` string be empty | Yes, and `""` matches every node and link (D63) |
+| Q59 | 14.3 | May a view name a model outside its own directory | No: the view's directory is the root directory (D63) |
+| Q60 | 14.10 | Must a display label name the same variable | It SHOULD (D63) |
+| Q61 | 14.7 | Can a style rule say what it shows, for a legend | Yes, an optional `description` (D63) |
+| Q62 | 14.3, 14.6 | Are a model's own findings reported for a view, and which mentions of a loop warn | Yes, in the model's files; every `loops` selector and `loopPositions` key, one warning each (no new decision) |
 
 ## Appendix C. Traceability
 
@@ -2089,7 +2169,7 @@ Questions raised while drafting, and how they were settled.
 | 11 | D13.8, D24, D32.18, D34, D47, D51 |
 | 12 | D13.9, D14, D15, D17, D26, D30, D31, D32.2, D34, D36, D37, D38, D40, D45, D46, D48, D50, D54, D56, D60 |
 | 13 | D12, D15, D27, D29.4, D32.19, D40, D42, D43, D47, D55, D58, D60 |
-| 14 | D1, D4, D13.10, D21, D24.1, D60, D61, D62 |
+| 14 | D1, D4, D13.10, D21, D24.1, D60, D61, D62, D63 |
 | 15 | D21.7, D25, D26, D60 |
 
 ## Appendix D. Notes for implementers (informative)
@@ -2166,8 +2246,18 @@ default behavior differs from them.
 - JSON Schema, draft 2020-12.
 - OASIS XMILE 1.0.
 - SPDX license expressions (SPDX specification, Annex D).
+- isee systems, "Creating and Removing a Variable Alias (Ghost)",
+  Stella help. Read 2026-12-26:
+  <https://iseesystems.com/resources/help/v3/Content/03-BuildingModels/Creating_variable_aliases.htm>
+  ("A variable alias (also called a ghost) is a copy of a stock, flow,
+  converter, or module"; the page does not say how a ghost is drawn).
 - Sterman, J. D. (2001). System dynamics modeling: tools for learning in
   a complex world. *California Management Review*, 43(4), 8–25.
   Reprint read 2026-12-19:
   <https://faculty.sites.iastate.edu/tesfatsi/archive/tesfatsi/SystemDynamics.JohnSterman2001.pdf>
   (the definition is on pp. 18–19).
+- Ventana Systems, "Defined & Shadow Variables", Vensim
+  documentation. Read 2026-12-26:
+  <https://www.vensim.com/documentation/22890.html> ("A Shadow
+  variable is a variable that is defined elsewhere"; shown in angle
+  brackets, in gray by default).

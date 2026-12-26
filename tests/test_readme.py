@@ -2,6 +2,8 @@
 
 import re
 
+import pytest
+
 from .conftest import REPO
 
 README = REPO / "README.md"
@@ -24,6 +26,8 @@ def test_every_readme_link_is_absolute():
 
 def test_links_into_the_repository_resolve():
     # Files, folders and the README's own anchors; not the Actions badges.
+    if not (REPO / ".git").exists():
+        pytest.skip("needs a checkout of the repository; the sdist holds only part of it")
     targets = [
         t
         for t in LINK.findall(README.read_text("utf-8"))

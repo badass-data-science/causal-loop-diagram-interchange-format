@@ -1,0 +1,36 @@
+{
+  "description": "Links whose two ends are both ghosts (l3 and l4, between population and deaths) are not drawn: a view shows its selection and one step beyond (spec 14.5, D63.2).",
+  "expect": {
+    "hash": "sha256:97d370d03e422de19e81db53dece4f79836f28cdad936794241092003394b8db",
+    "selection": {
+      "boundaryLinks": [
+        "l1",
+        "l2",
+        "l5",
+        "l7"
+      ],
+      "ghosts": [
+        "deaths",
+        "population"
+      ],
+      "links": [
+        "l6"
+      ],
+      "loops": [],
+      "nodes": [
+        "births",
+        "crowding"
+      ]
+    },
+    "valid": true
+  },
+  "features": [
+    "views"
+  ],
+  "id": "valid/view-ghost-to-ghost-link-not-drawn",
+  "root": "view.cldif-view.json",
+  "spec": [
+    "view.boundary"
+  ],
+  "stage": "model"
+}

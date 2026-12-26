@@ -1,0 +1,21 @@
+{
+  "description": "Curvature is a number from -1 to 1 (spec 14.8).",
+  "expect": {
+    "errors": [
+      {
+        "code": "schema.invalid",
+        "file": "view.cldif-view.json"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "views"
+  ],
+  "id": "invalid/view-schema-curvature",
+  "root": "view.cldif-view.json",
+  "spec": [
+    "view.members"
+  ],
+  "stage": "schema"
+}
