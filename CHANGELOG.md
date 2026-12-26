@@ -34,6 +34,13 @@ before 1.0, a minor version may break compatibility (D29.6).
   [docs/views-design.md](docs/views-design.md).
 - Two warning codes reserved for 0.2: `view.model-changed` and
   `view.empty` (D60).
+- A working draft of the 0.2 specification,
+  [docs/spec/cldif-0.2.md](docs/spec/cldif-0.2.md): the 0.1 text with
+  a new Section 14 on view documents (files, the model reference,
+  selection, ghost nodes, loop icons, styles, curvature, positions,
+  display labels, marks and identity), an example view in Appendix A,
+  and ten drafting questions awaiting decision (Q43–Q52). The 0.1
+  specification stays the released, normative text.
 - The schema's permanent address, `https://w3id.org/cldif/schema/0.1`,
   works (perma-id/w3id.org#7635), and SchemaStore lists `*.cldif.json`
   (SchemaStore/schemastore#7026), so editors that use it check CLDIF

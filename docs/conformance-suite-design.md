@@ -289,8 +289,8 @@ Initial warning codes (reported in `warnings`, never affect validity):
 | `link.opposing-mechanisms-unsplit` | model | A link is ambiguous because of opposing mechanisms; consider splitting it into parallel links | D19, D56 |
 | `node.exogenous-has-inputs` | model | A node with role `exogenous` has incoming links | D20 |
 | `node.duplicate-label` | model | Two nodes share the same label | D29 |
-| `view.unused-position` | model | A view gives a position for a node it doesn't select | D21 |
-| `view.partial-loop` | model | A named loop is only partly in a view, so its icon is omitted | D21 |
+| `view.unused-position` | model | A view gives a position for a node or loop icon it doesn't draw | D21, D60 |
+| `view.partial-loop` | model | A loop the view names is only partly in the view, so its icon is omitted | D21, D60 |
 | `view.model-changed` | model | A view pins a model identity that no longer matches its model | D60 |
 | `view.empty` | model | A view selects nothing | D60 |
 

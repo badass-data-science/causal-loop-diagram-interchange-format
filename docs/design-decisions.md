@@ -1411,5 +1411,13 @@ implementations without standardizing a renderer.
 
 ## Proposed (awaiting decision)
 
-None at present. Deferred items are listed in
+- **Drafting questions for 0.2 views:** Q43–Q52 in Appendix B of the
+  working draft [spec/cldif-0.2.md](spec/cldif-0.2.md). Each gives the
+  reading the draft proposes, where D21 and D60 leave a detail open:
+  view metadata, the codes for a bad model path, single-member
+  selectors, links between selected nodes, ghosts of excluded nodes,
+  which partial loops warn, how style rules combine, curvature
+  geometry, and unused positions of loop icons.
+
+Deferred items are listed in
 [risk-assessment.md](risk-assessment.md).

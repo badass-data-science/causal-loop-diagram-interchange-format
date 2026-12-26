@@ -338,7 +338,7 @@
       "clauses": [],
       "code": "view.unused-position",
       "kind": "warning",
-      "meaning": "A view gives a position for a node it doesn't select",
+      "meaning": "A view gives a position for a node or loop icon it doesn't draw",
       "since": "0.2",
       "stage": "model"
     },
@@ -346,7 +346,7 @@
       "clauses": [],
       "code": "view.partial-loop",
       "kind": "warning",
-      "meaning": "A named loop is only partly in a view, so its icon is omitted",
+      "meaning": "A loop the view names is only partly in the view, so its icon is omitted",
       "since": "0.2",
       "stage": "model"
     },
