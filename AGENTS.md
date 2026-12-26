@@ -22,6 +22,7 @@ suite and a second implementation in Java.
 | `docs/risk-assessment.md` | Risks, deferred items, and claims still to verify |
 | `docs/release-checklist.md` | Readiness review and the steps of a release |
 | `docs/release-notes-0.1.md` | Release notes for v0.1 |
+| `docs/release-notes-0.2.md` | Draft release notes for v0.2 |
 | `docs/reviewer-guide.md` | What outside reviewers should read and answer, and how to send feedback |
 | `docs/expressiveness-review.md` | What CLDIF 0.1 can and cannot express, tested on example models |
 | `docs/cold-read-review.md`, `docs/cold-reads/` | Four AI cold reads of the 0.1 draft, and how each finding was handled |
@@ -188,6 +189,7 @@ commit's `Co-Authored-By` trailer, not here.
 | `docs/spec/cldif-0.2.md` | 2026-12-25 | Claude Opus 5.5 (`claude-opus-5-5`), copied from `cldif-0.1.md` and extended | 2.1.358 |
 | `src/cldif/view.py`, `tests/test_views.py` | 2026-12-25 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.358 |
 | `examples/workshop/staff.cldif-view.json`, `examples/workshop/overview.cldif-view.json` | 2026-12-25 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.358 |
+| `docs/release-notes-0.2.md` | 2026-12-26 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.358 |
 | `docs/cold-read-review-0.2.md` | 2026-12-26 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.358 |
 | `docs/cold-reads/0.2-implementer.md` | 2026-12-26 | Claude Sonnet 5.5 (`claude-sonnet-5-5`), as a cold-read subagent | 2.1.358 |
 | `docs/cold-reads/0.2-practitioner.md` | 2026-12-26 | Claude Opus 5.5 (`claude-opus-5-5`), as a cold-read subagent | 2.1.358 |

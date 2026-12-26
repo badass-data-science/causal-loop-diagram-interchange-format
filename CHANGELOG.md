@@ -60,6 +60,7 @@ before 1.0, a minor version may break compatibility (D29.6).
   (spec 14.1). All conformance cases now run in Python.
 - Two 0.1 cases used `"0.2"` as an unsupported version; they now use
   `"0.99"`, with the same IDs and meaning.
+- Draft release notes for 0.2, [docs/release-notes-0.2.md](docs/release-notes-0.2.md).
 - The reviewer guide covers the 0.2 working draft: a reading path and
   seven questions for views (fit, what a view draws, ghosts, loop
   icons, styles, deferred features, implementing the selection), and
