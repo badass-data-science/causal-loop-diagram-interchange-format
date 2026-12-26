@@ -115,7 +115,7 @@ Not covered:
 
 ## Coverage for 0.2 (working draft)
 
-30 cases, tagged `views` or `version-0.2`, from the 0.2 working draft
+31 cases, tagged `views` or `version-0.2`, from the 0.2 working draft
 ([docs/spec/cldif-0.2.md](../docs/spec/cldif-0.2.md), Section 14; D60,
 D61). No bundled validator runs them yet.
 
@@ -127,9 +127,9 @@ D61). No bundled validator runs them yet.
   the view's identity.
 - **Warnings (6):** every view warning, including an unused loop-icon
   position and a partial loop through a ghost.
-- **Invalid (15):** `view.unknown-reference` in each of the seven
-  places a view names IDs; a model path that names no file or leaves
-  the root directory; an invalid model; four schema-stage faults (two
+- **Invalid (16):** `view.unknown-reference` in each of the seven
+  places a view names IDs; a model path that names no file, leaves
+  the root directory or names another view (D62); an invalid model; four schema-stage faults (two
   selector members, a style that would hide marks, a view declaring
   `"0.1"`, `kind` on a model); and `include.version-mismatch`, which a
   validator that supports both 0.1 and 0.2 can reach.

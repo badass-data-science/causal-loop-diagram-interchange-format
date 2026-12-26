@@ -336,6 +336,14 @@
     },
     {
       "clauses": [],
+      "code": "view.model-not-a-model",
+      "kind": "error",
+      "meaning": "A view's model path names a file with a kind member",
+      "since": "0.2",
+      "stage": "include"
+    },
+    {
+      "clauses": [],
       "code": "view.unused-position",
       "kind": "warning",
       "meaning": "A view gives a position for a node or loop icon it doesn't draw",

@@ -1456,8 +1456,9 @@ All warnings are in the `model` stage.
 These codes are registered now and are not reported by 0.1 validators.
 They are tested from the release that introduces their document type
 (D26): `view.unknown-reference`, `view.unused-position`,
-`view.partial-loop`, `view.model-changed`, `view.empty` (v0.2, D21,
-D60); `analysis.unknown-reference`,
+`view.partial-loop`, `view.model-changed`, `view.empty`,
+`view.model-not-a-model` (v0.2, D21, D60, D62);
+`analysis.unknown-reference`,
 `analysis.unknown-archetype-role` (v0.3).
 
 ### 12.8 Stability of codes

@@ -1,7 +1,7 @@
 # Conformance suite design
 
 Status: adopted 2026-12-19 as D15. Builds on D3, D10, D13, D14,
-D16–D25, D29–D61 in [design-decisions.md](design-decisions.md).
+D16–D25, D29–D62 in [design-decisions.md](design-decisions.md).
 0.x: names may be renamed before 1.0 (D48). Case IDs and error codes
 may be renamed in a 0.x release, with each rename listed, and are
 never reused.
@@ -292,6 +292,7 @@ Initial codes, from the decisions so far:
 | `link.delay-detail-without-delay` | model | A link has `delayDetail` but `delay` isn't true | D23 |
 | `link.moderated-by-unknown-node` | model | A link's `moderatedBy` names a node that does not exist | D50 |
 | `view.unknown-reference` | model | A view names an ID that doesn't exist in its model | D21 |
+| `view.model-not-a-model` | include | A view's model path names a file with a `kind` member | D62 |
 | `analysis.unknown-reference` | model | An analysis document names an ID that doesn't exist in its model | D25 |
 | `analysis.unknown-archetype-role` | model | An archetype binding uses a role the archetype doesn't have | D25 |
 

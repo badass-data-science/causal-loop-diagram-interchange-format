@@ -117,6 +117,7 @@
     "invalid/version-unsupported",
     "invalid/version-unsupported-in-fragment",
     "invalid/view-model-invalid",
+    "invalid/view-model-is-a-view",
     "invalid/view-model-not-found",
     "invalid/view-model-outside-root",
     "invalid/view-schema-hidden-marks",
