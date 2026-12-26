@@ -3,6 +3,11 @@
 # every version from the release tags, not only the one just tagged.
 # Pre-release tags (such as v0.1.0rc1) are not published.
 #
+# A tag vA.B.C releases spec versions up to A.B only, so a schema for a
+# later version that the tag also holds, such as a working draft of 0.2
+# in a v0.1.1 patch release, is not published until a release of that
+# version: v0.2.0 publishes 0.1 and 0.2.
+#
 # Site layout: schema/<MAJOR.MINOR>/cldif.schema.json, taken from the
 # newest final tag that holds src/cldif/schemas/cldif-<MAJOR.MINOR>.schema.json.
 # https://w3id.org/cldif/schema/<MAJOR.MINOR> redirects there.
@@ -36,10 +41,16 @@ jobs:
           # Oldest first, so a later patch release of a version wins.
           # Only final tags such as v0.1.0, never pre-releases such as v0.1.0rc1.
           for tag in $(git tag -l 'v*' --sort=version:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$'); do
+            released=$(echo "$tag" | sed -E 's/^v([0-9]+\.[0-9]+)\.[0-9]+$/\1/')
             git ls-tree --name-only "$tag" src/cldif/schemas/ |
               grep -E '/cldif-[0-9]+\.[0-9]+\.schema\.json$' |
               while read -r file; do
                 version=$(basename "$file" | sed -E 's/^cldif-([0-9]+\.[0-9]+)\.schema\.json$/\1/')
+                # Skip a schema for a version later than the tag releases.
+                if [ "$(printf '%s\n%s\n' "$version" "$released" | sort -V | tail -n 1)" != "$released" ]; then
+                  echo "$tag: schema $version skipped (not released by $tag)"
+                  continue
+                fi
                 mkdir -p "_site/schema/$version"
                 git show "$tag:$file" > "_site/schema/$version/cldif.schema.json"
                 echo "$tag: schema $version"
