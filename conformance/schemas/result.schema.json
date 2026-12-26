@@ -13,6 +13,10 @@
       "description": "Optional: the identity of a valid model (spec 11.2), or null (D47).",
       "type": ["string", "null"],
       "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "selection": {
+      "description": "Optional: for a valid view, what it draws (spec 13.4): nodes, links, boundaryLinks, ghosts and loops, each an array of IDs sorted by code point.",
+      "type": ["object", "null"]
     }
   },
   "$defs": {

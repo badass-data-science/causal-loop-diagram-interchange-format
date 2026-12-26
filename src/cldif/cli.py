@@ -145,11 +145,14 @@ def _cmd_strip_provenance(args: argparse.Namespace) -> int:
 def _cmd_conformance(args: argparse.Namespace) -> int:
     outcomes = run_suite(Path(args.suite))
     failed = [o for o in outcomes if not o.passed]
+    skipped = sum(o.skipped for o in outcomes)
     for outcome in failed:
         print(f"FAIL {outcome.case_id}")
         for problem in outcome.problems:
             print(f"  {problem}")
-    print(f"{len(outcomes) - len(failed)} of {len(outcomes)} cases passed")
+    ran = len(outcomes) - skipped
+    note = f", {skipped} skipped (features not supported yet)" if skipped else ""
+    print(f"{ran - len(failed)} of {ran} cases passed{note}")
     return 1 if failed else 0
 
 

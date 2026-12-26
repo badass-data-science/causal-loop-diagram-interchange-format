@@ -22,7 +22,8 @@
         "enum": [
           "includes", "named-loops", "self-loops", "parallel-links",
           "unknown-polarity", "ambiguous-polarity", "duplicate-keys",
-          "canonical-bytes", "scale", "multi-fault"
+          "canonical-bytes", "scale", "multi-fault",
+          "version-0.2", "views"
         ]
       }
     },
@@ -38,16 +39,31 @@
         "warnings": { "type": "array", "items": { "$ref": "#/$defs/finding" } },
         "flattened": { "type": "string" },
         "hash": {
-          "description": "The model's identity (spec 11.2); only for valid cases (D47).",
+          "description": "The identity of the root: a model's (spec 11.2) or, when the root is a view, the view's (spec 14.12); only for valid cases (D47).",
           "type": "string",
           "pattern": "^sha256:[0-9a-f]{64}$"
-        }
+        },
+        "selection": { "$ref": "#/$defs/selection" }
       },
       "if": { "properties": { "valid": { "const": false } } },
       "then": { "not": { "required": ["hash"] } }
     }
   },
   "$defs": {
+    "selection": {
+      "description": "What a valid view draws (spec 13.4, 14.4-14.6): IDs sorted by code point.",
+      "type": "object",
+      "required": ["nodes", "links", "boundaryLinks", "ghosts", "loops"],
+      "additionalProperties": false,
+      "properties": {
+        "nodes": { "$ref": "#/$defs/ids" },
+        "links": { "$ref": "#/$defs/ids" },
+        "boundaryLinks": { "$ref": "#/$defs/ids" },
+        "ghosts": { "$ref": "#/$defs/ids" },
+        "loops": { "$ref": "#/$defs/ids" }
+      }
+    },
+    "ids": { "type": "array", "uniqueItems": true, "items": { "type": "string" } },
     "finding": {
       "type": "object",
       "required": ["code", "file"],
