@@ -51,6 +51,16 @@ before 1.0, a minor version may break compatibility (D29.6).
   gains those features and `expect.selection`, the result protocol may
   give a `selection`, and both runners skip cases with features their
   implementation does not support, reporting how many.
+- The reference validator supports the 0.2 working draft: model files
+  may declare `"0.1"` or `"0.2"`, and a view root (`"kind": "view"`) is
+  checked by validating its model, then the view (`src/cldif/view.py`).
+  `--json` gives the view's selection, `cldif hash` prints a view's
+  identity, and `cldif flatten` refuses a view. A fragment with a
+  `kind` member is `schema.invalid`, since model files have none
+  (spec 14.1). All 184 conformance cases now run in Python; the Java
+  implementation still skips the 31 for 0.2.
+- Two 0.1 cases used `"0.2"` as an unsupported version; they now use
+  `"0.99"`, with the same IDs and meaning.
 - D62: a view whose model path names another view, or any file with a
   `kind` member, gets the new include-stage error
   `view.model-not-a-model`.

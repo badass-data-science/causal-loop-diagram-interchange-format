@@ -21,7 +21,7 @@ from jsonschema.protocols import Validator
 
 from .findings import JSONObject
 
-SUPPORTED_VERSIONS = ("0.1",)
+SUPPORTED_VERSIONS = ("0.1", "0.2")
 
 
 def _pattern(
@@ -49,3 +49,23 @@ def validator_for(version: str) -> Validator:
     schema = load_schema(version)
     Draft202012Validator.check_schema(schema)
     return cast(Validator, CldifValidator(schema))
+
+
+@cache
+def model_validator_for(version: str) -> Validator:
+    """A validator that accepts model files only (spec 3.4, 14.1).
+
+    In 0.1 every file is a model. From 0.2 a file with ``kind`` is a view,
+    so a file that must be a model, such as a fragment, is checked against
+    the model part of the schema alone, where ``kind`` is an unknown member.
+    """
+    schema = load_schema(version)
+    if "modelFile" not in schema.get("$defs", {}):
+        return validator_for(version)
+    model_only = {
+        "$schema": schema["$schema"],
+        "$ref": "#/$defs/modelFile",
+        "$defs": schema["$defs"],
+    }
+    Draft202012Validator.check_schema(model_only)
+    return cast(Validator, CldifValidator(model_only))

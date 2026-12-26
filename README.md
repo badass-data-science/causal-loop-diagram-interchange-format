@@ -93,10 +93,16 @@ including the classic system archetypes.
 |---|---|
 | `cldif validate MODEL` | Validate a model from its root file; `--json` prints the result as JSON |
 | `cldif flatten MODEL` | Print a valid model as one file, with includes resolved |
-| `cldif hash MODEL` | Print a valid model's identity, `sha256:` and hex |
+| `cldif hash MODEL` | Print a valid model's identity, `sha256:` and hex (for a view, the view's) |
 | `cldif fmt FILE...` | Rewrite files in the canonical storage form; `--check` only reports |
 | `cldif strip-provenance MODEL` | Remove provenance (who added a link, and when) before sharing; `--check`, `--out DIR` |
 | `cldif conformance [SUITE]` | Run the conformance suite (see below) |
+
+`cldif validate` and `cldif hash` also accept a view document from the
+[0.2 working draft](https://github.com/badass-data-science/cldif/blob/main/docs/spec/cldif-0.2.md)
+(a file with `"kind": "view"`): they validate its model, then the view,
+and `--json` adds the view's selection. Model files may declare `"0.1"`
+or `"0.2"`.
 
 `cldif validate` exits with 0 for a valid model, 1 for an invalid one
 and 2 for a usage or I/O error. Each error names a code, a file and a

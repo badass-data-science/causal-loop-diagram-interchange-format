@@ -5,7 +5,7 @@
       {
         "code": "link.unknown-endpoint",
         "file": "model.cldif.json",
-        "pointer": "/links/l1/target"
+        "pointer": "/links/l7/target"
       }
     ],
     "valid": false

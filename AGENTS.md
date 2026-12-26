@@ -185,6 +185,7 @@ commit's `Co-Authored-By` trailer, not here.
 | `.github/workflows/publish.yml` | 2026-12-21 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.354 |
 | `docs/views-design.md` | 2026-12-24 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.358 |
 | `docs/spec/cldif-0.2.md` | 2026-12-25 | Claude Opus 5.5 (`claude-opus-5-5`), copied from `cldif-0.1.md` and extended | 2.1.358 |
+| `src/cldif/view.py`, `tests/test_views.py` | 2026-12-25 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.358 |
 | `src/cldif/schemas/cldif-0.2.schema.json`, `tests/test_schema_02.py` | 2026-12-25 | Claude Opus 5.5 (`claude-opus-5-5`); the schema's model part is copied from the 0.1 schema | 2.1.358 |
 
 For files created in earlier sessions, the model comes from their

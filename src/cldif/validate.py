@@ -1,9 +1,14 @@
-"""The CLDIF 0.1 validator (spec Sections 3-12).
+"""The CLDIF validator, for 0.1 and the 0.2 working draft (spec Sections
+3-14).
 
 Validation runs in four stages (spec 12.1): ``parse``, ``schema``,
 ``include`` and ``model``. Each file is parsed and checked against the
 schema before its includes are followed; model checks run only if every
 file passed the earlier stages. Warnings never affect validity.
+
+A root file with a ``kind`` member is a view (spec 14): its model is
+validated first, from the file the view names, and the view is checked
+against it only if the model is valid.
 """
 
 from __future__ import annotations
@@ -12,10 +17,11 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from . import jcs, patterns
+from . import view as views
 from .files import DiskSource, NotFound, OutsideRoot, Unreadable, normalize
 from .findings import Finding, JSONObject, pointer
 from .jsonload import LoadError, loads
-from .schema import SUPPORTED_VERSIONS, validator_for
+from .schema import SUPPORTED_VERSIONS, model_validator_for, validator_for
 
 COLLECTIONS = ("links", "loops", "nodes")  # sorted by name (spec 9.5)
 ROOT_ONLY = ("uri", "metadata", "extensions")
@@ -26,11 +32,15 @@ Model = dict[str, dict[str, tuple[str, JSONObject]]]
 
 @dataclass
 class Result:
-    """The outcome of validating one model (the result protocol)."""
+    """The outcome of validating one model or view (the result protocol)."""
 
     errors: list[Finding] = field(default_factory=list)
     warnings: list[Finding] = field(default_factory=list)
     flattened: JSONObject | None = None
+    view: JSONObject | None = None
+    """The view, when the root file is a view (spec 14)."""
+    selection: views.Selection | None = None
+    """What a valid view draws (spec 14.4-14.6)."""
 
     @property
     def valid(self) -> bool:
@@ -38,17 +48,23 @@ class Result:
 
     @property
     def hash(self) -> str | None:
-        """The model's identity (spec 11.2), or None if it is not valid."""
+        """The root's identity if it is valid, or None: a model's (spec 11.2)
+        or a view's (spec 14.12)."""
+        if self.view is not None:
+            return jcs.sha256_id(self.view) if self.valid else None
         return None if self.flattened is None else jcs.sha256_id(self.flattened)
 
     def to_json(self) -> JSONObject:
-        return {
+        out: JSONObject = {
             "valid": self.valid,
             "errors": [f.to_json() for f in self.errors],
             "warnings": [f.to_json() for f in self.warnings],
             "flattened": self.flattened,
             "hash": self.hash,
         }
+        if self.view is not None:
+            out["selection"] = None if self.selection is None else self.selection.to_json()
+        return out
 
 
 # -- empty means absent (spec 3.9) -------------------------------------------
@@ -127,6 +143,7 @@ class _Run:
         self.order: list[str] = []
         self.root_version: str | None = None
         self.reported_cycles: set[frozenset[str]] = set()
+        self.model: Model = {}
 
     def error(self, code: str, file: str, ptr: str | None, message: str) -> None:
         self.result.errors.append(Finding(code, file, ptr, message))
@@ -135,7 +152,20 @@ class _Run:
         self.result.warnings.append(Finding(code, file, ptr, message))
 
     # parse and schema stages, for one file
-    def load(self, norm: str, data: bytes) -> JSONObject | None:
+    def load(
+        self,
+        norm: str,
+        data: bytes,
+        *,
+        fragment: bool = False,
+        named_by: tuple[str, str] | None = None,
+    ) -> JSONObject | None:
+        """Parse a file and check it against its version's schema.
+
+        A fragment must be a model file (spec 14.1). ``named_by`` is the
+        view file and pointer of a view's model path: the file it names
+        must not have a ``kind`` member (spec 14.3, D62).
+        """
         try:
             value = loads(data)
         except LoadError as exc:
@@ -161,8 +191,17 @@ class _Run:
                 f"spec version {version} is not supported by this validator",
             )
             return None
+        if named_by is not None and "kind" in value:
+            self.error(
+                "view.model-not-a-model",
+                named_by[0],
+                named_by[1],
+                f"{norm} is not a model: it has a kind member",
+            )
+            return None
+        check = model_validator_for(version) if fragment else validator_for(version)
         failures = sorted(
-            validator_for(version).iter_errors(value),
+            check.iter_errors(value),
             key=lambda e: (pointer(*e.absolute_path), e.message),
         )
         if failures:
@@ -234,7 +273,7 @@ class _Run:
             except Unreadable:
                 self.error("include.unreadable", norm, at, f"{target} exists but cannot be read")
                 return
-            data = self.load(target, raw)
+            data = self.load(target, raw, fragment=True)
             self.loaded[target] = data
             newly = True
         if data is not None and "hash" in entry and jcs.sha256_id(data) != entry["hash"]:
@@ -291,6 +330,7 @@ class _Run:
                     element = _prune_element(collection, files[norm][collection][element_id])
                     model[collection][element_id] = (norm, element)
 
+        self.model = model
         root = files[self.root_name]
         self._check_extensions(self.root_name, (), _prune(root).get("extensions", {}))
         self._check_nodes(model)
@@ -549,19 +589,73 @@ def validate(root: str | Path, supported: tuple[str, ...] = SUPPORTED_VERSIONS) 
     except OSError as exc:
         raise FileNotFoundError(f"cannot read root file {root}: {exc}") from exc
     data = run.load(root.name, raw)
-    run.loaded[root.name] = data
-    if data is not None:
-        run.visit(root.name, data, [])
-    if run.result.valid:
-        run.check_model()
+    if data is not None and "kind" in data:
+        _validate_view(run, root.name, data)
+    else:
+        run.loaded[root.name] = data
+        if data is not None:
+            run.visit(root.name, data, [])
+        if run.result.valid:
+            run.check_model()
     run.result.errors = _sort_findings(run.result.errors)
     run.result.warnings = _sort_findings(run.result.warnings)
     return run.result
 
 
+def _validate_view(run: _Run, view_norm: str, view: JSONObject) -> None:
+    """Validate a view's model, then the view against it (spec 14)."""
+    run.result.view = view
+    at = pointer("model", "path")
+    path = view["model"]["path"]
+    try:
+        target = normalize(view_norm, path)
+        raw = run.source.read(target)
+    except OutsideRoot:
+        run.error("include.outside-root", view_norm, at, f"{path} leaves the root directory")
+        return
+    except NotFound:
+        run.error("include.not-found", view_norm, at, f"no file is named exactly {path}")
+        return
+    except Unreadable:
+        run.error("include.unreadable", view_norm, at, f"{path} exists but cannot be read")
+        return
+    data = run.load(target, raw, named_by=(view_norm, at))
+    run.loaded[target] = data
+    if data is None:
+        return
+    run.root_name = target
+    run.visit(target, data, [])
+    if not run.result.valid:
+        return
+    run.check_model()
+    flattened, run.result.flattened = run.result.flattened, None
+    if flattened is None:  # the model is not valid
+        return
+    pin = view["model"].get("hash")
+    if pin is not None and pin != jcs.sha256_id(flattened):
+        run.warn(
+            "view.model-changed",
+            view_norm,
+            pointer("model", "hash"),
+            "the model's identity no longer matches the pinned hash",
+        )
+    model = {c: {k: element for k, (_, element) in run.model[c].items()} for c in COLLECTIONS}
+    views.check_references(view, model, lambda code, ptr, msg: run.error(code, view_norm, ptr, msg))
+    if not run.result.valid:
+        return
+    selection = views.select(view, model)
+    views.check_warnings(
+        view, model, selection, lambda code, ptr, msg: run.warn(code, view_norm, ptr, msg)
+    )
+    run.result.selection = selection
+
+
 def flatten(root: str | Path) -> JSONObject:
-    """Flatten a valid model; raises ``ValueError`` if it is not valid."""
+    """Flatten a valid model; raises ``ValueError`` if it is not valid or
+    is a view, which has no flattened form."""
     result = validate(root)
+    if result.view is not None:
+        raise ValueError("a view has no flattened form")
     if not result.valid:
         raise ValueError("the model is not valid")
     assert result.flattened is not None

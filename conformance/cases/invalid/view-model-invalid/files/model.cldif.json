@@ -4,7 +4,7 @@
     "l1": {
       "polarity": "+",
       "source": "population",
-      "target": "nobody"
+      "target": "births"
     },
     "l2": {
       "polarity": "+",
@@ -41,7 +41,7 @@
       ],
       "polarity": "+",
       "source": "crowding",
-      "target": "deaths"
+      "target": "nobody"
     }
   },
   "loops": {
