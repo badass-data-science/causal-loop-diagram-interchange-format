@@ -1,0 +1,26 @@
+{
+  "cldif": "0.1",
+  "nodes": {
+    "births": {
+      "label": "Births"
+    },
+    "crowding": {
+      "label": "Crowding"
+    },
+    "deaths": {
+      "label": "Deaths"
+    },
+    "healthcare": {
+      "label": "Healthcare",
+      "roles": [
+        "exogenous"
+      ]
+    },
+    "population": {
+      "label": "Population",
+      "roles": [
+        "stock"
+      ]
+    }
+  }
+}

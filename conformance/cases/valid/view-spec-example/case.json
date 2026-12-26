@@ -1,0 +1,47 @@
+{
+  "description": "The view of spec Appendix A, unchanged: a loop selector, ghosts, styles and positions.",
+  "expect": {
+    "hash": "sha256:dd1cb57014fe69c68500ba5319330d24fc9a29ee337243ab39e75a4966422f9a",
+    "selection": {
+      "boundaryLinks": [
+        "l3",
+        "l4",
+        "l7"
+      ],
+      "ghosts": [
+        "deaths"
+      ],
+      "links": [
+        "l1",
+        "l2",
+        "l5",
+        "l6"
+      ],
+      "loops": [
+        "B2",
+        "R1"
+      ],
+      "nodes": [
+        "births",
+        "crowding",
+        "population"
+      ]
+    },
+    "valid": true
+  },
+  "features": [
+    "includes",
+    "views"
+  ],
+  "id": "valid/view-spec-example",
+  "root": "crowding.cldif-view.json",
+  "spec": [
+    "view.selection",
+    "view.boundary",
+    "view.loops",
+    "view.styles",
+    "view.curvature",
+    "view.positions"
+  ],
+  "stage": "model"
+}

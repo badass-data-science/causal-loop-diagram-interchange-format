@@ -1,0 +1,32 @@
+{
+  "description": "Links between selected nodes are drawn although the view did not include them (spec 14.4, D61.5); boundary links are hidden by default (spec 14.5).",
+  "expect": {
+    "hash": "sha256:5054df3ab24401bdb47fc20ba80f02b9cbf6f1b43fbf4280e510d8bd1d8ee130",
+    "selection": {
+      "boundaryLinks": [],
+      "ghosts": [],
+      "links": [
+        "l1",
+        "l2"
+      ],
+      "loops": [
+        "R1"
+      ],
+      "nodes": [
+        "births",
+        "population"
+      ]
+    },
+    "valid": true
+  },
+  "features": [
+    "views"
+  ],
+  "id": "valid/view-links-between-selected-nodes",
+  "root": "view.cldif-view.json",
+  "spec": [
+    "view.selection",
+    "view.boundary"
+  ],
+  "stage": "model"
+}

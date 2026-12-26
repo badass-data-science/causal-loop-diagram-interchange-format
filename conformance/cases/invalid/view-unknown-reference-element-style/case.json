@@ -1,0 +1,24 @@
+{
+  "description": "elementStyles is keyed by node or link ID, not loop ID (spec 14.7).",
+  "expect": {
+    "errors": [
+      {
+        "code": "view.unknown-reference",
+        "file": "view.cldif-view.json",
+        "pointer": "/elementStyles/B1"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "views"
+  ],
+  "id": "invalid/view-unknown-reference-element-style",
+  "root": "view.cldif-view.json",
+  "spec": [
+    "view.selection",
+    "view.styles",
+    "view.positions"
+  ],
+  "stage": "model"
+}

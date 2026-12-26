@@ -1,0 +1,100 @@
+{
+  "cldif": "0.2",
+  "elementStyles": {
+    "crowding": {
+      "extensions": {
+        "org.example": {
+          "font": "serif"
+        }
+      }
+    },
+    "healthcare": {
+      "label": "Care",
+      "shape": "plain"
+    },
+    "l1": {
+      "curvature": 0.3
+    },
+    "l2": {
+      "curvature": 0.3
+    }
+  },
+  "kind": "view",
+  "loopPositions": {
+    "B1": {
+      "x": 0,
+      "y": 0
+    },
+    "B2": {
+      "x": 1,
+      "y": 1
+    },
+    "R1": {
+      "x": 2,
+      "y": 2
+    }
+  },
+  "metadata": {
+    "description": "Every style property.",
+    "title": "Everything, styled"
+  },
+  "model": {
+    "path": "model.cldif.json"
+  },
+  "positions": {
+    "births": {
+      "x": 0,
+      "y": 0
+    },
+    "crowding": {
+      "x": 100.5,
+      "y": -50
+    },
+    "deaths": {
+      "x": 201,
+      "y": -100
+    },
+    "healthcare": {
+      "x": 301.5,
+      "y": -150
+    },
+    "population": {
+      "x": 402,
+      "y": -200
+    }
+  },
+  "styles": [
+    {
+      "match": {
+        "tags": [
+          "demography"
+        ]
+      },
+      "style": {
+        "color": "#1f77b4",
+        "shape": "ellipse"
+      }
+    },
+    {
+      "match": {
+        "loops": [
+          "B2"
+        ]
+      },
+      "style": {
+        "emphasis": "strong"
+      }
+    },
+    {
+      "match": {
+        "ids": [
+          "l6"
+        ]
+      },
+      "style": {
+        "curvature": -0.5,
+        "emphasis": "muted"
+      }
+    }
+  ]
+}

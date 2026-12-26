@@ -1,0 +1,12 @@
+{
+  "cldif": "0.2",
+  "elementStyles": {
+    "B1": {
+      "emphasis": "strong"
+    }
+  },
+  "kind": "view",
+  "model": {
+    "path": "model.cldif.json"
+  }
+}

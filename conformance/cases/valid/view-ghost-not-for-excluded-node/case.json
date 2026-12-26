@@ -1,0 +1,35 @@
+{
+  "description": "An excluded node never becomes a ghost, and its boundary links are not drawn (spec 14.5, D61.6).",
+  "expect": {
+    "hash": "sha256:a5db706af1b9f6673dc6deb07b95b33c9e3ad9a055d8e1d1cddf2101ce5c897e",
+    "selection": {
+      "boundaryLinks": [],
+      "ghosts": [],
+      "links": [
+        "l1",
+        "l2",
+        "l5",
+        "l6"
+      ],
+      "loops": [
+        "B2",
+        "R1"
+      ],
+      "nodes": [
+        "births",
+        "crowding",
+        "population"
+      ]
+    },
+    "valid": true
+  },
+  "features": [
+    "views"
+  ],
+  "id": "valid/view-ghost-not-for-excluded-node",
+  "root": "view.cldif-view.json",
+  "spec": [
+    "view.boundary"
+  ],
+  "stage": "model"
+}

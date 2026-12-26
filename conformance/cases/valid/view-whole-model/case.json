@@ -1,0 +1,43 @@
+{
+  "description": "A view with no selectors draws the whole model (spec 14.4).",
+  "expect": {
+    "hash": "sha256:3848e6babc697221066ca245ab08c08d273d8d4609a675becae3c044724740a3",
+    "selection": {
+      "boundaryLinks": [],
+      "ghosts": [],
+      "links": [
+        "l1",
+        "l2",
+        "l3",
+        "l4",
+        "l5",
+        "l6",
+        "l7"
+      ],
+      "loops": [
+        "B1",
+        "B2",
+        "R1"
+      ],
+      "nodes": [
+        "births",
+        "crowding",
+        "deaths",
+        "healthcare",
+        "population"
+      ]
+    },
+    "valid": true
+  },
+  "features": [
+    "views"
+  ],
+  "id": "valid/view-whole-model",
+  "root": "view.cldif-view.json",
+  "spec": [
+    "view.file",
+    "view.selection",
+    "view.loops"
+  ],
+  "stage": "model"
+}

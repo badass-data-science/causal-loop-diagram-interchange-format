@@ -15,7 +15,13 @@ from .conftest import SPEC, SUITE
 
 CASES = case_dirs(SUITE)
 REGISTRY = json.loads((SUITE / "error-codes.json").read_text("utf-8"))["codes"]
-CLAUSES = set(re.findall(r"^\*Clause:\* `([^`]+)`", SPEC.read_text("utf-8"), re.M))
+# Cases cite clauses of 0.1 and of the 0.2 working draft (views).
+SPEC_02 = SPEC.with_name("cldif-0.2.md")
+CLAUSES = {
+    name
+    for spec in (SPEC, SPEC_02)
+    for name in re.findall(r"^\*Clause:\* `([^`]+)`", spec.read_text("utf-8"), re.M)
+}
 
 
 def load_case(case_dir):

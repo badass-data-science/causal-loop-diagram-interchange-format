@@ -1,0 +1,25 @@
+{
+  "cldif": "0.2",
+  "include": [
+    {
+      "ids": [
+        "population",
+        "births"
+      ]
+    }
+  ],
+  "kind": "view",
+  "loopPositions": {
+    "B1": {
+      "x": 1,
+      "y": 1
+    },
+    "R1": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  "model": {
+    "path": "model.cldif.json"
+  }
+}

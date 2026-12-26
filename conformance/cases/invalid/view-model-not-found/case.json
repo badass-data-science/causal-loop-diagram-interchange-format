@@ -1,0 +1,22 @@
+{
+  "description": "The model path names no file (spec 14.3, D61.3).",
+  "expect": {
+    "errors": [
+      {
+        "code": "include.not-found",
+        "file": "view.cldif-view.json",
+        "pointer": "/model/path"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "views"
+  ],
+  "id": "invalid/view-model-not-found",
+  "root": "view.cldif-view.json",
+  "spec": [
+    "view.model"
+  ],
+  "stage": "include"
+}

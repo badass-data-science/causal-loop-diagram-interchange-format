@@ -1,0 +1,21 @@
+{
+  "description": "A view must declare 0.2; checked as a 0.1 file, kind is an unknown member (spec 3.5, 14.1).",
+  "expect": {
+    "errors": [
+      {
+        "code": "schema.invalid",
+        "file": "view.cldif-view.json"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "views"
+  ],
+  "id": "invalid/view-schema-version-0-1",
+  "root": "view.cldif-view.json",
+  "spec": [
+    "view.file"
+  ],
+  "stage": "schema"
+}

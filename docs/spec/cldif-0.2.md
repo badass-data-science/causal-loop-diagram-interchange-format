@@ -1599,7 +1599,9 @@ the suite settles what implementations must do until the text is fixed
 (Section 11.2), and most give the flattened model, for validators of
 the class flattening and identity (Section 13.2, D47). Every valid view
 case gives the view's selection: its selected nodes, drawn links,
-ghost nodes and drawn loop icons (Sections 14.4–14.6, D60.11). The
+boundary links that are drawn, ghost nodes and drawn loop icons
+(Sections 14.4–14.6, D60.11), and the view's identity (Section 14.12)
+as its hash. The
 suite never compares drawings.
 The suite uses synthetic models only (D29.4).
 

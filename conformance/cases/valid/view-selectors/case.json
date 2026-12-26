@@ -1,0 +1,31 @@
+{
+  "description": "The roles, tags and idPrefix selectors, combined in one include; selecting a link brings its nodes (spec 14.4).",
+  "expect": {
+    "hash": "sha256:415e0814b3ffa643d42ff391cadc65ab1201f1dbda1c52525110f3ff6dc8a292",
+    "selection": {
+      "boundaryLinks": [],
+      "ghosts": [],
+      "links": [
+        "l6",
+        "l7"
+      ],
+      "loops": [],
+      "nodes": [
+        "births",
+        "crowding",
+        "deaths",
+        "healthcare"
+      ]
+    },
+    "valid": true
+  },
+  "features": [
+    "views"
+  ],
+  "id": "valid/view-selectors",
+  "root": "view.cldif-view.json",
+  "spec": [
+    "view.selection"
+  ],
+  "stage": "model"
+}

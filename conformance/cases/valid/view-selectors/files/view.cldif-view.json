@@ -1,0 +1,24 @@
+{
+  "cldif": "0.2",
+  "include": [
+    {
+      "roles": [
+        "exogenous"
+      ]
+    },
+    {
+      "tags": [
+        "draft"
+      ]
+    },
+    {
+      "idPrefix": [
+        "death"
+      ]
+    }
+  ],
+  "kind": "view",
+  "model": {
+    "path": "model.cldif.json"
+  }
+}

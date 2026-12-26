@@ -1,0 +1,42 @@
+{
+  "description": "An empty include counts as absent, so the whole model is drawn (spec 3.9, 14.4).",
+  "expect": {
+    "hash": "sha256:3faa985ad702f85b0bbd4bb02537949d20c6fc0e62632948968828a833ddbe22",
+    "selection": {
+      "boundaryLinks": [],
+      "ghosts": [],
+      "links": [
+        "l1",
+        "l2",
+        "l3",
+        "l4",
+        "l5",
+        "l6",
+        "l7"
+      ],
+      "loops": [
+        "B1",
+        "B2",
+        "R1"
+      ],
+      "nodes": [
+        "births",
+        "crowding",
+        "deaths",
+        "healthcare",
+        "population"
+      ]
+    },
+    "valid": true
+  },
+  "features": [
+    "views"
+  ],
+  "id": "valid/view-empty-include",
+  "root": "view.cldif-view.json",
+  "spec": [
+    "view.selection",
+    "file.empty-values"
+  ],
+  "stage": "model"
+}

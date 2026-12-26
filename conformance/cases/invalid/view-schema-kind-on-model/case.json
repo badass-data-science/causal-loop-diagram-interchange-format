@@ -1,0 +1,23 @@
+{
+  "description": "A model file has no kind member; a file with kind is checked as a view (spec 14.1, D61.1).",
+  "expect": {
+    "errors": [
+      {
+        "code": "schema.invalid",
+        "file": "model.cldif.json"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "version-0.2",
+    "views"
+  ],
+  "id": "invalid/view-schema-kind-on-model",
+  "root": "model.cldif.json",
+  "spec": [
+    "view.file",
+    "file.members"
+  ],
+  "stage": "schema"
+}

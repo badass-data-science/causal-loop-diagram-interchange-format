@@ -1,0 +1,12 @@
+{
+  "cldif": "0.2",
+  "elementStyles": {
+    "l1": {
+      "polarity": "hidden"
+    }
+  },
+  "kind": "view",
+  "model": {
+    "path": "model.cldif.json"
+  }
+}

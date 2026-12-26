@@ -1,0 +1,39 @@
+{
+  "description": "A position for a loop icon that is not drawn; the loop has no drawn links, so it is not partial (spec 14.6, 14.9, D61.10).",
+  "expect": {
+    "hash": "sha256:87c40ef3a22654935e7916aaaab7f2bcafe40f7e42610cff6a9918a63c4a408a",
+    "selection": {
+      "boundaryLinks": [],
+      "ghosts": [],
+      "links": [
+        "l1",
+        "l2"
+      ],
+      "loops": [
+        "R1"
+      ],
+      "nodes": [
+        "births",
+        "population"
+      ]
+    },
+    "valid": true,
+    "warnings": [
+      {
+        "code": "view.unused-position",
+        "file": "view.cldif-view.json",
+        "pointer": "/loopPositions/B1"
+      }
+    ]
+  },
+  "features": [
+    "views"
+  ],
+  "id": "valid/warning-view-unused-loop-position",
+  "root": "view.cldif-view.json",
+  "spec": [
+    "view.positions",
+    "view.loops"
+  ],
+  "stage": "model"
+}

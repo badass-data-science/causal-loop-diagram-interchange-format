@@ -1,0 +1,40 @@
+{
+  "description": "A loop the view names loses a link to an exclude selector (spec 14.6, D61.7).",
+  "expect": {
+    "hash": "sha256:ce86b8d05923d14ac53eab966b084d1524bac7813b23f20c3f04a077193fdedd",
+    "selection": {
+      "boundaryLinks": [],
+      "ghosts": [],
+      "links": [
+        "l1",
+        "l2",
+        "l5"
+      ],
+      "loops": [
+        "R1"
+      ],
+      "nodes": [
+        "births",
+        "crowding",
+        "population"
+      ]
+    },
+    "valid": true,
+    "warnings": [
+      {
+        "code": "view.partial-loop",
+        "file": "view.cldif-view.json",
+        "pointer": "/include/0/loops/0"
+      }
+    ]
+  },
+  "features": [
+    "views"
+  ],
+  "id": "valid/warning-view-partial-loop",
+  "root": "view.cldif-view.json",
+  "spec": [
+    "view.loops"
+  ],
+  "stage": "model"
+}

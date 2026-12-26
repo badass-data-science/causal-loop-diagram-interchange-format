@@ -1,0 +1,56 @@
+{
+  "description": "A loop through a ghost node has its links drawn as boundary links but no icon; positioning its icon makes the view name it (spec 14.6, 14.9, D61.7).",
+  "expect": {
+    "hash": "sha256:683c32f4119aa436887e7898bccb237c12e1de20e39450c12b52d2ebfe8ba3a0",
+    "selection": {
+      "boundaryLinks": [
+        "l3",
+        "l4",
+        "l7"
+      ],
+      "ghosts": [
+        "deaths"
+      ],
+      "links": [
+        "l1",
+        "l2",
+        "l5",
+        "l6"
+      ],
+      "loops": [
+        "B2",
+        "R1"
+      ],
+      "nodes": [
+        "births",
+        "crowding",
+        "population"
+      ]
+    },
+    "valid": true,
+    "warnings": [
+      {
+        "code": "view.partial-loop",
+        "file": "crowding.cldif-view.json",
+        "pointer": "/loopPositions/B1"
+      },
+      {
+        "code": "view.unused-position",
+        "file": "crowding.cldif-view.json",
+        "pointer": "/loopPositions/B1"
+      }
+    ]
+  },
+  "features": [
+    "includes",
+    "views"
+  ],
+  "id": "valid/warning-view-partial-loop-through-ghost",
+  "root": "crowding.cldif-view.json",
+  "spec": [
+    "view.loops",
+    "view.positions",
+    "view.boundary"
+  ],
+  "stage": "model"
+}

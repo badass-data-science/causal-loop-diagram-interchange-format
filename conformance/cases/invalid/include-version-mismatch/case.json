@@ -1,0 +1,23 @@
+{
+  "description": "A 0.2 root includes a 0.1 fragment: files of one model must declare the same version (spec 9.6). Needs a validator that supports both.",
+  "expect": {
+    "errors": [
+      {
+        "code": "include.version-mismatch",
+        "file": "a.cldif.json",
+        "pointer": "/cldif"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "includes",
+    "version-0.2"
+  ],
+  "id": "invalid/include-version-mismatch",
+  "root": "model.cldif.json",
+  "spec": [
+    "include.versions"
+  ],
+  "stage": "include"
+}
