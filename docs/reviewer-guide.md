@@ -1,4 +1,4 @@
-# Reviewer guide for CLDIF 0.1
+# Reviewer guide for CLDIF
 
 Thank you for reviewing CLDIF. This guide says what to read, which
 questions matter most, and how to send feedback.
@@ -9,8 +9,10 @@ CLDIF, the Causal Loop Diagram Interchange Format, is a proposed open
 standard for causal loop diagrams (CLDs) in JSON. A CLDIF model
 records variables, causal links with their polarity, and named
 feedback loops, as model data rather than drawing attributes, so that
-tools can validate, version and exchange CLDs. Version 0.1 covers
-models only; views and analysis documents come in later releases.
+tools can validate, version and exchange CLDs. Version 0.1, released,
+covers models. The 0.2 working draft adds **views**: separate files
+that pick part of a model and say how to draw it. Analysis documents
+come later.
 
 ## Why your review matters now
 
@@ -18,7 +20,9 @@ Version 0.1 was released on 2026-12-21, but it is not final. Error codes
 and clause names can still be renamed in 0.x releases; they freeze at
 1.0 (spec 2.5 and 12.8, D48). Changing the meaning of a field gets much
 harder once tools depend on it. So the earlier something wrong, missing
-or badly named is found, the cheaper it is to fix.
+or badly named is found, the cheaper it is to fix. This holds most of
+all for views, which are still a working draft: nothing about them is
+released yet.
 
 The specification, the two validators and the conformance tests were
 all written with the same AI model, under the maintainer's decisions.
@@ -27,8 +31,10 @@ spots. Your reading is the check they cannot give each other.
 
 ## What to read
 
-Pick the path that fits you. Each takes about an hour; the spec is
-[docs/spec/cldif-0.1.md](spec/cldif-0.1.md).
+Pick the path that fits you. Each takes about an hour. The released
+spec is [docs/spec/cldif-0.1.md](spec/cldif-0.1.md); the 0.2 working
+draft, [docs/spec/cldif-0.2.md](spec/cldif-0.2.md), is the same text
+plus Section 14 on views.
 
 - **If you build or teach causal loop diagrams:** spec Sections 1
   (what validation does and does not mean), 6 (nodes), 7 (links and
@@ -48,8 +54,23 @@ Pick the path that fits you. Each takes about an hour; the spec is
   .venv/bin/cldif validate conformance/cases/valid/spec-example/files/model.cldif.json
   ```
 
+- **If you want to review views (0.2):** Section 14 of the 0.2 draft,
+  decisions D60–D63, and the two example views of one model in
+  [examples/workshop/](../examples/workshop/): the staff group's
+  diagram, with the managers' variables as ghost nodes, and an
+  overview with positions and styles. The repository's validator
+  checks a view and prints what it draws (the release on PyPI, 0.1.0,
+  does not support views yet):
+
+  ```
+  .venv/bin/cldif validate --json examples/workshop/staff.cldif-view.json
+  ```
+
+  [cold-read-review-0.2.md](cold-read-review-0.2.md) lists what two AI
+  cold reads found and what was deferred.
+
 The reasons behind every rule are in
-[design-decisions.md](design-decisions.md) (D1–D59); the spec cites
+[design-decisions.md](design-decisions.md) (D1–D63); the spec cites
 them. Known gaps are in [risk-assessment.md](risk-assessment.md).
 
 ## The questions that matter most
@@ -80,7 +101,8 @@ each question is what to cite in your feedback.
    line? (`loop.polarity`, 8.5)
 6. **Scope.** Is there something you record about a CLD today that
    CLDIF has no place for, even in extensions? Is anything deferred
-   (Section 14) that you would need from the start?
+   (0.1 spec Section 14) that you would need from the start? Views
+   now have a draft and questions of their own, below.
 
 ### For format and standards reviewers
 
@@ -111,6 +133,39 @@ each question is what to cite in your feedback.
     at most 64 levels deep (`file.encoding`, 3.1). Can your JSON
     parser enforce these?
 
+### For everyone: views (0.2 working draft)
+
+Clause names and sections below are those of the 0.2 draft.
+
+14. **Fit.** Do views match how you build and present CLDs: one model,
+    several diagrams, each picking variables by ID, loop, role, tag
+    or ID prefix? Which presentation that you need can a view not
+    express? (`view.selection`, 14.4)
+15. **What a view draws.** Every link between selected variables is
+    drawn, even if the view did not ask for it, so showing one loop
+    may also show other links among its variables. Would that surprise
+    your readers? (`view.selection`, 14.4)
+16. **Ghosts.** With `"boundaryLinks": "ghost"`, a link that leaves the
+    selection is drawn to a ghost of the variable outside it. Links
+    between two ghosts are not drawn: a view shows its selection and
+    one step beyond. Is that the right line? (`view.boundary`, 14.5,
+    D63)
+17. **Loop icons.** A loop's R or B icon is drawn only when the whole
+    loop is drawn, and a view is warned about a cut loop only if it
+    names that loop. Right? (`view.loops`, 14.6)
+18. **Styles.** A view can set shape, color, emphasis (normal, strong,
+    muted), curvature and a display label, but can never hide a
+    polarity sign or a delay mark. Is that the right small set? Is
+    anything essential missing? (`view.styles`, `view.marks`, 14.7
+    and 14.11)
+19. **What comes next.** Several features were deferred: loop-by-loop
+    presentation, styling loop icons, annotations and sector boxes,
+    among others ([cold-read-review-0.2.md](cold-read-review-0.2.md),
+    "Deferred to a later release"). Which would you need first?
+20. **Implementing views.** Could you compute what a view draws from
+    14.4–14.6 alone? The suite's 45 cases for 0.2 give the expected
+    selection for every valid view (13.4).
+
 ## How to send feedback
 
 - Open an issue at <https://github.com/badass-data-science/cldif/issues>,
@@ -129,6 +184,6 @@ log and the changelog.
 
 ## Not in scope for this review
 
-Views (v0.2), analysis documents (v0.3), converters from other tools,
+Analysis documents (planned after 0.2), converters from other tools,
 and the planned Lean formalization. Comments on them are welcome, but
-they will not change v0.1.
+they are not under review yet.
