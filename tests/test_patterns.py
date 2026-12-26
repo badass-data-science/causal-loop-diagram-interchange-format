@@ -169,12 +169,14 @@ def test_role(role, ok):
     assert patterns.valid_role(role) is ok
 
 
-def test_schema_patterns_match_the_spec():
-    """Every pattern in spec Section 3.8 appears verbatim in the schema."""
-    text = SPEC.read_text("utf-8")
+@pytest.mark.parametrize("version", ["0.1", "0.2"])
+def test_schema_patterns_match_the_spec(version):
+    """Every pattern in spec Section 3.8 appears verbatim in that version's schema."""
+    text = SPEC.with_name(f"cldif-{version}.md").read_text("utf-8")
     section = text[text.index("### 3.8") : text.index("### 3.9")]
     spec_patterns = set(re.findall(r"```\n(.*?)\n```", section))
-    schema_text = json.dumps(SCHEMA)
+    assert spec_patterns
+    schema_text = json.dumps(load_schema(version))
     for pattern in spec_patterns:
         assert json.dumps(pattern)[1:-1] in schema_text, pattern
 

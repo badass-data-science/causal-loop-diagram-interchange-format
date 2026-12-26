@@ -34,7 +34,7 @@ suite and a second implementation in Java.
 | `src/cldif/schemas/cldif-0.2.schema.json` | Draft JSON Schema for v0.2: the 0.1 model part unchanged, plus view files |
 | `conformance/` | Language-neutral conformance suite and the code registry (`error-codes.json`) |
 | `tests/` | pytest suite for the validator, schema and conformance suite |
-| `examples/` | Made-up example models (system archetypes and common practices), checked by `tests/test_examples.py` |
+| `examples/` | Made-up example models (system archetypes and common practices) and two 0.2 views, checked by `tests/test_examples.py` |
 | `implementations/` | Second implementation (`java/Cldif.java`, written from the spec) and `differential_fuzz.py`, which compares it with the reference validator |
 | `pyproject.toml` | Package metadata for pip and PyPI; ruff and mypy settings |
 | `.github/workflows/ci.yml` | CI: lint, type check, tests, conformance suite (Python and Java), Error Prone on the Java code, differential fuzzing, package build |
@@ -186,6 +186,7 @@ commit's `Co-Authored-By` trailer, not here.
 | `docs/views-design.md` | 2026-12-24 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.358 |
 | `docs/spec/cldif-0.2.md` | 2026-12-25 | Claude Opus 5.5 (`claude-opus-5-5`), copied from `cldif-0.1.md` and extended | 2.1.358 |
 | `src/cldif/view.py`, `tests/test_views.py` | 2026-12-25 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.358 |
+| `examples/workshop/staff.cldif-view.json`, `examples/workshop/overview.cldif-view.json` | 2026-12-25 | Claude Opus 5.5 (`claude-opus-5-5`) | 2.1.358 |
 | `src/cldif/schemas/cldif-0.2.schema.json`, `tests/test_schema_02.py` | 2026-12-25 | Claude Opus 5.5 (`claude-opus-5-5`); the schema's model part is copied from the 0.1 schema | 2.1.358 |
 
 For files created in earlier sessions, the model comes from their

@@ -60,6 +60,13 @@ before 1.0, a minor version may break compatibility (D29.6).
   (spec 14.1). All conformance cases now run in Python.
 - Two 0.1 cases used `"0.2"` as an unsupported version; they now use
   `"0.99"`, with the same IDs and meaning.
+- Two example views of the `workshop` model: the staff group's
+  diagram, with the managers' variables as ghost nodes, and an
+  overview with positions, styles, a display label and a model pin.
+  `tests/test_examples.py` checks what each one draws.
+- The tests check the 0.2 working draft as well as 0.1: its Appendix A
+  examples match their conformance cases, and the patterns of its
+  Section 3.8 appear in the 0.2 schema.
 - The Java implementation supports the 0.2 working draft and view
   documents, written from Section 14 of the spec: the view schema,
   the model reference, the selection, the view codes, and a view's
