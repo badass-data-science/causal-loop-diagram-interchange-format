@@ -1,0 +1,23 @@
+{
+  "description": "Section 10 applies to a view's extensions objects, including a style object's: a key that is not a namespace is reported (spec 10.2, 14.7).",
+  "expect": {
+    "errors": [
+      {
+        "code": "extension.invalid-namespace",
+        "file": "view.cldif-view.json",
+        "pointer": "/styles/0/style/extensions/Bad"
+      }
+    ],
+    "valid": false
+  },
+  "features": [
+    "views"
+  ],
+  "id": "invalid/view-extension-invalid-namespace",
+  "root": "view.cldif-view.json",
+  "spec": [
+    "view.styles",
+    "extension.namespaces"
+  ],
+  "stage": "model"
+}

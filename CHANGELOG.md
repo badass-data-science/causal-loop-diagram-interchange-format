@@ -46,7 +46,7 @@ before 1.0, a minor version may break compatibility (D29.6).
   model, with the model part copied unchanged from the 0.1 schema, which
   a test keeps identical. The validator does not use it yet: 0.2 files
   are still `version.unsupported`.
-- Conformance cases for 0.2: 31 cases tagged `views` or `version-0.2`,
+- Conformance cases for 0.2: 32 cases tagged `views` or `version-0.2`,
   with expected selections for valid views (D60.11). The case format
   gains those features and `expect.selection`, the result protocol may
   give a `selection`, and both runners skip cases with features their
@@ -57,10 +57,21 @@ before 1.0, a minor version may break compatibility (D29.6).
   `--json` gives the view's selection, `cldif hash` prints a view's
   identity, and `cldif flatten` refuses a view. A fragment with a
   `kind` member is `schema.invalid`, since model files have none
-  (spec 14.1). All 184 conformance cases now run in Python; the Java
-  implementation still skips the 31 for 0.2.
+  (spec 14.1). All conformance cases now run in Python.
 - Two 0.1 cases used `"0.2"` as an unsupported version; they now use
   `"0.99"`, with the same IDs and meaning.
+- The Java implementation supports the 0.2 working draft and view
+  documents, written from Section 14 of the spec: the view schema,
+  the model reference, the selection, the view codes, and a view's
+  identity and selection in its output. Both implementations now run
+  every conformance case.
+- Spec 0.2, Section 14.1: the namespaces in a view's `extensions`
+  objects, its own and its style objects', are checked as in Section
+  10.2. Section 14.2 and 14.7 already applied Section 10; the Python
+  validator did not check them, which writing the Java implementation
+  from the spec found. A new case,
+  `invalid/view-extension-invalid-namespace`, brings the 0.2 cases to
+  32.
 - D62: a view whose model path names another view, or any file with a
   `kind` member, gets the new include-stage error
   `view.model-not-a-model`.

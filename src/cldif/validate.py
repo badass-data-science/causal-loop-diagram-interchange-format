@@ -640,7 +640,12 @@ def _validate_view(run: _Run, view_norm: str, view: JSONObject) -> None:
             "the model's identity no longer matches the pinned hash",
         )
     model = {c: {k: element for k, (_, element) in run.model[c].items()} for c in COLLECTIONS}
-    views.check_references(view, model, lambda code, ptr, msg: run.error(code, view_norm, ptr, msg))
+
+    def report(code: str, ptr: str, message: str) -> None:
+        run.error(code, view_norm, ptr, message)
+
+    views.check_references(view, model, report)
+    views.check_namespaces(view, report)
     if not run.result.valid:
         return
     selection = views.select(view, model)

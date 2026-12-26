@@ -1166,7 +1166,8 @@ single fragment (D13.5).
 *Clause:* `extension.object`
 
 The root file, every node, every link and every named loop MAY carry
-an `extensions` object (D18.1). The keys of an `extensions` object are
+an `extensions` object (D18.1), and so may a view and each of its
+style objects (Section 14.1). The keys of an `extensions` object are
 namespaces (Section 10.2); each value MUST be a JSON object, whose
 contents this specification does not constrain. Fragments MUST NOT
 have a file-level `extensions` object (Section 9.7).
@@ -1629,6 +1630,12 @@ the complete model. This section defines view documents (D21, D60).
 5. Section 3.1 (encoding and parsing), 3.5 (the core is closed), 3.6
    (numbers), 3.7 (free text) and 3.9 (empty values) apply to view
    files as to model files.
+6. Section 10 applies to a view's `extensions` object and to the
+   `extensions` member of each style object (Section 14.7). A key that
+   is not a valid or permitted namespace is reported as
+   `extension.invalid-namespace`, in the view file, with a pointer to
+   the key's member. It is checked with the other checks of the view,
+   once the model is valid.
 
 ### 14.2 Top-level members
 
@@ -2050,6 +2057,7 @@ Questions raised while drafting, and how they were settled.
 | Q51 | 14.8 | What a curvature value means geometrically | The curve's midpoint offset, as a fraction of half the link's length, to the left for positive values (D61) |
 | Q52 | 14.9 | Whether `view.unused-position` covers loop icons, and which keys are `view.unknown-reference` | Yes, and every ID in a selector, `elementStyles`, `positions` or `loopPositions` (D61) |
 | Q53 | 14.3 | What is reported when a view's model path names a view | `view.model-not-a-model` (D62) |
+| Q54 | 14.1 | Are the namespaces in a view's extensions checked | Yes: 14.2 and 14.7 apply Section 10, so they are; 14.1 says so (no new decision) |
 
 ## Appendix C. Traceability
 

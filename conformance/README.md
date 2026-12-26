@@ -55,7 +55,7 @@ and comparing it with `case.json`:
   (0.2 spec 13.4). Compared when the output gives `selection` too.
 - Cases tagged `version-0.2` or `views` need a validator that supports
   CLDIF 0.2. A runner skips cases with features its implementation
-  does not support; both bundled runners skip these for now.
+  does not support. Both bundled runners support them.
 - Messages are never compared.
 
 ## Coverage in v0.1
@@ -115,10 +115,10 @@ Not covered:
 
 ## Coverage for 0.2 (working draft)
 
-31 cases, tagged `views` or `version-0.2`, from the 0.2 working draft
+32 cases, tagged `views` or `version-0.2`, from the 0.2 working draft
 ([docs/spec/cldif-0.2.md](../docs/spec/cldif-0.2.md), Section 14; D60,
-D61, D62). The Python reference validator runs them; the Java
-implementation does not support 0.2 yet and skips them.
+D61, D62). Both the Python reference validator and the Java
+implementation run them.
 
 - **Valid views (9):** the whole model, an empty `include`, excluding
   a link, links between selected nodes, the `roles`, `tags` and
@@ -128,8 +128,8 @@ implementation does not support 0.2 yet and skips them.
   the view's identity.
 - **Warnings (6):** every view warning, including an unused loop-icon
   position and a partial loop through a ghost.
-- **Invalid (16):** `view.unknown-reference` in each of the seven
-  places a view names IDs; a model path that names no file, leaves
+- **Invalid (17):** `view.unknown-reference` in each of the seven
+  places a view names IDs; an invalid namespace in a style object; a model path that names no file, leaves
   the root directory or names another view (D62); an invalid model; four schema-stage faults (two
   selector members, a style that would hide marks, a view declaring
   `"0.1"`, `kind` on a model); and `include.version-mismatch`, which a

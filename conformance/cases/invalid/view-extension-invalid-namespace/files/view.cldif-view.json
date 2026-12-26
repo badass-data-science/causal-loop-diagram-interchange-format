@@ -1,0 +1,21 @@
+{
+  "cldif": "0.2",
+  "kind": "view",
+  "model": {
+    "path": "model.cldif.json"
+  },
+  "styles": [
+    {
+      "match": {
+        "ids": [
+          "population"
+        ]
+      },
+      "style": {
+        "extensions": {
+          "Bad": {}
+        }
+      }
+    }
+  ]
+}

@@ -1,10 +1,11 @@
 """View documents (spec 0.2, Section 14; D21, D60, D61, D62).
 
 A view selects part of a valid model and says how to draw it. This
-module checks a view against its model (``view.unknown-reference`` and
-the view warnings) and computes its **selection**: the selected nodes,
-the links drawn between them, the boundary links drawn to ghost nodes,
-the ghost nodes, and the loops whose icons are drawn (spec 14.4-14.6).
+module checks a view against its model (``view.unknown-reference``, the
+namespaces of its extensions, and the view warnings) and computes its
+**selection**: the selected nodes, the links drawn between them, the
+boundary links drawn to ghost nodes, the ghost nodes, and the loops
+whose icons are drawn (spec 14.4-14.6).
 """
 
 from __future__ import annotations
@@ -12,6 +13,7 @@ from __future__ import annotations
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 
+from . import patterns
 from .findings import JSONObject, pointer
 
 # collection -> element ID -> pruned element (the resolved model)
@@ -78,6 +80,25 @@ def check_references(view: JSONObject, model: Elements, error: Report) -> None:
                     "view.unknown-reference",
                     pointer(member, key),
                     f"{key!r} is not {what} of the model",
+                )
+
+
+def check_namespaces(view: JSONObject, error: Report) -> None:
+    """``extension.invalid-namespace`` in a view (spec 10.2): Section 10
+    applies to the view's own ``extensions`` and to each style object's
+    (spec 14.2, 14.7)."""
+    places: list[tuple[tuple[str | int, ...], JSONObject]] = [((), view)]
+    for i, rule in enumerate(view.get("styles", [])):
+        places.append((("styles", i, "style"), rule["style"]))
+    for element_id, style in view.get("elementStyles", {}).items():
+        places.append((("elementStyles", element_id), style))
+    for base, obj in places:
+        for key in obj.get("extensions", {}):
+            if not patterns.valid_namespace(key):
+                error(
+                    "extension.invalid-namespace",
+                    pointer(*base, "extensions", key),
+                    f"{key!r} is not a valid or permitted extension namespace",
                 )
 
 

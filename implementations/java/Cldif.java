@@ -1,15 +1,16 @@
 /*
- * A second implementation of CLDIF 0.1, written from the prose
- * specification (docs/spec/cldif-0.1.md) rather than from the Python
- * reference validator. Its purpose is to find places where the spec is
+ * A second implementation of CLDIF 0.1 and the 0.2 working draft,
+ * written from the prose specifications (docs/spec/cldif-0.1.md and,
+ * for view documents, Section 14 of docs/spec/cldif-0.2.md) rather than
+ * from the Python reference validator. Its purpose is to find places where the spec is
  * unclear: if two independent readings of the text agree on every
  * conformance case, the text is doing its job.
  *
  * One file, no dependencies, Java 21 or later:
  *
- *   java Cldif.java validate [--json] MODEL...  validate models (result protocol with --json)
+ *   java Cldif.java validate [--json] MODEL...  validate models or views (result protocol with --json)
  *   java Cldif.java flatten MODEL               print the flattened model (RFC 8785 form)
- *   java Cldif.java hash MODEL...               print each model's identity
+ *   java Cldif.java hash MODEL...               print each model's or view's identity
  *   java Cldif.java conformance [SUITE]         run the conformance suite
  *
  * Section numbers in comments refer to the spec.
@@ -38,6 +39,9 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.TreeMap;
+import java.util.function.BiConsumer;
+import java.util.function.Predicate;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public final class Cldif {
@@ -425,6 +429,7 @@ public final class Cldif {
     static final Pattern NAMESPACE = Pattern.compile("[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*)+");
     static final Pattern EXTENSION_ROLE = Pattern.compile(
             "[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*)+:[A-Za-z][A-Za-z0-9._-]{0,127}");
+    static final Pattern COLOR = Pattern.compile("#[0-9A-Fa-f]{6}");
     static final Set<String> CORE_ROLES = Set.of("stock", "exogenous", "goal", "policy");
 
     static boolean matches(Pattern p, Object v) { return v instanceof String s && p.matcher(s).matches(); }
@@ -673,6 +678,112 @@ public final class Cldif {
             }
             if (l.containsKey("extensions")) extensions(l.get("extensions"), at + "/extensions");
         }
+
+        /** A view file (14.1, 14.2). */
+        void view(Map<String, Object> v) {
+            closed(v, "", "cldif", "kind", "model", "metadata", "include", "exclude", "boundaryLinks", "styles",
+                    "elementStyles", "positions", "loopPositions", "extensions");
+            if (!"view".equals(v.get("kind"))) bad("/kind", "must be \"view\" (14.1)");
+            if (!v.containsKey("model")) {
+                bad("", "a view needs a model (14.3)");
+            } else {
+                Map<String, Object> m = object(v.get("model"), "/model");
+                if (m != null) {
+                    closed(m, "/model", "path", "hash");
+                    if (!m.containsKey("path")) bad("/model", "a model reference needs a path");
+                    else pattern(m.get("path"), INCLUDE_PATH, "/model/path", "a relative path with / separators");
+                    if (m.containsKey("hash")) {
+                        pattern(m.get("hash"), INCLUDE_HASH, "/model/hash", "sha256: and 64 lowercase hex digits");
+                    }
+                }
+            }
+            if (v.containsKey("metadata")) {
+                Map<String, Object> m = object(v.get("metadata"), "/metadata");
+                if (m != null) {
+                    closed(m, "/metadata", "title", "description");
+                    if (m.containsKey("title")) nonEmptyString(m.get("title"), "/metadata/title");
+                    if (m.containsKey("description")) string(m.get("description"), "/metadata/description");
+                }
+            }
+            for (String k : List.of("include", "exclude")) {
+                if (v.containsKey(k)) array(v.get(k), ptr(k), false, this::selector);
+            }
+            if (v.containsKey("boundaryLinks")) oneOf(v.get("boundaryLinks"), "/boundaryLinks", "hide", "ghost");
+            if (v.containsKey("styles")) {
+                array(v.get("styles"), "/styles", false, (r, at) -> {
+                    Map<String, Object> rule = object(r, at);
+                    if (rule == null) return;
+                    closed(rule, at, "match", "style");
+                    if (!rule.containsKey("match")) bad(at, "a style rule needs match");
+                    else selector(rule.get("match"), at + "/match");
+                    if (!rule.containsKey("style")) bad(at, "a style rule needs style");
+                    else style(rule.get("style"), at + "/style");
+                });
+            }
+            keyed(v, "elementStyles", this::style);
+            keyed(v, "positions", this::position);
+            keyed(v, "loopPositions", this::position);
+            if (v.containsKey("extensions")) extensions(v.get("extensions"), "/extensions");
+        }
+
+        /** An object keyed by element ID (14.7, 14.9); IDs are checked in the view checks. */
+        void keyed(Map<String, Object> v, String name, BiConsumer<Object, String> value) {
+            if (!v.containsKey(name)) return;
+            Map<String, Object> m = object(v.get(name), ptr(name));
+            if (m == null) return;
+            for (Map.Entry<String, Object> e : m.entrySet()) {
+                String at = ptr(name, e.getKey());
+                if (!matches(LOCAL_ID, e.getKey())) bad(at, "is not a valid local ID (4.1)");
+                value.accept(e.getValue(), at);
+            }
+        }
+
+        static final List<String> SELECTOR_MEMBERS = List.of("ids", "loops", "roles", "tags", "idPrefix");
+
+        /** Exactly one member, an array of one or more strings (14.4). */
+        void selector(Object v, String at) {
+            Map<String, Object> sel = object(v, at);
+            if (sel == null) return;
+            closed(sel, at, SELECTOR_MEMBERS.toArray(new String[0]));
+            if (sel.size() != 1) bad(at, "a selector has exactly one member (14.4)");
+            for (String kind : SELECTOR_MEMBERS) {
+                if (!sel.containsKey(kind)) continue;
+                String a = at + ptr(kind);
+                boolean ids = kind.equals("ids") || kind.equals("loops") || kind.equals("tags");
+                List<Object> items = array(sel.get(kind), a, false, (x, p) -> {
+                    if (ids) pattern(x, LOCAL_ID, p, "an ID or tag (local ID grammar)");
+                    else nonEmptyString(x, p);
+                });
+                if (items != null && items.isEmpty()) bad(a, "needs at least one string (14.4)");
+            }
+        }
+
+        /** A style object (14.7). */
+        void style(Object v, String at) {
+            Map<String, Object> st = object(v, at);
+            if (st == null) return;
+            closed(st, at, "shape", "color", "emphasis", "curvature", "label", "extensions");
+            if (st.containsKey("shape")) oneOf(st.get("shape"), at + "/shape", "plain", "box", "ellipse");
+            if (st.containsKey("color")) pattern(st.get("color"), COLOR, at + "/color", "# and six hexadecimal digits");
+            if (st.containsKey("emphasis")) oneOf(st.get("emphasis"), at + "/emphasis", "normal", "strong", "muted");
+            if (st.containsKey("curvature")
+                    && !(st.get("curvature") instanceof Double c && c >= -1 && c <= 1)) {
+                bad(at + "/curvature", "must be a number from -1 to 1 (14.8)");
+            }
+            if (st.containsKey("label")) nonEmptyString(st.get("label"), at + "/label");
+            if (st.containsKey("extensions")) extensions(st.get("extensions"), at + "/extensions");
+        }
+
+        /** {"x": number, "y": number} (14.9). */
+        void position(Object v, String at) {
+            Map<String, Object> p = object(v, at);
+            if (p == null) return;
+            closed(p, at, "x", "y");
+            for (String k : List.of("x", "y")) {
+                if (!p.containsKey(k)) bad(at, "a position needs " + k);
+                else if (!(p.get(k) instanceof Double)) bad(at + "/" + k, "must be a number");
+            }
+        }
     }
 
     // ------------------------------------------------------------------
@@ -747,8 +858,16 @@ public final class Cldif {
         final List<Finding> errors = new ArrayList<>();
         final List<Finding> warnings = new ArrayList<>();
         Map<String, Object> flattened;
+        Map<String, Object> view; // the root file, when it is a view (14)
+        Selection selection; // what a valid view draws (14.4-14.6)
 
         boolean valid() { return errors.isEmpty(); }
+
+        /** A valid model's identity (11.2) or a valid view's (14.12); null if invalid. */
+        String hash() {
+            if (view != null) return valid() ? sha256Id(view) : null;
+            return flattened == null ? null : sha256Id(flattened);
+        }
 
         Map<String, Object> toJson() {
             Map<String, Object> m = new LinkedHashMap<>();
@@ -760,7 +879,9 @@ public final class Cldif {
             m.put("errors", e);
             m.put("warnings", w);
             m.put("flattened", flattened == null ? NULL : flattened);
-            m.put("hash", flattened == null ? NULL : sha256Id(flattened));
+            String h = hash();
+            m.put("hash", h == null ? NULL : h);
+            if (view != null) m.put("selection", selection == null ? NULL : selection.toJson());
             return m;
         }
     }
@@ -772,7 +893,9 @@ public final class Cldif {
 
     static final class Run {
         final Disk disk;
-        final String rootName;
+        String rootName; // the model's root file; for a view, the file its model path names
+        String rootVersion;
+        Map<String, Map<String, Def>> resolved; // set by model(): collection -> ID -> definition
         final Result result = new Result();
         final Map<String, Map<String, Object>> loaded = new LinkedHashMap<>(); // null value: failed
         final Set<Set<String>> reportedCycles = new HashSet<>();
@@ -787,8 +910,15 @@ public final class Cldif {
             result.warnings.add(new Finding(code, file, pointer, message));
         }
 
-        /** Parse and schema stages for one file (3.1, 3.3, 12.1). */
-        Map<String, Object> load(String norm, byte[] data) {
+        /** Parse and schema stages for a root file (3.1, 3.3, 12.1). */
+        Map<String, Object> load(String norm, byte[] data) { return load(norm, data, false, null); }
+
+        /**
+         * Parse and schema stages for one file. A fragment must be a model
+         * file (14.1). namedByView is the view whose model path names this
+         * file: it must have no kind member (14.3, D62).
+         */
+        Map<String, Object> load(String norm, byte[] data, boolean fragment, String namedByView) {
             Object value;
             try {
                 value = Parser.parse(data);
@@ -806,12 +936,19 @@ public final class Cldif {
                 error("schema.invalid", norm, "/cldif", "cldif must be a version string such as \"0.1\"");
                 return null;
             }
-            if (!version.equals("0.1")) {
-                error("version.unsupported", norm, "/cldif", "this implementation supports only 0.1");
+            if (!version.equals("0.1") && !version.equals("0.2")) {
+                error("version.unsupported", norm, "/cldif", "this implementation supports 0.1 and 0.2");
+                return null;
+            }
+            if (namedByView != null && f.containsKey("kind")) {
+                error("view.model-not-a-model", namedByView, "/model/path", norm + " has a kind member, so it is not a model");
                 return null;
             }
             Schema schema = new Schema();
-            schema.file(f);
+            // 14.1: a 0.2 file with kind is a view; 0.1 has no views, and a
+            // fragment is always a model file, so there kind is unknown (3.5).
+            if (version.equals("0.2") && f.containsKey("kind") && !fragment) schema.view(f);
+            else schema.file(f);
             if (!schema.failures.isEmpty()) {
                 for (String[] fail : schema.failures) error("schema.invalid", norm, fail[0], fail[1]);
                 return null;
@@ -821,15 +958,20 @@ public final class Cldif {
 
         /** The include stage, depth first (9.3, 9.4, 9.7). */
         void visit(String norm, Map<String, Object> f, List<String> chain, List<Integer> edges) {
-            if (!chain.isEmpty()) {
+            if (chain.isEmpty()) {
+                rootVersion = (String) f.get("cldif");
+            } else {
                 for (String member : ROOT_ONLY) {
                     if (present(f, member) != null) {
                         error("include.document-member-in-fragment", norm, ptr(member),
                                 member + " may appear only in the root file");
                     }
                 }
-                // 9.6: every file here declares 0.1 (load() rejects others),
-                // so include.version-mismatch cannot arise (D42).
+                String version = (String) f.get("cldif");
+                if (!versionsAgree(rootVersion, version)) {
+                    error("include.version-mismatch", norm, "/cldif",
+                            "version " + version + " does not agree with the root's " + rootVersion);
+                }
             }
             Object includes = present(f, "includes");
             if (includes == null) return;
@@ -872,7 +1014,7 @@ public final class Cldif {
                         error("include.unreadable", norm, at, target + " exists but cannot be read");
                         continue;
                     }
-                    data = load(target, raw);
+                    data = load(target, raw, true, null);
                     loaded.put(target, data);
                     fresh = true;
                 }
@@ -922,6 +1064,7 @@ public final class Cldif {
                 }
                 for (Def d : places) model.get(d.collection()).putIfAbsent(e.getKey(), d);
             }
+            resolved = model;
             Map<String, Object> root = loaded.get(rootName);
             namespaces(rootName, "", present(root, "extensions"));
             Map<String, Def> nodes = model.get("nodes");
@@ -1056,6 +1199,17 @@ public final class Cldif {
             if (result.valid()) result.flattened = flatten(root, model);
         }
 
+        /** 9.6: below 1.0 the same major and minor version; from 1.0 the same major. */
+        static boolean versionsAgree(String root, String other) {
+            Matcher a = VERSION.matcher(root);
+            Matcher b = VERSION.matcher(other);
+            if (!a.matches() || !b.matches()) return false;
+            if (a.group(1).equals("0") || b.group(1).equals("0")) {
+                return a.group(1).equals(b.group(1)) && a.group(2).equals(b.group(2));
+            }
+            return a.group(1).equals(b.group(1));
+        }
+
         static boolean validRole(String role) {
             if (CORE_ROLES.contains(role)) return true;
             if (!EXTENSION_ROLE.matcher(role).matches()) return false;
@@ -1161,10 +1315,317 @@ public final class Cldif {
         Run run = new Run(new Disk(dir), name);
         byte[] raw = Files.readAllBytes(rootFile);
         Map<String, Object> data = run.load(name, raw);
+        if (data != null && data.containsKey("kind")) {
+            validateView(run, name, data);
+            return run.result;
+        }
         run.loaded.put(name, data);
         if (data != null) run.visit(name, data, List.of(), List.of());
         if (run.result.valid()) run.model();
         return run.result;
+    }
+
+    // ------------------------------------------------------------------
+    // Views (Section 14)
+    // ------------------------------------------------------------------
+
+    /** What a view draws (14.4-14.6). */
+    record Selection(Set<String> nodes, Set<String> links, Set<String> boundaryLinks, Set<String> ghosts,
+            Set<String> loops) {
+        static List<Object> sorted(Set<String> ids) {
+            List<String> list = new ArrayList<>(ids);
+            list.sort(BY_CODE_POINT);
+            return new ArrayList<>(list);
+        }
+
+        Map<String, Object> toJson() {
+            Map<String, Object> m = new LinkedHashMap<>();
+            m.put("nodes", sorted(nodes));
+            m.put("links", sorted(links));
+            m.put("boundaryLinks", sorted(boundaryLinks));
+            m.put("ghosts", sorted(ghosts));
+            m.put("loops", sorted(loops));
+            return m;
+        }
+    }
+
+    /** 14.3: validate the model the view names, then the view against it. */
+    static void validateView(Run run, String viewFile, Map<String, Object> view) {
+        run.result.view = view;
+        Map<String, Object> ref = asObject(view.get("model"));
+        String path = (String) ref.get("path");
+        String at = "/model/path";
+        String target;
+        byte[] raw;
+        try {
+            target = normalize(viewFile, path);
+            raw = run.disk.read(target);
+        } catch (OutsideRoot e) {
+            run.error("include.outside-root", viewFile, at, path + " leaves the root directory");
+            return;
+        } catch (NotFound | IOException e) {
+            run.error("include.not-found", viewFile, at, "no file is named exactly " + path);
+            return;
+        } catch (Unreadable e) {
+            run.error("include.unreadable", viewFile, at, path + " exists but cannot be read");
+            return;
+        }
+        Map<String, Object> data = run.load(target, raw, false, viewFile);
+        run.loaded.put(target, data);
+        if (data == null) return;
+        run.rootName = target;
+        run.visit(target, data, List.of(), List.of());
+        if (!run.result.valid()) return;
+        run.model();
+        Map<String, Object> flat = run.result.flattened;
+        run.result.flattened = null; // a view has no flattened form
+        if (flat == null) return;
+        Object pin = ref.get("hash");
+        if (pin != null && !pin.equals(sha256Id(flat))) {
+            run.warn("view.model-changed", viewFile, "/model/hash", "the model no longer has the pinned identity");
+        }
+        ViewCheck check = new ViewCheck(run, viewFile, view);
+        check.references();
+        if (!run.result.valid()) return;
+        Selection selection = check.select();
+        check.warnings(selection);
+        run.result.selection = selection;
+    }
+
+    static final class ViewCheck {
+        final Run run;
+        final String file;
+        final Map<String, Object> view;
+        final Map<String, Def> nodes;
+        final Map<String, Def> links;
+        final Map<String, Def> loops;
+
+        ViewCheck(Run run, String file, Map<String, Object> view) {
+            this.run = run;
+            this.file = file;
+            this.view = view;
+            nodes = run.resolved.get("nodes");
+            links = run.resolved.get("links");
+            loops = run.resolved.get("loops");
+        }
+
+        static List<Object> items(Object v) { return v == null ? List.of() : asArray(v); }
+
+        /** Every selector, keyed by its pointer: include, exclude, then each style rule's match. */
+        Map<String, Map<String, Object>> selectors() {
+            Map<String, Map<String, Object>> out = new LinkedHashMap<>();
+            for (String member : List.of("include", "exclude")) {
+                List<Object> list = items(present(view, member));
+                for (int k = 0; k < list.size(); k++) out.put(ptr(member, k), asObject(list.get(k)));
+            }
+            List<Object> rules = items(present(view, "styles"));
+            for (int k = 0; k < rules.size(); k++) {
+                out.put(ptr("styles", k, "match"), asObject(asObject(rules.get(k)).get("match")));
+            }
+            return out;
+        }
+
+        String end(String link, String which) { return (String) links.get(link).element().get(which); }
+
+        List<Object> loopLinks(String loop) { return asArray(loops.get(loop).element().get("links")); }
+
+        /** view.unknown-reference (14.4, 14.7, 14.9) and namespaces (10.2). */
+        void references() {
+            for (Map.Entry<String, Map<String, Object>> e : selectors().entrySet()) {
+                List<Object> ids = items(e.getValue().get("ids"));
+                for (int k = 0; k < ids.size(); k++) {
+                    String id = (String) ids.get(k);
+                    if (!nodes.containsKey(id) && !links.containsKey(id)) {
+                        run.error("view.unknown-reference", file, e.getKey() + ptr("ids", k),
+                                quote(id) + " is not a node or link of the model");
+                    }
+                }
+                List<Object> named = items(e.getValue().get("loops"));
+                for (int k = 0; k < named.size(); k++) {
+                    String id = (String) named.get(k);
+                    if (!loops.containsKey(id)) {
+                        run.error("view.unknown-reference", file, e.getKey() + ptr("loops", k),
+                                quote(id) + " is not a named loop of the model");
+                    }
+                }
+            }
+            keyed("elementStyles", id -> nodes.containsKey(id) || links.containsKey(id), "a node or link");
+            keyed("positions", nodes::containsKey, "a node");
+            keyed("loopPositions", loops::containsKey, "a named loop");
+            // Section 10 applies to every extensions object of a view (14.2, 14.7).
+            run.namespaces(file, "", present(view, "extensions"));
+            List<Object> rules = items(present(view, "styles"));
+            for (int k = 0; k < rules.size(); k++) {
+                Map<String, Object> style = asObject(asObject(rules.get(k)).get("style"));
+                run.namespaces(file, ptr("styles", k, "style"), present(style, "extensions"));
+            }
+            Object styles = present(view, "elementStyles");
+            if (styles != null) {
+                for (Map.Entry<String, Object> e : asObject(styles).entrySet()) {
+                    run.namespaces(file, ptr("elementStyles", e.getKey()), present(asObject(e.getValue()), "extensions"));
+                }
+            }
+        }
+
+        void keyed(String member, Predicate<String> known, String what) {
+            Object m = present(view, member);
+            if (m == null) return;
+            for (String key : asObject(m).keySet()) {
+                if (!known.test(key)) {
+                    run.error("view.unknown-reference", file, ptr(member, key), quote(key) + " is not " + what + " of the model");
+                }
+            }
+        }
+
+        static boolean hasAny(Map<String, Object> element, String member, List<Object> values) {
+            for (Object x : items(present(element, member))) {
+                if (values.contains(x)) return true;
+            }
+            return false;
+        }
+
+        /** The nodes and links one selector matches (14.4). */
+        Set<String> match(Map<String, Object> selector) {
+            Set<String> out = new HashSet<>();
+            for (Map.Entry<String, Object> only : selector.entrySet()) {
+                List<Object> values = asArray(only.getValue());
+                switch (only.getKey()) {
+                    case "ids" -> { for (Object v : values) out.add((String) v); }
+                    case "loops" -> {
+                        for (Object loop : values) {
+                            for (Object l : loopLinks((String) loop)) {
+                                out.add((String) l);
+                                out.add(end((String) l, "source"));
+                                out.add(end((String) l, "target"));
+                            }
+                        }
+                    }
+                    case "roles" -> {
+                        for (Map.Entry<String, Def> n : nodes.entrySet()) {
+                            if (hasAny(n.getValue().element(), "roles", values)) out.add(n.getKey());
+                        }
+                    }
+                    case "tags" -> {
+                        for (Map<String, Def> c : List.of(nodes, links)) {
+                            for (Map.Entry<String, Def> x : c.entrySet()) {
+                                if (hasAny(x.getValue().element(), "tags", values)) out.add(x.getKey());
+                            }
+                        }
+                    }
+                    case "idPrefix" -> {
+                        for (Map<String, Def> c : List.of(nodes, links)) {
+                            for (String id : c.keySet()) {
+                                for (Object prefix : values) {
+                                    if (id.startsWith((String) prefix)) out.add(id);
+                                }
+                            }
+                        }
+                    }
+                    default -> throw new IllegalStateException("unknown selector " + only.getKey());
+                }
+            }
+            return out;
+        }
+
+        Set<String> matchAll(String member) {
+            Set<String> out = new HashSet<>();
+            for (Object s : items(present(view, member))) out.addAll(match(asObject(s)));
+            return out;
+        }
+
+        /** 14.4 steps 1-5, 14.5 and 14.6. */
+        Selection select() {
+            Set<String> included;
+            if (present(view, "include") == null) {
+                included = new HashSet<>(nodes.keySet());
+                included.addAll(links.keySet());
+            } else {
+                included = matchAll("include");
+            }
+            for (String id : new ArrayList<>(included)) {
+                if (links.containsKey(id)) {
+                    included.add(end(id, "source"));
+                    included.add(end(id, "target"));
+                }
+            }
+            Set<String> excluded = matchAll("exclude");
+            Set<String> selected = new HashSet<>();
+            for (String id : included) {
+                if (nodes.containsKey(id) && !excluded.contains(id)) selected.add(id);
+            }
+            boolean ghost = "ghost".equals(view.get("boundaryLinks"));
+            Set<String> drawn = new HashSet<>();
+            Set<String> boundary = new HashSet<>();
+            Set<String> ghosts = new HashSet<>();
+            for (String id : links.keySet()) {
+                if (excluded.contains(id)) continue;
+                String source = end(id, "source");
+                String target = end(id, "target");
+                boolean in = selected.contains(source);
+                boolean out = selected.contains(target);
+                if (in && out) {
+                    drawn.add(id);
+                } else if (ghost && in != out) { // exactly one end selected: a boundary link
+                    String outside = in ? target : source;
+                    if (!excluded.contains(outside)) {
+                        boundary.add(id);
+                        ghosts.add(outside);
+                    }
+                }
+            }
+            Set<String> icons = new HashSet<>();
+            for (String loop : loops.keySet()) {
+                boolean all = true;
+                for (Object l : loopLinks(loop)) {
+                    String id = (String) l;
+                    all &= drawn.contains(id) && selected.contains(end(id, "source"))
+                            && selected.contains(end(id, "target"));
+                }
+                if (all) icons.add(loop);
+            }
+            return new Selection(selected, drawn, boundary, ghosts, icons);
+        }
+
+        boolean partial(Selection s, String loop) {
+            if (s.loops().contains(loop)) return false;
+            for (Object l : loopLinks(loop)) {
+                if (s.links().contains(l) || s.boundaryLinks().contains(l)) return true;
+            }
+            return false;
+        }
+
+        /** view.empty (14.4), view.partial-loop (14.6), view.unused-position (14.9). */
+        void warnings(Selection s) {
+            if (s.nodes().isEmpty()) run.warn("view.empty", file, "", "no node is selected");
+            for (Map.Entry<String, Map<String, Object>> e : selectors().entrySet()) {
+                List<Object> named = items(e.getValue().get("loops"));
+                for (int k = 0; k < named.size(); k++) {
+                    if (partial(s, (String) named.get(k))) {
+                        run.warn("view.partial-loop", file, e.getKey() + ptr("loops", k),
+                                named.get(k) + " is partly drawn, without its icon");
+                    }
+                }
+            }
+            Object loopPositions = present(view, "loopPositions");
+            if (loopPositions != null) {
+                for (String loop : asObject(loopPositions).keySet()) {
+                    if (partial(s, loop)) {
+                        run.warn("view.partial-loop", file, ptr("loopPositions", loop), loop + " is partly drawn, without its icon");
+                    }
+                    if (!s.loops().contains(loop)) {
+                        run.warn("view.unused-position", file, ptr("loopPositions", loop), "the icon of " + loop + " is not drawn");
+                    }
+                }
+            }
+            Object positions = present(view, "positions");
+            if (positions != null) {
+                for (String node : asObject(positions).keySet()) {
+                    if (!s.nodes().contains(node) && !s.ghosts().contains(node)) {
+                        run.warn("view.unused-position", file, ptr("positions", node), node + " is neither selected nor a ghost");
+                    }
+                }
+            }
+        }
     }
 
     // ------------------------------------------------------------------
@@ -1222,15 +1683,22 @@ public final class Cldif {
             }
         }
         // D47: compared when the case gives a hash; this implementation always does.
-        if (expect.containsKey("hash") && result.flattened != null
-                && !sha256Id(result.flattened).equals(expect.get("hash"))) {
-            problems.add("hash " + sha256Id(result.flattened) + " differs from " + expect.get("hash"));
+        if (expect.containsKey("hash") && result.hash() != null && !result.hash().equals(expect.get("hash"))) {
+            problems.add("hash " + result.hash() + " differs from " + expect.get("hash"));
+        }
+        if (expect.containsKey("selection")) {
+            Object got = result.selection == null ? null : result.selection.toJson();
+            if (got == null || !jsonEquals(got, expect.get("selection"))) {
+                problems.add("selection " + (got == null ? "none" : canonical(got)) + " differs from "
+                        + canonical(expect.get("selection")));
+            }
         }
         return problems;
     }
 
-    // Features of cases this implementation cannot run yet: it supports CLDIF 0.1 only.
-    static final Set<String> FEATURES_UNSUPPORTED = Set.of("version-0.2", "views");
+    // Features of cases this implementation cannot run yet: none, now that
+    // it supports 0.2 and views. A later feature it lacks would go here.
+    static final Set<String> FEATURES_UNSUPPORTED = Set.of();
 
     static int conformance(Path suite) throws IOException, LoadError {
         Map<String, Object> index = asObject(readJson(suite.resolve("index.json")));
@@ -1305,6 +1773,10 @@ public final class Cldif {
                 return 2;
             }
             Result r = validate(model);
+            if (command.equals("flatten") && r.view != null) {
+                System.err.println("cldif: a view has no flattened form; flatten its model instead");
+                return 2;
+            }
             if (!r.valid()) status = 1;
             if (json) {
                 StringBuilder b = new StringBuilder();
@@ -1319,7 +1791,7 @@ public final class Cldif {
                 if (models.size() > 1) System.out.println("invalid");
                 else printFindings(r);
             } else {
-                System.out.println(command.equals("hash") ? sha256Id(r.flattened) : canonical(r.flattened));
+                System.out.println(command.equals("hash") ? r.hash() : canonical(r.flattened));
             }
         }
         return status;
