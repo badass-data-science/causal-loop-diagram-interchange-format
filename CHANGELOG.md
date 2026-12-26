@@ -9,6 +9,11 @@ before 1.0, a minor version may break compatibility (D29.6).
 
 ## [Unreleased]
 
+### Added
+
+- The release checklist records the release candidate 0.2.0rc1: the
+  tag, the pre-release, the PyPI upload and the checks after it.
+
 ## [0.2.0rc1] - 2026-12-26
 
 The first release candidate of CLDIF 0.2, published for review of

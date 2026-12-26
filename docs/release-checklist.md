@@ -57,17 +57,26 @@ Still to do before 0.2.0:
       #31 invites review of them (2026-12-26).
 - [x] Release notes: drafted in [release-notes-0.2.md](release-notes-0.2.md)
       (2026-12-26); fill in the date and counts at release.
-- [ ] A release candidate for reviewers, chosen by the maintainer on
+- [x] A release candidate for reviewers, chosen by the maintainer on
       2026-12-26:
   - [x] `__version__ = "0.2.0rc1"`, a `## [0.2.0rc1]` changelog
         heading, and the README's status box and tables.
-  - [ ] All checks pass on `main` after merging.
-  - [ ] Annotated tag `v0.2.0rc1` and a GitHub pre-release, with the
-        maintainer's go-ahead. A pre-release tag publishes no schema
-        (`pages.yml`), so the 0.2 address stays empty until 0.2.0.
-  - [ ] PyPI, by Trusted Publishing, after the maintainer approves the
-        `pypi` environment; then check the files against a local build
-        and run the suite from a clean install.
+  - [x] All checks pass on `main` after merging (fcaed6a).
+  - [x] Annotated tag `v0.2.0rc1` and a GitHub pre-release, with the
+        maintainer's go-ahead. Done 2026-12-26. "Publish schemas" ran
+        on the tag and published only 0.1, from v0.1.0; the 0.2
+        address still returns 404, and the 0.1 schema is unchanged.
+  - [x] PyPI, by Trusted Publishing, after the maintainer approved the
+        `pypi` environment. Done 2026-12-26:
+        https://pypi.org/project/cldif/0.2.0rc1/, uploaded by
+        [run 51927868151](https://github.com/badass-data-science/cldif/actions/runs/51927868151).
+        Both files match a local build from the tag (wheel sha256
+        `05d6319a…`, sdist `25ee801e…`; build without
+        `SOURCE_DATE_EPOCH`, as the workflow does, or the timestamps
+        differ), PyPI holds attestations naming `publish.yml`, and a
+        clean install on Python 3.11 passes the suite (198 of 198).
+        The latest stable release on PyPI is still 0.1.0, so
+        `pip install cldif` gives 0.1.0 until 0.2.0.
 
 ### Final release of 0.2
 
