@@ -53,9 +53,10 @@ Found and fixed:
 
 Still to do before 0.2.0:
 
-- [ ] The reviewer guide still describes 0.1 and has no questions on
-      views. Update it, and invite review of views on issue #31.
-- [ ] Release notes, `docs/release-notes-0.2.md`.
+- [x] The reviewer guide covers views (pull request #43), and issue
+      #31 invites review of them (2026-12-26).
+- [x] Release notes: drafted in [release-notes-0.2.md](release-notes-0.2.md)
+      (2026-12-26); fill in the date and counts at release.
 - [ ] Optionally, a release candidate (`0.2.0rc1`) for reviewers.
 
 ### Final release of 0.2
