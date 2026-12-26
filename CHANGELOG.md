@@ -41,6 +41,11 @@ before 1.0, a minor version may break compatibility (D29.6).
   display labels, marks and identity), an example view in Appendix A,
   and ten drafting questions (Q43–Q52), settled as D61. The 0.1
   specification stays the released, normative text.
+- A draft JSON Schema for 0.2, `src/cldif/schemas/cldif-0.2.schema.json`:
+  a file with `kind` is checked as a view (spec 14), one without as a
+  model, with the model part copied unchanged from the 0.1 schema, which
+  a test keeps identical. The validator does not use it yet: 0.2 files
+  are still `version.unsupported`.
 - The schema's permanent address, `https://w3id.org/cldif/schema/0.1`,
   works (perma-id/w3id.org#7635), and SchemaStore lists `*.cldif.json`
   (SchemaStore/schemastore#7026), so editors that use it check CLDIF

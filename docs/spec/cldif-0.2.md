@@ -68,8 +68,9 @@ asked to say so where users will see it (Section 13.3).
 1. The **JSON Schema** for CLDIF 0.2 defines the syntax of a single
    file, model or view. It uses JSON Schema draft 2020-12 (D29.5). Its
    `$id`, and the address it will be published at, is
-   `https://w3id.org/cldif/schema/0.2` (D59). It is not written yet;
-   model files that declare `"0.1"` are checked with the 0.1 schema,
+   `https://w3id.org/cldif/schema/0.2` (D59), from the release of
+   0.2; until then it is a draft in the repository. Model files that
+   declare `"0.1"` are checked with the 0.1 schema,
    `https://w3id.org/cldif/schema/0.1` (Section 3.3).
 2. **This prose specification** defines the meaning of documents, and
    every rule checked outside the JSON Schema: rules that relate
