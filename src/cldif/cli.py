@@ -49,6 +49,9 @@ def _cmd_validate(args: argparse.Namespace) -> int:
 
 def _cmd_flatten(args: argparse.Namespace) -> int:
     result = validate(args.model)
+    if result.view is not None:
+        print("cldif: a view has no flattened form; flatten its model instead", file=sys.stderr)
+        return 2
     if not result.valid:
         _print_findings(result)
         return 1
@@ -61,7 +64,7 @@ def _cmd_hash(args: argparse.Namespace) -> int:
     if not result.valid:
         _print_findings(result)
         return 1
-    print(jcs.sha256_id(result.flattened))
+    print(result.hash)
     return 0
 
 

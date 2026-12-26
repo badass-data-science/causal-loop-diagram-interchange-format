@@ -3,35 +3,48 @@
 import json
 import re
 
+import pytest
+
 from .conftest import REPO, SPEC, SUITE
 
 REGISTRY = json.loads((SUITE / "error-codes.json").read_text("utf-8"))["codes"]
 TEXT = SPEC.read_text("utf-8")
 CLAUSES = set(re.findall(r"^\*Clause:\* `([^`]+)`", TEXT, re.M))
+# Each spec, with the versions whose codes it reports: 0.1, and the 0.2
+# working draft, where the view codes are no longer reserved.
+SPECS = [
+    pytest.param(SPEC, ("0.1",), id="0.1"),
+    pytest.param(SPEC.with_name("cldif-0.2.md"), ("0.1", "0.2"), id="0.2"),
+]
 
 
-def section(start: str, end: str) -> str:
-    return TEXT[TEXT.index(start) : TEXT.index(end)]
+def section(spec, start: str, end: str) -> str:
+    text = spec.read_text("utf-8")
+    return text[text.index(start) : text.index(end)]
 
 
-def test_errors_match_spec_12_5():
-    rows = re.findall(r"^\| `([a-z.-]+)` \| ([a-z]+) \|", section("### 12.5", "### 12.6"), re.M)
+@pytest.mark.parametrize("spec, versions", SPECS)
+def test_errors_match_spec_12_5(spec, versions):
+    table = section(spec, "### 12.5", "### 12.6")
+    rows = re.findall(r"^\| `([a-z.-]+)` \| ([a-z]+) \|", table, re.M)
     registry = {
-        (c["code"], c["stage"]) for c in REGISTRY if c["kind"] == "error" and c["since"] == "0.1"
+        (c["code"], c["stage"]) for c in REGISTRY if c["kind"] == "error" and c["since"] in versions
     }
     assert set(rows) == registry
 
 
-def test_warnings_match_spec_12_6():
-    rows = set(re.findall(r"^\| `([a-z.-]+)` \|", section("### 12.6", "### 12.7"), re.M))
-    registry = {c["code"] for c in REGISTRY if c["kind"] == "warning" and c["since"] == "0.1"}
+@pytest.mark.parametrize("spec, versions", SPECS)
+def test_warnings_match_spec_12_6(spec, versions):
+    rows = set(re.findall(r"^\| `([a-z.-]+)` \|", section(spec, "### 12.6", "### 12.7"), re.M))
+    registry = {c["code"] for c in REGISTRY if c["kind"] == "warning" and c["since"] in versions}
     assert rows == registry
 
 
-def test_reserved_codes_match_spec_12_7():
-    body = section("### 12.7", "### 12.8").split("\n", 3)[3]  # after the clause line
+@pytest.mark.parametrize("spec, versions", SPECS)
+def test_reserved_codes_match_spec_12_7(spec, versions):
+    body = section(spec, "### 12.7", "### 12.8").split("\n", 3)[3]  # after the clause line
     reserved = set(re.findall(r"`([a-z]+\.[a-z-]+)`", body))
-    registry = {c["code"] for c in REGISTRY if c["since"] != "0.1"}
+    registry = {c["code"] for c in REGISTRY if c["since"] not in versions}
     assert reserved == registry
 
 

@@ -8,7 +8,6 @@ import pytest
 
 from cldif import derive_polarity, flatten, model_hash, validate
 from cldif.jcs import sha256_id
-from cldif.schema import validator_for
 
 from .conftest import ROOT_NAME, codes, nodes
 
@@ -213,12 +212,10 @@ def test_root_in_a_subdirectory_reports_paths_from_its_directory(tmp_path):
     assert codes(validate(root).errors) == [("json.parse-error", "sub/a.cldif.json", None)]
 
 
-def test_version_mismatch(model, monkeypatch):
-    # A 0.1-only validator reports version.unsupported first (spec 3.3), so
-    # pretend to support 0.2 with the 0.1 schema to reach the check.
-    monkeypatch.setattr(validate_module, "validator_for", lambda _v: validator_for("0.1"))
+def test_version_mismatch(model):
+    # Reachable now that the validator supports 0.1 and 0.2 (spec 9.6).
     root = model({M: doc(includes=[{"path": "f.cldif.json"}]), "f.cldif.json": {"cldif": "0.2"}})
-    result = validate(root, supported=("0.1", "0.2"))
+    result = validate(root)
     assert codes(result.errors) == [("include.version-mismatch", "f.cldif.json", "/cldif")]
 
 

@@ -117,7 +117,8 @@ Not covered:
 
 31 cases, tagged `views` or `version-0.2`, from the 0.2 working draft
 ([docs/spec/cldif-0.2.md](../docs/spec/cldif-0.2.md), Section 14; D60,
-D61). No bundled validator runs them yet.
+D61, D62). The Python reference validator runs them; the Java
+implementation does not support 0.2 yet and skips them.
 
 - **Valid views (9):** the whole model, an empty `include`, excluding
   a link, links between selected nodes, the `roles`, `tags` and
