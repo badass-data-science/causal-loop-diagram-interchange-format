@@ -95,7 +95,8 @@ of each item is kept, so the reasoning stays readable.
    in Java was written from the prose (`implementations/`). It passes
    all 153 cases, and differential fuzzing found no disagreement on
    18,000 random models before D44–D47, 23,000 after them and 21,000
-   after D49–D55. Writing it raised the questions settled as D44–D47.
+   after D49–D55. It also supports the 0.2 working draft, views
+   included, and passes all 185 cases of the suite. Writing it raised the questions settled as D44–D47.
    Both implementations were
    written by the same AI model, though, so they may share blind
    spots; an implementation by other people is still needed. The

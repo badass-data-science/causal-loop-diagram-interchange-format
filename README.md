@@ -163,8 +163,8 @@ is planned as a verified companion to the prose, not a replacement for
 it.
 
 The [conformance suite](https://github.com/badass-data-science/cldif/blob/main/conformance/README.md)
-is language-neutral JSON, 153 cases compared by error code, file and
-JSON Pointer, so other implementations can run the same cases.
+is language-neutral JSON, 185 cases (32 of them for the 0.2 working
+draft) compared by error code, file and JSON Pointer, so other implementations can run the same cases.
 Flattening and hashing are a further, optional conformance class. The
 suite is not part of the installed package: get it from the
 repository (or the source distribution) and run

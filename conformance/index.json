@@ -116,6 +116,7 @@
     "invalid/schema-version-trailing-newline",
     "invalid/version-unsupported",
     "invalid/version-unsupported-in-fragment",
+    "invalid/view-extension-invalid-namespace",
     "invalid/view-model-invalid",
     "invalid/view-model-is-a-view",
     "invalid/view-model-not-found",
