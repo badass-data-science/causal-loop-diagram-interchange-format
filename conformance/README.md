@@ -1,6 +1,6 @@
 # CLDIF conformance suite
 
-Language-neutral test cases for CLDIF 0.1 validators, designed in
+Language-neutral test cases for CLDIF validators, designed in
 [conformance-suite-design.md](../docs/conformance-suite-design.md).
 0.x: names may be renamed before 1.0 (D48). Case IDs, error codes
 and clause names may be renamed in a 0.x release, with each rename
@@ -51,6 +51,11 @@ and comparing it with `case.json`:
 - `expect.flattened` and `expect.hash` test the further conformance
   class "flattening and identity" (spec 13.2, D58). An implementation
   that does not claim it skips them.
+- `expect.selection`, for valid view cases: what the view draws
+  (0.2 spec 13.4). Compared when the output gives `selection` too.
+- Cases tagged `version-0.2` or `views` need a validator that supports
+  CLDIF 0.2. A runner skips cases with features its implementation
+  does not support; both bundled runners skip these for now.
 - Messages are never compared.
 
 ## Coverage in v0.1
@@ -107,3 +112,27 @@ Not covered:
   (D54).
 - Symbolic links leading outside the root directory: a case is a closed
   set of plain files, so each implementation tests this itself (D39).
+
+## Coverage for 0.2 (working draft)
+
+30 cases, tagged `views` or `version-0.2`, from the 0.2 working draft
+([docs/spec/cldif-0.2.md](../docs/spec/cldif-0.2.md), Section 14; D60,
+D61). No bundled validator runs them yet.
+
+- **Valid views (9):** the whole model, an empty `include`, excluding
+  a link, links between selected nodes, the `roles`, `tags` and
+  `idPrefix` selectors, no ghost for an excluded node, styles,
+  positions and display labels, a model whose file says `"0.2"`, and
+  the view of spec Appendix A. Each gives its expected selection and
+  the view's identity.
+- **Warnings (6):** every view warning, including an unused loop-icon
+  position and a partial loop through a ghost.
+- **Invalid (15):** `view.unknown-reference` in each of the seven
+  places a view names IDs; a model path that names no file or leaves
+  the root directory; an invalid model; four schema-stage faults (two
+  selector members, a style that would hide marks, a view declaring
+  `"0.1"`, `kind` on a model); and `include.version-mismatch`, which a
+  validator that supports both 0.1 and 0.2 can reach.
+
+Every expected selection was written by hand and checked against one
+computed from the rules of spec 14.4–14.6.

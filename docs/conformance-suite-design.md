@@ -166,7 +166,10 @@ Fields:
   what they don't support. Initial list: `includes`, `named-loops`,
   `self-loops`, `parallel-links`, `unknown-polarity`,
   `ambiguous-polarity`, `duplicate-keys`, `canonical-bytes`, `scale`,
-  `multi-fault`.
+  `multi-fault`. Added for 0.2 (D60.11): `version-0.2`, for cases that
+  need a validator supporting CLDIF 0.2, and `views`, for cases about
+  view documents. A runner skips cases tagged with a feature its
+  implementation does not support, and says how many it skipped.
 - `expect.errors`: for invalid cases, exactly one entry unless the case
   is tagged `multi-fault`. `pointer` is required for `include` and
   `model` errors and optional for `schema` errors, because different
@@ -176,8 +179,15 @@ Fields:
   that is not an object): cases for them give the pointer, and it is
   compared.
 - `expect.hash`: optional, and only for cases expected to be valid:
-  the model's identity (spec 11.2), as `sha256:` and 64 lowercase hex
-  digits. Every valid case in the suite gives it (D47).
+  the identity of the root, as `sha256:` and 64 lowercase hex digits:
+  the model's (spec 11.2), or the view's when the root is a view (0.2
+  spec 14.12). Every valid case in the suite gives it (D47).
+- `expect.selection`: for valid view cases, what the view draws (0.2
+  spec 13.4, 14.4–14.6): `nodes` (selected), `links` (drawn between
+  selected nodes), `boundaryLinks` (drawn to ghosts), `ghosts` and
+  `loops` (drawn icons), each an array of IDs sorted by code point.
+  Every valid view case gives it (D60.11). The suite never compares
+  drawings.
 - `multi-fault` cases contain at most one include cycle, because which
   of several cycles a validator reports is not specified (D46).
 - `expect.warnings`: optional, same shape as errors. Compared separately,
@@ -205,9 +215,10 @@ object:
 }
 ```
 
-`hash` is optional: the identity of a valid model (spec 11.2), or
-`null`. An implementation that does not compute identities leaves it
-out (D47).
+`hash` is optional: the identity of a valid model (spec 11.2) or view
+(0.2 spec 14.12), or `null`. An implementation that does not compute
+identities leaves it out (D47). `selection` is optional too: for a
+valid view, the object `expect.selection` describes.
 
 A runner, written once in any language, compares this against
 `case.json`:
@@ -227,6 +238,10 @@ A runner, written once in any language, compares this against
   equal it as a JSON value.
 - When the case gives `expect.hash` and the output gives `hash`, they
   must be equal (D47).
+- When the case gives `expect.selection` and the output gives
+  `selection`, they must be equal.
+- Cases tagged with a feature the implementation does not support are
+  skipped and counted separately.
 - Expected flattened models and hashes test the further conformance
   class "flattening and identity" (spec 13.2, D58); an implementation
   that does not claim it skips them.
